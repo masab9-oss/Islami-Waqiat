@@ -335,6 +335,33 @@ def scene(kind: str, rng: random.Random, pal) -> Image.Image:
     return img.convert("RGB")
 
 
+# ---------------------------------------------------------------- background sounds (no music)
+# Made by ffmpeg from noise, so there is nothing to download and no copyright:
+# soft wind or sea waves under the voice, and a gentle "whoosh" when the picture changes.
+def ambience(kinds: list[str], total: float, per: float, path: str) -> None:
+    T = f"{total + 1:.2f}"
+    if "sea" in kinds:
+        bed = (f"anoisesrc=color=pink:amplitude=0.6:d={T},lowpass=f=900,highpass=f=60,"
+               "volume='0.25+0.75*pow(abs(sin(PI*t/6.5)),3)':eval=frame")
+    else:
+        bed = (f"anoisesrc=color=brown:amplitude=0.7:d={T},lowpass=f=450,highpass=f=70,"
+               "volume='0.55+0.45*sin(2*PI*t/9)':eval=frame")
+    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", bed]
+    cuts = [per * n for n in range(1, len(kinds))]
+    for _ in cuts:
+        cmd += ["-f", "lavfi", "-i", "anoisesrc=color=white:amplitude=0.8:d=1.1"]
+    filt = f"[0:a]afade=t=in:d=1.5,afade=t=out:st={total - 1.5:.2f}:d=1.5,volume=0.22[bed];"
+    labels = "[bed]"
+    for n, t in enumerate(cuts, 1):
+        ms = max(0, int((t - 0.55) * 1000))
+        filt += (f"[{n}:a]bandpass=f=1400:width_type=o:w=2,afade=t=in:d=0.45,afade=t=out:st=0.45:d=0.65,"
+                 f"volume=0.2,adelay={ms}|{ms}[w{n}];")
+        labels += f"[w{n}]"
+    filt += f"{labels}amix=inputs={len(cuts) + 1}:normalize=0,aformat=channel_layouts=stereo[a]"
+    cmd += ["-filter_complex", filt, "-map", "[a]", "-t", T, "-ar", "44100", path]
+    subprocess.run(cmd, check=True)
+
+
 # ---------------------------------------------------------------- video
 def make_video(story: dict, idx: int) -> str:
     os.makedirs(OUT, exist_ok=True)
@@ -356,7 +383,9 @@ def make_video(story: dict, idx: int) -> str:
         p = os.path.join(OUT, f"scene{n}.jpg")
         scene(k, rng, pal).save(p, quality=92)
         cmd += ["-i", p]
-    cmd += ["-i", audio]
+    bg = os.path.join(OUT, "ambience.wav")
+    ambience(kinds, total, per, bg)
+    cmd += ["-i", audio, "-i", bg]
     filt = ""
     for n in range(len(kinds)):
         zoom_in = n % 2 == 0
@@ -364,9 +393,11 @@ def make_video(story: dict, idx: int) -> str:
         filt += (f"[{n}:v]scale=1188:2112,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
                  f":d={frames}:s={W}x{H}:fps=30,setsar=1[v{n}];")
     filt += "".join(f"[v{n}]" for n in range(len(kinds))) + f"concat=n={len(kinds)}:v=1:a=0[bg];"
-    filt += f"[bg]ass={ass}[v]"
+    filt += f"[bg]ass={ass}[v];"
+    filt += (f"[{len(kinds)}:a]aformat=channel_layouts=stereo,apad[vo];"
+             f"[vo][{len(kinds) + 1}:a]amix=inputs=2:duration=longest:normalize=0[aout]")
     video = os.path.join(OUT, "video.mp4")
-    cmd += ["-filter_complex", filt, "-map", "[v]", "-map", f"{len(kinds)}:a",
+    cmd += ["-filter_complex", filt, "-map", "[v]", "-map", "[aout]",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.2f}", "-movflags", "+faststart", video]
     subprocess.run(cmd, check=True)
