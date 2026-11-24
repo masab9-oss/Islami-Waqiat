@@ -2,7 +2,7 @@ import json, os, random, time, asyncio, subprocess, urllib.request, urllib.parse
 import edge_tts
 
 KEY = os.environ["GEMINI_KEY"]
-MODELS = ["gemini-3.8-flash", "gemini-flash-latest"]
+MODELS = ["gemini-3.8-flash", "gemini-flash-latest", "gemini-flash-lite-latest"]
 VOICE = "ur-PK-AsadNeural"
 OUT = "out"
 os.makedirs(OUT, exist_ok=True)
