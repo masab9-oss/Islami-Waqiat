@@ -363,6 +363,99 @@ def ambience(kinds: list[str], total: float, per: float, path: str) -> None:
 
 
 # ---------------------------------------------------------------- video
+# ---------------------------------------------------------------- real nature clips (Pixabay, free)
+# Only nature / places / animals: never a prophet or companion. Story-specific first, then general.
+GENERAL_TERMS = ["desert dunes", "desert sunset", "night sky stars", "mountains clouds", "sand dunes wind",
+                 "milky way", "sunrise desert", "clouds timelapse", "palm trees desert", "moon night sky"]
+STORY_TERMS = {
+    "Prophet Yusuf (AS): the reward of patience": ["stars night", "moon", "wheat field", "well water", "egypt desert"],
+    "The People of the Cave": ["cave", "cave entrance", "night sky stars", "sunlight cave"],
+    "Prophet Musa (AS) and Khidr": ["boat sea", "ocean", "old stone wall", "sea shore"],
+    "Prophet Yunus (AS) in the whale": ["stormy sea", "underwater", "ocean night", "whale"],
+    "Prophet Ibrahim (AS) and the fire": ["fire flames", "embers", "fire night", "desert sunset"],
+    "The People of the Elephant": ["birds flock sky", "sandstorm", "elephant", "desert sunset"],
+    "Prophet Sulaiman (AS) and the ant": ["ants", "ant macro", "valley", "birds flying"],
+    "Prophet Sulaiman (AS) and the Queen of Sheba": ["hoopoe", "sunrise", "birds flying", "desert sunset"],
+    "The end of Qarun": ["gold coins", "treasure", "sandstorm", "desert sunset"],
+    "Luqman's advice to his son": ["sunrise", "mountains", "seeds", "rock"],
+    "Three men trapped in a cave": ["cave", "rock", "night sky stars", "cave light"],
+    "The man who gave water to a thirsty dog": ["dog drinking water", "water well", "desert heat", "water drops"],
+    "The cave of Thawr: Allah is with us": ["cave", "desert mountains", "night sky stars", "spider web"],
+    "The owners of the garden": ["fruit garden", "orchard", "storm night", "burnt field"],
+    "The man with two gardens": ["vineyard", "date palm", "river", "garden"],
+    "Prophet Musa (AS) and the parting of the sea": ["stormy sea", "ocean waves", "sea night", "big waves"],
+    "Prophet Nuh (AS) and the ark": ["stormy sea", "rain storm", "mountains clouds", "flood water"],
+    "Maryam (AS) and the birth of Isa (AS)": ["date palm", "water spring", "desert sunrise", "palm tree"],
+    "Allah's joy at repentance: the lost camel": ["camel desert", "desert tree", "desert sunset", "sand dunes"],
+    "The man who killed a hundred people": ["desert road", "sunrise", "night sky stars", "road journey"],
+    "The two sons of Adam (AS)": ["crow", "raven", "soil", "sunset"],
+    "Prophet Ibrahim (AS) and his son's sacrifice": ["ram sheep", "mountains", "sunrise", "rocky hills"],
+}
+PIXABAY = "https://pixabay.com/api/videos/"
+
+
+def pixabay_clips(story: dict, n: int, min_len: float) -> list[str]:
+    key = os.environ.get("PIXABAY_KEY", "").strip()
+    if not key:
+        print("PIXABAY_KEY not set: using drawn pictures")
+        return []
+    import urllib.parse
+    import urllib.request
+    terms = STORY_TERMS.get(story["en"], [])[:]
+    random.shuffle(terms)
+    extra = GENERAL_TERMS[:]
+    random.shuffle(extra)
+    terms += extra
+    files, used = [], set()
+    for term in terms:
+        if len(files) >= n:
+            break
+        try:
+            q = urllib.parse.urlencode({"key": key, "q": term, "safesearch": "true", "per_page": 20})
+            req = urllib.request.Request(f"{PIXABAY}?{q}", headers={"User-Agent": "IslamiWaqiat/1.0"})
+            hits = json.loads(urllib.request.urlopen(req, timeout=30).read()).get("hits", [])
+            hits = [h for h in hits if h.get("id") not in used and h.get("duration", 0) >= 3]
+            random.shuffle(hits)
+            for h in hits[:3]:
+                v = h.get("videos", {})
+                src = (v.get("medium") or {}).get("url") or (v.get("small") or {}).get("url")
+                if not src:
+                    continue
+                fn = os.path.join(OUT, f"clip{len(files)}.mp4")
+                data = urllib.request.urlopen(urllib.request.Request(src, headers={"User-Agent": "IslamiWaqiat/1.0"}),
+                                              timeout=90).read()
+                if len(data) < 50000:
+                    continue
+                open(fn, "wb").write(data)
+                used.add(h["id"])
+                files.append(fn)
+                print(f"clip {len(files)}: '{term}' (Pixabay {h['id']})")
+                break
+        except Exception as e:  # noqa: BLE001
+            print("pixabay failed for", term, type(e).__name__)
+    return files
+
+
+LOOK = "eq=saturation=0.9:brightness=-0.05:contrast=1.05,vignette=PI/5"
+
+
+def segment_from_clip(src: str, per: float, out: str) -> None:
+    vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,setsar=1,{LOOK},"
+          f"fade=t=in:st=0:d=0.35,fade=t=out:st={per - 0.35:.2f}:d=0.35")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", src, "-t", f"{per:.2f}",
+                    "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                    "-pix_fmt", "yuv420p", out], check=True)
+
+
+def segment_from_picture(img: str, per: float, n: int, out: str) -> None:
+    frames = int(per * 30) + 1
+    z = "min(1+0.0004*on,1.12)" if n % 2 == 0 else "max(1.12-0.0004*on,1)"
+    vf = (f"scale=1188:2112,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps=30,"
+          f"setsar=1,fade=t=in:st=0:d=0.35,fade=t=out:st={per - 0.35:.2f}:d=0.35")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", img, "-t", f"{per:.2f}", "-vf", vf, "-an",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", out], check=True)
+
+
 def make_video(story: dict, idx: int) -> str:
     os.makedirs(OUT, exist_ok=True)
     audio = os.path.join(OUT, "voice.mp3")
@@ -373,34 +466,43 @@ def make_video(story: dict, idx: int) -> str:
 
     rng = random.Random(idx * 7919 + random.randrange(10000))
     pal = rng.choice(PALETTES)
-    kinds = ["mosque", "dunes", "sea", "mountains", "night"]
-    rng.shuffle(kinds)
-    kinds = ["mosque"] + [k for k in kinds if k != "mosque"][:3]
-    per = total / len(kinds)
-    frames = int(per * 30) + 1
-    cmd = ["ffmpeg", "-y", "-v", "error"]
-    for n, k in enumerate(kinds):
+    n_seg = max(6, min(10, int(total // 6)))          # a new picture about every 6 seconds
+    per = total / n_seg
+    clips = pixabay_clips(story, n_seg, per)
+    kinds = ["mosque", "dunes", "mountains", "night"]
+    segs = []
+    for n in range(n_seg):
+        seg = os.path.join(OUT, f"seg{n}.mp4")
+        if n < len(clips):
+            try:
+                segment_from_clip(clips[n], per, seg)
+                segs.append(seg)
+                continue
+            except subprocess.CalledProcessError:
+                print("clip failed, using a drawn picture")
         p = os.path.join(OUT, f"scene{n}.jpg")
-        scene(k, rng, pal).save(p, quality=92)
-        cmd += ["-i", p]
+        scene(kinds[n % len(kinds)] if n else "mosque", rng, pal).save(p, quality=92)
+        segment_from_picture(p, per, n, seg)
+        segs.append(seg)
+
     bg = os.path.join(OUT, "ambience.wav")
-    ambience(kinds, total, per, bg)
+    ambience(["dunes"] * n_seg, total, per, bg)       # soft wind + gentle whoosh at each change
+    cmd = ["ffmpeg", "-y", "-v", "error"]
+    for seg in segs:
+        cmd += ["-i", seg]
     cmd += ["-i", audio, "-i", bg]
-    filt = ""
-    for n in range(len(kinds)):
-        zoom_in = n % 2 == 0
-        z = "min(1+0.0004*on,1.12)" if zoom_in else "max(1.12-0.0004*on,1)"
-        filt += (f"[{n}:v]scale=1188:2112,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-                 f":d={frames}:s={W}x{H}:fps=30,setsar=1[v{n}];")
-    filt += "".join(f"[v{n}]" for n in range(len(kinds))) + f"concat=n={len(kinds)}:v=1:a=0[bg];"
-    filt += f"[bg]ass={ass}[v];"
-    filt += (f"[{len(kinds)}:a]aformat=channel_layouts=stereo,apad[vo];"
-             f"[vo][{len(kinds) + 1}:a]amix=inputs=2:duration=longest:normalize=0[aout]")
+    k = len(segs)
+    filt = "".join(f"[{i}:v]" for i in range(k)) + f"concat=n={k}:v=1:a=0[bgv];[bgv]ass={ass}[v];"
+    filt += (f"[{k}:a]aformat=channel_layouts=stereo,apad[vo];"
+             f"[vo][{k + 1}:a]amix=inputs=2:duration=longest:normalize=0[aout]")
     video = os.path.join(OUT, "video.mp4")
     cmd += ["-filter_complex", filt, "-map", "[v]", "-map", "[aout]",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.2f}", "-movflags", "+faststart", video]
     subprocess.run(cmd, check=True)
+    for f in os.listdir(OUT):                          # keep the downloaded artifact small
+        if f.startswith(("clip", "seg")):
+            os.remove(os.path.join(OUT, f))
     return video
 
 
