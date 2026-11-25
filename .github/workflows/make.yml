@@ -26,6 +26,8 @@ jobs:
           pip install edge-tts pillow
 
       - name: Make video
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
         run: python make.py
 
       - name: Save video
