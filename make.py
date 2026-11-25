@@ -186,7 +186,7 @@ WrapStyle: 0
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Sub,{URDU_FONT},78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,5,2,5,70,70,0,1
-Style: Title,{URDU_FONT},66,&H0045C8F5,&H0045C8F5,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,4,2,8,60,60,250,1
+Style: Title,{URDU_FONT},88,&H0045C8F5,&H0045C8F5,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,4,2,8,60,60,250,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -394,6 +394,14 @@ STORY_TERMS = {
 PIXABAY = "https://pixabay.com/api/videos/"
 
 
+# clips with these tags are skipped: no people, no modern city things in a story from long ago
+BAD_TAGS = {"people", "person", "man", "woman", "men", "women", "girl", "boy", "child", "children", "kid",
+            "crowd", "human", "face", "portrait", "city", "town", "building", "buildings", "architecture",
+            "street", "road", "car", "cars", "traffic", "urban", "skyscraper", "bridge", "harbor", "port",
+            "airplane", "train", "tourist", "tourism", "couple", "family", "model", "fashion",
+            "church", "temple", "statue", "cross", "christmas", "music", "dance", "party", "beach umbrella"}
+
+
 def pixabay_clips(story: dict, n: int, min_len: float) -> list[str]:
     key = os.environ.get("PIXABAY_KEY", "").strip()
     if not key:
@@ -414,7 +422,8 @@ def pixabay_clips(story: dict, n: int, min_len: float) -> list[str]:
             q = urllib.parse.urlencode({"key": key, "q": term, "safesearch": "true", "per_page": 20})
             req = urllib.request.Request(f"{PIXABAY}?{q}", headers={"User-Agent": "IslamiWaqiat/1.0"})
             hits = json.loads(urllib.request.urlopen(req, timeout=30).read()).get("hits", [])
-            hits = [h for h in hits if h.get("id") not in used and h.get("duration", 0) >= 3]
+            hits = [h for h in hits if h.get("id") not in used and h.get("duration", 0) >= 3
+                    and not (BAD_TAGS & {t.strip().lower() for t in h.get("tags", "").split(",")})]
             random.shuffle(hits)
             for h in hits[:3]:
                 v = h.get("videos", {})
