@@ -30,6 +30,6 @@ def hum_bed(total, out):
     loop = "-1" if need > LENGTH - start else "0"
     af = (f"lowpass=f=2200,highpass=f=90,aecho=0.8:0.5:60|140:0.25|0.15,"
           f"afade=t=in:d=2,afade=t=out:st={max(0.0, total - 2):.2f}:d=2,"
-          "volume=0.28,aformat=channel_layouts=stereo")
+          "volume=0.12,aformat=channel_layouts=stereo")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", loop, "-ss", f"{start:.2f}", "-i", src,
                     "-t", f"{need:.2f}", "-af", af, "-ar", "44100", out], check=True)
