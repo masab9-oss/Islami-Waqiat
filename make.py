@@ -524,7 +524,7 @@ def meta(story: dict) -> dict:
     title = f"{story['title']} | {story['en']}"
     desc = (f"{story['title']}\n\n{story['script']}\n\n"
             f"{story['en']}\nSource: {story['source']}\n\n"
-            "Background humming: \"Deep humming noise\" by retropttam (CC BY 3.0)\n\n#IslamiWaqiat #IslamicStories #Urdu #Shorts")
+            "Background nasheed: \"Alhamdulillah (Vocal Only)\" by Jawad Syed (CC BY 3.0)\n\n#IslamiWaqiat #IslamicStories #Urdu #Shorts")
     tags = ["Islamic stories", "Islami waqiat", "Urdu", "Quran stories", "Hadith", "Shorts", "اسلامی واقعات"]
     return {"title": title[:95], "description": desc, "tags": tags, "source": story["source"]}
 
