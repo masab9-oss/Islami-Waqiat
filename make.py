@@ -495,7 +495,12 @@ def make_video(story: dict, idx: int) -> str:
         segs.append(seg)
 
     bg = os.path.join(OUT, "ambience.wav")
-    ambience(["dunes"] * n_seg, total, per, bg)       # soft wind + gentle whoosh at each change
+    try:                                              # real human humming, soft wind if it fails
+        from hum_bed import hum_bed
+        hum_bed(total, bg)
+    except Exception as e:  # noqa: BLE001
+        print("humming failed, using soft wind:", e)
+        ambience(["dunes"] * n_seg, total, per, bg)
     cmd = ["ffmpeg", "-y", "-v", "error"]
     for seg in segs:
         cmd += ["-i", seg]
@@ -519,7 +524,7 @@ def meta(story: dict) -> dict:
     title = f"{story['title']} | {story['en']}"
     desc = (f"{story['title']}\n\n{story['script']}\n\n"
             f"{story['en']}\nSource: {story['source']}\n\n"
-            "#IslamiWaqiat #IslamicStories #Urdu #Shorts")
+            "Background humming: \"Deep humming noise\" by retropttam (CC BY 3.0)\n\n#IslamiWaqiat #IslamicStories #Urdu #Shorts")
     tags = ["Islamic stories", "Islami waqiat", "Urdu", "Quran stories", "Hadith", "Shorts", "اسلامی واقعات"]
     return {"title": title[:95], "description": desc, "tags": tags, "source": story["source"]}
 
