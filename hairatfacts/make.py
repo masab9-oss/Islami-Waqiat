@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""Hairat Facts: make one vertical Urdu facts video (YouTube Shorts / Reels) on GitHub, no laptop.
+
+Facts are in facts.json (checked scripts). Voice: free Microsoft Urdu voice (edge-tts).
+Video: free Pixabay clips (PIXABAY_KEY secret) for the fact's keywords, with Urdu subtitles.
+
+Output in ./out:  video.mp4  +  meta.json (title, description, tags for upload)
+Run:  python make.py         (next unused fact)
+      python make.py 14      (fact number 14, for testing)
+"""
+import asyncio
+import json
+import os
+import random
+import re
+import subprocess
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "out")
+USED = os.path.join(HERE, "used.json")
+FACTS = json.load(open(os.path.join(HERE, "facts.json"), encoding="utf-8"))
+VOICE = "ur-PK-AsadNeural"
+W, H = 1080, 1920
+URDU_FONT = "Noto Naskh Arabic"
+TITLE_FONT = "DejaVu Sans"
+PIXABAY = "https://pixabay.com/api/videos/"
+UA = {"User-Agent": "HairatFacts/1.0"}
+
+
+# ---------------------------------------------------------------- pick a fact
+def pick(force):
+    if force is not None:
+        return next(f for f in FACTS if f["n"] == force)
+    used = json.load(open(USED)) if os.path.exists(USED) else []
+    left = [f for f in FACTS if f["n"] not in used]
+    if not left:
+        print("All facts used: add new ones to facts.json")
+        sys.exit(1)
+    f = left[0]                                   # in order, one by one
+    json.dump(used + [f["n"]], open(USED, "w"))
+    return f
+
+
+# ---------------------------------------------------------------- voice
+async def _tts(text, path):
+    import edge_tts
+    await edge_tts.Communicate(text, VOICE).save(path)
+
+
+def voice(text, path):
+    for attempt in range(4):
+        try:
+            asyncio.run(_tts(text, path))
+            if os.path.getsize(path) > 10000:
+                return
+        except Exception as e:  # noqa: BLE001
+            print("voice failed, retrying:", e)
+        time.sleep(15 * (attempt + 1))
+    raise SystemExit("could not make the voice")
+
+
+def duration(path):
+    out = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                   "-of", "csv=p=0", path])
+    return float(out.decode().strip())
+
+
+# ---------------------------------------------------------------- subtitles
+def chunks(script):
+    parts = [p.strip() for p in re.split(r"(?<=[۔؟!])\s+", script) if p.strip()]
+    out = []
+    for p in parts:
+        words = p.split()
+        if len(words) <= 8:
+            out.append(p)
+            continue
+        cur = []
+        for w in words:
+            cur.append(w)
+            if (w.endswith("،") and len(cur) >= 4) or len(cur) >= 7:
+                out.append(" ".join(cur))
+                cur = []
+        if cur:
+            if len(cur) <= 2 and out:
+                out[-1] += " " + " ".join(cur)
+            else:
+                out.append(" ".join(cur))
+    return out
+
+
+def ts(t):
+    h, rem = divmod(t, 3600)
+    m, s = divmod(rem, 60)
+    return f"{int(h)}:{int(m):02d}:{s:05.2f}"
+
+
+def write_ass(title, script, total, path):
+    lines = chunks(script)
+    weights = [len(x.replace(" ", "")) + 6 for x in lines]
+    scale = (total - 0.4) / sum(weights)
+    head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,{URDU_FONT},80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,5,2,2,70,70,330,1
+Style: Title,{TITLE_FONT},64,&H0000CCFF,&H0000CCFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,4,2,8,70,70,230,1
+Style: Brand,{TITLE_FONT},40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,2,0,1,3,1,8,70,70,150,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,{ts(0)},{ts(total)},Brand,,0,0,0,,? HAIRAT FACTS
+Dialogue: 0,{ts(0)},{ts(total)},Title,,0,0,0,,{title}
+"""
+    t, rows = 0.2, []
+    for line, w in zip(lines, weights):
+        d = w * scale
+        rows.append(f"Dialogue: 1,{ts(t)},{ts(t + d)},Sub,,0,0,0,,{{\\fad(120,80)}}{line}")
+        t += d
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(head + "\n".join(rows) + "\n")
+
+
+# ---------------------------------------------------------------- clips (Pixabay, free)
+GENERAL = ["nature landscape", "ocean waves", "clouds timelapse", "forest", "night sky stars", "mountains"]
+
+
+def pixabay_clips(fact, n):
+    key = os.environ.get("PIXABAY_KEY", "").strip()
+    if not key:
+        print("PIXABAY_KEY not set")
+        return []
+    terms = fact["keywords"][:] + random.sample(GENERAL, len(GENERAL))
+    files, used, i = [], set(), 0
+    while len(files) < n and i < len(terms) * 2:
+        term = terms[i % len(terms)]
+        i += 1
+        try:
+            q = urllib.parse.urlencode({"key": key, "q": term, "safesearch": "true", "per_page": 20})
+            hits = json.loads(urllib.request.urlopen(urllib.request.Request(f"{PIXABAY}?{q}", headers=UA),
+                                                     timeout=30).read()).get("hits", [])
+            hits = [h for h in hits if h.get("id") not in used and h.get("duration", 0) >= 3]
+            random.shuffle(hits)
+            for h in hits[:3]:
+                v = h.get("videos", {})
+                src = (v.get("medium") or {}).get("url") or (v.get("small") or {}).get("url")
+                if not src:
+                    continue
+                data = urllib.request.urlopen(urllib.request.Request(src, headers=UA), timeout=90).read()
+                if len(data) < 50000:
+                    continue
+                fn = os.path.join(OUT, f"clip{len(files)}.mp4")
+                open(fn, "wb").write(data)
+                used.add(h["id"])
+                files.append(fn)
+                print(f"clip {len(files)}: '{term}' (Pixabay {h['id']})")
+                break
+        except Exception as e:  # noqa: BLE001
+            print("pixabay failed for", term, type(e).__name__)
+    return files
+
+
+def segment(src, per, out):
+    vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,setsar=1,"
+          f"eq=brightness=-0.06:contrast=1.05,fade=t=in:st=0:d=0.3,fade=t=out:st={per - 0.3:.2f}:d=0.3")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", src, "-t", f"{per:.2f}",
+                    "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                    "-pix_fmt", "yuv420p", out], check=True)
+
+
+def plain_segment(per, n, out):
+    colors = ["0x0a1630", "0x1a0f2e", "0x06261e", "0x2a1206"]
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+                    f"color=c={colors[n % 4]}:s={W}x{H}:d={per:.2f}:r=30", "-c:v", "libx264",
+                    "-preset", "veryfast", "-pix_fmt", "yuv420p", out], check=True)
+
+
+def make_video(fact):
+    os.makedirs(OUT, exist_ok=True)
+    audio = os.path.join(OUT, "voice.mp3")
+    voice(fact["script"], audio)
+    total = duration(audio) + 0.8
+    ass = os.path.join(OUT, "subs.ass")
+    write_ass(fact["subject"], fact["script"], total, ass)
+
+    n_seg = max(6, min(12, int(total // 4)))          # new clip about every 4 seconds
+    per = total / n_seg
+    clips = pixabay_clips(fact, n_seg)
+    segs = []
+    for n in range(n_seg):
+        seg = os.path.join(OUT, f"seg{n}.mp4")
+        try:
+            if clips:
+                segment(clips[n % len(clips)], per, seg)
+            else:
+                plain_segment(per, n, seg)
+        except subprocess.CalledProcessError:
+            plain_segment(per, n, seg)
+        segs.append(seg)
+
+    cmd = ["ffmpeg", "-y", "-v", "error"]
+    for s in segs:
+        cmd += ["-i", s]
+    cmd += ["-i", audio]
+    k = len(segs)
+    filt = "".join(f"[{i}:v]" for i in range(k)) + f"concat=n={k}:v=1:a=0[bgv];[bgv]ass={ass}[v]"
+    video = os.path.join(OUT, "video.mp4")
+    cmd += ["-filter_complex", filt, "-map", "[v]", "-map", f"{k}:a", "-c:v", "libx264", "-preset", "veryfast",
+            "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.2f}",
+            "-movflags", "+faststart", video]
+    subprocess.run(cmd, check=True)
+    for f in os.listdir(OUT):
+        if f.startswith(("clip", "seg")):
+            os.remove(os.path.join(OUT, f))
+    return video
+
+
+def meta(fact):
+    title = fact["subject"]
+    title += " 🤯 #shorts #facts"
+    desc = (f"{fact['script']}\n\nHairat Facts — roz naye hairat angez haqaiq, Urdu mein. Subscribe karein!\n\n"
+            "#HairatFacts #UrduFacts #facts #shorts")
+    return {"n": fact["n"], "title": title[:100], "description": desc,
+            "tags": ["facts", "Urdu facts", "Hairat Facts", "did you know", "shorts"]}
+
+
+if __name__ == "__main__":
+    force = int(sys.argv[1]) if len(sys.argv) > 1 else None
+    f = pick(force)
+    print(f"Fact {f['n']}: {f['subject']}")
+    path = make_video(f)
+    with open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8") as fh:
+        json.dump(meta(f), fh, ensure_ascii=False, indent=2)
+    print("Video ready:", path, f"{duration(path):.1f}s")

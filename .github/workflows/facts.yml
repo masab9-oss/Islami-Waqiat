@@ -1,0 +1,76 @@
+name: Make Hairat Facts Video
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "13 5 * * *"    # roz 2 videos (10:13 AM aur 5:13 PM Pakistan time)
+    - cron: "13 12 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: make-facts
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-dejavu-core
+          pip install edge-tts
+
+      - name: Make video
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+        run: python hairatfacts/make.py
+
+      - name: Save video
+        uses: actions/upload-artifact@v4
+        with:
+          name: facts-video
+          path: hairatfacts/out/
+          retention-days: 3
+
+      - name: Save used topics
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add hairatfacts/used.json
+          git commit -m "used topic" || true
+          git pull --rebase || true
+          git push
+
+      - name: Send the video to Telegram
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -n "$TELEGRAM_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
+          TITLE=$(python3 -c "import json;m=json.load(open('hairatfacts/out/meta.json'));print(m['title'])")
+          CAP=$(printf '🎬 Hairat Facts: nai video tayyar\n%s' "$TITLE")
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
+            --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+            --form-string "supports_streaming=true" \
+            --form-string "caption=${CAP}" \
+            -F "video=@hairatfacts/out/video.mp4"
+
+      - name: Tell Telegram if something broke
+        if: failure()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$TELEGRAM_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=❌ Hairat Facts video nahi bani. Details: ${RUN_URL}"
