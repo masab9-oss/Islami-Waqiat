@@ -504,9 +504,12 @@ def make_video(story: dict, idx: int) -> str:
     cmd = ["ffmpeg", "-y", "-v", "error"]
     for seg in segs:
         cmd += ["-i", seg]
-    cmd += ["-i", audio, "-i", bg]
+    from logo import make_logo
+    logo = make_logo("islami", os.path.join(OUT, "logo.png"))
+    cmd += ["-i", audio, "-i", bg, "-i", logo]
     k = len(segs)
-    filt = "".join(f"[{i}:v]" for i in range(k)) + f"concat=n={k}:v=1:a=0[bgv];[bgv]ass={ass}[v];"
+    filt = ("".join(f"[{i}:v]" for i in range(k)) + f"concat=n={k}:v=1:a=0[bgv];[bgv]ass={ass}[sv];"
+            f"[{k + 2}:v]format=rgba[lg];[sv][lg]overlay=40:140[v];")
     filt += (f"[{k}:a]aformat=channel_layouts=stereo,apad[vo];"
              f"[vo][{k + 1}:a]amix=inputs=2:duration=longest:normalize=0[aout]")
     video = os.path.join(OUT, "video.mp4")

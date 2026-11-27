@@ -208,9 +208,13 @@ def make_video(fact):
     cmd = ["ffmpeg", "-y", "-v", "error"]
     for s in segs:
         cmd += ["-i", s]
-    cmd += ["-i", audio]
+    sys.path.insert(0, os.path.dirname(HERE))
+    from logo import make_logo
+    logo = make_logo("hairat", os.path.join(OUT, "logo.png"))
+    cmd += ["-i", audio, "-i", logo]
     k = len(segs)
-    filt = "".join(f"[{i}:v]" for i in range(k)) + f"concat=n={k}:v=1:a=0[bgv];[bgv]ass={ass}[v]"
+    filt = ("".join(f"[{i}:v]" for i in range(k)) + f"concat=n={k}:v=1:a=0[bgv];[bgv]ass={ass}[sv];"
+            f"[{k + 1}:v]format=rgba[lg];[sv][lg]overlay=40:140[v]")
     video = os.path.join(OUT, "video.mp4")
     cmd += ["-filter_complex", filt, "-map", "[v]", "-map", f"{k}:a", "-c:v", "libx264", "-preset", "veryfast",
             "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.2f}",
