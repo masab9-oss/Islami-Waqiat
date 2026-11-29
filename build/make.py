@@ -94,8 +94,8 @@ def cloudflare(text, seed=7):
     return base64.b64decode(out["result"]["image"])
 
 
-def cf_flux2(text, prev=None, models=("@cf/black-forest-labs/flux-2-dev", "@cf/black-forest-labs/flux-2-klein-9b",
-                                        "@cf/black-forest-labs/flux-2-klein-4b")):
+def cf_flux2(text, prev=None, models=("@cf/black-forest-labs/flux-2-klein-9b", "@cf/black-forest-labs/flux-2-klein-4b",
+                                        "@cf/black-forest-labs/flux-2-dev")):
     """Cloudflare FLUX.2: makes a picture, or edits the previous one (same scene, next step)."""
     import uuid
     for model in models:
