@@ -1,7 +1,7 @@
 """Build-in-seconds demo: one fixed camera, the same driveway, the work moving forward step by step.
 Pictures from Gemini (each new picture is an edit of the previous one so the scene stays the same),
 joined with soft cross-fades into a 9:16 Short. DEMO: sent to Telegram only."""
-import base64, json, os, subprocess, sys, time, urllib.request
+import base64, json, os, subprocess, sys, time, urllib.parse, urllib.request
 
 KEY = os.environ["GEMINI_KEY"]
 TG, CHAT = os.environ["TELEGRAM_TOKEN"], os.environ["TELEGRAM_CHAT_ID"]
@@ -64,6 +64,31 @@ def gen(model, text, prev=None):
     raise RuntimeError("gave up")
 
 
+def pollinations(text, seed=7):
+    """Free backup: no key needed."""
+    url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(text[:1500]) + "?" +
+           urllib.parse.urlencode({"width": W, "height": H, "seed": seed, "model": "flux", "nologo": "true"}))
+    for a in range(4):
+        try:
+            data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=180).read()
+            if len(data) > 20000:
+                return data
+        except Exception as e:  # noqa: BLE001
+            print("pollinations err", e)
+        time.sleep(15 * (a + 1))
+    raise RuntimeError("pollinations gave up")
+
+
+def picture(model, text, prev=None):
+    """Gemini first (keeps the same scene); if it is busy or blocked, Pollinations."""
+    if model:
+        try:
+            return gen(model, text, prev), model
+        except Exception as e:  # noqa: BLE001
+            print("gemini failed, using pollinations:", e)
+    return pollinations(text), "pollinations"
+
+
 def tg(text, video=None):
     if video:
         subprocess.run(["curl", "-s", "-o", "/dev/null", f"https://api.telegram.org/bot{TG}/sendVideo",
@@ -76,23 +101,28 @@ def tg(text, video=None):
 
 def main():
     os.makedirs("frames", exist_ok=True)
-    ms = models(); print("image models:", ms)
-    if not ms:
-        tg("Carpenter demo: is Gemini key par koi image model nahi mila."); sys.exit(1)
-    frames, prev, model = [], None, None
+    try:
+        ms = models()
+    except Exception as e:  # noqa: BLE001
+        print("model list failed", e); ms = []
+    print("image models:", ms)
+    model = None
     for m in ms:
         try:
-            gen(m, BASE + " " + STEPS[0]); model = m; break
+            first = gen(m, BASE + " " + STEPS[0]); model = m; break
         except Exception as e:  # noqa: BLE001
             print("model failed", m, e)
-    if not model:
-        tg("Carpenter demo: Gemini image models free key par band hain (quota/permission)."); sys.exit(1)
-    print("using", model)
+    frames, prev, used = [], None, set()
     for i, s in enumerate(STEPS):
         path = f"frames/{i:02d}.png"
-        open(path, "wb").write(gen(model, BASE + " " + s, prev))
+        if i == 0 and model:
+            data, who = first, model
+        else:
+            data, who = picture(model, BASE + " " + s, prev)
+        open(path, "wb").write(data); used.add(who)
         frames.append(path); prev = path; time.sleep(4)
-    path = "frames/99.png"; open(path, "wb").write(gen(model, REVEAL, prev)); frames.append(path)
+    model = "+".join(sorted(used))
+    path = "frames/99.png"; open(path, "wb").write(picture(None if model == "pollinations" else model.split("+")[0], REVEAL)[0]); frames.append(path)
     # make the video: every picture held HOLD s, soft cross-fade between them
     ins, filt, n = [], [], len(frames)
     for i, f in enumerate(frames):
