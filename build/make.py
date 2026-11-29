@@ -94,6 +94,33 @@ def cloudflare(text, seed=7):
     return base64.b64decode(out["result"]["image"])
 
 
+def cf_flux2(text, prev=None, models=("@cf/black-forest-labs/flux-2-dev", "@cf/black-forest-labs/flux-2-klein-9b",
+                                        "@cf/black-forest-labs/flux-2-klein-4b")):
+    """Cloudflare FLUX.2: makes a picture, or edits the previous one (same scene, next step)."""
+    import uuid
+    for model in models:
+        b = uuid.uuid4().hex
+        parts = [("prompt", None, text[:2000].encode()), ("width", None, b"720"), ("height", None, b"1280")]
+        if prev:
+            parts.append(("input_image_0", "prev.jpg", open(prev, "rb").read()))
+        body = b""
+        for name, fn, v in parts:
+            body += f"--{b}\r\nContent-Disposition: form-data; name=\"{name}\"".encode()
+            body += (f"; filename=\"{fn}\"\r\nContent-Type: image/jpeg".encode() if fn else b"") + b"\r\n\r\n" + v + b"\r\n"
+        body += f"--{b}--\r\n".encode()
+        req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{CF_ID}/ai/run/{model}", data=body,
+                                     headers={"Authorization": f"Bearer {CF_TOKEN}", "Content-Type": f"multipart/form-data; boundary={b}"})
+        try:
+            out = json.loads(urllib.request.urlopen(req, timeout=180).read())
+            print("picture by", model, flush=True)
+            return base64.b64decode(out["result"]["image"])
+        except urllib.error.HTTPError as e:
+            print(model, e.code, e.read().decode(errors="replace")[:200], flush=True)
+        except Exception as e:  # noqa: BLE001
+            print(model, "err", e, flush=True)
+    raise RuntimeError("cloudflare flux2 failed")
+
+
 def picture(model, text, prev=None):
     """Gemini (keeps the same scene) -> Cloudflare -> Pollinations."""
     if model:
@@ -130,30 +157,14 @@ def tg(text, video=None):
 
 def main():
     os.makedirs("frames", exist_ok=True)
-    try:
-        ms = models()
-    except Exception as e:  # noqa: BLE001
-        print("model list failed", e); ms = []
-    print("image models:", ms)
-    model = None
-    for m in ms[:2]:
-        try:
-            first = gen(m, BASE + " " + STEPS[0]); model = m; break
-        except Exception as e:  # noqa: BLE001
-            print("model failed", m, e)
-    frames, prev, used = [], None, set()
+    frames, prev = [], None
     for i, s in enumerate(STEPS):
-        path = f"frames/{i:02d}.png"
-        if i == 0 and model:
-            data, who = first, model
-        elif i == 0:
-            data, who = picture(None, BASE + " " + s)
-        else:
-            data, who = picture(model, BASE + " " + s, prev)
-        open(path, "wb").write(data); used.add(who)
-        frames.append(path); prev = path; time.sleep(4)
-    model = "+".join(sorted(used))
-    path = "frames/99.png"; open(path, "wb").write(picture(None, REVEAL)[0]); frames.append(path)
+        path = f"frames/{i:02d}.jpg"
+        text = (BASE + " " + s) if i == 0 else (s + " Keep everything else in the picture exactly the same.")
+        open(path, "wb").write(cf_flux2(text, prev))
+        frames.append(path); prev = path
+    model = "Cloudflare FLUX.2"
+    path = "frames/99.jpg"; open(path, "wb").write(cf_flux2(REVEAL)); frames.append(path)
     # make the video: every picture held HOLD s, soft cross-fade between them
     ins, filt, n = [], [], len(frames)
     for i, f in enumerate(frames):
