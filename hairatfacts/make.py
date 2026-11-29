@@ -116,12 +116,14 @@ WrapStyle: 0
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Sub,{URDU_FONT},80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,5,2,2,70,70,330,1
 Style: Title,{TITLE_FONT},64,&H0000CCFF,&H0000CCFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,4,2,8,70,70,230,1
+Style: Hook,{TITLE_FONT},104,&H0000E5FF,&H0000E5FF,&H00000000,&HC8000000,1,0,0,0,100,100,0,0,1,7,3,5,60,60,0,1
 Style: Brand,{TITLE_FONT},40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,2,0,1,3,1,8,70,70,150,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,{ts(0)},{ts(total)},Brand,,0,0,0,,? HAIRAT FACTS
-Dialogue: 0,{ts(0)},{ts(total)},Title,,0,0,0,,{title}
+Dialogue: 2,{ts(0)},{ts(2.6)},Hook,,0,0,0,,{{\\fad(0,250)\\t(0,350,\\fscx112\\fscy112)}}{title}
+Dialogue: 0,{ts(2.6)},{ts(total)},Title,,0,0,0,,{{\\fad(250,0)}}{title}
 """
     t, rows = 0.2, []
     for line, w in zip(lines, weights):
@@ -171,9 +173,12 @@ def pixabay_clips(fact, n):
     return files
 
 
-def segment(src, per, out):
+def segment(src, per, out, n=0):
+    z = "min(1+0.0012*on,1.12)" if n % 2 == 0 else "max(1.12-0.0012*on,1)"   # slow zoom in / out
+    fade_in = "" if n == 0 else "fade=t=in:st=0:d=0.2,"   # first frame must be a strong picture, not black
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,setsar=1,"
-          f"eq=brightness=-0.06:contrast=1.05,fade=t=in:st=0:d=0.3,fade=t=out:st={per - 0.3:.2f}:d=0.3")
+          f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps=30,"
+          f"eq=brightness=-0.06:contrast=1.08:saturation=1.15,{fade_in}fade=t=out:st={per - 0.2:.2f}:d=0.2")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", src, "-t", f"{per:.2f}",
                     "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                     "-pix_fmt", "yuv420p", out], check=True)
@@ -186,23 +191,43 @@ def plain_segment(per, n, out):
                     "-preset", "veryfast", "-pix_fmt", "yuv420p", out], check=True)
 
 
+SUBSCRIBE = "ایسے ہی حیرت انگیز حقائق کے لیے Hairat Facts کو Subscribe کریں۔"
+
+
+def shape(script):
+    """Short and punchy: open with the surprising claim itself (no slow 'Kya aap jante hain'),
+    keep the hook + 3 more sentences (~25-35 s), end with a natural Subscribe line."""
+    s = script.strip()
+    for p in ("کیا آپ جانتے ہیں کہ ", "کیا آپ جانتے ہیں "):
+        if s.startswith(p):
+            s = s[len(p):]
+            break
+    parts = [p.strip() for p in re.split(r"(?<=[۔؟!])\s+", s) if p.strip()]
+    if parts and parts[0].endswith("؟"):
+        parts[0] = parts[0][:-1] + "!"
+    body = [p for p in parts if "سبسکرائب" not in p and "Subscribe" not in p][:4]
+    return " ".join(body + [SUBSCRIBE])
+
+
 def make_video(fact):
     os.makedirs(OUT, exist_ok=True)
+    fact = dict(fact, script=shape(fact["script"]))
     audio = os.path.join(OUT, "voice.mp3")
     voice(fact["script"], audio)
     total = duration(audio) + 0.8
     ass = os.path.join(OUT, "subs.ass")
     write_ass(fact["subject"], fact["script"], total, ass)
 
-    n_seg = max(6, min(12, int(total // 4)))          # new clip about every 4 seconds
-    per = total / n_seg
-    clips = pixabay_clips(fact, n_seg)
+    # fast cuts at the start (3 x 2 s) to hold attention, then a new clip about every 3.5 s
+    rest = max(3, int((total - 6) // 3.5))
+    durs = [2.0, 2.0, 2.0] + [(total - 6) / rest] * rest
+    clips = pixabay_clips(fact, min(len(durs), 10))
     segs = []
-    for n in range(n_seg):
+    for n, per in enumerate(durs):
         seg = os.path.join(OUT, f"seg{n}.mp4")
         try:
             if clips:
-                segment(clips[n % len(clips)], per, seg)
+                segment(clips[n % len(clips)], per, seg, n)
             else:
                 plain_segment(per, n, seg)
         except subprocess.CalledProcessError:

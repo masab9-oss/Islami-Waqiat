@@ -30,6 +30,8 @@ jobs:
       - name: Make video
         env:
           PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GEMINI_VOICE: Charon
         run: python make.py
 
       - name: Save video

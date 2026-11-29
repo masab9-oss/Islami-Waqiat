@@ -190,10 +190,12 @@ WrapStyle: 0
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Sub,{URDU_FONT},78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,5,2,5,70,70,0,1
 Style: Title,{URDU_FONT},88,&H0045C8F5,&H0045C8F5,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,4,2,8,60,60,250,1
+Style: Hook,{URDU_FONT},112,&H0045C8F5,&H0045C8F5,&H00000000,&HC8000000,1,0,0,0,100,100,0,0,1,7,3,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,{ts(0)},{ts(total)},Title,,0,0,0,,{title}
+Dialogue: 2,{ts(0)},{ts(2.6)},Hook,,0,0,0,,{{\\fad(0,250)\\t(0,350,\\fscx112\\fscy112)}}{title}
+Dialogue: 0,{ts(2.6)},{ts(total)},Title,,0,0,0,,{{\\fad(250,0)}}{title}
 """
     t = 0.2
     rows = []
@@ -451,9 +453,10 @@ def pixabay_clips(story: dict, n: int, min_len: float) -> list[str]:
 LOOK = "eq=saturation=0.9:brightness=-0.05:contrast=1.05,vignette=PI/5"
 
 
-def segment_from_clip(src: str, per: float, out: str) -> None:
+def segment_from_clip(src: str, per: float, out: str, n: int = 1) -> None:
+    fade_in = "" if n == 0 else "fade=t=in:st=0:d=0.35,"   # no black first frame
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,setsar=1,{LOOK},"
-          f"fade=t=in:st=0:d=0.35,fade=t=out:st={per - 0.35:.2f}:d=0.35")
+          f"{fade_in}fade=t=out:st={per - 0.35:.2f}:d=0.35")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", src, "-t", f"{per:.2f}",
                     "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                     "-pix_fmt", "yuv420p", out], check=True)
@@ -487,7 +490,7 @@ def make_video(story: dict, idx: int) -> str:
         seg = os.path.join(OUT, f"seg{n}.mp4")
         if n < len(clips):
             try:
-                segment_from_clip(clips[n], per, seg)
+                segment_from_clip(clips[n], per, seg, n)
                 segs.append(seg)
                 continue
             except subprocess.CalledProcessError:

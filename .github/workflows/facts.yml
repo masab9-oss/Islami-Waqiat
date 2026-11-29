@@ -31,6 +31,8 @@ jobs:
       - name: Make video
         env:
           PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GEMINI_VOICE: Fenrir
         run: python hairatfacts/make.py
 
       - name: Save video
