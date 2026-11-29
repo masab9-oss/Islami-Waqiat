@@ -43,11 +43,11 @@ def gen(model, text, prev=None):
         parts.append({"inline_data": {"mime_type": "image/png", "data": base64.b64encode(open(prev, "rb").read()).decode()}})
     body = {"contents": [{"parts": parts}],
             "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "9:16"}}}
-    for a in range(4):
+    for a in range(2):
         try:
             req = urllib.request.Request(f"{API}/models/{model}:generateContent?key={KEY}",
                                          data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
-            out = json.loads(urllib.request.urlopen(req, timeout=180).read())
+            out = json.loads(urllib.request.urlopen(req, timeout=90).read())
             for p in out["candidates"][0]["content"]["parts"]:
                 d = p.get("inlineData") or p.get("inline_data")
                 if d:
@@ -58,7 +58,7 @@ def gen(model, text, prev=None):
             print(model, e.code, msg)
             if e.code in (400, 403, 404):
                 raise
-            time.sleep(20 * (a + 1))
+            time.sleep(15)
         except Exception as e:  # noqa: BLE001
             print(model, "err", e); time.sleep(10)
     raise RuntimeError("gave up")
@@ -79,7 +79,36 @@ def pollinations(text, seed=7):
     raise RuntimeError("pollinations gave up")
 
 
+CF_ID, CF_TOKEN = os.environ.get("CF_ACCOUNT_ID", "").strip(), os.environ.get("CF_TOKEN", "").strip()
+
+
+def cloudflare(text, seed=7):
+    """Free daily Cloudflare Workers AI (FLUX schnell)."""
+    if not (CF_ID and CF_TOKEN):
+        raise RuntimeError("no Cloudflare key")
+    req = urllib.request.Request(
+        f"https://api.cloudflare.com/client/v4/accounts/{CF_ID}/ai/run/@cf/black-forest-labs/flux-1-schnell",
+        data=json.dumps({"prompt": text[:2000], "steps": 8, "seed": seed}).encode(),
+        headers={"Authorization": f"Bearer {CF_TOKEN}", "Content-Type": "application/json"})
+    out = json.loads(urllib.request.urlopen(req, timeout=120).read())
+    return base64.b64decode(out["result"]["image"])
+
+
 def picture(model, text, prev=None):
+    """Gemini (keeps the same scene) -> Cloudflare -> Pollinations."""
+    if model:
+        try:
+            return gen(model, text, prev), model
+        except Exception as e:  # noqa: BLE001
+            print("gemini failed:", e, flush=True)
+    try:
+        return cloudflare(text), "cloudflare"
+    except Exception as e:  # noqa: BLE001
+        print("cloudflare failed:", e, flush=True)
+    return pollinations(text), "pollinations"
+
+
+def _old_picture(model, text, prev=None):
     """Gemini first (keeps the same scene); if it is busy or blocked, Pollinations."""
     if model:
         try:
@@ -107,7 +136,7 @@ def main():
         print("model list failed", e); ms = []
     print("image models:", ms)
     model = None
-    for m in ms:
+    for m in ms[:2]:
         try:
             first = gen(m, BASE + " " + STEPS[0]); model = m; break
         except Exception as e:  # noqa: BLE001
@@ -117,12 +146,14 @@ def main():
         path = f"frames/{i:02d}.png"
         if i == 0 and model:
             data, who = first, model
+        elif i == 0:
+            data, who = picture(None, BASE + " " + s)
         else:
             data, who = picture(model, BASE + " " + s, prev)
         open(path, "wb").write(data); used.add(who)
         frames.append(path); prev = path; time.sleep(4)
     model = "+".join(sorted(used))
-    path = "frames/99.png"; open(path, "wb").write(picture(None if model == "pollinations" else model.split("+")[0], REVEAL)[0]); frames.append(path)
+    path = "frames/99.png"; open(path, "wb").write(picture(None, REVEAL)[0]); frames.append(path)
     # make the video: every picture held HOLD s, soft cross-fade between them
     ins, filt, n = [], [], len(frames)
     for i, f in enumerate(frames):
