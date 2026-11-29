@@ -1,0 +1,43 @@
+name: Voice test videos
+
+on:
+  workflow_dispatch:
+    inputs:
+      voices:
+        description: "Gemini voices, comma separated"
+        default: "Sadaltager,Charon,Iapetus"
+      story:
+        description: "Islami story number"
+        default: "5"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-dejavu-core
+          pip install edge-tts pillow
+      - name: Make one test video per voice and send to Telegram
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          VOICES: ${{ inputs.voices }}
+          STORY: ${{ inputs.story }}
+        run: |
+          [ -n "$GEMINI_KEY" ] || { curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=Voice test: GEMINI_KEY secret Islami-Waqiat repo mein nahi hai."; exit 1; }
+          i=0
+          for v in $(echo "$VOICES" | tr ',' ' '); do
+            i=$((i+1))
+            rm -rf out
+            GEMINI_VOICE="$v" python make.py "$STORY" || continue
+            curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
+              --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
+              --form-string "caption=Awaz test ${i}: ${v}" -F "video=@out/video.mp4"
+            sleep 30
+          done

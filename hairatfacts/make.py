@@ -52,6 +52,10 @@ async def _tts(text, path):
 
 
 def voice(text, path):
+    sys.path.insert(0, os.path.dirname(HERE))
+    from gemini_tts import speak
+    if speak(text, path):
+        return
     for attempt in range(4):
         try:
             asyncio.run(_tts(text, path))
