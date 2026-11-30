@@ -196,7 +196,7 @@ SUBSCRIBE = "ویڈیو اچھی لگی تو لائک اور شیئر کریں،
 
 def shape(script):
     """Short and punchy: open with the surprising claim itself (no slow 'Kya aap jante hain'),
-    keep the hook + 3 more sentences (~25-35 s), end with a natural Subscribe line."""
+    keep the whole fact with its detail (up to 9 sentences, ~45-60 s), end with a natural Subscribe line."""
     s = script.strip()
     for p in ("کیا آپ جانتے ہیں کہ ", "کیا آپ جانتے ہیں "):
         if s.startswith(p):
@@ -205,7 +205,7 @@ def shape(script):
     parts = [p.strip() for p in re.split(r"(?<=[۔؟!])\s+", s) if p.strip()]
     if parts and parts[0].endswith("؟"):
         parts[0] = parts[0][:-1] + "!"
-    body = [p for p in parts if "سبسکرائب" not in p and "Subscribe" not in p][:4]
+    body = [p for p in parts if "سبسکرائب" not in p and "Subscribe" not in p][:9]
     return " ".join(body + [SUBSCRIBE])
 
 
