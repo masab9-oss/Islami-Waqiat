@@ -15,10 +15,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE);
 OUT = os.path.join(ROOT, "out_long")
 W, H, FPS = 1920, 1080, 25
 UA = {"User-Agent": "IslamiWaqiatLong/2.0"}
-STYLE = ("cinematic realistic digital painting, Arabian peninsula in the 6th century, warm dramatic light, "
-         "film still, highly detailed, no text, no letters, no watermark. ")
-RULES = ("No visible human faces (people only from behind, far away or as dark silhouettes). "
-         "No modern buildings, cars, machines, cranes, roads, power lines, crosses on people, writing or logos.")
+STYLE = ("epic cinematic stylized digital painting, Islamic history film still, Arabia in the 6th-7th century, "
+         "muted earthy palette, dramatic rim light, volumetric dust, film grain, highly detailed, no text, no letters. ")
+RULES = ("Every person wears a head wrap and the face is completely covered by a cloth veil or hidden in deep shadow, "
+         "no facial features visible. No modern buildings, vehicles, machines, roads, power lines, writing or logos.")
 
 
 def run(cmd):
@@ -73,8 +73,9 @@ def check(jpg, need, allow_people=False, region=True):
     from PIL import Image
     im = Image.open(io.BytesIO(jpg)).convert("RGB"); im.thumbnail((768, 768))
     b = io.BytesIO(); im.save(b, "JPEG", quality=85); jpg = b.getvalue()
-    people = ("Crowds or people seen from far away are allowed, but no clear close-up face." if allow_people
-              else "Any clearly visible human face is forbidden.")
+    people = ("People are allowed only if every face is completely covered by cloth or hidden in shadow, or they are far away; "
+              "any visible facial features (eyes, nose, mouth) are forbidden." if allow_people
+              else "Any visible human facial features are forbidden.")
     q = (f"You check pictures for an Islamic history video. The picture MUST clearly show: {need}. {people} "
          "Also forbidden: modern cars, trucks, cranes, machines, garbage, power lines, modern city streets, "
          "crosses, statues, alcohol, immodest clothing, modern saddles or tourist decorations, text or watermarks. "
@@ -138,6 +139,66 @@ def hf_image(prompt):
     return b.getvalue()
 
 
+KAGGLE_GEN = r"""
+import subprocess, sys, json
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "diffusers>=0.30", "transformers", "accelerate", "safetensors"], check=False)
+import torch
+from diffusers import StableDiffusionXLPipeline, EulerDiscreteScheduler, UNet2DConditionModel
+from huggingface_hub import hf_hub_download
+from safetensors.torch import load_file
+JOBS = json.loads(%r)
+base = "stabilityai/stable-diffusion-xl-base-1.0"
+unet = UNet2DConditionModel.from_config(base, subfolder="unet").to("cuda", torch.float16)
+unet.load_state_dict(load_file(hf_hub_download("ByteDance/SDXL-Lightning", "sdxl_lightning_8step_unet.safetensors"), device="cuda"))
+pipe = StableDiffusionXLPipeline.from_pretrained(base, unet=unet, torch_dtype=torch.float16, variant="fp16").to("cuda")
+pipe.scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config, timestep_spacing="trailing")
+for name, prompt, seeds in JOBS:
+    for k, seed in enumerate(seeds):
+        g = torch.Generator("cuda").manual_seed(seed)
+        img = pipe(prompt, num_inference_steps=8, guidance_scale=0, width=1344, height=768, generator=g).images[0]
+        img.save(f"/kaggle/working/{name}_{k}.jpg", quality=92)
+        print("made", name, k, flush=True)
+"""
+
+
+def kaggle_batch(jobs, workdir):
+    """jobs: [(name, prompt)]. Runs OUR generator (SDXL-Lightning, open model) on Kaggle's free GPU and returns
+    {name: [jpg bytes, ...]} with 3 versions per picture, so the checker can pick a good one."""
+    if not os.environ.get("KAGGLE_API_TOKEN") or not jobs:
+        return {}
+    user = os.environ.get("KAGGLE_USERNAME", "masabkhattak").strip() or "masabkhattak"
+    kid = f"{user}/islami-gen"
+    kd = os.path.join(workdir, "kernel"); os.makedirs(kd, exist_ok=True)
+    payload = json.dumps([[n, STYLE + p + " " + RULES, [random.randint(1, 10**6) for _ in range(3)]] for n, p in jobs])
+    open(os.path.join(kd, "gen.py"), "w").write(KAGGLE_GEN % payload)
+    json.dump({"id": kid, "title": "islami-gen", "code_file": "gen.py", "language": "python", "kernel_type": "script",
+               "is_private": True, "enable_gpu": True, "enable_internet": True, "dataset_sources": [],
+               "competition_sources": [], "kernel_sources": []}, open(os.path.join(kd, "kernel-metadata.json"), "w"))
+    p = subprocess.run(["kaggle", "kernels", "push", "-p", kd], capture_output=True, text=True)
+    print("kaggle push:", p.stdout.strip()[-200:], p.stderr.strip()[-200:], flush=True)
+    if p.returncode:
+        return {}
+    t0 = time.time(); status = ""
+    while time.time() - t0 < 55 * 60:
+        time.sleep(45)
+        status = subprocess.run(["kaggle", "kernels", "status", kid], capture_output=True, text=True).stdout.lower()
+        print("kaggle:", status.strip()[-80:], flush=True)
+        if "complete" in status or "error" in status or "cancel" in status:
+            break
+    od = os.path.join(workdir, "kaggle_out"); os.makedirs(od, exist_ok=True)
+    subprocess.run(["kaggle", "kernels", "output", kid, "-p", od], capture_output=True, text=True)
+    got = {}
+    for f in sorted(os.listdir(od)):
+        m = re.match(r"(.+)_(\d)\.jpg$", f)
+        if m:
+            got.setdefault(m.group(1), []).append(open(os.path.join(od, f), "rb").read())
+    print(f"kaggle made pictures for {len(got)} of {len(jobs)} beats", flush=True)
+    if "error" in status and not got:
+        log = subprocess.run(["kaggle", "kernels", "output", kid, "-p", od], capture_output=True, text=True)
+        print("kaggle error; log files:", os.listdir(od), flush=True)
+    return got
+
+
 LIMITS = {"cf": False, "hf": False}
 
 
@@ -150,7 +211,7 @@ def ai_picture(prompt, need, path, tries=3):
                 jpg = fn(STYLE + prompt + " " + RULES)
             except Exception as e:  # noqa: BLE001
                 print("  ", name, "stopped:", str(e)[:150], flush=True); LIMITS[name] = True; continue
-            if check(jpg, need):
+            if check(jpg, need, allow_people=True):
                 open(path, "wb").write(jpg); return True
             break
         if all(LIMITS.values()):
@@ -353,6 +414,16 @@ def main(ep_path):
     beats = [dict(b, scene=si, chapter=(s.get("chapter") if bi == 0 else None), quran=(s.get("quran") if bi == 0 else None))
              for si, s in enumerate(ep["scenes"]) for bi, b in enumerate(s["beats"])]
     # 1. visuals (saved in the repo; only missing ones are made)
+    todo = [(f"b{i:02d}", b["visual"]["prompt"]) for i, b in enumerate(beats)
+            if b["visual"]["type"] == "ai" and not os.path.exists(os.path.join(assets, f"b{i:02d}.jpg"))]
+    if todo:
+        print(f"Kaggle: making {len(todo)} pictures with our own generator", flush=True)
+        made = kaggle_batch(todo, OUT)
+        for name, versions in made.items():
+            i = int(name[1:]); need = beats[i]["visual"]["need"]
+            for jpg in versions:
+                if check(jpg, need, allow_people=True):
+                    open(os.path.join(assets, name + ".jpg"), "wb").write(jpg); break
     missing = []
     for i, b in enumerate(beats):
         v = b["visual"]; kind = v["type"]

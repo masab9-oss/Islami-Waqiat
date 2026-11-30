@@ -26,7 +26,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
-          pip install --quiet edge-tts pillow matplotlib cartopy gradio_client
+          pip install --quiet edge-tts pillow matplotlib cartopy gradio_client kaggle
       - name: Make pictures (checked) and the film when ready
         id: make
         env:
@@ -37,6 +37,8 @@ jobs:
           CF_TOKEN: ${{ secrets.CF_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          KAGGLE_API_TOKEN: ${{ secrets.KEGGLE_KEY }}
+          KAGGLE_USERNAME: masabkhattak
           PYTHONUNBUFFERED: "1"
         run: |
           EP="${{ inputs.episode }}"; EP="${EP:-long/ep01.json}"
