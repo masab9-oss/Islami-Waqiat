@@ -307,6 +307,8 @@ def main(ep_path):
     ass = os.path.join(OUT, "subs.ass"); ass_file(entries, ass)
     bed = os.path.join(OUT, "bed.wav")
     try:
+        os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)   # hum_bed keeps its download in ./out
+        os.chdir(ROOT)
         from hum_bed import hum_bed
         hum_bed(total, bed)
     except Exception as e:  # noqa: BLE001
