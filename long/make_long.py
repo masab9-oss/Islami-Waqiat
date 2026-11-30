@@ -68,7 +68,7 @@ def _groq_vision(jpg, question):
     return None
 
 
-def check(jpg, need, allow_people=False):
+def check(jpg, need, allow_people=False, region=True):
     """True only if a vision model confirms the picture shows `need` and nothing forbidden."""
     from PIL import Image
     im = Image.open(io.BytesIO(jpg)).convert("RGB"); im.thumbnail((768, 768))
@@ -77,7 +77,9 @@ def check(jpg, need, allow_people=False):
               else "Any clearly visible human face is forbidden.")
     q = (f"You check pictures for an Islamic history video. The picture MUST clearly show: {need}. {people} "
          "Also forbidden: modern cars, trucks, cranes, machines, garbage, power lines, modern city streets, "
-         "crosses, statues, alcohol, immodest clothing, text or watermarks. "
+         "crosses, statues, alcohol, immodest clothing, modern saddles or tourist decorations, text or watermarks. "
+         + ("" if not region else "The place must look like dry Arabia or Yemen 1500 years ago (sand desert, bare rocky "
+            "mountains, palm trees are fine); snow, cactus, pine forests, green meadows or jungle are forbidden. ") +
          'Answer JSON only: {"shows": true/false, "forbidden": true/false, "seen": "<5-10 words of what is in the picture>"}')
     for f in (_gemini_vision, _groq_vision):
         r = f(jpg, q)
@@ -156,7 +158,7 @@ def ai_picture(prompt, need, path, tries=3):
     return False
 
 
-def stock_clip(queries, must, need, path, allow_people=False):
+def stock_clip(queries, must, need, path, allow_people=False, region=True):
     key = os.environ.get("PIXABAY_KEY", "").strip()
     if not key:
         return False
@@ -170,7 +172,7 @@ def stock_clip(queries, must, need, path, allow_people=False):
             tags = {t.strip().lower() for t in h.get("tags", "").split(",")}
             if h.get("duration", 0) < 5 or not any(m in " ".join(tags) for m in must):
                 continue
-            v = h.get("videos", {}); src = (v.get("large") or {}).get("url") or (v.get("medium") or {}).get("url")
+            v = h.get("videos", {}); src = (v.get("medium") or {}).get("url") or (v.get("large") or {}).get("url")
             if not src:
                 continue
             try:
@@ -179,8 +181,12 @@ def stock_clip(queries, must, need, path, allow_people=False):
                 continue
             tmp = path + ".tmp.mp4"; open(tmp, "wb").write(data)
             d = dur(tmp)
-            if all(check(frame_of(tmp, d * f), need, allow_people) for f in (0.2, 0.5, 0.8)):
-                os.replace(tmp, path); print(f"  stock OK pixabay {h['id']} ({q})", flush=True); return True
+            if all(check(frame_of(tmp, d * f), need, allow_people, region) for f in (0.2, 0.5, 0.8)):
+                # keep it small for the repo: 1080p, at most 12 s, no sound
+                run(["ffmpeg", "-y", "-v", "error", "-i", tmp, "-t", "12", "-an", "-vf",
+                     f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}",
+                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "27", path])
+                os.remove(tmp); print(f"  stock OK pixabay {h['id']} ({q}) {os.path.getsize(path)//1000000} MB", flush=True); return True
             os.remove(tmp)
     return False
 
@@ -357,7 +363,7 @@ def main(ep_path):
             print(f"beat {i}: {v['need']}", flush=True)
             ok = False
             if kind == "stock":
-                ok = stock_clip(v["q"], v["must"], v["need"], path, v.get("people", False))
+                ok = stock_clip(v["q"], v["must"], v["need"], path, v.get("people", False), v.get("region", True))
                 if not ok and v.get("prompt"):
                     path = b["file"] = os.path.join(assets, f"b{i:02d}.jpg"); kind = v["type"] = "ai"
             if kind == "ai" and not ok:

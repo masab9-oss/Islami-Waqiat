@@ -54,7 +54,8 @@
        "starling"
       ],
       "need": "a flock of birds flying in the sky",
-      "prompt": "a huge flock of small birds flying across a dramatic sunset sky over desert mountains"
+      "prompt": "a huge flock of small birds flying across a dramatic sunset sky over desert mountains",
+      "region": false
      }
     }
    ]
@@ -74,7 +75,8 @@
        "elephant"
       ],
       "need": "elephants (animals) in nature",
-      "prompt": "a group of large elephants walking in a dusty desert at sunset"
+      "prompt": "a group of large elephants walking in a dusty desert at sunset",
+      "region": false
      }
     },
     {
@@ -357,7 +359,8 @@
        "elephant"
       ],
       "need": "an elephant",
-      "prompt": "a war elephant turning around in the desert"
+      "prompt": "a war elephant turning around in the desert",
+      "region": false
      }
     }
    ]
@@ -380,7 +383,8 @@
        "starling"
       ],
       "need": "a large flock of birds in the sky",
-      "prompt": "countless small birds swarming in the sky over the sea and desert mountains"
+      "prompt": "countless small birds swarming in the sky over the sea and desert mountains",
+      "region": false
      }
     },
     {
