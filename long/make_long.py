@@ -15,10 +15,12 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE);
 OUT = os.path.join(ROOT, "out_long")
 W, H, FPS = 1920, 1080, 25
 UA = {"User-Agent": "IslamiWaqiatLong/2.0"}
-STYLE = ("epic cinematic stylized digital painting, Islamic history film still, Arabia in the 6th-7th century, "
-         "muted earthy palette, dramatic rim light, volumetric dust, film grain, highly detailed, no text, no letters. ")
-RULES = ("Every person wears a head wrap and the face is completely covered by a cloth veil or hidden in deep shadow, "
-         "no facial features visible. No modern buildings, vehicles, machines, roads, power lines, writing or logos.")
+STYLE = ("graphic novel illustration, cel-shaded comic style with bold black ink outlines and flat shading, "
+         "warm sandy desert colours, pale teal sky, cinematic film composition, Arabia in the 6th-7th century, "
+         "dramatic light, dust, no text, no letters. ")
+RULES = ("Faces are never shown: every person wears a turban and a cloth veil over the face, or the face is in solid "
+         "black shadow, or the person is seen from behind. Prefer close-ups of hands, weapons, feet and objects. "
+         "No modern buildings, vehicles, machines, roads, power lines, writing or logos.")
 
 
 def run(cmd):
@@ -178,7 +180,7 @@ def kaggle_batch(jobs, workdir):
     print("kaggle before push:", st.strip()[-80:], flush=True)
     if "queued" in st or "running" in st:
         print("an earlier Kaggle run is still waiting/running: wait for it instead of starting a new one", flush=True)
-    elif "complete" in st and os.environ.get("KAGGLE_REUSE", "1") == "1":
+    elif "complete" in st and os.environ.get("KAGGLE_REUSE", "0") == "1":
         print("using the finished Kaggle run's pictures first", flush=True)
     else:
         p = subprocess.run(["kaggle", "kernels", "push", "-p", kd], capture_output=True, text=True)
