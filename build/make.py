@@ -188,10 +188,20 @@ def main():
     for i, s in enumerate(STEPS):
         path = f"frames/{i:02d}.jpg"
         text = (BASE + " " + s) if i == 0 else (s + " Keep everything else in the picture exactly the same.")
-        open(path, "wb").write(any_picture(text, prev))
+        try:
+            data = any_picture(text, prev)
+        except Exception as e:  # noqa: BLE001  free limits used up: make the video from what we have
+            print("stopping pictures:", e, flush=True)
+            break
+        open(path, "wb").write(data)
         frames.append(path); prev = path
+    if len(frames) < 5:
+        tg(f"Build demo: aaj ki free tasveer had khatam, sirf {len(frames)} tasveerein bani. Kal dobara."); sys.exit(1)
     model = "Cloudflare FLUX.2 / Hugging Face"
-    path = "frames/99.jpg"; open(path, "wb").write(any_picture(REVEAL)); frames.append(path)
+    try:
+        path = "frames/99.jpg"; open(path, "wb").write(any_picture(REVEAL)); frames.append(path)
+    except Exception as e:  # noqa: BLE001
+        print("no reveal picture:", e, flush=True)
     # make the video: every picture held HOLD s, soft cross-fade between them
     ins, filt, n = [], [], len(frames)
     for i, f in enumerate(frames):
