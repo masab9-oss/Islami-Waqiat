@@ -172,14 +172,21 @@ def kaggle_batch(jobs, workdir):
     payload = json.dumps([[n, STYLE + p + " " + RULES, [random.randint(1, 10**6) for _ in range(3)]] for n, p in jobs])
     open(os.path.join(kd, "gen.py"), "w").write(KAGGLE_GEN % payload)
     json.dump({"id": kid, "title": "islami-gen", "code_file": "gen.py", "language": "python", "kernel_type": "script",
-               "is_private": True, "enable_gpu": True, "enable_internet": True, "dataset_sources": [],
+               "is_private": True, "enable_gpu": True, "machine_shape": "NvidiaTeslaT4", "enable_internet": True, "dataset_sources": [],
                "competition_sources": [], "kernel_sources": []}, open(os.path.join(kd, "kernel-metadata.json"), "w"))
-    p = subprocess.run(["kaggle", "kernels", "push", "-p", kd], capture_output=True, text=True)
-    print("kaggle push:", p.stdout.strip()[-200:], p.stderr.strip()[-200:], flush=True)
-    if p.returncode:
-        return {}
+    st = subprocess.run(["kaggle", "kernels", "status", kid], capture_output=True, text=True).stdout.lower()
+    print("kaggle before push:", st.strip()[-80:], flush=True)
+    if "queued" in st or "running" in st:
+        print("an earlier Kaggle run is still waiting/running: wait for it instead of starting a new one", flush=True)
+    elif "complete" in st and os.environ.get("KAGGLE_REUSE", "1") == "1":
+        print("using the finished Kaggle run's pictures first", flush=True)
+    else:
+        p = subprocess.run(["kaggle", "kernels", "push", "-p", kd], capture_output=True, text=True)
+        print("kaggle push:", p.stdout.strip()[-200:], p.stderr.strip()[-200:], flush=True)
+        if p.returncode:
+            return {}
     t0 = time.time(); status = ""
-    while time.time() - t0 < 55 * 60:
+    while time.time() - t0 < 45 * 60:
         time.sleep(45)
         status = subprocess.run(["kaggle", "kernels", "status", kid], capture_output=True, text=True).stdout.lower()
         print("kaggle:", status.strip()[-80:], flush=True)
