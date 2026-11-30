@@ -121,6 +121,33 @@ def cf_flux2(text, prev=None, models=("@cf/black-forest-labs/flux-2-klein-9b", "
     raise RuntimeError("cloudflare flux2 failed")
 
 
+def hf_space(text, prev=None):
+    """Free Hugging Face Spaces: FLUX schnell for a new picture, FLUX Kontext to edit the previous one."""
+    from gradio_client import Client, handle_file
+    from PIL import Image
+    tok = os.environ.get("HF_TOKEN", "").strip() or None
+    if prev:
+        out = Client("black-forest-labs/FLUX.1-Kontext-Dev", token=tok).predict(
+            input_image=handle_file(prev), prompt=text[:1500], api_name="/infer")
+    else:
+        out = Client("black-forest-labs/FLUX.1-schnell", token=tok).predict(
+            prompt=text[:1500], width=720, height=1280, num_inference_steps=4, api_name="/infer")
+    path = out[0] if isinstance(out, (list, tuple)) else out
+    import io
+    buf = io.BytesIO(); Image.open(path).convert("RGB").save(buf, "JPEG", quality=93)
+    print("picture by Hugging Face", "Kontext" if prev else "schnell", flush=True)
+    return buf.getvalue()
+
+
+def any_picture(text, prev=None):
+    """Cloudflare FLUX.2 first, then free Hugging Face Spaces."""
+    try:
+        return cf_flux2(text, prev)
+    except Exception as e:  # noqa: BLE001
+        print("cloudflare failed:", e, flush=True)
+    return hf_space(text, prev)
+
+
 def picture(model, text, prev=None):
     """Gemini (keeps the same scene) -> Cloudflare -> Pollinations."""
     if model:
@@ -161,10 +188,10 @@ def main():
     for i, s in enumerate(STEPS):
         path = f"frames/{i:02d}.jpg"
         text = (BASE + " " + s) if i == 0 else (s + " Keep everything else in the picture exactly the same.")
-        open(path, "wb").write(cf_flux2(text, prev))
+        open(path, "wb").write(any_picture(text, prev))
         frames.append(path); prev = path
-    model = "Cloudflare FLUX.2"
-    path = "frames/99.jpg"; open(path, "wb").write(cf_flux2(REVEAL)); frames.append(path)
+    model = "Cloudflare FLUX.2 / Hugging Face"
+    path = "frames/99.jpg"; open(path, "wb").write(any_picture(REVEAL)); frames.append(path)
     # make the video: every picture held HOLD s, soft cross-fade between them
     ins, filt, n = [], [], len(frames)
     for i, f in enumerate(frames):
