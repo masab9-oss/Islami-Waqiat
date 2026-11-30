@@ -15,155 +15,467 @@
  ],
  "scenes": [
   {
-   "text": "ایک بادشاہ تھا جس کے پاس دنیا کی سب سے طاقتور فوج تھی، اور اس فوج کے آگے آگے ہاتھی چلتے تھے۔ وہ ایک ہی ارادے سے نکلا تھا: اللہ کے گھر، خانہ کعبہ کو گرا دینا۔ مکہ والوں کے پاس نہ فوج تھی، نہ ہتھیار۔ پھر وہ ہوا جسے رہتی دنیا تک یاد رکھا جائے گا، اور جس کا ذکر قرآن نے ایک پوری سورت میں کیا۔",
-   "visual": {
-    "type": "pixabay",
-    "q": [
-     "elephants walking dust",
-     "elephant herd",
-     "desert storm"
-    ]
-   }
+   "beats": [
+    {
+     "text": "ایک بادشاہ تھا جس کے پاس دنیا کی سب سے طاقتور فوج تھی، اور اس فوج کے آگے آگے ہاتھی چلتے تھے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "a 6th-century Abyssinian king in royal robes riding at the front of a vast ancient army with armored war elephants marching across a desert, seen from behind, huge dust clouds",
+      "need": "an ancient army with war elephants marching in a desert"
+     }
+    },
+    {
+     "text": "وہ ایک ہی ارادے سے نکلا تھا: اللہ کے گھر، خانہ کعبہ کو گرا دینا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "the ancient Kaaba as it was in the 6th century: a simple tall cube-shaped building of dark stone covered with a plain dark cloth, standing alone in a dry rocky valley surrounded by bare brown mountains, a few low mud-brick houses around, no minarets, no domes, no modern mosque, seen from a hill at golden hour",
+      "need": "a simple ancient cube-shaped stone building (the old Kaaba) in a rocky desert valley"
+     }
+    },
+    {
+     "text": "مکہ والوں کے پاس نہ فوج تھی، نہ ہتھیار۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "ancient Mecca in the 6th century at dusk: a small quiet town of low mud-brick houses in a narrow rocky valley between bare mountains, empty streets",
+      "need": "a small ancient town of mud houses among mountains"
+     }
+    },
+    {
+     "text": "پھر وہ ہوا جسے رہتی دنیا تک یاد رکھا جائے گا، اور جس کا ذکر قرآن نے ایک پوری سورت میں کیا۔",
+     "visual": {
+      "type": "stock",
+      "q": [
+       "flock of birds sky",
+       "birds flying sunset"
+      ],
+      "must": [
+       "bird",
+       "flock",
+       "starling"
+      ],
+      "need": "a flock of birds flying in the sky",
+      "prompt": "a huge flock of small birds flying across a dramatic sunset sky over desert mountains"
+     }
+    }
+   ]
   },
   {
    "chapter": "سیرت النبی ﷺ  ·  قسط 1",
-   "text": "یہ کہانی ہے اصحابِ فیل کی، یعنی ہاتھی والوں کی۔ یہ واقعہ اسی سال پیش آیا جس سال ہمارے پیارے نبی حضرت محمد صلی اللہ علیہ وسلم کی ولادت ہوئی۔ اسی لیے اس سال کو عام الفیل، یعنی ہاتھی والا سال کہا جاتا ہے۔ آج سے ہم سیرت النبی کا سفر شروع کر رہے ہیں، اور یہ اس سفر کی پہلی قسط ہے۔",
-   "visual": {
-    "type": "pixabay",
-    "q": [
-     "desert dunes sunrise",
-     "sand dunes aerial"
-    ]
-   }
+   "beats": [
+    {
+     "text": "یہ کہانی ہے اصحابِ فیل کی، یعنی ہاتھی والوں کی۔",
+     "visual": {
+      "type": "stock",
+      "q": [
+       "elephant walking",
+       "elephants herd"
+      ],
+      "must": [
+       "elephant"
+      ],
+      "need": "elephants (animals) in nature",
+      "prompt": "a group of large elephants walking in a dusty desert at sunset"
+     }
+    },
+    {
+     "text": "یہ واقعہ اسی سال پیش آیا جس سال ہمارے پیارے نبی حضرت محمد صلی اللہ علیہ وسلم کی ولادت ہوئی۔ اسی لیے اس سال کو عام الفیل، یعنی ہاتھی والا سال کہا جاتا ہے۔",
+     "visual": {
+      "type": "light"
+     }
+    },
+    {
+     "text": "آج سے ہم سیرت النبی کا سفر شروع کر رہے ہیں، اور یہ اس سفر کی پہلی قسط ہے۔",
+     "visual": {
+      "type": "stock",
+      "q": [
+       "desert dunes sunrise",
+       "sand dunes"
+      ],
+      "must": [
+       "desert",
+       "dune",
+       "sand"
+      ],
+      "need": "desert sand dunes",
+      "prompt": "golden desert sand dunes at sunrise, ancient Arabia"
+     }
+    }
+   ]
   },
   {
    "chapter": "یمن کا حاکم",
-   "text": "اُس زمانے میں یمن پر حبشہ کی حکومت تھی، اور وہاں کا حاکم ابرہہ تھا۔ ابرہہ نے دیکھا کہ ہر سال عرب کے لوگ دور دور سے مکہ جاتے ہیں اور کعبہ کا طواف کرتے ہیں۔ اسے یہ بات ناگوار گزری۔ سیرت ابنِ ہشام کے مطابق اس نے صنعاء میں ایک بہت بڑا اور شاندار گرجا بنوایا، اور چاہا کہ عرب کعبہ کو چھوڑ کر اس کی طرف آئیں۔ مگر عربوں کے دلوں میں کعبہ کی محبت تھی۔ جب اسے خبر ملی کہ ایک عرب نے اس کے گرجے کی بے حرمتی کی ہے، تو وہ غصے سے بھڑک اٹھا، اور قسم کھائی کہ وہ کعبہ کو ڈھا کر رہے گا۔",
-   "visual": {
-    "type": "pixabay",
-    "q": [
-     "ancient ruins stone",
-     "old stone wall desert",
-     "ancient arch ruins"
-    ]
-   }
+   "beats": [
+    {
+     "text": "اُس زمانے میں یمن پر حبشہ کی حکومت تھی، اور وہاں کا حاکم ابرہہ تھا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "a 6th-century Abyssinian governor seated on a carved throne in an ancient Yemeni stone palace hall with oil lamps, seen from behind, face in shadow",
+      "need": "an ancient ruler on a throne in an old palace hall"
+     }
+    },
+    {
+     "text": "ابرہہ نے دیکھا کہ ہر سال عرب کے لوگ دور دور سے مکہ جاتے ہیں اور کعبہ کا طواف کرتے ہیں۔ اسے یہ بات ناگوار گزری۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "long caravans of camels traveling across the Arabian desert toward a distant mountain valley at sunset, travelers tiny in the distance",
+      "need": "camel caravans crossing a desert"
+     }
+    },
+    {
+     "text": "سیرت ابنِ ہشام کے مطابق اس نے صنعاء میں ایک بہت بڑا اور شاندار گرجا بنوایا، اور چاہا کہ عرب کعبہ کو چھوڑ کر اس کی طرف آئیں۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "a huge magnificent ornate ancient stone building with tall walls and arches in ancient Sana'a, Yemen, 6th century, no cross symbols, no people",
+      "need": "a huge ornate ancient stone building"
+     }
+    },
+    {
+     "text": "مگر عربوں کے دلوں میں کعبہ کی محبت تھی۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "the ancient Kaaba as it was in the 6th century: a simple tall cube-shaped building of dark stone covered with a plain dark cloth, standing alone in a dry rocky valley surrounded by bare brown mountains, a few low mud-brick houses around, no minarets, no domes, no modern mosque, under a calm blue sky",
+      "need": "a simple ancient cube-shaped stone building (the old Kaaba) in a rocky desert valley"
+     }
+    },
+    {
+     "text": "جب اسے خبر ملی کہ ایک عرب نے اس کے گرجے کی بے حرمتی کی ہے، تو وہ غصے سے بھڑک اٹھا، اور قسم کھائی کہ وہ کعبہ کو ڈھا کر رہے گا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "a dark torch-lit ancient stone palace hall, an angry ruler standing as a black silhouette from behind, raising his fist, dramatic red light",
+      "need": "a dark ancient palace hall with a silhouetted ruler"
+     }
+    }
+   ]
   },
   {
    "chapter": "لشکر روانہ ہوا",
-   "text": "ابرہہ ایک بڑا لشکر لے کر صنعاء سے نکلا۔ اس کے ساتھ ہاتھی تھے، اور سب سے آگے ایک بہت بڑا ہاتھی تھا جس کا نام محمود بتایا جاتا ہے۔ راستے میں کچھ عرب قبیلوں نے مقابلہ کرنے کی کوشش کی، مگر وہ ابرہہ کی فوج کے سامنے نہ ٹھہر سکے۔ لشکر طائف کے قریب سے گزرتا ہوا مکہ کے پاس مُغَمِّس کے مقام پر آ کر رک گیا۔",
-   "visual": {
-    "type": "map",
-    "places": [
-     [
-      "صنعاء",
-      15.37,
-      44.19
-     ],
-     [
-      "طائف",
-      21.27,
-      40.42
-     ],
-     [
-      "مُغَمِّس",
-      21.35,
-      39.95
-     ],
-     [
-      "مکہ",
-      21.42,
-      39.83
-     ]
-    ],
-    "route": [
-     "صنعاء",
-     "طائف",
-     "مُغَمِّس",
-     "مکہ"
-    ]
-   }
+   "beats": [
+    {
+     "text": "ابرہہ ایک بڑا لشکر لے کر صنعاء سے نکلا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "a vast ancient army with war elephants leaving the stone gates of ancient Sana'a at dawn, wide shot from above, soldiers tiny",
+      "need": "an ancient army with elephants leaving a stone city"
+     }
+    },
+    {
+     "text": "اس کے ساتھ ہاتھی تھے، اور سب سے آگے ایک بہت بڑا ہاتھی تھا جس کا نام محمود بتایا جاتا ہے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "one gigantic armored war elephant with an ornate saddle leading an ancient army column through a desert, low angle, dust, dramatic",
+      "need": "a very large war elephant leading an army"
+     }
+    },
+    {
+     "text": "راستے میں کچھ عرب قبیلوں نے مقابلہ کرنے کی کوشش کی، مگر وہ ابرہہ کی فوج کے سامنے نہ ٹھہر سکے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "a small group of ancient Arab riders on camels facing a huge army with elephants in the desert, wide shot, figures small, dust",
+      "need": "a small group on camels facing a huge army in the desert"
+     }
+    },
+    {
+     "text": "لشکر طائف کے قریب سے گزرتا ہوا مکہ کے پاس مُغَمِّس کے مقام پر آ کر رک گیا۔",
+     "visual": {
+      "type": "map",
+      "places": [
+       [
+        "صنعاء",
+        15.37,
+        44.19
+       ],
+       [
+        "طائف",
+        21.27,
+        40.42
+       ],
+       [
+        "مُغَمِّس",
+        21.35,
+        39.95
+       ],
+       [
+        "مکہ",
+        21.42,
+        39.83
+       ]
+      ],
+      "route": [
+       "صنعاء",
+       "طائف",
+       "مُغَمِّس",
+       "مکہ"
+      ]
+     }
+    }
+   ]
   },
   {
-   "text": "ابرہہ کے سپاہیوں نے مکہ کے آس پاس چرتے جانور پکڑ لیے۔ ان میں دو سو اونٹ قریش کے سردار حضرت عبدالمطلب کے بھی تھے، جو نبی کریم صلی اللہ علیہ وسلم کے دادا تھے۔ پھر ابرہہ نے مکہ والوں کو پیغام بھیجا: میں تم سے لڑنے نہیں آیا، میں صرف اس گھر کو گرانے آیا ہوں۔ اگر تم راستے میں نہ آؤ تو تمہیں کچھ نہیں کہا جائے گا۔",
-   "visual": {
-    "type": "pixabay",
-    "q": [
-     "camels desert",
-     "camel caravan sunset",
-     "camels walking"
-    ]
-   }
+   "beats": [
+    {
+     "text": "ابرہہ کے سپاہیوں نے مکہ کے آس پاس چرتے جانور پکڑ لیے۔",
+     "visual": {
+      "type": "stock",
+      "q": [
+       "camels desert",
+       "camel herd"
+      ],
+      "must": [
+       "camel"
+      ],
+      "need": "camels in a desert",
+      "prompt": "a herd of camels grazing in a rocky desert valley"
+     }
+    },
+    {
+     "text": "ان میں دو سو اونٹ قریش کے سردار حضرت عبدالمطلب کے بھی تھے، جو نبی کریم صلی اللہ علیہ وسلم کے دادا تھے۔",
+     "visual": {
+      "type": "stock",
+      "q": [
+       "camels walking",
+       "camel caravan"
+      ],
+      "must": [
+       "camel"
+      ],
+      "need": "camels",
+      "prompt": "many camels walking in the desert at sunset"
+     }
+    },
+    {
+     "text": "پھر ابرہہ نے مکہ والوں کو پیغام بھیجا: میں تم سے لڑنے نہیں آیا، میں صرف اس گھر کو گرانے آیا ہوں۔ اگر تم راستے میں نہ آؤ تو تمہیں کچھ نہیں کہا جائے گا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "an ancient messenger on horseback riding toward a small mud-brick town in a mountain valley, seen from behind, dust trail, 6th century",
+      "need": "a rider on horseback heading toward a desert town"
+     }
+    }
+   ]
   },
   {
    "chapter": "اس گھر کا ایک مالک ہے",
-   "text": "حضرت عبدالمطلب ابرہہ سے ملنے گئے۔ ابرہہ ان کی شخصیت سے متاثر ہوا اور پوچھا: کیا چاہتے ہو؟ انہوں نے کہا: میرے اونٹ واپس کر دو۔ ابرہہ حیران ہوا۔ بولا: میں تمہارے دین اور تمہارے بزرگوں کے گھر کو گرانے آیا ہوں، اور تم مجھ سے صرف اپنے اونٹوں کی بات کر رہے ہو؟ حضرت عبدالمطلب نے وہ جواب دیا جو تاریخ میں امر ہو گیا: میں اونٹوں کا مالک ہوں، اور اس گھر کا بھی ایک مالک ہے، وہ خود اس کی حفاظت کرے گا۔",
-   "visual": {
-    "type": "pixabay",
-    "q": [
-     "desert night stars",
-     "night sky milky way desert"
-    ]
-   }
+   "beats": [
+    {
+     "text": "حضرت عبدالمطلب ابرہہ سے ملنے گئے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "a large ancient army tent camp at night in the desert with torches and war elephants resting, wide shot",
+      "need": "an ancient army tent camp at night with torches"
+     }
+    },
+    {
+     "text": "ابرہہ ان کی شخصیت سے متاثر ہوا اور پوچھا: کیا چاہتے ہو؟ انہوں نے کہا: میرے اونٹ واپس کر دو۔ ابرہہ حیران ہوا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "inside a luxurious ancient royal tent lit by oil lamps, carpets and a throne, two men seen only as dark silhouettes from behind",
+      "need": "inside an ancient royal tent lit by oil lamps"
+     }
+    },
+    {
+     "text": "بولا: میں تمہارے دین اور تمہارے بزرگوں کے گھر کو گرانے آیا ہوں، اور تم مجھ سے صرف اپنے اونٹوں کی بات کر رہے ہو؟",
+     "visual": {
+      "type": "ai",
+      "prompt": "close view of an ancient royal throne in a tent lit by flickering oil lamps, gold and red fabric, nobody visible",
+      "need": "an ancient throne inside a lamp-lit tent"
+     }
+    },
+    {
+     "text": "حضرت عبدالمطلب نے وہ جواب دیا جو تاریخ میں امر ہو گیا: میں اونٹوں کا مالک ہوں، اور اس گھر کا بھی ایک مالک ہے، وہ خود اس کی حفاظت کرے گا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "the ancient Kaaba as it was in the 6th century: a simple tall cube-shaped building of dark stone covered with a plain dark cloth, standing alone in a dry rocky valley surrounded by bare brown mountains, a few low mud-brick houses around, no minarets, no domes, no modern mosque, at night under a sky full of stars, soft moonlight",
+      "need": "a simple ancient cube-shaped stone building (the old Kaaba) in a rocky desert valley at night"
+     }
+    }
+   ]
   },
   {
-   "text": "اونٹ واپس مل گئے۔ حضرت عبدالمطلب مکہ لوٹے اور قریش سے کہا کہ وہ اپنے گھر چھوڑ کر پہاڑوں پر چلے جائیں۔ پھر وہ کعبہ کے دروازے کے پاس کھڑے ہوئے، اور اللہ سے دعا کی کہ وہ اپنے گھر کی حفاظت فرمائے۔ اس رات مکہ خالی تھا۔ پہاڑوں پر بیٹھے لوگ انتظار کر رہے تھے کہ صبح کیا ہوگا۔",
-   "visual": {
-    "type": "pixabay",
-    "q": [
-     "mountains night",
-     "rocky mountains dusk",
-     "desert mountains clouds"
-    ]
-   }
+   "beats": [
+    {
+     "text": "اونٹ واپس مل گئے۔ حضرت عبدالمطلب مکہ لوٹے اور قریش سے کہا کہ وہ اپنے گھر چھوڑ کر پہاڑوں پر چلے جائیں۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "ancient families with camels climbing up rocky mountains above a desert valley at dusk, tiny figures far away",
+      "need": "small figures climbing rocky mountains at dusk"
+     }
+    },
+    {
+     "text": "پھر وہ کعبہ کے دروازے کے پاس کھڑے ہوئے، اور اللہ سے دعا کی کہ وہ اپنے گھر کی حفاظت فرمائے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "the ancient Kaaba as it was in the 6th century: a simple tall cube-shaped building of dark stone covered with a plain dark cloth, standing alone in a dry rocky valley surrounded by bare brown mountains, a few low mud-brick houses around, no minarets, no domes, no modern mosque, at night, one man in simple Arab clothes seen from behind standing at its door with raised hands in prayer, moonlight",
+      "need": "a simple ancient cube-shaped stone building (the old Kaaba) in a rocky desert valley with a person seen from behind"
+     }
+    },
+    {
+     "text": "اس رات مکہ خالی تھا۔ پہاڑوں پر بیٹھے لوگ انتظار کر رہے تھے کہ صبح کیا ہوگا۔",
+     "visual": {
+      "type": "stock",
+      "q": [
+       "mountains night stars",
+       "night sky mountains"
+      ],
+      "must": [
+       "mountain",
+       "night",
+       "star"
+      ],
+      "need": "mountains under a night sky",
+      "prompt": "bare desert mountains under a starry night sky"
+     }
+    }
+   ]
   },
   {
    "chapter": "ہاتھی بیٹھ گیا",
-   "text": "صبح ابرہہ نے لشکر کو مکہ کی طرف بڑھنے کا حکم دیا۔ مگر سب سے آگے والا ہاتھی بیٹھ گیا۔ انہوں نے اسے مارا، ہر طرح سے کوشش کی، مگر وہ مکہ کی طرف ایک قدم نہ اٹھاتا۔ جب اس کا رخ یمن کی طرف کرتے تو وہ اٹھ کر دوڑنے لگتا، اور جب پھر مکہ کی طرف موڑتے تو وہ پھر بیٹھ جاتا۔",
-   "visual": {
-    "type": "pixabay",
-    "q": [
-     "elephant",
-     "elephant close up",
-     "elephant walking slow"
-    ]
-   }
+   "beats": [
+    {
+     "text": "صبح ابرہہ نے لشکر کو مکہ کی طرف بڑھنے کا حکم دیا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "an ancient army with war elephants lined up for battle at dawn in a desert valley near mountains, banners, wide shot from behind",
+      "need": "an ancient army with elephants lined up at dawn"
+     }
+    },
+    {
+     "text": "مگر سب سے آگے والا ہاتھی بیٹھ گیا۔ انہوں نے اسے مارا، ہر طرح سے کوشش کی، مگر وہ مکہ کی طرف ایک قدم نہ اٹھاتا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "a huge armored war elephant kneeling down on the desert ground and refusing to move, ancient soldiers around it seen from behind",
+      "need": "a large elephant kneeling on the ground"
+     }
+    },
+    {
+     "text": "جب اس کا رخ یمن کی طرف کرتے تو وہ اٹھ کر دوڑنے لگتا، اور جب پھر مکہ کی طرف موڑتے تو وہ پھر بیٹھ جاتا۔",
+     "visual": {
+      "type": "stock",
+      "q": [
+       "elephant walking",
+       "elephant"
+      ],
+      "must": [
+       "elephant"
+      ],
+      "need": "an elephant",
+      "prompt": "a war elephant turning around in the desert"
+     }
+    }
+   ]
   },
   {
    "chapter": "ابابیل",
-   "text": "اسی دوران سمندر کی طرف سے آسمان پر پرندوں کے جھنڈ کے جھنڈ نمودار ہوئے۔ روایت کے مطابق ہر پرندے کے پاس تین کنکریاں تھیں: ایک چونچ میں اور دو پنجوں میں۔ وہ کنکریاں چھوٹی تھیں، مگر جس پر گرتیں وہ بچ نہ پاتا۔ پوری فوج میں بھگدڑ مچ گئی۔ وہ لشکر جو کعبہ گرانے آیا تھا، خود تباہ ہو گیا۔ ابرہہ بھی زخمی ہوا، اور واپسی کے راستے میں ہی مر گیا۔",
-   "visual": {
-    "type": "pixabay",
-    "q": [
-     "birds flock sky",
-     "swallows flying",
-     "starlings murmuration"
-    ]
-   }
+   "beats": [
+    {
+     "text": "اسی دوران سمندر کی طرف سے آسمان پر پرندوں کے جھنڈ کے جھنڈ نمودار ہوئے۔",
+     "visual": {
+      "type": "stock",
+      "q": [
+       "birds flock",
+       "starlings murmuration",
+       "flock of birds"
+      ],
+      "must": [
+       "bird",
+       "flock",
+       "starling"
+      ],
+      "need": "a large flock of birds in the sky",
+      "prompt": "countless small birds swarming in the sky over the sea and desert mountains"
+     }
+    },
+    {
+     "text": "روایت کے مطابق ہر پرندے کے پاس تین کنکریاں تھیں: ایک چونچ میں اور دو پنجوں میں۔ وہ کنکریاں چھوٹی تھیں، مگر جس پر گرتیں وہ بچ نہ پاتا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "close-up of a small swallow-like bird in flight carrying a small stone in its beak and two small stones in its claws, dramatic sky",
+      "need": "a small bird in flight carrying stones"
+     }
+    },
+    {
+     "text": "پوری فوج میں بھگدڑ مچ گئی۔ وہ لشکر جو کعبہ گرانے آیا تھا، خود تباہ ہو گیا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "an ancient army with elephants in chaos, fleeing in a desert as countless small birds darken the sky, dust and panic, wide shot, figures small",
+      "need": "an army in chaos under a sky full of birds"
+     }
+    },
+    {
+     "text": "ابرہہ بھی زخمی ہوا، اور واپسی کے راستے میں ہی مر گیا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "abandoned ancient weapons, broken shields and a royal canopy left in an empty desert at sunset",
+      "need": "abandoned ancient weapons in an empty desert"
+     }
+    }
+   ]
   },
   {
    "quran": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ\nأَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ\nوَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ\nتَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ\nفَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍ",
-   "text": "اللہ تعالیٰ نے سورۃ الفیل میں فرمایا: کیا تم نے نہیں دیکھا کہ تمہارے رب نے ہاتھی والوں کے ساتھ کیا کیا؟ کیا اس نے ان کی چال کو ناکام نہیں کر دیا؟ اور ان پر جھنڈ کے جھنڈ پرندے بھیجے، جو ان پر پکی ہوئی مٹی کے کنکر پھینکتے تھے۔ پھر انہیں کھائے ہوئے بھوسے کی طرح کر دیا۔",
-   "visual": {
-    "type": "card"
-   }
+   "beats": [
+    {
+     "text": "اللہ تعالیٰ نے سورۃ الفیل میں فرمایا: کیا تم نے نہیں دیکھا کہ تمہارے رب نے ہاتھی والوں کے ساتھ کیا کیا؟ کیا اس نے ان کی چال کو ناکام نہیں کر دیا؟ اور ان پر جھنڈ کے جھنڈ پرندے بھیجے، جو ان پر پکی ہوئی مٹی کے کنکر پھینکتے تھے۔ پھر انہیں کھائے ہوئے بھوسے کی طرح کر دیا۔",
+     "visual": {
+      "type": "card"
+     }
+    }
+   ]
   },
   {
    "chapter": "اور اسی سال...",
-   "text": "یہ واقعہ پورے عرب میں مشہور ہو گیا، اور لوگوں کے دلوں میں کعبہ کی عزت اور بڑھ گئی۔ اور اسی سال، مکہ کی اسی وادی میں، وہ نور اس دنیا میں آیا جس کی روشنی پوری انسانیت تک پہنچنی تھی: ہمارے پیارے نبی حضرت محمد صلی اللہ علیہ وسلم۔ اگلی قسط میں ہم آپ صلی اللہ علیہ وسلم کی ولادت اور بچپن کا ذکر کریں گے۔",
-   "visual": {
-    "type": "light"
-   }
+   "beats": [
+    {
+     "text": "یہ واقعہ پورے عرب میں مشہور ہو گیا، اور لوگوں کے دلوں میں کعبہ کی عزت اور بڑھ گئی۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "the ancient Kaaba as it was in the 6th century: a simple tall cube-shaped building of dark stone covered with a plain dark cloth, standing alone in a dry rocky valley surrounded by bare brown mountains, a few low mud-brick houses around, no minarets, no domes, no modern mosque, in bright morning light, camel caravans arriving in the distance",
+      "need": "a simple ancient cube-shaped stone building (the old Kaaba) in a rocky desert valley"
+     }
+    },
+    {
+     "text": "اور اسی سال، مکہ کی اسی وادی میں، وہ نور اس دنیا میں آیا جس کی روشنی پوری انسانیت تک پہنچنی تھی: ہمارے پیارے نبی حضرت محمد صلی اللہ علیہ وسلم۔",
+     "visual": {
+      "type": "light"
+     }
+    },
+    {
+     "text": "اگلی قسط میں ہم آپ صلی اللہ علیہ وسلم کی ولادت اور بچپن کا ذکر کریں گے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "ancient Mecca valley at dawn, first golden sun rays over bare mountains, low mud-brick houses, peaceful, no people",
+      "need": "a desert valley with mountains at dawn"
+     }
+    }
+   ]
   },
   {
-   "text": "سبق یہ ہے کہ اللہ کے گھر اور اللہ کے دین کی حفاظت اللہ خود کرتا ہے، چاہے دشمن کتنا ہی طاقتور کیوں نہ ہو۔ اگر یہ ویڈیو آپ کو اچھی لگی تو لائک اور شیئر کریں، اور سیرت النبی کی اگلی قسط کے لیے Islami Waqiat کو Subscribe کریں۔",
-   "visual": {
-    "type": "pixabay",
-    "q": [
-     "sunrise desert",
-     "sun rays clouds",
-     "golden sunrise sky"
-    ]
-   }
+   "beats": [
+    {
+     "text": "سبق یہ ہے کہ اللہ کے گھر اور اللہ کے دین کی حفاظت اللہ خود کرتا ہے، چاہے دشمن کتنا ہی طاقتور کیوں نہ ہو۔",
+     "visual": {
+      "type": "stock",
+      "q": [
+       "sunrise desert",
+       "sun rays clouds"
+      ],
+      "must": [
+       "sunrise",
+       "sun",
+       "sky",
+       "cloud"
+      ],
+      "need": "a sunrise or sun rays in the sky",
+      "prompt": "golden sun rays breaking through clouds over a desert"
+     }
+    },
+    {
+     "text": "اگر یہ ویڈیو آپ کو اچھی لگی تو لائک اور شیئر کریں، اور سیرت النبی کی اگلی قسط کے لیے Islami Waqiat کو Subscribe کریں۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "the ancient Kaaba as it was in the 6th century: a simple tall cube-shaped building of dark stone covered with a plain dark cloth, standing alone in a dry rocky valley surrounded by bare brown mountains, a few low mud-brick houses around, no minarets, no domes, no modern mosque, at sunset, warm golden light",
+      "need": "a simple ancient cube-shaped stone building (the old Kaaba) in a rocky desert valley"
+     }
+    }
+   ]
   }
  ]
 }
