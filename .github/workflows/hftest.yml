@@ -5,27 +5,29 @@ jobs:
   t:
     runs-on: ubuntu-latest
     steps:
-      - run: pip install --quiet huggingface_hub pillow
+      - run: pip install --quiet huggingface_hub gradio_client pillow
       - env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           python - <<'EOF'
-          import os, io
+          import os
           from huggingface_hub import InferenceClient
-          c = InferenceClient(token=os.environ["HF_TOKEN"].strip())
-          img = None
-          for m in ["black-forest-labs/FLUX.1-schnell", "stabilityai/stable-diffusion-xl-base-1.0"]:
+          tok = os.environ["HF_TOKEN"].strip()
+          try:
+              img = InferenceClient(provider="hf-inference", token=tok).text_to_image("red brick house, drone view", model="black-forest-labs/FLUX.1-schnell")
+              print("HFI OK", img.size)
+          except Exception as e:
+              print("HFI ERR", str(e)[:200])
+          from gradio_client import Client
+          for space, kw in [("black-forest-labs/FLUX.1-schnell", dict(prompt="red brick british house with driveway, drone view", width=720, height=1280, num_inference_steps=4, api_name="/infer")),]:
               try:
-                  img = c.text_to_image("red brick british house with a driveway, drone view, photorealistic", model=m, width=720, height=1280)
-                  print("T2I OK", m, img.size); break
+                  r = Client(space, hf_token=tok).predict(**kw)
+                  print("SPACE OK", space, str(r)[:150])
               except Exception as e:
-                  print("T2I ERR", m, str(e)[:250])
-          if img:
-              buf = io.BytesIO(); img.save(buf, "JPEG")
-              for m in ["black-forest-labs/FLUX.1-Kontext-dev", "Qwen/Qwen-Image-Edit"]:
-                  try:
-                      out = c.image_to_image(buf.getvalue(), prompt="same house and camera, a big pit is dug in the driveway", model=m)
-                      print("EDIT OK", m, out.size); break
-                  except Exception as e:
-                      print("EDIT ERR", m, str(e)[:250])
+                  print("SPACE ERR", space, str(e)[:250])
+          try:
+              c = Client("black-forest-labs/FLUX.1-Kontext-Dev", hf_token=tok)
+              print("KONTEXT API", str(c.view_api(return_format="dict"))[:600])
+          except Exception as e:
+              print("KONTEXT ERR", str(e)[:250])
           EOF
