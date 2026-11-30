@@ -3,6 +3,7 @@ name: Make Video
 on:
   workflow_dispatch:
   schedule:
+    - cron: "17 6 * * *"    # roz 11:17 AM Pakistan time (06:17 UTC)
     - cron: "47 13 * * *"   # roz 6:47 PM Pakistan time (13:47 UTC)
 
 permissions:
