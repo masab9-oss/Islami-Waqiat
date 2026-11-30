@@ -481,8 +481,13 @@ def segment_from_picture(img: str, per: float, n: int, out: str) -> None:
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", out], check=True)
 
 
+CTA = "اگر یہ واقعہ دل کو لگا تو ویڈیو کو لائک اور شیئر کریں، اور ایسے ہی واقعات کے لیے Islami Waqiat کو Subscribe کریں۔"
+
+
 def make_video(story: dict, idx: int) -> str:
     os.makedirs(OUT, exist_ok=True)
+    if "Subscribe" not in story["script"]:
+        story = dict(story, script=story["script"].rstrip() + " " + CTA)
     audio = os.path.join(OUT, "voice.mp3")
     voice(story["script"], audio)
     total = duration(audio) + 0.8

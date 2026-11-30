@@ -191,7 +191,7 @@ def plain_segment(per, n, out):
                     "-preset", "veryfast", "-pix_fmt", "yuv420p", out], check=True)
 
 
-SUBSCRIBE = "ایسے ہی حیرت انگیز حقائق کے لیے Hairat Facts کو Subscribe کریں۔"
+SUBSCRIBE = "ویڈیو اچھی لگی تو لائک اور شیئر کریں، اور ایسے ہی حیرت انگیز حقائق کے لیے Hairat Facts کو Subscribe کریں۔"
 
 
 def shape(script):
