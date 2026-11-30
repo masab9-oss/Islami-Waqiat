@@ -21,13 +21,17 @@ jobs:
           from gradio_client import Client
           for space, kw in [("black-forest-labs/FLUX.1-schnell", dict(prompt="red brick british house with driveway, drone view", width=720, height=1280, num_inference_steps=4, api_name="/infer")),]:
               try:
-                  r = Client(space, hf_token=tok).predict(**kw)
+                  r = Client(space, token=tok).predict(**kw)
                   print("SPACE OK", space, str(r)[:150])
               except Exception as e:
                   print("SPACE ERR", space, str(e)[:250])
           try:
-              c = Client("black-forest-labs/FLUX.1-Kontext-Dev", hf_token=tok)
-              print("KONTEXT API", str(c.view_api(return_format="dict"))[:600])
+              from gradio_client import handle_file
+              c = Client("black-forest-labs/FLUX.1-Kontext-Dev", token=tok)
+              print("KONTEXT API", str(c.view_api(return_format="dict"))[:500])
+              src = r[0] if isinstance(r, (list, tuple)) else r
+              out = c.predict(input_image=handle_file(src), prompt="same house and camera, a deep pit is dug where the driveway was", api_name="/infer")
+              print("KONTEXT OK", str(out)[:200])
           except Exception as e:
               print("KONTEXT ERR", str(e)[:250])
           EOF
