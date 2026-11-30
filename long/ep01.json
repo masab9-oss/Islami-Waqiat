@@ -43,19 +43,9 @@
     {
      "text": "پھر وہ ہوا جسے رہتی دنیا تک یاد رکھا جائے گا، اور جس کا ذکر قرآن نے ایک پوری سورت میں کیا۔",
      "visual": {
-      "type": "stock",
-      "q": [
-       "flock of birds sky",
-       "birds flying sunset"
-      ],
-      "must": [
-       "bird",
-       "flock",
-       "starling"
-      ],
-      "need": "a flock of birds flying in the sky",
+      "type": "ai",
       "prompt": "a huge flock of small birds flying across a dramatic sunset sky over desert mountains",
-      "region": false
+      "need": "a flock of birds flying in the sky"
      }
     }
    ]
@@ -66,17 +56,9 @@
     {
      "text": "یہ کہانی ہے اصحابِ فیل کی، یعنی ہاتھی والوں کی۔",
      "visual": {
-      "type": "stock",
-      "q": [
-       "elephant walking",
-       "elephants herd"
-      ],
-      "must": [
-       "elephant"
-      ],
-      "need": "elephants (animals) in nature",
+      "type": "ai",
       "prompt": "a group of large elephants walking in a dusty desert at sunset",
-      "region": false
+      "need": "elephants (animals) in nature"
      }
     },
     {
@@ -88,18 +70,9 @@
     {
      "text": "آج سے ہم سیرت النبی کا سفر شروع کر رہے ہیں، اور یہ اس سفر کی پہلی قسط ہے۔",
      "visual": {
-      "type": "stock",
-      "q": [
-       "desert dunes sunrise",
-       "sand dunes"
-      ],
-      "must": [
-       "desert",
-       "dune",
-       "sand"
-      ],
-      "need": "desert sand dunes",
-      "prompt": "golden desert sand dunes at sunrise, ancient Arabia"
+      "type": "ai",
+      "prompt": "golden desert sand dunes at sunrise, ancient Arabia",
+      "need": "desert sand dunes"
      }
     }
    ]
@@ -217,31 +190,17 @@
     {
      "text": "ابرہہ کے سپاہیوں نے مکہ کے آس پاس چرتے جانور پکڑ لیے۔",
      "visual": {
-      "type": "stock",
-      "q": [
-       "camels desert",
-       "camel herd"
-      ],
-      "must": [
-       "camel"
-      ],
-      "need": "camels in a desert",
-      "prompt": "a herd of camels grazing in a rocky desert valley"
+      "type": "ai",
+      "prompt": "a herd of camels grazing in a rocky desert valley",
+      "need": "camels in a desert"
      }
     },
     {
      "text": "ان میں دو سو اونٹ قریش کے سردار حضرت عبدالمطلب کے بھی تھے، جو نبی کریم صلی اللہ علیہ وسلم کے دادا تھے۔",
      "visual": {
-      "type": "stock",
-      "q": [
-       "camels walking",
-       "camel caravan"
-      ],
-      "must": [
-       "camel"
-      ],
-      "need": "camels",
-      "prompt": "many camels walking in the desert at sunset"
+      "type": "ai",
+      "prompt": "many camels walking in the desert at sunset",
+      "need": "camels"
      }
     },
     {
@@ -312,18 +271,9 @@
     {
      "text": "اس رات مکہ خالی تھا۔ پہاڑوں پر بیٹھے لوگ انتظار کر رہے تھے کہ صبح کیا ہوگا۔",
      "visual": {
-      "type": "stock",
-      "q": [
-       "mountains night stars",
-       "night sky mountains"
-      ],
-      "must": [
-       "mountain",
-       "night",
-       "star"
-      ],
-      "need": "mountains under a night sky",
-      "prompt": "bare desert mountains under a starry night sky"
+      "type": "ai",
+      "prompt": "bare desert mountains under a starry night sky",
+      "need": "mountains under a night sky"
      }
     }
    ]
@@ -350,17 +300,9 @@
     {
      "text": "جب اس کا رخ یمن کی طرف کرتے تو وہ اٹھ کر دوڑنے لگتا، اور جب پھر مکہ کی طرف موڑتے تو وہ پھر بیٹھ جاتا۔",
      "visual": {
-      "type": "stock",
-      "q": [
-       "elephant walking",
-       "elephant"
-      ],
-      "must": [
-       "elephant"
-      ],
-      "need": "an elephant",
+      "type": "ai",
       "prompt": "a war elephant turning around in the desert",
-      "region": false
+      "need": "an elephant"
      }
     }
    ]
@@ -371,20 +313,9 @@
     {
      "text": "اسی دوران سمندر کی طرف سے آسمان پر پرندوں کے جھنڈ کے جھنڈ نمودار ہوئے۔",
      "visual": {
-      "type": "stock",
-      "q": [
-       "birds flock",
-       "starlings murmuration",
-       "flock of birds"
-      ],
-      "must": [
-       "bird",
-       "flock",
-       "starling"
-      ],
-      "need": "a large flock of birds in the sky",
+      "type": "ai",
       "prompt": "countless small birds swarming in the sky over the sea and desert mountains",
-      "region": false
+      "need": "a large flock of birds in the sky"
      }
     },
     {
@@ -456,19 +387,9 @@
     {
      "text": "سبق یہ ہے کہ اللہ کے گھر اور اللہ کے دین کی حفاظت اللہ خود کرتا ہے، چاہے دشمن کتنا ہی طاقتور کیوں نہ ہو۔",
      "visual": {
-      "type": "stock",
-      "q": [
-       "sunrise desert",
-       "sun rays clouds"
-      ],
-      "must": [
-       "sunrise",
-       "sun",
-       "sky",
-       "cloud"
-      ],
-      "need": "a sunrise or sun rays in the sky",
-      "prompt": "golden sun rays breaking through clouds over a desert"
+      "type": "ai",
+      "prompt": "golden sun rays breaking through clouds over a desert",
+      "need": "a sunrise or sun rays in the sky"
      }
     },
     {
