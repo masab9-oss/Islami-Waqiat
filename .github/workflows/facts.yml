@@ -2,6 +2,10 @@ name: Make Hairat Facts Video
 
 on:
   workflow_dispatch:
+    inputs:
+      n:
+        description: "Fact number (optional)"
+        default: ""
   schedule:
     - cron: "13 5 * * *"    # roz 2 videos (10:13 AM aur 5:13 PM Pakistan time)
     - cron: "13 12 * * *"
@@ -33,7 +37,7 @@ jobs:
           PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           GEMINI_VOICE: Fenrir
-        run: python hairatfacts/make.py
+        run: python hairatfacts/make.py ${{ inputs.n }}
 
       - name: Save video
         uses: actions/upload-artifact@v4
