@@ -1,9 +1,6 @@
 name: Send visuals to Telegram
 
 on:
-  push:
-    paths:
-      - "long/assets/**"
   workflow_dispatch:
 
 jobs:
