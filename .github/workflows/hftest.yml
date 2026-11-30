@@ -1,0 +1,31 @@
+name: HF test
+on:
+  workflow_dispatch:
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install --quiet huggingface_hub pillow
+      - env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'EOF'
+          import os, io
+          from huggingface_hub import InferenceClient
+          c = InferenceClient(token=os.environ["HF_TOKEN"].strip())
+          img = None
+          for m in ["black-forest-labs/FLUX.1-schnell", "stabilityai/stable-diffusion-xl-base-1.0"]:
+              try:
+                  img = c.text_to_image("red brick british house with a driveway, drone view, photorealistic", model=m, width=720, height=1280)
+                  print("T2I OK", m, img.size); break
+              except Exception as e:
+                  print("T2I ERR", m, str(e)[:250])
+          if img:
+              buf = io.BytesIO(); img.save(buf, "JPEG")
+              for m in ["black-forest-labs/FLUX.1-Kontext-dev", "Qwen/Qwen-Image-Edit"]:
+                  try:
+                      out = c.image_to_image(buf.getvalue(), prompt="same house and camera, a big pit is dug in the driveway", model=m)
+                      print("EDIT OK", m, out.size); break
+                  except Exception as e:
+                      print("EDIT ERR", m, str(e)[:250])
+          EOF
