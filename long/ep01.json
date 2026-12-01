@@ -116,8 +116,8 @@
      "text": "جب اسے خبر ملی کہ ایک عرب نے اس کے گرجے کی بے حرمتی کی ہے، تو وہ غصے سے بھڑک اٹھا، اور قسم کھائی کہ وہ کعبہ کو ڈھا کر رہے گا۔",
      "visual": {
       "type": "ai",
-      "prompt": "a dark torch-lit ancient stone palace hall, an angry ruler standing as a black silhouette from behind, raising his fist, dramatic red light",
-      "need": "a dark ancient palace hall with a silhouetted ruler"
+      "prompt": "an empty dark ancient palace hall lit by torches, a carved throne with a red cloth, long shadows, no people",
+      "need": "an empty dark ancient palace hall with a throne"
      }
     }
    ]
@@ -220,15 +220,15 @@
      "text": "حضرت عبدالمطلب ابرہہ سے ملنے گئے۔",
      "visual": {
       "type": "ai",
-      "prompt": "a large ancient army tent camp at night in the desert with torches and war elephants resting, wide shot",
-      "need": "an ancient army tent camp at night with torches"
+      "prompt": "a large ancient army camp of tents at night in the desert, campfires and torches, war elephants resting, wide shot, no people visible",
+      "need": "an army tent camp at night with torches"
      }
     },
     {
      "text": "ابرہہ ان کی شخصیت سے متاثر ہوا اور پوچھا: کیا چاہتے ہو؟ انہوں نے کہا: میرے اونٹ واپس کر دو۔ ابرہہ حیران ہوا۔",
      "visual": {
       "type": "ai",
-      "prompt": "inside a luxurious ancient royal tent lit by oil lamps, carpets and a throne, two men seen only as dark silhouettes from behind",
+      "prompt": "inside an empty luxurious ancient royal tent, oil lamps, carpets, cushions and a throne, no people",
       "need": "inside an ancient royal tent lit by oil lamps"
      }
     },
@@ -244,8 +244,8 @@
      "text": "حضرت عبدالمطلب نے وہ جواب دیا جو تاریخ میں امر ہو گیا: میں اونٹوں کا مالک ہوں، اور اس گھر کا بھی ایک مالک ہے، وہ خود اس کی حفاظت کرے گا۔",
      "visual": {
       "type": "ai",
-      "prompt": "the ancient Kaaba as it was in the 6th century: a simple tall cube-shaped building of dark stone covered with a plain dark cloth, standing alone in a dry rocky valley surrounded by bare brown mountains, a few low mud-brick houses around, no minarets, no domes, no modern mosque, at night under a sky full of stars, soft moonlight",
-      "need": "a simple ancient cube-shaped stone building (the old Kaaba) in a rocky desert valley at night"
+      "prompt": "the ancient Kaaba of the 6th century: one simple tall cube-shaped building of dark stone covered with a plain black cloth, alone in a dry rocky valley between bare brown mountains, no people, no minarets, no domes, at night under a sky full of stars, moonlight",
+      "need": "a simple cube-shaped stone building in a desert valley at night"
      }
     }
    ]
@@ -256,16 +256,16 @@
      "text": "اونٹ واپس مل گئے۔ حضرت عبدالمطلب مکہ لوٹے اور قریش سے کہا کہ وہ اپنے گھر چھوڑ کر پہاڑوں پر چلے جائیں۔",
      "visual": {
       "type": "ai",
-      "prompt": "ancient families with camels climbing up rocky mountains above a desert valley at dusk, tiny figures far away",
-      "need": "small figures climbing rocky mountains at dusk"
+      "prompt": "rocky desert mountains at dusk with a narrow path going up, a few camels on the slope far away, no people visible",
+      "need": "rocky mountains at dusk"
      }
     },
     {
      "text": "پھر وہ کعبہ کے دروازے کے پاس کھڑے ہوئے، اور اللہ سے دعا کی کہ وہ اپنے گھر کی حفاظت فرمائے۔",
      "visual": {
       "type": "ai",
-      "prompt": "the ancient Kaaba as it was in the 6th century: a simple tall cube-shaped building of dark stone covered with a plain dark cloth, standing alone in a dry rocky valley surrounded by bare brown mountains, a few low mud-brick houses around, no minarets, no domes, no modern mosque, at night, one man in simple Arab clothes seen from behind standing at its door with raised hands in prayer, moonlight",
-      "need": "a simple ancient cube-shaped stone building (the old Kaaba) in a rocky desert valley with a person seen from behind"
+      "prompt": "the ancient Kaaba of the 6th century: one simple tall cube-shaped building of dark stone covered with a plain black cloth, alone in a dry rocky valley between bare brown mountains, no people, no minarets, no domes, at night, an oil lamp glowing at its door, moonlight",
+      "need": "a simple cube-shaped stone building in a desert valley at night"
      }
     },
     {
@@ -293,7 +293,7 @@
      "text": "مگر سب سے آگے والا ہاتھی بیٹھ گیا۔ انہوں نے اسے مارا، ہر طرح سے کوشش کی، مگر وہ مکہ کی طرف ایک قدم نہ اٹھاتا۔",
      "visual": {
       "type": "ai",
-      "prompt": "a huge armored war elephant kneeling down on the desert ground and refusing to move, ancient soldiers around it seen from behind",
+      "prompt": "a huge armored war elephant kneeling down on the desert sand, side view, dust around it, no people",
       "need": "a large elephant kneeling on the ground"
      }
     },
@@ -301,8 +301,8 @@
      "text": "جب اس کا رخ یمن کی طرف کرتے تو وہ اٹھ کر دوڑنے لگتا، اور جب پھر مکہ کی طرف موڑتے تو وہ پھر بیٹھ جاتا۔",
      "visual": {
       "type": "ai",
-      "prompt": "a war elephant turning around in the desert",
-      "need": "an elephant"
+      "prompt": "a big war elephant walking away across the desert, seen from behind, dust, no people",
+      "need": "an elephant in a desert"
      }
     }
    ]
@@ -314,8 +314,8 @@
      "text": "اسی دوران سمندر کی طرف سے آسمان پر پرندوں کے جھنڈ کے جھنڈ نمودار ہوئے۔",
      "visual": {
       "type": "ai",
-      "prompt": "countless small birds swarming in the sky over the sea and desert mountains",
-      "need": "a large flock of birds in the sky"
+      "prompt": "hundreds of small dark swallow-like birds filling the whole sky above desert mountains, dramatic clouds, no people",
+      "need": "a sky full of many birds"
      }
     },
     {
@@ -330,16 +330,16 @@
      "text": "پوری فوج میں بھگدڑ مچ گئی۔ وہ لشکر جو کعبہ گرانے آیا تھا، خود تباہ ہو گیا۔",
      "visual": {
       "type": "ai",
-      "prompt": "an ancient army with elephants in chaos, fleeing in a desert as countless small birds darken the sky, dust and panic, wide shot, figures small",
-      "need": "an army in chaos under a sky full of birds"
+      "prompt": "a desert battlefield seen from far away, abandoned war elephants running away under a sky darkened by thousands of small birds, dust, no people visible",
+      "need": "many birds in the sky over a desert with elephants"
      }
     },
     {
      "text": "ابرہہ بھی زخمی ہوا، اور واپسی کے راستے میں ہی مر گیا۔",
      "visual": {
       "type": "ai",
-      "prompt": "abandoned ancient weapons, broken shields and a royal canopy left in an empty desert at sunset",
-      "need": "abandoned ancient weapons in an empty desert"
+      "prompt": "broken ancient spears, round shields and a fallen royal canopy lying in empty desert sand at sunset, no people",
+      "need": "ancient weapons lying in an empty desert"
      }
     }
    ]
@@ -362,8 +362,8 @@
      "text": "یہ واقعہ پورے عرب میں مشہور ہو گیا، اور لوگوں کے دلوں میں کعبہ کی عزت اور بڑھ گئی۔",
      "visual": {
       "type": "ai",
-      "prompt": "the ancient Kaaba as it was in the 6th century: a simple tall cube-shaped building of dark stone covered with a plain dark cloth, standing alone in a dry rocky valley surrounded by bare brown mountains, a few low mud-brick houses around, no minarets, no domes, no modern mosque, in bright morning light, camel caravans arriving in the distance",
-      "need": "a simple ancient cube-shaped stone building (the old Kaaba) in a rocky desert valley"
+      "prompt": "the ancient Kaaba of the 6th century: one simple tall cube-shaped building of dark stone covered with a plain black cloth, alone in a dry rocky valley between bare brown mountains, no people, no minarets, no domes, in bright morning light",
+      "need": "a simple cube-shaped stone building in a desert valley"
      }
     },
     {
