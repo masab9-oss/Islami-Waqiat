@@ -61,17 +61,89 @@ def shot_from_clip(clip, d, out):
     M.enc(["-i", out + ".raw.mp4", "-vf", LOOK], out); os.remove(out + ".raw.mp4")
 
 
+CHARON_MODELS = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
+PAUSE = ("Between paragraphs, take a clear, calm pause of about two seconds before continuing. ")
+GROUPS = []   # beat texts of each voice part, filled in main()
+
+
+def _speak_one(text, path, model):
+    import base64, time, urllib.request
+    import gemini_tts
+    key = os.environ.get("GEMINI_KEY", "").strip()
+    body = {"contents": [{"parts": [{"text": gemini_tts.STYLE.replace("\n\n", " ") + PAUSE + "\n\n" + text}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}}}}
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
+                                         data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+            r = json.loads(urllib.request.urlopen(req, timeout=240).read())
+            pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+            if len(pcm) > 48000:
+                open(path + ".pcm", "wb").write(pcm)
+                M.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", path + ".pcm", path])
+                os.remove(path + ".pcm"); return True
+        except Exception as e:  # noqa: BLE001
+            print("charon", model, "try", attempt + 1, str(e)[:150], flush=True)
+        time.sleep(30 * (attempt + 1))
+    return False
+
+
 def tts_charon_only(groups_text):
-    """Only Gemini Charon. If it fails, stop: never fall back to another voice."""
-    from gemini_tts import speak
-    os.environ["GEMINI_VOICE"] = "Charon"
-    files = []
-    for g, text in enumerate(groups_text):
-        p = os.path.join(M.OUT, f"voice{g}.wav")
-        if not speak(text, p, voice="Charon"):
-            raise SystemExit(f"Gemini Charon voice failed on part {g + 1}; stopping (no other voice is used).")
-        files.append(p)
-    return files
+    """Only Gemini Charon, and the SAME model for every part (so the voice never changes).
+    Beats inside a part are separate paragraphs, so the pauses between them can be found later."""
+    for model in CHARON_MODELS:
+        files = []
+        for g, texts in enumerate(GROUPS):
+            p = os.path.join(M.OUT, f"voice{g}.wav")
+            if not _speak_one("\n\n".join(texts), p, model):
+                print(f"model {model} failed on part {g + 1}; trying all parts with the next model", flush=True); break
+            files.append(p)
+        else:
+            print("voice: Gemini Charon", model, "for all", len(files), "parts", flush=True)
+            return files
+    raise SystemExit("Gemini Charon voice failed; stopping (no other voice is used).")
+
+
+def beat_times(texts, audio):
+    """Cut the part at the real pauses between beats: pick len(texts)-1 silences, in order,
+    that are long and close to where the text length says the beat should end."""
+    import re as _re
+    L = M.dur(audio)
+    err = subprocess.run(["ffmpeg", "-i", audio, "-af", "silencedetect=noise=-35dB:d=0.3", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    st = [float(x) for x in _re.findall(r"silence_start: ([\d.]+)", err)]
+    en = [float(x) for x in _re.findall(r"silence_end: ([\d.]+)", err)]
+    sil = [((a + b) / 2, b - a) for a, b in zip(st, en) if 0.5 < (a + b) / 2 < L - 0.5]
+    n = len(texts) - 1
+    if n == 0:
+        return [(0.0, L)]
+    tot = sum(len(t) for t in texts); acc, est = 0, []
+    for t in texts[:-1]:
+        acc += len(t); est.append(L * acc / tot)
+    m = len(sil)
+    if m < n:
+        cuts = est
+    else:   # dynamic programming: best increasing choice of n silences
+        NEG = -1e9
+        best = [[NEG] * m for _ in range(n)]; prev = [[-1] * m for _ in range(n)]
+        sc = lambda k, j: sil[j][1] * 2.0 - 0.25 * abs(sil[j][0] - est[k])
+        for j in range(m):
+            best[0][j] = sc(0, j)
+        for k in range(1, n):
+            run_best, run_arg = NEG, -1
+            for j in range(m):
+                if j - 1 >= 0 and best[k - 1][j - 1] > run_best:
+                    run_best, run_arg = best[k - 1][j - 1], j - 1
+                if run_arg >= 0:
+                    best[k][j] = run_best + sc(k, j); prev[k][j] = run_arg
+        j = max(range(m), key=lambda j: best[n - 1][j]); pick = []
+        for k in range(n - 1, -1, -1):
+            pick.append(j); j = prev[k][j]
+        cuts = [sil[j][0] for j in reversed(pick)]
+    cuts = [0.0] + cuts + [L]
+    print("beats in part:", [round(c, 1) for c in cuts], flush=True)
+    return [(cuts[i], cuts[i + 1]) for i in range(len(texts))]
 
 
 def write_ass(entries, path):
@@ -111,7 +183,16 @@ def main(ep_path):
     json.dump(ep, open(tmp, "w", encoding="utf-8"), ensure_ascii=False)
     M._shot_from_clip_orig = M.shot_from_clip
     M.shot_from_image, M.shot_from_clip = shot_from_image, shot_from_clip
-    M.tts = tts_charon_only
+    M.tts = tts_charon_only; M.beat_times = beat_times
+    groups, cur = [], []                 # same grouping as make_long.main
+    sc = [si for si, s_ in enumerate(ep["scenes"]) for _ in s_["beats"]]
+    for i, b in enumerate(beats):
+        cur.append(i)
+        if sum(len(beats[k]["text"]) for k in cur) > 1300 and (i + 1 == len(beats) or sc[i + 1] != sc[i]):
+            groups.append(cur); cur = []
+    if cur:
+        groups.append(cur)
+    GROUPS[:] = [[beats[k]["text"] for k in g] for g in groups]
     M._write_ass_orig = M.write_ass; M.write_ass = write_ass
     sys.argv += ["--force"]
     return M.main(tmp)
