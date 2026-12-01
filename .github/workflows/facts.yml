@@ -36,6 +36,7 @@ jobs:
         env:
           PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GROQ_KEY: ${{ secrets.GROQ_KEY }}
           GEMINI_VOICE: Fenrir
         run: python hairatfacts/make.py ${{ inputs.n }}
 
