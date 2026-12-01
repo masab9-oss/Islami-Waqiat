@@ -420,6 +420,10 @@ def main(ep_path):
     os.makedirs(OUT, exist_ok=True)
     ep = json.load(open(ep_path, encoding="utf-8")); name = os.path.splitext(os.path.basename(ep_path))[0]
     assets = os.path.join(HERE, "assets", name); os.makedirs(assets, exist_ok=True)
+    if os.path.exists(os.path.join(assets, "DONE")) and "--force" not in sys.argv:
+        print("episode already finished", flush=True)
+        open(os.path.join(OUT, "status.txt"), "w").write("already done")
+        return 0
     beats = [dict(b, scene=si, chapter=(s.get("chapter") if bi == 0 else None), quran=(s.get("quran") if bi == 0 else None))
              for si, s in enumerate(ep["scenes"]) for bi, b in enumerate(s["beats"])]
     # 1. visuals (saved in the repo; only missing ones are made)
@@ -516,6 +520,7 @@ def main(ep_path):
     meta = {"title": ep["title"], "description": ep["description"], "tags": ep.get("tags", []), "minutes": round(total / 60, 1)}
     json.dump(meta, open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(os.path.join(OUT, "status.txt"), "w").write("done")
+    open(os.path.join(assets, "DONE"), "w").write("done")
     print("done", meta["minutes"], "min", flush=True)
     return 0
 
