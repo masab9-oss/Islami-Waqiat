@@ -171,7 +171,7 @@ def kaggle_batch(jobs, workdir):
     user = os.environ.get("KAGGLE_USERNAME", "masabkhattak").strip() or "masabkhattak"
     kid = f"{user}/islami-gen"
     kd = os.path.join(workdir, "kernel"); os.makedirs(kd, exist_ok=True)
-    payload = json.dumps([[n, STYLE + p + " " + RULES, [random.randint(1, 10**6) for _ in range(3)]] for n, p in jobs])
+    payload = json.dumps([[n, STYLE + p + " " + RULES, [random.randint(1, 10**6) for _ in range(6)]] for n, p in jobs])
     open(os.path.join(kd, "gen.py"), "w").write(KAGGLE_GEN % payload)
     json.dump({"id": kid, "title": "islami-gen", "code_file": "gen.py", "language": "python", "kernel_type": "script",
                "is_private": True, "enable_gpu": True, "machine_shape": "NvidiaTeslaT4", "enable_internet": True, "dataset_sources": [],
