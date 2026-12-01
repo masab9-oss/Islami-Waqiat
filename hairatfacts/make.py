@@ -212,6 +212,11 @@ def shape(script):
 def make_video(fact):
     os.makedirs(OUT, exist_ok=True)
     fact = dict(fact, script=shape(fact["script"]))
+    try:
+        from hook import add_hook
+        fact = dict(fact, script=add_hook(fact.get("subject", ""), fact["script"], "hairat"))
+    except Exception as e:  # noqa: BLE001
+        print("hook skipped", e)
     audio = os.path.join(OUT, "voice.mp3")
     voice(fact["script"], audio)
     total = duration(audio) + 0.8
