@@ -1,0 +1,36 @@
+name: Sample visuals (free FLUX)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet gradio_client pillow
+      - name: Make samples
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          PYTHONUNBUFFERED: "1"
+        run: python long/samples.py
+      - name: Telegram
+        if: always()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          N=0
+          for f in samples/*.webp; do
+            [ -f "$f" ] || continue
+            python -c "from PIL import Image;Image.open('$f').convert('RGB').save('${f%.webp}.jpg',quality=92)"
+            curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendPhoto" \
+              --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "caption=Namoona (free FLUX): $(basename ${f%.webp})" \
+              -F "photo=@${f%.webp}.jpg"
+            N=$((N+1))
+          done
+          if [ "$N" = "0" ]; then
+            curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=Namoone abhi nahi ban sake (free had), main dusra rasta dekh raha hoon."
+          fi
