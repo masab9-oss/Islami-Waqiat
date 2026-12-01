@@ -2,32 +2,33 @@ name: Save clips from Telegram
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "13 */3 * * *"
+    inputs:
+      files:
+        description: "clips from the Manager bot (json)"
+        default: "[]"
 
 permissions:
   contents: write
 
+concurrency:
+  group: clip-library
+  cancel-in-progress: false
+
 jobs:
   save:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Download clips sent to the bot
+      - name: Tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --fix-missing ffmpeg >/dev/null
+      - name: Save and check clips
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          FILES: ${{ inputs.files }}
         run: python library/save_clips.py
-      - name: Small preview sheet of the clips
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq --fix-missing ffmpeg >/dev/null
-          mkdir -p /tmp/f; n=0
-          for f in library/clips/*.mp4; do [ -f "$f" ] || continue; n=$((n+1))
-            for t in 1 4 6; do ffmpeg -v error -y -ss $t -i "$f" -frames:v 1 -vf "scale=240:-2,drawtext=text='$n':x=5:y=5:fontsize=22:fontcolor=yellow:box=1:boxcolor=black" /tmp/f/$(printf %03d $n)_$t.jpg || true; done
-          done
-          ls /tmp/f/*.jpg >/dev/null 2>&1 && ffmpeg -v error -y -pattern_type glob -i '/tmp/f/*.jpg' -vf "tile=6x8" -frames:v 1 -q:v 7 library/sheet.jpg || true
-          ls library/clips | head -50
       - name: Commit
         run: |
           git config user.name "islami-bot"
