@@ -420,7 +420,7 @@ def main(ep_path):
     os.makedirs(OUT, exist_ok=True)
     ep = json.load(open(ep_path, encoding="utf-8")); name = os.path.splitext(os.path.basename(ep_path))[0]
     assets = os.path.join(HERE, "assets", name); os.makedirs(assets, exist_ok=True)
-    if os.path.exists(os.path.join(assets, "DONE")) and "--force" not in sys.argv:
+    if os.path.exists(os.path.join(assets, "DONE")) and "--force" not in sys.argv and "--demo" not in sys.argv:
         print("episode already finished", flush=True)
         open(os.path.join(OUT, "status.txt"), "w").write("already done")
         return 0
@@ -429,7 +429,7 @@ def main(ep_path):
     # 1. visuals (saved in the repo; only missing ones are made)
     todo = [(f"b{i:02d}", b["visual"]["prompt"]) for i, b in enumerate(beats)
             if b["visual"]["type"] == "ai" and not os.path.exists(os.path.join(assets, f"b{i:02d}.jpg"))]
-    if todo:
+    if todo and "--demo" not in sys.argv:
         print(f"Kaggle: making {len(todo)} pictures with our own generator", flush=True)
         made = kaggle_batch(todo, OUT)
         for name, versions in made.items():
@@ -444,6 +444,8 @@ def main(ep_path):
             ext = "jpg" if kind == "ai" else "mp4"; path = os.path.join(assets, f"b{i:02d}.{ext}"); b["file"] = path
             if os.path.exists(path):
                 continue
+            if "--demo" in sys.argv:
+                missing.append(i); continue
             print(f"beat {i}: {v['need']}", flush=True)
             ok = False
             if kind == "stock":
@@ -454,7 +456,7 @@ def main(ep_path):
                 ok = ai_picture(v["prompt"], v["need"], path)
             if not ok:
                 missing.append(i)
-    if missing and "--force" not in sys.argv:
+    if missing and "--force" not in sys.argv and "--demo" not in sys.argv:
         print(f"NOT READY: {len(missing)} of {len(beats)} beats still need a checked picture: {missing}", flush=True)
         open(os.path.join(OUT, "status.txt"), "w").write(f"waiting {len(missing)}/{len(beats)}")
         return 2
@@ -520,7 +522,8 @@ def main(ep_path):
     meta = {"title": ep["title"], "description": ep["description"], "tags": ep.get("tags", []), "minutes": round(total / 60, 1)}
     json.dump(meta, open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(os.path.join(OUT, "status.txt"), "w").write("done")
-    open(os.path.join(assets, "DONE"), "w").write("done")
+    if "--demo" not in sys.argv:
+        open(os.path.join(assets, "DONE"), "w").write("done")
     print("done", meta["minutes"], "min", flush=True)
     return 0
 
