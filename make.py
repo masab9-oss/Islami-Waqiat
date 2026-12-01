@@ -488,6 +488,11 @@ def make_video(story: dict, idx: int) -> str:
     os.makedirs(OUT, exist_ok=True)
     if "Subscribe" not in story["script"]:
         story = dict(story, script=story["script"].rstrip() + " " + CTA)
+    try:
+        from hook import add_hook
+        story = dict(story, script=add_hook(story["title"], story["script"], "islami"))
+    except Exception as e:  # noqa: BLE001
+        print("hook skipped", e)
     audio = os.path.join(OUT, "voice.mp3")
     voice(story["script"], audio)
     total = duration(audio) + 0.8
