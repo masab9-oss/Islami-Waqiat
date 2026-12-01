@@ -1,37 +1,57 @@
-import json, os, urllib.request, urllib.parse, datetime
-T=os.environ["TELEGRAM_TOKEN"].strip(); C=str(os.environ["TELEGRAM_CHAT_ID"]).strip()
-api=lambda m,**q: json.load(urllib.request.urlopen(f"https://api.telegram.org/bot{T}/{m}?"+urllib.parse.urlencode(q),timeout=60))
-D="library/clips"; os.makedirs(D,exist_ok=True)
-have={f.rsplit("_",1)[-1].split(".")[0] for f in os.listdir(D)}
-try:
-    ups=api("getUpdates",limit=100,timeout=0).get("result",[])
-except Exception as e:
-    print("getUpdates failed:",e); ups=[]
-print("updates:",len(ups))
-saved=[];big=[]
-for u in ups:
-    m=u.get("message") or u.get("edited_message") or {}
-    if str(m.get("chat",{}).get("id"))!=C: continue
-    items=[]
-    if m.get("video"): items.append((m["video"],"mp4"))
-    d=m.get("document")
-    if d and str(d.get("mime_type","")).startswith(("video","image")):
-        items.append((d,"mp4" if d["mime_type"].startswith("video") else "jpg"))
-    if m.get("photo"): items.append((m["photo"][-1],"jpg"))
-    for f,ext in items:
-        uid=f["file_unique_id"]
-        if uid in have: continue
-        if f.get("file_size",0)>20*1024*1024: big.append(uid); continue
-        p=api("getFile",file_id=f["file_id"])["result"]["file_path"]
-        day=datetime.datetime.utcfromtimestamp(m["date"]).strftime("%Y%m%d")
-        out=f"{D}/{day}_{uid}.{ext}"
-        urllib.request.urlretrieve(f"https://api.telegram.org/file/bot{T}/{p}",out)
-        have.add(uid); saved.append(out); print("saved",out,m.get("caption") or "")
-        if m.get("caption"):
-            json.dump({"caption":m["caption"]},open(out+".json","w"),ensure_ascii=False)
-open("library/new.txt","w").write("\n".join(saved))
-total=len([f for f in os.listdir(D) if not f.endswith(".json")])
-txt=f"🎞 Clip library: {len(saved)} naye save hue, kul {total}."+(f" {len(big)} file 20MB se bari thi." if big else "")
-if not ups: txt="🎞 Bot ko koi naya message nahi mila."
-urllib.request.urlopen(f"https://api.telegram.org/bot{T}/sendMessage",data=urllib.parse.urlencode({"chat_id":C,"text":txt}).encode())
-print(txt)
+"""Clip library: save the clips/photos the owner sent to the Telegram bot, then check each one
+with Gemini (3 frames) and send a short review back on Telegram."""
+import base64, json, os, subprocess, urllib.request, urllib.parse, datetime
+T=os.environ["TELEGRAM_TOKEN"].strip(); C=str(os.environ["TELEGRAM_CHAT_ID"]).strip(); G=os.environ.get("GEMINI_KEY","").strip()
+def api(m, **q):
+    return json.load(urllib.request.urlopen(f"https://api.telegram.org/bot{T}/{m}", data=urllib.parse.urlencode(q).encode(), timeout=60))
+def say(t): api("sendMessage", chat_id=C, text=t[:4000])
+D="library/clips"; os.makedirs(D, exist_ok=True)
+files=json.loads(os.environ.get("FILES") or "[]")
+day=datetime.datetime.utcnow().strftime("%Y%m%d")
+saved=[]; big=0
+for f in files:
+    out=f"{D}/{day}_{f['u']}.{f['ext']}"
+    if os.path.exists(out): continue
+    if f.get("size",0) > 20*1024*1024: big+=1; continue
+    try:
+        p=api("getFile", file_id=f["id"])["result"]["file_path"]
+        urllib.request.urlretrieve(f"https://api.telegram.org/file/bot{T}/{p}", out)
+        if f.get("cap"): json.dump({"caption": f["cap"]}, open(out+".json","w"), ensure_ascii=False)
+        saved.append(out)
+    except Exception as e:
+        print("fail", f["u"], e)
+
+ASK=("You review one clip for an Urdu Islamic history YouTube channel (6th-7th century Arabia, cinematic graphic-novel style). "
+     "Look at the frames. Answer in simple Roman Urdu (Latin letters only), max 2 short lines: what it shows, and any problem: "
+     "a clearly visible human face (not allowed), modern things (not allowed), wrong era, distorted hands/bodies, glitches, text/watermark. "
+     "Start with a score like 7/10.")
+def review(path):
+    if not G: return "(Gemini key nahi)"
+    frames=[]
+    if path.endswith(".mp4"):
+        for t in ("0.5","3","6"):
+            j=f"/tmp/f{t}.jpg"
+            subprocess.run(["ffmpeg","-v","error","-y","-ss",t,"-i",path,"-frames:v","1","-vf","scale=640:-2",j])
+            if os.path.exists(j): frames.append(open(j,"rb").read()); os.remove(j)
+    else:
+        frames=[open(path,"rb").read()]
+    parts=[{"text":ASK}]+[{"inline_data":{"mime_type":"image/jpeg","data":base64.b64encode(b).decode()}} for b in frames]
+    for m in ("gemini-flash-latest","gemini-flash-lite-latest"):
+        try:
+            req=urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={G}",
+                data=json.dumps({"contents":[{"parts":parts}]}).encode(), headers={"Content-Type":"application/json"})
+            r=json.load(urllib.request.urlopen(req, timeout=90))
+            return "".join(p.get("text","") for p in r["candidates"][0]["content"]["parts"]).strip()
+        except Exception as e:
+            print("gemini", m, e)
+    return "(check nahi ho saka)"
+
+lines=[]
+for i,p in enumerate(saved,1):
+    cap=""
+    try: cap=json.load(open(p+".json"))["caption"][:40]
+    except Exception: pass
+    lines.append(f"{i}. {cap}\n{review(p)}")
+total=len([x for x in os.listdir(D) if not x.endswith(".json")])
+head=f"🎞 Clip library: {len(saved)} naye save hue, kul {total}."+(f" {big} file 20MB se bari thi, unhein chhota kar ke bhejein." if big else "")
+say(head + ("\n\n" + "\n\n".join(lines) if lines else ""))
