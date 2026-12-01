@@ -1,0 +1,71 @@
+name: Build episode from library
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode file"
+        default: "long/ep01.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: long-video
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
+          pip install --quiet edge-tts pillow matplotlib cartopy
+      - name: Build video
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GEMINI_VOICE: Charon
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python long/build_from_library.py "${{ inputs.episode }}" 2>&1 | tee make.log
+          test -f out_long/video.mp4
+      - name: Small copy for Telegram (under 49 MB)
+        run: |
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out_long/video.mp4)
+          VB=$(python3 -c "print(max(300, int(49*8*1024/float($D) - 100)))")
+          ffmpeg -y -v error -i out_long/video.mp4 -vf scale=1280:720 -c:v libx264 -preset veryfast -b:v ${VB}k \
+            -maxrate ${VB}k -bufsize $((VB*2))k -c:a aac -b:a 96k -movflags +faststart out_long/telegram.mp4
+          ls -la out_long/telegram.mp4
+      - name: Send to Telegram
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          MIN=$(python3 -c "import json;print(json.load(open('out_long/meta.json'))['minutes'])")
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
+            --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
+            --form-string "caption=🎬 Ep1 Ashab-ul-Feel tayyar: ${MIN} min (aap ki Flow tasveerein + Charon awaz). Full 1080p GitHub Actions artifact mein hai. YouTube par nahi gai." \
+            -F "video=@out_long/telegram.mp4"
+      - name: Tell Telegram if it failed
+        if: failure()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          WHY=$(grep -m1 -E "Charon voice failed|Error|error" make.log 2>/dev/null | cut -c1-200)
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=⚠️ Ep1 video nahi bani. ${WHY}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: episode-video
+          path: |
+            out_long/video.mp4
+            out_long/meta.json
+            make.log
+          retention-days: 7
+          if-no-files-found: ignore
