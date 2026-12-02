@@ -62,13 +62,14 @@ jobs:
           GH_REPO: ${{ github.repository }}
           PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
           PAGE_ID: ${{ secrets.PAGE_ID }}
+          NEWSPULSE_DEPLOY_KEY: ${{ secrets.NEWSPULSE_DEPLOY_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          [ -n "$PAGE_TOKEN" ] && [ -n "$PAGE_ID" ] || { python3 fb_post.py /dev/null caption.txt; exit 0; }
+          [ -n "$PAGE_TOKEN$NEWSPULSE_DEPLOY_KEY" ] || { python3 fb_post.py /dev/null caption.txt; exit 0; }
           EP=${{ steps.pick.outputs.ep }}
           gh release download seerah -p "ep${EP}.mp4" -O ep.mp4
-          python3 fb_post.py ep.mp4 caption.txt "$(cat title.txt)"
+          bash fb_send.sh ep.mp4 caption.txt "$(cat title.txt)"
           python3 -c "import json,os;p='long/fb_posted.json';d=json.load(open(p)) if os.path.exists(p) else [];d.append('ep$EP');json.dump(d,open(p,'w'))"
           git config user.name "islami-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

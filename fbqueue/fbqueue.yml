@@ -1,0 +1,27 @@
+name: Post handed-over video to Facebook
+
+# Lives only on the "fbqueue" branch of newspulse. Islami-Waqiat pushes the
+# finished YouTube video + caption here, and this posts it with the page token.
+on:
+  push:
+    branches: [fbqueue]
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Post
+        env:
+          PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
+          PAGE_ID: ${{ secrets.PAGE_ID }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet requests
+          cat q/video.part* > video.mp4
+          python3 fb_post.py video.mp4 caption.txt "$(cat title.txt)"

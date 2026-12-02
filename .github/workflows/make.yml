@@ -71,6 +71,7 @@ jobs:
         env:
           PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
           PAGE_ID: ${{ secrets.PAGE_ID }}
+          NEWSPULSE_DEPLOY_KEY: ${{ secrets.NEWSPULSE_DEPLOY_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
@@ -84,7 +85,7 @@ jobs:
           cap += "Like, share aur page follow karein taake aur waqiat aap tak pahunchein.\n\n#Islam #IslamicStories #IslamiWaqiat #Quran #Urdu #Reels"
           open("fb_caption.txt", "w", encoding="utf-8").write(cap)
           PY
-          python3 fb_post.py out/video.mp4 fb_caption.txt
+          bash fb_send.sh out/video.mp4 fb_caption.txt
 
       - name: Tell Telegram if something broke
         if: failure()
