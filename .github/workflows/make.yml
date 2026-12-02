@@ -66,6 +66,26 @@ jobs:
             --form-string "caption=${CAP}" \
             -F "video=@out/video.mp4"
 
+      - name: Post the same video to the Facebook page
+        continue-on-error: true
+        env:
+          PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
+          PAGE_ID: ${{ secrets.PAGE_ID }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          pip install --quiet requests
+          python3 - <<'PY'
+          import json
+          m = json.load(open("out/meta.json", encoding="utf-8"))
+          cap = m["title"] + "\n\n"
+          if m.get("source"):
+              cap += "Hawala: " + m["source"] + "\n\n"
+          cap += "Like, share aur page follow karein taake aur waqiat aap tak pahunchein.\n\n#Islam #IslamicStories #IslamiWaqiat #Quran #Urdu #Reels"
+          open("fb_caption.txt", "w", encoding="utf-8").write(cap)
+          PY
+          python3 fb_post.py out/video.mp4 fb_caption.txt
+
       - name: Tell Telegram if something broke
         if: failure()
         env:

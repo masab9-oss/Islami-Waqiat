@@ -1,0 +1,88 @@
+name: Seerah episode to Facebook
+
+# Roz ek Seerah qist Facebook page par (normal page video, kyun ke lambi hai).
+# Agli qist = "seerah" release mein epNN.mp4 jo long/fb_posted.json mein nahi.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 16 * * *"   # roz 9:30 PM Pakistan time (16:30 UTC)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seerah-fb
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet requests
+      - name: Pick next episode
+        id: pick
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view seerah --json assets -q '.assets[].name' > assets.txt 2>/dev/null || true
+          python3 - <<'PY'
+          import json, os, re
+          done = json.load(open("long/fb_posted.json")) if os.path.exists("long/fb_posted.json") else []
+          eps = sorted(re.match(r"ep(\d+)\.mp4$", a).group(1) for a in open("assets.txt").read().split() if re.match(r"ep(\d+)\.mp4$", a))
+          nxt = next((e for e in eps if "ep" + e not in done), "")
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"ep={nxt}\n")
+          if nxt:
+              j = json.load(open(f"long/ep{nxt}.json", encoding="utf-8"))
+              open("title.txt", "w", encoding="utf-8").write(j["title"])
+              open("caption.txt", "w", encoding="utf-8").write(j["title"] + "\n\n" + j["description"]
+                  + "\n\nLike, share aur page follow karein taake agli qist aap tak pahunche.")
+          PY
+      - name: No new episode
+        if: steps.pick.outputs.ep == ''
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -n "$TELEGRAM_TOKEN" ] || exit 0
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=ℹ️ Aaj Facebook ke liye Seerah ki koi nai qist tayyar nahi thi, is liye kuch post nahi hua."
+      - name: Download and post
+        if: steps.pick.outputs.ep != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
+          PAGE_ID: ${{ secrets.PAGE_ID }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -n "$PAGE_TOKEN" ] && [ -n "$PAGE_ID" ] || { python3 fb_post.py /dev/null caption.txt; exit 0; }
+          EP=${{ steps.pick.outputs.ep }}
+          gh release download seerah -p "ep${EP}.mp4" -O ep.mp4
+          python3 fb_post.py ep.mp4 caption.txt "$(cat title.txt)"
+          python3 -c "import json,os;p='long/fb_posted.json';d=json.load(open(p)) if os.path.exists(p) else [];d.append('ep$EP');json.dump(d,open(p,'w'))"
+          git config user.name "islami-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add long/fb_posted.json
+          git commit -m "Seerah ep$EP posted to Facebook"
+          git pull --rebase && git push
+      - name: Tell Telegram if something broke
+        if: failure()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$TELEGRAM_TOKEN" ] || exit 0
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=❌ Seerah qist Facebook par nahi gai. Details: ${RUN_URL}"

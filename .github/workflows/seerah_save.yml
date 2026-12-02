@@ -1,0 +1,42 @@
+name: Save Seerah episode for Facebook
+
+# One-time per episode: copy the final episode video from an Actions artifact
+# into the "seerah" release (artifacts expire, releases do not).
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run that made the final video (ep_trim run)"
+        required: true
+      artifact:
+        description: "Artifact name"
+        default: "fixed-video"
+      ep:
+        description: "Episode number, two digits"
+        default: "01"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: in
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          SRC="$(find in -name '*.mp4' | head -1)"
+          ls -la "$SRC"
+          cp "$SRC" "ep${{ inputs.ep }}.mp4"
+          gh release view seerah >/dev/null 2>&1 || gh release create seerah --title "Seerah episodes" --notes "Final Seerah episode videos (used by seerah_fb.yml)"
+          gh release upload seerah "ep${{ inputs.ep }}.mp4" --clobber
