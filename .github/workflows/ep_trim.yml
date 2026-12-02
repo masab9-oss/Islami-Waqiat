@@ -6,6 +6,9 @@ on:
       run_id:
         description: "ep_build run whose episode-video artifact to fix"
         required: true
+      trim:
+        description: "yes = shorten gaps, no = pass the original video through unchanged"
+        default: "yes"
 
 permissions:
   contents: write
@@ -28,7 +31,8 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install --quiet numpy
           ls -la in
-          python long/trim_gaps.py "$(find in -name video.mp4 | head -1)" fixed.mp4
+          SRC="$(find in -name video.mp4 | head -1)"
+          if [ "${{ inputs.trim }}" = "no" ]; then cp "$SRC" fixed.mp4; else python long/trim_gaps.py "$SRC" fixed.mp4; fi
       - name: Hand over full video (temporary branch, deleted after YouTube upload)
         run: |
           mkdir parts && split -b 90M -d fixed.mp4 parts/fixed.mp4.part
@@ -37,6 +41,7 @@ jobs:
             && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" tmp-ep-upload
           ls -la
       - name: Small copy to Telegram
+        if: inputs.trim != 'no'
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
