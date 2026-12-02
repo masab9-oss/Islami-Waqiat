@@ -8,7 +8,7 @@ on:
         default: "long/ep01.json"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: long-video
@@ -28,11 +28,19 @@ jobs:
       - name: Build video
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GEMINI_KEY_2: ${{ secrets.GEMINI_KEY_2 }}
           GEMINI_VOICE: Charon
           PYTHONUNBUFFERED: "1"
         run: |
           python long/build_from_library.py "${{ inputs.episode }}" 2>&1 | tee make.log
           test -f out_long/video.mp4
+      - name: Save Charon voice parts (so rebuilds need no Gemini)
+        if: always()
+        run: |
+          git config user.name "islami-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add long/voice_cache 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Save Charon voice parts" && git pull --rebase && git push)
       - name: Small copy for Telegram (under 49 MB)
         run: |
           D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out_long/video.mp4)
