@@ -9,6 +9,9 @@ on:
       trim:
         description: "yes = shorten gaps, no = pass the original video through unchanged"
         default: "yes"
+      ep:
+        description: "Episode number (01, 02...). Final video is also saved for Facebook (seerah_fb.yml)"
+        default: ""
 
 permissions:
   contents: write
@@ -59,3 +62,12 @@ jobs:
           name: fixed-video
           path: fixed.mp4
           retention-days: 7
+      - name: Save final video for Facebook (seerah release)
+        if: inputs.ep != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cp fixed.mp4 "ep${{ inputs.ep }}.mp4"
+          gh release view seerah >/dev/null 2>&1 || gh release create seerah --title "Seerah episodes" --notes "Final Seerah episode videos (used by seerah_fb.yml)"
+          gh release upload seerah "ep${{ inputs.ep }}.mp4" --clobber
