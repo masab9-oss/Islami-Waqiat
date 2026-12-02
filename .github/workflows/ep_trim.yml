@@ -1,0 +1,56 @@
+name: Shorten gaps in built episode
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "ep_build run whose episode-video artifact to fix"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  trim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: episode-video
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: in
+      - name: Shorten gaps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet numpy
+          ls -la in
+          python long/trim_gaps.py "$(find in -name video.mp4 | head -1)" fixed.mp4
+      - name: Hand over full video (temporary branch, deleted after YouTube upload)
+        run: |
+          mkdir parts && split -b 90M -d fixed.mp4 parts/fixed.mp4.part
+          cd parts && git init -q -b tmp-ep-upload && git add . \
+            && git -c user.name=islami-bot -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "temp video parts" \
+            && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" tmp-ep-upload
+          ls -la
+      - name: Small copy to Telegram
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 fixed.mp4)
+          VB=$(python3 -c "print(max(300, int(49*8*1024/float($D) - 100)))")
+          ffmpeg -y -v error -i fixed.mp4 -vf scale=1280:720 -c:v libx264 -preset veryfast -b:v ${VB}k \
+            -maxrate ${VB}k -bufsize $((VB*2))k -c:a aac -b:a 96k -movflags +faststart tg.mp4
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
+            --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
+            --form-string "caption=✂️ Ep1: lambe gap chhote kar diye. Yehi video YouTube par ja rahi hai." \
+            -F "video=@tg.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fixed-video
+          path: fixed.mp4
+          retention-days: 7
