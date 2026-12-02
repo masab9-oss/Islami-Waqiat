@@ -61,8 +61,11 @@ def shot_from_clip(clip, d, out):
     M.enc(["-i", out + ".raw.mp4", "-vf", LOOK], out); os.remove(out + ".raw.mp4")
 
 
-CHARON_MODELS = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
-PAUSE = ("Between paragraphs, take a clear, calm pause of about two seconds before continuing. ")
+CHARON_MODELS = ["gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview"]
+PAUSE = ("Keep exactly the same voice, pitch and warmth from the first line to the last. "
+         "Between paragraphs, take a clear, calm pause of about two seconds before continuing. ")
+GAP = 0.45     # natural gap kept between beats after the long marker pauses are shortened
+CUTS = {}      # audio file -> beat boundaries found before shortening
 GROUPS = []   # beat texts of each voice part, filled in main()
 
 
@@ -101,11 +104,11 @@ def tts_charon_only(groups_text):
             files.append(p)
         else:
             print("voice: Gemini Charon", model, "for all", len(files), "parts", flush=True)
-            return files
+            return [tighten(f, texts) for f, texts in zip(files, GROUPS)]
     raise SystemExit("Gemini Charon voice failed; stopping (no other voice is used).")
 
 
-def beat_times(texts, audio):
+def find_cuts(texts, audio):
     """Cut the part at the real pauses between beats: pick len(texts)-1 silences, in order,
     that are long and close to where the text length says the beat should end."""
     import re as _re
@@ -117,7 +120,7 @@ def beat_times(texts, audio):
     sil = [((a + b) / 2, b - a) for a, b in zip(st, en) if 0.5 < (a + b) / 2 < L - 0.5]
     n = len(texts) - 1
     if n == 0:
-        return [(0.0, L)]
+        return [], sil
     tot = sum(len(t) for t in texts); acc, est = 0, []
     for t in texts[:-1]:
         acc += len(t); est.append(L * acc / tot)
@@ -141,9 +144,38 @@ def beat_times(texts, audio):
         for k in range(n - 1, -1, -1):
             pick.append(j); j = prev[k][j]
         cuts = [sil[j][0] for j in reversed(pick)]
-    cuts = [0.0] + cuts + [L]
-    print("beats in part:", [round(c, 1) for c in cuts], flush=True)
-    return [(cuts[i], cuts[i + 1]) for i in range(len(texts))]
+    return cuts, sil
+
+
+def tighten(audio, texts):
+    """Shorten the long marker pause between beats to a natural GAP and level the loudness,
+    so every part flows and sounds the same. Remembers where each beat now starts."""
+    cuts, sil = find_cuts(texts, audio)
+    dmap = {round(c, 3): d for c, d in sil}
+    keep, t0, new_cuts, pos = [], 0.0, [], 0.0
+    for c in cuts:
+        d = dmap.get(round(c, 3), 0.0)
+        if d > GAP:
+            cut_a, cut_b = c - d / 2 + GAP / 2, c + d / 2 - GAP / 2     # remove the middle of the pause
+        else:
+            cut_a = cut_b = c
+        keep.append((t0, cut_a)); pos += cut_a - t0
+        new_cuts.append(pos); t0 = cut_b
+    L = M.dur(audio); keep.append((t0, L)); pos += L - t0
+    sel = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in keep)
+    out = audio.replace(".wav", "_tight.wav")
+    M.run(["ffmpeg", "-y", "-v", "error", "-i", audio, "-af",
+           f"aselect='{sel}',asetpts=N/SR/TB,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=24000", out])
+    L2 = M.dur(out); CUTS[out] = [0.0] + [min(x, L2) for x in new_cuts] + [L2]
+    print("beats in part:", [round(x, 1) for x in CUTS[out]], flush=True)
+    return out
+
+
+def beat_times(texts, audio):
+    c = CUTS.get(audio)
+    if not c or len(c) != len(texts) + 1:
+        cuts, _ = find_cuts(texts, audio); c = [0.0] + cuts + [M.dur(audio)]
+    return [(c[i], c[i + 1]) for i in range(len(texts))]
 
 
 def write_ass(entries, path):
