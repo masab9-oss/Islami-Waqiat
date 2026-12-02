@@ -69,33 +69,56 @@ CUTS = {}      # audio file -> beat boundaries found before shortening
 GROUPS = []   # beat texts of each voice part, filled in main()
 
 
-def _speak_one(text, path, model):
-    import base64, time, urllib.request
+CACHE = os.path.join(HERE, "voice_cache")   # saved Charon parts, reused on every rebuild (no Gemini call)
+
+
+def _keys():
+    """GEMINI_KEY first; GEMINI_KEY_2 (another Google account, same Charon voice) only if that secret is set."""
+    return [k for k in (os.environ.get("GEMINI_KEY", "").strip(), os.environ.get("GEMINI_KEY_2", "").strip()) if k]
+
+
+def _cache_path(text, model):
+    import hashlib
     import gemini_tts
-    key = os.environ.get("GEMINI_KEY", "").strip()
+    h = hashlib.sha1(("|".join([model, "Charon", gemini_tts.STYLE, PAUSE, text])).encode("utf-8")).hexdigest()[:16]
+    return os.path.join(CACHE, f"{h}.flac")
+
+
+def _speak_one(text, path, model):
+    import base64, shutil, time, urllib.request
+    import gemini_tts
+    cp = _cache_path(text, model)
+    if os.path.exists(cp):
+        M.run(["ffmpeg", "-y", "-v", "error", "-i", cp, path]); print("voice part from cache", os.path.basename(cp), flush=True)
+        return True
     body = {"contents": [{"parts": [{"text": gemini_tts.STYLE.replace("\n\n", " ") + PAUSE + "\n\n" + text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}}}}
-    for attempt in range(4):
-        try:
-            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
-                                         data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
-            r = json.loads(urllib.request.urlopen(req, timeout=240).read())
-            pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
-            if len(pcm) > 48000:
-                open(path + ".pcm", "wb").write(pcm)
-                M.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", path + ".pcm", path])
-                os.remove(path + ".pcm"); return True
-        except Exception as e:  # noqa: BLE001
-            print("charon", model, "try", attempt + 1, str(e)[:150], flush=True)
+    for attempt in range(3):
+        for key in _keys():
+            try:
+                req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
+                                             data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+                r = json.loads(urllib.request.urlopen(req, timeout=240).read())
+                pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+                if len(pcm) > 48000:
+                    open(path + ".pcm", "wb").write(pcm)
+                    M.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", path + ".pcm", path])
+                    os.remove(path + ".pcm")
+                    os.makedirs(CACHE, exist_ok=True)
+                    M.run(["ffmpeg", "-y", "-v", "error", "-i", path, cp])      # keep it for next time
+                    return True
+            except Exception as e:  # noqa: BLE001
+                print("charon", model, "key", _keys().index(key) + 1, "try", attempt + 1, str(e)[:120], flush=True)
         time.sleep(30 * (attempt + 1))
     return False
 
 
 def tts_charon_only(groups_text):
     """Only Gemini Charon, and the SAME model for every part (so the voice never changes).
-    Beats inside a part are separate paragraphs, so the pauses between them can be found later."""
-    for model in CHARON_MODELS:
+    A model that already has saved parts is tried first, so rebuilds cost no Gemini calls."""
+    order = sorted(CHARON_MODELS, key=lambda m: -sum(os.path.exists(_cache_path("\n\n".join(t), m)) for t in GROUPS))
+    for model in order:
         files = []
         for g, texts in enumerate(GROUPS):
             p = os.path.join(M.OUT, f"voice{g}.wav")
@@ -105,7 +128,7 @@ def tts_charon_only(groups_text):
         else:
             print("voice: Gemini Charon", model, "for all", len(files), "parts", flush=True)
             return [tighten(f, texts) for f, texts in zip(files, GROUPS)]
-    raise SystemExit("Gemini Charon voice failed; stopping (no other voice is used).")
+    raise SystemExit("Gemini Charon voice failed (daily free limit?); parts made so far are saved for next time. No other voice is used.")
 
 
 def find_cuts(texts, audio):
