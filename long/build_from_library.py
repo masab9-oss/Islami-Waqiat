@@ -66,6 +66,7 @@ PAUSE = ("Keep exactly the same voice, pitch and warmth from the first line to t
          "Between paragraphs, take a clear, calm pause of about two seconds before continuing. ")
 GAP = 0.45     # natural gap kept between beats after the long marker pauses are shortened
 DEAD_KEYS = set()   # keys that hit today's free limit (429) in this run
+MAX_REQ = int(os.environ.get("MAX_VOICE_REQUESTS", "4"))   # hard cap per run, so a key's free limit is never burned
 USED = [0]          # Gemini voice requests sent in this run
 CUTS = {}      # audio file -> beat boundaries found before shortening
 BAD = []       # beats whose timing looks wrong (checked before the video goes to Telegram)
@@ -119,6 +120,8 @@ def _speak_one(text, path, model):
     broken = 0
     for attempt in range(2):
         for key in [k for k in _keys() if k not in DEAD_KEYS]:
+            if USED[0] >= MAX_REQ:
+                raise SystemExit(f"Stopped on purpose: {USED[0]} Gemini voice requests used (cap {MAX_REQ}). Parts made are saved.")
             USED[0] += 1
             try:
                 req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
