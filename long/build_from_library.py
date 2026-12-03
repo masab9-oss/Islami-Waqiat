@@ -124,7 +124,11 @@ def _speak_one(text, path, model):
 def _speak_texts(texts, path, model):
     """Speak a group of beats; if Gemini gives no audio for the whole group, split it in halves (a pause
     between them, like between beats), so one unlucky sentence can't stop the episode."""
-    r = _speak_one("\n\n".join(texts), path, model)
+    def saved(ts):     # this text, or its halves, already in the voice cache
+        if os.path.exists(_cache_path("\n\n".join(ts), model)): return True
+        return len(ts) > 1 and saved(ts[:len(ts) // 2]) and saved(ts[len(ts) // 2:])
+    whole = os.path.exists(_cache_path("\n\n".join(texts), model))
+    r = _speak_one("\n\n".join(texts), path, model) if whole or not saved(texts) else "blocked"
     if r != "blocked":
         return r
     if len(texts) == 1:
