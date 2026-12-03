@@ -1,0 +1,76 @@
+name: Approved shorts to Facebook
+
+# Sirf wahi Islamic shorts Facebook par jati hain jo YouTube par upload ho chuki hain
+# (yaani uploaded.json mein hain). Hairat Facts kabhi nahi. Koi nai video nahi banti:
+# make.yml run ka wahi "video" artifact post hota hai.
+on:
+  push:
+    branches: [main]
+    paths: [uploaded.json]
+  workflow_dispatch:
+  schedule:
+    - cron: "30 */3 * * *"   # backup check every 3 hours
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: fb-shorts
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Find approved shorts not yet on Facebook
+        id: find
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          up = json.load(open("uploaded.json"))
+          done = json.load(open("fb_shorts_posted.json")) if os.path.exists("fb_shorts_posted.json") else []
+          todo = []
+          for rid in up:
+              if rid in done:
+                  continue
+              path = subprocess.run(["gh", "api", f"repos/${{ github.repository }}/actions/runs/{rid}", "-q", ".path"],
+                                    capture_output=True, text=True).stdout.strip()
+              if path == ".github/workflows/make.yml":      # Islamic only, never Hairat Facts
+                  todo.append(rid)
+          print("to post:", todo)
+          open(os.environ["GITHUB_OUTPUT"], "a").write("ids=" + " ".join(map(str, todo)) + "\n")
+          PY
+      - name: Post them
+        if: steps.find.outputs.ids != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
+          PAGE_ID: ${{ secrets.PAGE_ID }}
+          NEWSPULSE_DEPLOY_KEY: ${{ secrets.NEWSPULSE_DEPLOY_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet requests
+          git config user.name "islami-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for RID in ${{ steps.find.outputs.ids }}; do
+            rm -rf in v.zip
+            A=$(gh api "repos/${{ github.repository }}/actions/runs/$RID/artifacts" -q '.artifacts[]|select(.name=="video" and (.expired|not))|.id' | head -1)
+            if [ -z "$A" ]; then echo "run $RID: video artifact gone, skipping"; MARK=1; else
+              gh api "repos/${{ github.repository }}/actions/artifacts/$A/zip" > v.zip && unzip -q v.zip -d in
+              python3 fb_caption.py in/meta.json fb_caption.txt
+              bash fb_send.sh in/video.mp4 fb_caption.txt
+            fi
+            python3 -c "import json,os;p='fb_shorts_posted.json';d=json.load(open(p)) if os.path.exists(p) else [];d.append($RID);json.dump(d,open(p,'w'))"
+            git add fb_shorts_posted.json && git commit -qm "Short $RID sent to Facebook"
+            git pull -q --rebase && git push -q
+            sleep 120   # newspulse handover branch: give the previous one time to start
+          done
