@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: long-video
@@ -25,10 +26,19 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
           pip install --quiet edge-tts pillow matplotlib cartopy
+      - name: Shorts key only after today's Shorts are made
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D=$(date -u +%F)
+          n() { gh api "repos/${{ github.repository }}/actions/workflows/$1/runs?created=$D&status=completed" --jq '.total_count' 2>/dev/null || echo 0; }
+          M=$(n make.yml); F=$(n facts.yml); echo "today: $M Shorts runs, $F Hairat Facts runs"
+          if [ "$M" -ge 2 ] && [ "$F" -ge 2 ]; then echo "SHORTS_DONE=1" >> "$GITHUB_ENV"; fi
       - name: Build video
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY_EPISODES }}     # Seerah episodes ONLY use their own two keys
           GEMINI_KEY_2: ${{ secrets.GEMINI_KEY_EPISODES_2 }}  # (Shorts keep the old GEMINI_KEY, never these)
+          GEMINI_KEY_3: ${{ secrets.GEMINI_KEY }}   # Shorts key: last resort, used only when SHORTS_DONE=1
           GEMINI_VOICE: Charon
           PYTHONUNBUFFERED: "1"
         run: |

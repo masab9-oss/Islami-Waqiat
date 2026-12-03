@@ -78,7 +78,10 @@ CACHE = os.path.join(HERE, "voice_cache")   # saved Charon parts, reused on ever
 
 def _keys():
     """GEMINI_KEY first; GEMINI_KEY_2 (another Google account, same Charon voice) only if that secret is set."""
-    return [k for k in (os.environ.get("GEMINI_KEY", "").strip(), os.environ.get("GEMINI_KEY_2", "").strip()) if k]
+    ks = [os.environ.get("GEMINI_KEY", "").strip(), os.environ.get("GEMINI_KEY_2", "").strip()]
+    if os.environ.get("SHORTS_DONE") == "1":      # the Shorts key only after today's Shorts are already made
+        ks.append(os.environ.get("GEMINI_KEY_3", "").strip())
+    return [k for k in ks if k]
 
 
 def _cache_path(text, model):
