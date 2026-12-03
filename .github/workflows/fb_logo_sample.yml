@@ -1,0 +1,36 @@
+name: Facebook logo sample
+
+# Takes the latest short (artifact "video"), makes the Facebook copy with the
+# "ISLAMIC REELS" logo, and sends it to Telegram for approval. Posts nothing.
+on: workflow_dispatch
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get latest short
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          A=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=video&per_page=1" -q '.artifacts[0].id')
+          gh api "repos/${{ github.repository }}/actions/artifacts/$A/zip" > v.zip && unzip -q v.zip -d in
+      - name: Make Facebook copy
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          pip install --quiet pillow
+          python3 fb_logo.py in/video.mp4 fb.mp4
+      - name: Send to Telegram
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
+            --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
+            --form-string "caption=🧪 Facebook sample: sirf upar wala logo 'ISLAMIC REELS' kiya hai, baqi video bilkul wahi. Ye post nahi hui." \
+            -F "video=@fb.mp4"
