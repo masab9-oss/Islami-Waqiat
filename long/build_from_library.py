@@ -66,6 +66,8 @@ PAUSE = ("Keep exactly the same voice, pitch and warmth from the first line to t
          "Between paragraphs, take a clear, calm pause of about two seconds before continuing. ")
 GAP = 0.45     # natural gap kept between beats after the long marker pauses are shortened
 CUTS = {}      # audio file -> beat boundaries found before shortening
+BAD = []       # beats whose timing looks wrong (checked before the video goes to Telegram)
+JOINS = {}     # audio made of two halves -> (texts_a, file_a, texts_b, file_b)
 GROUPS = []   # beat texts of each voice part, filled in main()
 
 
@@ -84,19 +86,32 @@ def _cache_path(text, model):
     return os.path.join(CACHE, f"{h}.flac")
 
 
+def _length_ok(audio, text):
+    """Charon reads about 12 Urdu characters a second. Far longer audio means Gemini added long
+    silence or mumbling; far shorter means it skipped lines. Such a part is never used."""
+    d, want = M.dur(audio), len(text) / 12.0
+    ok = 0.6 * want - 3 < d < 1.35 * want + 6
+    if not ok:
+        print(f"voice part rejected: {d:.0f}s for text that needs about {want:.0f}s", flush=True)
+    return ok
+
+
 def _speak_one(text, path, model):
     import base64, shutil, time, urllib.request
     import gemini_tts
     cp = _cache_path(text, model)
     if os.path.exists(cp):
-        M.run(["ffmpeg", "-y", "-v", "error", "-i", cp, path]); print("voice part from cache", os.path.basename(cp), flush=True)
-        return True
+        if _length_ok(cp, text):
+            M.run(["ffmpeg", "-y", "-v", "error", "-i", cp, path]); print("voice part from cache", os.path.basename(cp), flush=True)
+            return True
+        os.remove(cp)     # a broken part was saved earlier: make it again
     body = {"contents": [{"parts": [{"text": gemini_tts.STYLE.replace("\n\n", " ") + PAUSE + "\n\n" + text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}}},
             "safetySettings": [{"category": c, "threshold": "BLOCK_NONE"} for c in
                                ("HARM_CATEGORY_HARASSMENT", "HARM_CATEGORY_HATE_SPEECH",
                                 "HARM_CATEGORY_SEXUALLY_EXPLICIT", "HARM_CATEGORY_DANGEROUS_CONTENT")]}
+    broken = 0
     for attempt in range(3):
         for key in _keys():
             try:
@@ -112,6 +127,11 @@ def _speak_one(text, path, model):
                     open(path + ".pcm", "wb").write(pcm)
                     M.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", path + ".pcm", path])
                     os.remove(path + ".pcm")
+                    if not _length_ok(path, text):
+                        broken += 1
+                        if broken >= 2:
+                            return "blocked"     # twice broken: make it in smaller halves instead
+                        continue      # broken audio: ask again, never save it
                     os.makedirs(CACHE, exist_ok=True)
                     M.run(["ffmpeg", "-y", "-v", "error", "-i", path, cp])      # keep it for next time
                     return True
@@ -139,6 +159,7 @@ def _speak_texts(texts, path, model):
     M.run(["ffmpeg", "-y", "-v", "error", "-i", a, "-f", "lavfi", "-t", "2", "-i", "anullsrc=r=24000:cl=mono", "-i", b,
            "-filter_complex", "[0:a]aresample=24000,aformat=channel_layouts=mono[x];[2:a]aresample=24000,aformat=channel_layouts=mono[y];"
            "[x][1:a][y]concat=n=3:v=0:a=1", path])
+    JOINS[path] = (texts[:h], a, texts[h:], b)     # the join point is a known beat boundary
     return True
 
 
@@ -159,10 +180,53 @@ def tts_charon_only(groups_text):
     raise SystemExit("Gemini Charon voice failed (daily free limit?); parts made so far are saved for next time. No other voice is used.")
 
 
+def _gemini_starts(texts, audio):
+    """Ask Gemini (listening model, not the voice model) at which second each paragraph starts."""
+    import base64, re as _re, urllib.request
+    if len(texts) < 2:
+        return None
+    L = M.dur(audio); mp3 = audio + ".listen.mp3"
+    M.run(["ffmpeg", "-y", "-v", "error", "-i", audio, "-ac", "1", "-b:a", "48k", mp3])
+    data = base64.b64encode(open(mp3, "rb").read()).decode(); os.remove(mp3)
+    q = ("This audio is an Urdu narrator reading the numbered paragraphs below, in this order. For EVERY paragraph, "
+         "give the time in seconds (one decimal) where its first word starts being spoken. Reply with only a JSON list of "
+         f"{len(texts)} numbers, first one about 0. If a paragraph is NOT spoken in the audio at all, put null for it.\n\n" + "\n".join(f"{i + 1}. {x}" for i, x in enumerate(texts)))
+    body = {"contents": [{"parts": [{"inline_data": {"mime_type": "audio/mp3", "data": data}}, {"text": q}]}],
+            "generationConfig": {"temperature": 0}}
+    for model in ("gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-flash-lite"):
+        for key in _keys():
+            try:
+                req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
+                                             data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+                r = json.loads(urllib.request.urlopen(req, timeout=180).read())
+                s = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
+                raw = json.loads(_re.search(r"\[.*\]", s, _re.S).group(0))
+                if len(raw) == len(texts) and any(x is None for x in raw):
+                    for x, tx in zip(raw, texts):
+                        if x is None:
+                            BAD.append("awaaz mein yeh line nahi: " + tx[:40])
+                    print("listen", model, "says some lines are not spoken:", raw, flush=True)
+                    return None
+                v = [float(x) for x in raw]
+                if len(v) == len(texts) and all(b > a for a, b in zip(v, v[1:])) and v[-1] < L:
+                    print("beat starts heard by", model, [round(x, 1) for x in v], flush=True)
+                    return v[1:]
+                print("listen", model, "answer did not fit:", s[:120], flush=True)
+            except Exception as e:  # noqa: BLE001
+                print("listen", model, str(e)[:120], flush=True)
+    return None
+
+
 def find_cuts(texts, audio):
     """Cut the part at the real pauses between beats: pick len(texts)-1 silences, in order,
     that are long and close to where the text length says the beat should end."""
     import re as _re
+    if audio in JOINS:     # find cuts inside each half on its own; the join itself is a sure cut
+        ta, fa, tb, fb = JOINS[audio]
+        ca, sa = find_cuts(ta, fa); cb, sb = find_cuts(tb, fb); La = M.dur(fa)
+        mid = La + 1.0
+        return (ca + [mid] + [c + La + 2.0 for c in cb],
+                sa + [(mid, 2.0)] + [(c + La + 2.0, d) for c, d in sb])
     L = M.dur(audio)
     err = subprocess.run(["ffmpeg", "-i", audio, "-af", "silencedetect=noise=-35dB:d=0.3", "-f", "null", "-"],
                          capture_output=True, text=True).stderr
@@ -175,13 +239,16 @@ def find_cuts(texts, audio):
     tot = sum(len(t) for t in texts); acc, est = 0, []
     for t in texts[:-1]:
         acc += len(t); est.append(L * acc / tot)
+    heard = _gemini_starts(texts, audio); w = 0.25
+    if heard:
+        est, w = [h - 0.4 for h in heard], 1.5     # the pause sits just before the heard start; trust it strongly
     m = len(sil)
     if m < n:
         cuts = est
     else:   # dynamic programming: best increasing choice of n silences
         NEG = -1e9
         best = [[NEG] * m for _ in range(n)]; prev = [[-1] * m for _ in range(n)]
-        sc = lambda k, j: sil[j][1] * 2.0 - 0.25 * abs(sil[j][0] - est[k])
+        sc = lambda k, j: sil[j][1] * 2.0 - w * abs(sil[j][0] - est[k])
         for j in range(m):
             best[0][j] = sc(0, j)
         for k in range(1, n):
@@ -219,6 +286,12 @@ def tighten(audio, texts):
            f"aselect='{sel}',asetpts=N/SR/TB,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=24000", out])
     L2 = M.dur(out); CUTS[out] = [0.0] + [min(x, L2) for x in new_cuts] + [L2]
     print("beats in part:", [round(x, 1) for x in CUTS[out]], flush=True)
+    for k, x in enumerate(texts):
+        a, b = CUTS[out][k], CUTS[out][k + 1]
+        r = 12 * (b - a) / max(1, len(x))
+        print(f"BEAT {a:6.1f}-{b:6.1f} ({b - a:4.1f}s, {len(x)} chars, {r:.2f}) {x[:50]}", flush=True)
+        if not 0.55 < r < 1.9:      # picture would show too short / too long for its line: timing is not trustworthy
+            BAD.append(f"{b - a:.1f}s: {x[:40]}")
     return out
 
 
@@ -278,7 +351,14 @@ def main(ep_path):
     GROUPS[:] = [[beats[k]["text"] for k in g] for g in groups]
     M._write_ass_orig = M.write_ass; M.write_ass = write_ass
     sys.argv += ["--force"]
-    return M.main(tmp)
+    rc = M.main(tmp)
+    if BAD:
+        open(os.path.join(M.OUT, "timing_bad.txt"), "w", encoding="utf-8").write(
+            f"{len(BAD)} beat(s) ki timing line se nahi milti:\n" + "\n".join(BAD[:8]))
+        print("TIMING CHECK FAILED:", len(BAD), "beats", flush=True)
+    else:
+        print("TIMING CHECK OK: every beat fits its line", flush=True)
+    return rc
 
 
 if __name__ == "__main__":
