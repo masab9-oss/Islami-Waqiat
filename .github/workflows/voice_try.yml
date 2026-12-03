@@ -23,12 +23,57 @@ jobs:
         run: |
           curl -s "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=$K" \
             | python3 -c "import json,sys;[print(m['name']) for m in json.load(sys.stdin).get('models',[]) if 'tts' in m['name'] or 'audio' in m['name']]" || true
-      - name: Install
+      - uses: actions/checkout@v4
+      - name: Charon on the newer Gemini voice models (own free limits)
+        env:
+          K: ${{ secrets.GEMINI_KEY_EPISODES }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LINES: ${{ inputs.text }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          cat > g.py <<'PY'
+          import os, sys, json, base64, urllib.request
+          sys.path.insert(0, "."); import gemini_tts
+          PAUSE = ("Keep exactly the same voice, pitch and warmth from the first line to the last. "
+                   "Between paragraphs, take a clear, calm pause of about two seconds before continuing. ")
+          CONTEXT = (" This is a respectful Islamic history (Seerah) narration for a family YouTube channel, based on authentic hadith. "
+                     "Only read the following Urdu text aloud, exactly as written, as audio.")
+          text = "\n\n".join(l.strip() for l in os.environ["LINES"].splitlines() if l.strip())
+          for n, model in enumerate(["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"], 1):
+              body = {"contents": [{"parts": [{"text": gemini_tts.STYLE.replace("\n\n", " ") + PAUSE + CONTEXT + "\n\n" + text}]}],
+                      "generationConfig": {"responseModalities": ["AUDIO"],
+                                           "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}}}}
+              try:
+                  req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={os.environ['K']}",
+                                               data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+                  r = json.loads(urllib.request.urlopen(req, timeout=240).read())
+                  c0 = (r.get("candidates") or [{}])[0]
+                  if "content" not in c0:
+                      print(model, "NO AUDIO", c0.get("finishReason")); continue
+                  open(f"g{n}.pcm", "wb").write(base64.b64decode(c0["content"]["parts"][0]["inlineData"]["data"]))
+                  print(model, "OK")
+              except Exception as e:
+                  print(model, "FAILED", str(e)[:200], getattr(e, "read", lambda: b"")()[:300])
+          PY
+          python3 g.py
+          for n in 1 2; do
+            [ -s g$n.pcm ] || continue
+            ffmpeg -y -v error -f s16le -ar 24000 -ac 1 -i g$n.pcm -af loudnorm=I=-16:TP=-1.5:LRA=7 -c:a libmp3lame -b:a 96k g$n.mp3
+            curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendAudio" \
+              --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "title=Charon naye Gemini model par ($n)" \
+              --form-string "caption=Charon awaaz, naya Gemini model $n (alag free limit)" -F "audio=@g$n.mp3" || true
+          done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        continue-on-error: true
+        run: |
           pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet git+https://github.com/huggingface/parler-tts.git soundfile
       - name: Make and send
+        continue-on-error: true
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
