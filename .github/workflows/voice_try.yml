@@ -1,0 +1,68 @@
+name: Voice try (open-source Urdu)
+
+# Free open-source Urdu voice (AI4Bharat Indic Parler-TTS) on the runner, samples to Telegram.
+# Also lists which Gemini voice models this key can see (no voice request is made).
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "Urdu lines, one per line"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Gemini voice models visible to this key
+        env:
+          K: ${{ secrets.GEMINI_KEY_EPISODES }}
+        run: |
+          curl -s "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=$K" \
+            | python3 -c "import json,sys;[print(m['name']) for m in json.load(sys.stdin).get('models',[]) if 'tts' in m['name'] or 'audio' in m['name']]" || true
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet git+https://github.com/huggingface/parler-tts.git soundfile
+      - name: Make and send
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LINES: ${{ inputs.text }}
+        run: |
+          cat > make.py <<'PY'
+          import os, numpy as np, soundfile as sf, torch
+          from parler_tts import ParlerTTSForConditionalGeneration
+          from transformers import AutoTokenizer
+          M = "ai4bharat/indic-parler-tts"
+          model = ParlerTTSForConditionalGeneration.from_pretrained(M)
+          tok = AutoTokenizer.from_pretrained(M)
+          dtok = AutoTokenizer.from_pretrained(model.config.text_encoder._name_or_path)
+          lines = [l.strip() for l in os.environ["LINES"].splitlines() if l.strip()]
+          descs = [
+            "A male speaker with a deep, warm voice narrates a sad historical story slowly and emotionally, with very clear audio and no background noise.",
+            "A calm, mature male storyteller speaks slowly with a low pitch and gentle emotion, in a very close, clean recording.",
+          ]
+          sr = model.config.sampling_rate
+          for i, d in enumerate(descs, 1):
+            parts = []
+            for l in lines:
+              torch.manual_seed(7)
+              di = dtok(d, return_tensors="pt"); pi = tok(l, return_tensors="pt")
+              a = model.generate(input_ids=di.input_ids, attention_mask=di.attention_mask,
+                                 prompt_input_ids=pi.input_ids, prompt_attention_mask=pi.attention_mask)
+              parts += [a.cpu().numpy().squeeze(), np.zeros(int(sr * 0.4))]
+            sf.write(f"p{i}.wav", np.concatenate(parts), sr)
+            print("made", i, flush=True)
+          PY
+          python3 make.py
+          for i in 1 2; do
+            ffmpeg -y -v error -i p$i.wav -af loudnorm=I=-16:TP=-1.5:LRA=7 -c:a libmp3lame -b:a 96k p$i.mp3
+            curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendAudio" \
+              --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "title=Nayi awaaz $i (open-source Urdu)" \
+              --form-string "caption=Naya sample $i: muft open-source Urdu awaaz" -F "audio=@p$i.mp3" || true
+          done
