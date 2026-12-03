@@ -73,6 +73,7 @@ USED = [0]          # Gemini voice requests sent in this run
 CUTS = {}      # audio file -> beat boundaries found before shortening
 EDGE = []      # lines voiced by the Microsoft fallback (told in review)
 BAD = []       # beats whose timing looks wrong (checked before the video goes to Telegram)
+KNOWN = {}     # audio we joined beat by beat -> exact beat boundaries
 JOINS = {}     # audio made of two halves -> (texts_a, file_a, texts_b, file_b)
 GROUPS = []   # beat texts of each voice part, filled in main()
 
@@ -160,6 +161,12 @@ def _speak_one(text, path, model):
     return False
 
 
+def _join(a, b, path):
+    M.run(["ffmpeg", "-y", "-v", "error", "-i", a, "-f", "lavfi", "-t", "2", "-i", "anullsrc=r=24000:cl=mono", "-i", b,
+           "-filter_complex", "[0:a]aresample=24000,aformat=channel_layouts=mono[x];[2:a]aresample=24000,aformat=channel_layouts=mono[y];"
+           "[x][1:a][y]concat=n=3:v=0:a=1", path])
+
+
 def _edge_one(text, path, model):
     """Last resort for ONE line Gemini refuses again and again: free Microsoft Urdu male voice (no limit),
     slowed a little and levelled like Charon, so the episode never stops. Saved, so it is made only once,
@@ -178,7 +185,45 @@ def _edge_one(text, path, model):
     return True
 
 
+def _edge_texts(texts, path, model):
+    """Several beats in the Microsoft voice: each beat made on its own, joined with a 1 s pause,
+    so every beat boundary is known exactly (no guessing)."""
+    parts, cuts, pos = [], [], 0.0
+    for i, x in enumerate(texts):
+        q = f"{path}.e{i}.wav"
+        cp = _cache_path(x, model)
+        if os.path.exists(cp + ".edge") and os.path.exists(cp):
+            M.run(["ffmpeg", "-y", "-v", "error", "-i", cp, q])
+        elif not _edge_one(x, q, model):
+            return False
+        parts.append(q); pos += M.dur(q)
+        if i < len(texts) - 1:
+            cuts.append(pos + 0.5); pos += 1.0
+    ins, fl = [], []
+    for i, q in enumerate(parts):
+        ins += ["-i", q]; fl.append(f"[{2 * i}:a]aresample=24000,aformat=channel_layouts=mono[a{i}]")
+        if i < len(parts) - 1:
+            ins += ["-f", "lavfi", "-t", "1", "-i", "anullsrc=r=24000:cl=mono"]
+    seq = "".join(f"[a{i}]" + (f"[{2 * i + 1}:a]" if i < len(parts) - 1 else "") for i in range(len(parts)))
+    M.run(["ffmpeg", "-y", "-v", "error"] + ins + ["-filter_complex", ";".join(fl) + f";{seq}concat=n={2 * len(parts) - 1}:v=0:a=1", path])
+    KNOWN[path] = cuts
+    return True
+
+
 def _speak_texts(texts, path, model):
+    if os.environ.get("EDGE_FOR_MISSING") == "1":     # no Gemini voice requests at all: saved Charon parts + Microsoft for the rest
+        def any_saved(ts):
+            if os.path.exists(_cache_path("\n\n".join(ts), model)): return True
+            return len(ts) > 1 and (any_saved(ts[:len(ts) // 2]) or any_saved(ts[len(ts) // 2:]))
+        cp = _cache_path("\n\n".join(texts), model)
+        if os.path.exists(cp):
+            return _speak_one("\n\n".join(texts), path, model)
+        if len(texts) > 1 and any_saved(texts):
+            h = len(texts) // 2; a, b = path + ".a.wav", path + ".b.wav"
+            if _speak_texts(texts[:h], a, model) is not True or _speak_texts(texts[h:], b, model) is not True:
+                return False
+            _join(a, b, path); JOINS[path] = (texts[:h], a, texts[h:], b); return True
+        return _edge_texts(texts, path, model)
     """Speak a group of beats; if Gemini gives no audio for the whole group, split it in halves (a pause
     between them, like between beats), so one unlucky sentence can't stop the episode."""
     def saved(ts):     # this text, or its halves, already in the voice cache
@@ -197,9 +242,7 @@ def _speak_texts(texts, path, model):
     ok_b = _speak_texts(texts[h:], b, model)     # later half first: a refused first line must not block the rest
     if _speak_texts(texts[:h], a, model) is not True or ok_b is not True:
         return False
-    M.run(["ffmpeg", "-y", "-v", "error", "-i", a, "-f", "lavfi", "-t", "2", "-i", "anullsrc=r=24000:cl=mono", "-i", b,
-           "-filter_complex", "[0:a]aresample=24000,aformat=channel_layouts=mono[x];[2:a]aresample=24000,aformat=channel_layouts=mono[y];"
-           "[x][1:a][y]concat=n=3:v=0:a=1", path])
+    _join(a, b, path)
     JOINS[path] = (texts[:h], a, texts[h:], b)     # the join point is a known beat boundary
     return True
 
@@ -265,6 +308,8 @@ def find_cuts(texts, audio):
     """Cut the part at the real pauses between beats: pick len(texts)-1 silences, in order,
     that are long and close to where the text length says the beat should end."""
     import re as _re
+    if audio in KNOWN:     # Microsoft beats joined by us: boundaries are exact
+        return list(KNOWN[audio]), [(c, 1.0) for c in KNOWN[audio]]
     if audio in JOINS:     # find cuts inside each half on its own; the join itself is a sure cut
         ta, fa, tb, fb = JOINS[audio]
         ca, sa = find_cuts(ta, fa); cb, sb = find_cuts(tb, fb); La = M.dur(fa)
