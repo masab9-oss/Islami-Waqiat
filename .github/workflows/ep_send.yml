@@ -26,6 +26,16 @@ jobs:
           run-id: ${{ inputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: out_long
+      - name: Small copy for Telegram (if the build did not make one)
+        run: |
+          if [ ! -f out_long/telegram.mp4 ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq --fix-missing ffmpeg >/dev/null
+            D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out_long/video.mp4)
+            VB=$(python3 -c "print(max(300, int(49*8*1024/float($D) - 100)))")
+            ffmpeg -y -v error -i out_long/video.mp4 -vf scale=1280:720 -c:v libx264 -preset veryfast -b:v ${VB}k \
+              -maxrate ${VB}k -bufsize $((VB*2))k -c:a aac -b:a 96k -movflags +faststart out_long/telegram.mp4
+          fi
+          ls -la out_long/
       - name: Send to Telegram
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
