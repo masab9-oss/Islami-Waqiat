@@ -267,6 +267,33 @@ def tts_charon_only(groups_text):
     return [tighten(f, texts) for f, texts in zip(files, GROUPS)]
 
 
+_LM = []
+
+
+def _listen_models():
+    """Flash models this key can use today (asked from Google, so retired names are never tried)."""
+    import urllib.request
+    if _LM:
+        return _LM
+    names = []
+    for key in _keys():
+        try:
+            r = json.loads(urllib.request.urlopen(
+                f"https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key={key}", timeout=60).read())
+            for m in r.get("models", []):
+                n = m["name"].split("/")[-1]
+                if ("flash" in n and "generateContent" in m.get("supportedGenerationMethods", [])
+                        and not any(x in n for x in ("tts", "image", "live", "audio", "embed", "thinking", "exp"))):
+                    names.append(n)
+            break
+        except Exception as e:  # noqa: BLE001
+            print("listen: model list failed", str(e)[:100], flush=True)
+    names = sorted(set(names), key=lambda n: ("lite" in n, "preview" in n, "latest" not in n, n))
+    _LM[:] = (names or ["gemini-flash-latest", "gemini-flash-lite-latest"])[:4]
+    print("listen models:", _LM, flush=True)
+    return _LM
+
+
 def _gemini_starts(texts, audio):
     """Ask Gemini (listening model, not the voice model) at which second each paragraph starts."""
     import base64, re as _re, urllib.request
@@ -280,7 +307,7 @@ def _gemini_starts(texts, audio):
          f"{len(texts)} numbers, first one about 0. If a paragraph is NOT spoken in the audio at all, put null for it.\n\n" + "\n".join(f"{i + 1}. {x}" for i, x in enumerate(texts)))
     body = {"contents": [{"parts": [{"inline_data": {"mime_type": "audio/mp3", "data": data}}, {"text": q}]}],
             "generationConfig": {"temperature": 0}}
-    for model in ("gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-flash-lite"):
+    for model in _listen_models():
         for key in _keys():
             try:
                 req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
@@ -301,6 +328,8 @@ def _gemini_starts(texts, audio):
                 print("listen", model, "answer did not fit:", s[:120], flush=True)
             except Exception as e:  # noqa: BLE001
                 print("listen", model, str(e)[:120], flush=True)
+                if "503" in str(e):
+                    import time; time.sleep(8)
     return None
 
 
@@ -369,10 +398,18 @@ def tighten(audio, texts):
         keep.append((t0, cut_a)); pos += cut_a - t0
         new_cuts.append(pos); t0 = cut_b
     L = M.dur(audio); keep.append((t0, L)); pos += L - t0
-    sel = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in keep)
-    out = audio.replace(".wav", "_tight.wav")
-    M.run(["ffmpeg", "-y", "-v", "error", "-i", audio, "-af",
-           f"aselect='{sel}',asetpts=N/SR/TB,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=24000", out])
+    # cut the pauses in Python (exact, same on every ffmpeg version; aselect silently kept everything on the runner)
+    import wave
+    raw = audio + ".raw.wav"; cut = audio + ".cut.wav"; out = audio.replace(".wav", "_tight.wav")
+    M.run(["ffmpeg", "-y", "-v", "error", "-i", audio, "-ac", "1", "-ar", "24000", "-sample_fmt", "s16", raw])
+    w = wave.open(raw, "rb"); sr = w.getframerate(); pcm = w.readframes(w.getnframes()); w.close()
+    kept = b"".join(pcm[int(a * sr) * 2:int(b * sr) * 2] for a, b in keep)
+    w = wave.open(cut, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(kept); w.close()
+    M.run(["ffmpeg", "-y", "-v", "error", "-i", cut, "-af", "loudnorm=I=-16:TP=-1.5:LRA=7,aresample=24000", "-ar", "24000", out])
+    os.remove(raw); os.remove(cut)
+    want = sum(b - a for a, b in keep)
+    if abs(M.dur(out) - want) > 0.3:
+        raise SystemExit(f"pause cutting went wrong: {M.dur(out):.1f}s instead of {want:.1f}s")
     L2 = M.dur(out); CUTS[out] = [0.0] + [min(x, L2) for x in new_cuts] + [L2]
     print("beats in part:", [round(x, 1) for x in CUTS[out]], flush=True)
     for k, x in enumerate(texts):

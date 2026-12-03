@@ -70,11 +70,12 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          if [ "${{ inputs.send }}" != "yes" ]; then echo "held for Claude's review; send later with ep_send.yml"; exit 0; fi
           if [ -f out_long/timing_bad.txt ]; then
             # a video whose pictures may not match the narration is never sent for review
             curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
               --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-              --data-urlencode "text=⏸ $(basename "${{ inputs.episode }}" .json) video roki gayi, Claude theek kar raha hai. $(cat out_long/timing_bad.txt)"
+              --data-urlencode "text=⏸ $(basename "${{ inputs.episode }}" .json) video roki gayi, Claude theek kar raha hai. $(cat out_long/timing_bad.txt)" || true
             exit 0
           fi
           if [ "${{ inputs.send }}" != "yes" ]; then echo "held for review; send later with ep_send.yml"; exit 0; fi
