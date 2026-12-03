@@ -192,21 +192,13 @@ def _join(a, b, path):
 
 
 def _edge_one(text, path, model):
-    """Last resort for ONE line Gemini refuses again and again: free Microsoft Urdu male voice (no limit),
-    slowed a little and levelled like Charon, so the episode never stops. Saved, so it is made only once,
-    and reported in the log so the line is checked in review."""
-    import asyncio, edge_tts
-    mp3 = path + ".edge.mp3"
-    try:
-        asyncio.run(edge_tts.Communicate(text, "ur-PK-AsadNeural", rate="-8%", pitch="-4Hz").save(mp3))
-        M.run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-af", "loudnorm=I=-16:TP=-1.5:LRA=7,aresample=24000",
-               "-ac", "1", path]); os.remove(mp3)
-    except Exception as e:  # noqa: BLE001
-        print("edge voice failed too:", str(e)[:120], flush=True); return False
-    cp = _cache_path(text, model); os.makedirs(CACHE, exist_ok=True)
-    M.run(["ffmpeg", "-y", "-v", "error", "-i", path, cp]); open(cp + ".edge", "w").write(text + "\n")
-    EDGE.append(text[:40]); print("EDGE VOICE used for one refused line:", text[:60], flush=True)
-    return True
+    """The Microsoft (Asad) voice is removed on Masab's order. A line that Charon refuses on all three
+    models stops the build: the line is written to out_long/refused_lines.txt so it can be reworded,
+    and every part already made stays saved (the next run asks only for the missing line)."""
+    os.makedirs(M.OUT, exist_ok=True)
+    open(os.path.join(M.OUT, "refused_lines.txt"), "a", encoding="utf-8").write(text + "\n")
+    print("REFUSED ON ALL CHARON MODELS (reword this line):", text, flush=True)
+    return False
 
 
 def _edge_texts(texts, path, model):
