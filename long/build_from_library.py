@@ -172,7 +172,8 @@ def _speak_texts(texts, path, model):
     if len(texts) == 1:
         print("charon: no audio for this beat:", texts[0][:80], flush=True); return False
     h = len(texts) // 2; a, b = path + ".a.wav", path + ".b.wav"
-    if _speak_texts(texts[:h], a, model) is not True or _speak_texts(texts[h:], b, model) is not True:
+    ok_b = _speak_texts(texts[h:], b, model)     # later half first: a refused first line must not block the rest
+    if _speak_texts(texts[:h], a, model) is not True or ok_b is not True:
         return False
     M.run(["ffmpeg", "-y", "-v", "error", "-i", a, "-f", "lavfi", "-t", "2", "-i", "anullsrc=r=24000:cl=mono", "-i", b,
            "-filter_complex", "[0:a]aresample=24000,aformat=channel_layouts=mono[x];[2:a]aresample=24000,aformat=channel_layouts=mono[y];"
