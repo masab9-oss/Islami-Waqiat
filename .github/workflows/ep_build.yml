@@ -6,6 +6,9 @@ on:
       episode:
         description: "Episode file"
         default: "long/ep01.json"
+      send:
+        description: "yes = send to Telegram right away; no = wait until Claude has reviewed it (then ep_send.yml)"
+        default: "no"
 
 permissions:
   contents: write
@@ -70,6 +73,7 @@ jobs:
               --data-urlencode "text=⏸ $(basename "${{ inputs.episode }}" .json) video roki gayi, Claude theek kar raha hai. $(cat out_long/timing_bad.txt)"
             exit 0
           fi
+          if [ "${{ inputs.send }}" != "yes" ]; then echo "held for review; send later with ep_send.yml"; exit 0; fi
           EP=$(basename "${{ inputs.episode }}" .json)
           MIN=$(python3 -c "import json;print(json.load(open('out_long/meta.json'))['minutes'])")
           curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
@@ -92,6 +96,7 @@ jobs:
           name: episode-video
           path: |
             out_long/video.mp4
+            out_long/telegram.mp4
             out_long/meta.json
             make.log
           retention-days: 7

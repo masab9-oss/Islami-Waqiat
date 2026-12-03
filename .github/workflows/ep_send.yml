@@ -1,0 +1,38 @@
+name: Send reviewed episode to Telegram
+
+# After Claude has checked a built episode (ep_build.yml with send=no), this sends that exact video to Telegram.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "ep_build run whose episode-video artifact to send"
+        required: true
+      episode:
+        description: "Episode name, e.g. ep02"
+        default: "ep02"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: episode-video
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: out_long
+      - name: Send to Telegram
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          MIN=$(python3 -c "import json;print(json.load(open('out_long/meta.json'))['minutes'])")
+          curl -s -o /dev/null -w "%{http_code}\n" "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
+            --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
+            --form-string "caption=🎬 ${{ inputs.episode }} tayyar: ${MIN} min. Claude ne har beat ki timing check kar li hai. YouTube/Facebook par nahi gai, aap ki haan ka intezar." \
+            -F "video=@out_long/telegram.mp4"
