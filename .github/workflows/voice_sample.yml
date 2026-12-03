@@ -1,0 +1,42 @@
+name: Voice sample to Telegram
+
+# Sends one line in the free Microsoft Urdu voice (Asad) next to a saved Charon line, to compare by ear.
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "Urdu line for the Microsoft voice"
+        required: true
+      charon:
+        description: "saved Charon part to send for comparison (path in repo, optional)"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make and send
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LINE: ${{ inputs.text }}
+          CHARON: ${{ inputs.charon }}
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet edge-tts
+          edge-tts --voice ur-PK-AsadNeural --rate=-8% --pitch=-4Hz --text "$LINE" --write-media asad.mp3
+          ffmpeg -y -v error -i asad.mp3 -af loudnorm=I=-16:TP=-1.5:LRA=7 -c:a libmp3lame -b:a 96k asad_final.mp3
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendAudio" \
+            --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "title=Microsoft Asad awaaz (beat 43)" \
+            --form-string "caption=Sample 1: Microsoft Asad awaaz" -F "audio=@asad_final.mp3"
+          if [ -n "$CHARON" ] && [ -f "$CHARON" ]; then
+            ffmpeg -y -v error -i "$CHARON" -t 25 -af loudnorm=I=-16:TP=-1.5:LRA=7 -c:a libmp3lame -b:a 96k charon.mp3
+            curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendAudio" \
+              --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "title=Gemini Charon awaaz (beats 41-42)" \
+              --form-string "caption=Sample 2: Charon awaaz, muqable ke liye" -F "audio=@charon.mp3"
+          fi
