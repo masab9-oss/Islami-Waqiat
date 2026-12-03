@@ -93,13 +93,20 @@ def _speak_one(text, path, model):
         return True
     body = {"contents": [{"parts": [{"text": gemini_tts.STYLE.replace("\n\n", " ") + PAUSE + "\n\n" + text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
-                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}}}}
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}}},
+            "safetySettings": [{"category": c, "threshold": "BLOCK_NONE"} for c in
+                               ("HARM_CATEGORY_HARASSMENT", "HARM_CATEGORY_HATE_SPEECH",
+                                "HARM_CATEGORY_SEXUALLY_EXPLICIT", "HARM_CATEGORY_DANGEROUS_CONTENT")]}
     for attempt in range(3):
         for key in _keys():
             try:
                 req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
                                              data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
                 r = json.loads(urllib.request.urlopen(req, timeout=240).read())
+                c0 = (r.get("candidates") or [{}])[0]
+                if "content" not in c0:     # answered, but no audio (filter / model refused): retrying the same text won't help
+                    print("charon", model, "no audio:", c0.get("finishReason"), json.dumps(r.get("promptFeedback", ""))[:150], flush=True)
+                    return "blocked"
                 pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
                 if len(pcm) > 48000:
                     open(path + ".pcm", "wb").write(pcm)
@@ -114,6 +121,23 @@ def _speak_one(text, path, model):
     return False
 
 
+def _speak_texts(texts, path, model):
+    """Speak a group of beats; if Gemini gives no audio for the whole group, split it in halves (a pause
+    between them, like between beats), so one unlucky sentence can't stop the episode."""
+    r = _speak_one("\n\n".join(texts), path, model)
+    if r != "blocked":
+        return r
+    if len(texts) == 1:
+        print("charon: no audio for this beat:", texts[0][:80], flush=True); return False
+    h = len(texts) // 2; a, b = path + ".a.wav", path + ".b.wav"
+    if _speak_texts(texts[:h], a, model) is not True or _speak_texts(texts[h:], b, model) is not True:
+        return False
+    M.run(["ffmpeg", "-y", "-v", "error", "-i", a, "-f", "lavfi", "-t", "2", "-i", "anullsrc=r=24000:cl=mono", "-i", b,
+           "-filter_complex", "[0:a]aresample=24000,aformat=channel_layouts=mono[x];[2:a]aresample=24000,aformat=channel_layouts=mono[y];"
+           "[x][1:a][y]concat=n=3:v=0:a=1", path])
+    return True
+
+
 def tts_charon_only(groups_text):
     """Only Gemini Charon, and the SAME model for every part (so the voice never changes).
     A model that already has saved parts is tried first, so rebuilds cost no Gemini calls."""
@@ -122,7 +146,7 @@ def tts_charon_only(groups_text):
         files = []
         for g, texts in enumerate(GROUPS):
             p = os.path.join(M.OUT, f"voice{g}.wav")
-            if not _speak_one("\n\n".join(texts), p, model):
+            if _speak_texts(texts, p, model) is not True:
                 print(f"model {model} failed on part {g + 1}; trying all parts with the next model", flush=True); break
             files.append(p)
         else:
