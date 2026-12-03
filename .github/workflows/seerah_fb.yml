@@ -34,9 +34,14 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           gh release view seerah --json assets -q '.assets[].name' > assets.txt 2>/dev/null || true
-          # Fallback: final episode videos from ep_trim ("fixed-video") made after Ep1
+          # Fallback: final episode video from ep_trim ("fixed-video") made after Ep1,
+          # but only once it is on YouTube (the temporary tmp-ep-upload branch is deleted after upload).
+          if gh api "repos/${GH_REPO}/branches/tmp-ep-upload" >/dev/null 2>&1; then
+            echo "tmp-ep-upload still there: new episode not on YouTube yet"; : > arts.txt; : > assets.txt
+          else
           gh api "repos/${GH_REPO}/actions/artifacts?name=fixed-video&per_page=20" \
             -q '.artifacts[]|select(.expired|not)|select(.created_at > "2026-12-02T16:00:00Z")|"\(.id) \(.created_at)"' > arts.txt || true
+          fi
           python3 - <<'PY'
           import json, os, re
           done = json.load(open("long/fb_posted.json")) if os.path.exists("long/fb_posted.json") else []
@@ -47,7 +52,7 @@ jobs:
               arts = sorted((l.split() for l in open("arts.txt").read().splitlines() if l.strip()), key=lambda x: x[1])
               new = [a for a in arts if "art:" + a[0] not in done]
               if new:
-                  art = new[0][0]
+                  art = new[-1][0]   # newest final version
                   nxt = "%02d" % (1 + max([int(d[2:]) for d in done if re.match(r"ep\d+$", d)] or [0]))
           # artifacts to mark as used after posting (so the same video never goes twice)
           allarts = [a for a in (l.split() for l in open("arts.txt").read().splitlines() if l.strip())]
