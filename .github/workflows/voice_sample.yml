@@ -7,6 +7,9 @@ on:
       text:
         description: "Urdu line for the Microsoft voice"
         required: true
+      voices:
+        description: "free Microsoft voices to try, space separated"
+        default: "ur-PK-AsadNeural"
       charon:
         description: "saved Charon part to send for comparison (path in repo, optional)"
         default: ""
@@ -26,14 +29,20 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           LINE: ${{ inputs.text }}
           CHARON: ${{ inputs.charon }}
+          VOICES: ${{ inputs.voices }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq --fix-missing ffmpeg >/dev/null
           pip install --quiet edge-tts
-          edge-tts --voice ur-PK-AsadNeural --rate=-8% --pitch=-4Hz --text "$LINE" --write-media asad.mp3
-          ffmpeg -y -v error -i asad.mp3 -af loudnorm=I=-16:TP=-1.5:LRA=7 -c:a libmp3lame -b:a 96k asad_final.mp3
-          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendAudio" \
-            --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "title=Microsoft Asad awaaz (beat 43)" \
-            --form-string "caption=Sample 1: Microsoft Asad awaaz" -F "audio=@asad_final.mp3"
+          n=0
+          for v in $VOICES; do
+            n=$((n+1))
+            edge-tts --voice "$v" --rate=-5% --text "$LINE" --write-media "v$n.mp3" || continue
+            [ -s "v$n.mp3" ] || continue
+            ffmpeg -y -v error -i "v$n.mp3" -af loudnorm=I=-16:TP=-1.5:LRA=7 -c:a libmp3lame -b:a 96k "f$n.mp3"
+            curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendAudio" \
+              --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "title=Awaaz $n ($v)" \
+              --form-string "caption=Sample $n: $v" -F "audio=@f$n.mp3" || true
+          done
           if [ -n "$CHARON" ] && [ -f "$CHARON" ]; then
             ffmpeg -y -v error -i "$CHARON" -t 25 -af loudnorm=I=-16:TP=-1.5:LRA=7 -c:a libmp3lame -b:a 96k charon.mp3
             curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendAudio" \
