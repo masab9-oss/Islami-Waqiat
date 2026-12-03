@@ -53,11 +53,12 @@ jobs:
           test -f out_long/video.mp4
       - name: Save Charon voice parts (so rebuilds need no Gemini)
         if: always()
+        continue-on-error: true
         run: |
           git config user.name "islami-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add long/voice_cache 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "Save Charon voice parts" && git pull --rebase && git push)
+          git diff --cached --quiet || (git commit -m "Save Charon voice parts" && git pull --rebase --autostash && git push)
       - name: Small copy for Telegram (under 49 MB)
         run: |
           D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out_long/video.mp4)
