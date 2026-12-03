@@ -65,6 +65,8 @@ CHARON_MODELS = ["gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview"]
 PAUSE = ("Keep exactly the same voice, pitch and warmth from the first line to the last. "
          "Between paragraphs, take a clear, calm pause of about two seconds before continuing. ")
 GAP = 0.45     # natural gap kept between beats after the long marker pauses are shortened
+DEAD_KEYS = set()   # keys that hit today's free limit (429) in this run
+USED = [0]          # Gemini voice requests sent in this run
 CUTS = {}      # audio file -> beat boundaries found before shortening
 BAD = []       # beats whose timing looks wrong (checked before the video goes to Telegram)
 JOINS = {}     # audio made of two halves -> (texts_a, file_a, texts_b, file_b)
@@ -112,8 +114,9 @@ def _speak_one(text, path, model):
                                ("HARM_CATEGORY_HARASSMENT", "HARM_CATEGORY_HATE_SPEECH",
                                 "HARM_CATEGORY_SEXUALLY_EXPLICIT", "HARM_CATEGORY_DANGEROUS_CONTENT")]}
     broken = 0
-    for attempt in range(3):
-        for key in _keys():
+    for attempt in range(2):
+        for key in [k for k in _keys() if k not in DEAD_KEYS]:
+            USED[0] += 1
             try:
                 req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
                                              data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
@@ -121,8 +124,9 @@ def _speak_one(text, path, model):
                 c0 = (r.get("candidates") or [{}])[0]
                 if "content" not in c0:     # answered, but no audio (filter / model refused): retrying the same text won't help
                     print("charon", model, "no audio:", c0.get("finishReason"), json.dumps(r.get("promptFeedback", ""))[:150], flush=True)
+                    os.makedirs(CACHE, exist_ok=True); open(cp + ".blocked", "w").write("refused\n")   # next time go straight to halves
                     return "blocked"
-                pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+                pcm = base64.b64decode(c0["content"]["parts"][0]["inlineData"]["data"])
                 if len(pcm) > 48000:
                     open(path + ".pcm", "wb").write(pcm)
                     M.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", path + ".pcm", path])
@@ -130,14 +134,20 @@ def _speak_one(text, path, model):
                     if not _length_ok(path, text):
                         broken += 1
                         if broken >= 2:
+                            os.makedirs(CACHE, exist_ok=True); open(cp + ".blocked", "w").write("broken twice\n")
                             return "blocked"     # twice broken: make it in smaller halves instead
                         continue      # broken audio: ask again, never save it
                     os.makedirs(CACHE, exist_ok=True)
                     M.run(["ffmpeg", "-y", "-v", "error", "-i", path, cp])      # keep it for next time
                     return True
             except Exception as e:  # noqa: BLE001
-                print("charon", model, "key", _keys().index(key) + 1, "try", attempt + 1, str(e)[:120], flush=True)
-        time.sleep(30 * (attempt + 1))
+                print("charon", model, "key", _keys().index(key) + 1, str(e)[:120], flush=True)
+                if "429" in str(e):
+                    DEAD_KEYS.add(key)     # today's free limit of this key is used up: never ask it again in this run
+        if not [k for k in _keys() if k not in DEAD_KEYS]:
+            raise SystemExit(f"Gemini Charon voice: today's free limit is used up on every key ({USED[0]} requests this run). "
+                             "Parts made so far are saved.")
+        time.sleep(20)
     return False
 
 
@@ -148,6 +158,8 @@ def _speak_texts(texts, path, model):
         if os.path.exists(_cache_path("\n\n".join(ts), model)): return True
         return len(ts) > 1 and saved(ts[:len(ts) // 2]) and saved(ts[len(ts) // 2:])
     whole = os.path.exists(_cache_path("\n\n".join(texts), model))
+    if not whole and os.path.exists(_cache_path("\n\n".join(texts), model) + ".blocked") and len(texts) > 1:
+        print("voice: this part was refused before, making it in halves", flush=True); whole, saved = False, (lambda ts: True)
     r = _speak_one("\n\n".join(texts), path, model) if whole or not saved(texts) else "blocked"
     if r != "blocked":
         return r
@@ -164,20 +176,23 @@ def _speak_texts(texts, path, model):
 
 
 def tts_charon_only(groups_text):
-    """Only Gemini Charon, and the SAME model for every part (so the voice never changes).
-    A model that already has saved parts is tried first, so rebuilds cost no Gemini calls."""
-    order = sorted(CHARON_MODELS, key=lambda m: -sum(os.path.exists(_cache_path("\n\n".join(t), m)) for t in GROUPS))
-    for model in order:
-        files = []
-        for g, texts in enumerate(GROUPS):
-            p = os.path.join(M.OUT, f"voice{g}.wav")
-            if _speak_texts(texts, p, model) is not True:
-                print(f"model {model} failed on part {g + 1}; trying all parts with the next model", flush=True); break
-            files.append(p)
-        else:
-            print("voice: Gemini Charon", model, "for all", len(files), "parts", flush=True)
-            return [tighten(f, texts) for f, texts in zip(files, GROUPS)]
-    raise SystemExit("Gemini Charon voice failed (daily free limit?); parts made so far are saved for next time. No other voice is used.")
+    """Only Gemini Charon, and ONE model for every part (so the voice never changes): the model that
+    already has the most saved parts. No second model is tried (that would re-make every part)."""
+    def n_saved(m, ts=None):     # saved parts and halves for this model
+        if ts is None:
+            return sum(n_saved(m, t) for t in GROUPS)
+        if os.path.exists(_cache_path("\n\n".join(ts), m)):
+            return len(ts)
+        return n_saved(m, ts[:len(ts) // 2]) + n_saved(m, ts[len(ts) // 2:]) if len(ts) > 1 else 0
+    model = max(CHARON_MODELS, key=n_saved)
+    files = []
+    for g, texts in enumerate(GROUPS):
+        p = os.path.join(M.OUT, f"voice{g}.wav")
+        if _speak_texts(texts, p, model) is not True:
+            raise SystemExit(f"Gemini Charon voice failed on part {g + 1} ({USED[0]} requests this run); parts made so far are saved.")
+        files.append(p)
+    print("voice: Gemini Charon", model, "for all", len(files), "parts;", USED[0], "new Gemini voice requests", flush=True)
+    return [tighten(f, texts) for f, texts in zip(files, GROUPS)]
 
 
 def _gemini_starts(texts, audio):
