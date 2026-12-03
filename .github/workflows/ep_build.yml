@@ -27,8 +27,8 @@ jobs:
           pip install --quiet edge-tts pillow matplotlib cartopy
       - name: Build video
         env:
-          GEMINI_KEY: ${{ secrets.GEMINI_KEY_EPISODES || secrets.GEMINI_KEY }}   # episodes: own Gmail key; Shorts keep the old one
-          GEMINI_KEY_2: ${{ secrets.GEMINI_KEY_EPISODES_2 || secrets.GEMINI_KEY_2 }}   # second episodes key (another Gmail)
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY_EPISODES }}     # Seerah episodes ONLY use their own two keys
+          GEMINI_KEY_2: ${{ secrets.GEMINI_KEY_EPISODES_2 }}  # (Shorts keep the old GEMINI_KEY, never these)
           GEMINI_VOICE: Charon
           PYTHONUNBUFFERED: "1"
         run: |
