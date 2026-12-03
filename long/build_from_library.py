@@ -67,8 +67,9 @@ PAUSE = ("Keep exactly the same voice, pitch and warmth from the first line to t
 CONTEXT = (" This is a respectful Islamic history (Seerah) narration for a family YouTube channel, based on authentic hadith. "
            "Only read the following Urdu text aloud, exactly as written, as audio.")   # not part of the cache key
 GAP = 0.45     # natural gap kept between beats after the long marker pauses are shortened
-DEAD_KEYS = set()   # keys that hit today's free limit (429) in this run
+DEAD_KEYS = set()   # (model, key) pairs that hit today's free limit (429) in this run
 MAX_REQ = int(os.environ.get("MAX_VOICE_REQUESTS", "4"))   # hard cap per run, so a key's free limit is never burned
+VIA = []            # parts made with Charon on a fallback model
 USED = [0]          # Gemini voice requests sent in this run
 CUTS = {}      # audio file -> beat boundaries found before shortening
 EDGE = []      # lines voiced by the Microsoft fallback (told in review)
@@ -106,8 +107,14 @@ def _length_ok(audio, text):
     return ok
 
 
+FALLBACK_MODELS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]   # same Charon voice, own free limits (approved by Masab)
+
+
 def _speak_one(text, path, model):
-    import base64, shutil, time, urllib.request
+    """Charon on the main model; if that model refuses the text or its free limit is used up on every key,
+    the same Charon voice on the newer models (each has its own free limit). The audio is saved under the
+    main model's name (with a .via note), so every later rebuild reuses it with no request."""
+    import base64, time, urllib.request
     import gemini_tts
     cp = _cache_path(text, model)
     if os.path.exists(cp):
@@ -121,44 +128,61 @@ def _speak_one(text, path, model):
             "safetySettings": [{"category": c, "threshold": "BLOCK_NONE"} for c in
                                ("HARM_CATEGORY_HARASSMENT", "HARM_CATEGORY_HATE_SPEECH",
                                 "HARM_CATEGORY_SEXUALLY_EXPLICIT", "HARM_CATEGORY_DANGEROUS_CONTENT")]}
-    broken = 0
-    for attempt in range(2):
-        for key in [k for k in _keys() if k not in DEAD_KEYS]:
-            if USED[0] >= MAX_REQ:
-                raise SystemExit(f"Stopped on purpose: {USED[0]} Gemini voice requests used (cap {MAX_REQ}). Parts made are saved.")
-            USED[0] += 1
-            try:
-                req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
-                                             data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
-                r = json.loads(urllib.request.urlopen(req, timeout=240).read())
-                c0 = (r.get("candidates") or [{}])[0]
-                if "content" not in c0:     # answered, but no audio (filter / model refused): retrying the same text won't help
-                    print("charon", model, "no audio:", c0.get("finishReason"), json.dumps(r.get("promptFeedback", ""))[:150], flush=True)
-                    os.makedirs(CACHE, exist_ok=True); open(cp + ".blocked", "w").write("refused\n")   # next time go straight to halves
-                    return "blocked"
-                pcm = base64.b64decode(c0["content"]["parts"][0]["inlineData"]["data"])
-                if len(pcm) > 48000:
-                    open(path + ".pcm", "wb").write(pcm)
-                    M.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", path + ".pcm", path])
-                    os.remove(path + ".pcm")
-                    if not _length_ok(path, text):
-                        broken += 1
-                        if broken >= 2:
-                            os.makedirs(CACHE, exist_ok=True); open(cp + ".blocked", "w").write("broken twice\n")
-                            return "blocked"     # twice broken: make it in smaller halves instead
-                        continue      # broken audio: ask again, never save it
-                    os.makedirs(CACHE, exist_ok=True)
-                    M.run(["ffmpeg", "-y", "-v", "error", "-i", path, cp])      # keep it for next time
-                    return True
-            except Exception as e:  # noqa: BLE001
-                print("charon", model, "key", _keys().index(key) + 1, str(e)[:120], flush=True)
-                if "429" in str(e):
-                    DEAD_KEYS.add(key)     # today's free limit of this key is used up: never ask it again in this run
-        if not [k for k in _keys() if k not in DEAD_KEYS]:
-            raise SystemExit(f"Gemini Charon voice: today's free limit is used up on every key ({USED[0]} requests this run). "
-                             "Parts made so far are saved.")
-        time.sleep(20)
-    return False
+    chain = [model] + [m for m in FALLBACK_MODELS if m != model]
+    if os.path.exists(cp + ".blocked"):
+        chain = [m for m in chain if m != model]      # the main model refused this text before: don't ask it again
+    for m in chain:
+        broken = 0
+        for attempt in range(2):
+            live = [k for k in _keys() if (m, k) not in DEAD_KEYS]
+            if not live:
+                break
+            refused = False
+            for key in live:
+                if USED[0] >= MAX_REQ:
+                    raise SystemExit(f"Stopped on purpose: {USED[0]} Gemini voice requests used (cap {MAX_REQ}). Parts made are saved.")
+                USED[0] += 1
+                try:
+                    req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}",
+                                                 data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+                    r = json.loads(urllib.request.urlopen(req, timeout=240).read())
+                    c0 = (r.get("candidates") or [{}])[0]
+                    if "content" not in c0:     # refused: the same model won't change its mind, try the next model
+                        print("charon", m, "no audio:", c0.get("finishReason"), json.dumps(r.get("promptFeedback", ""))[:150], flush=True)
+                        if m == model:
+                            os.makedirs(CACHE, exist_ok=True); open(cp + ".blocked", "w").write("refused\n")
+                        refused = True
+                        break
+                    pcm = base64.b64decode(c0["content"]["parts"][0]["inlineData"]["data"])
+                    if len(pcm) > 48000:
+                        open(path + ".pcm", "wb").write(pcm)
+                        M.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", path + ".pcm", path])
+                        os.remove(path + ".pcm")
+                        if not _length_ok(path, text):
+                            broken += 1
+                            if broken >= 2:
+                                refused = True; break      # twice broken on this model: next model
+                            continue      # broken audio: ask again, never save it
+                        os.makedirs(CACHE, exist_ok=True)
+                        M.run(["ffmpeg", "-y", "-v", "error", "-i", path, cp])      # keep it for next time
+                        if m != model:
+                            open(cp + ".via", "w").write(m + "\n"); VIA.append(m)
+                            print("voice part made with Charon on", m, flush=True)
+                        return True
+                except Exception as e:  # noqa: BLE001
+                    print("charon", m, "key", _keys().index(key) + 1, str(e)[:120], flush=True)
+                    if "429" in str(e):
+                        DEAD_KEYS.add((m, key))     # today's free limit of this key on this model is used up
+            if refused:
+                break
+            if [k for k in _keys() if (m, k) not in DEAD_KEYS]:
+                time.sleep(20)
+    if all((m, k) in DEAD_KEYS for m in chain for k in _keys()):
+        raise SystemExit(f"Gemini Charon voice: today's free limit is used up on every key and model ({USED[0]} requests this run). "
+                         "Parts made so far are saved.")
+    if len(text) > 0:
+        os.makedirs(CACHE, exist_ok=True); open(cp + ".blocked", "w").write("refused on every model\n")
+    return "blocked"
 
 
 def _join(a, b, path):
