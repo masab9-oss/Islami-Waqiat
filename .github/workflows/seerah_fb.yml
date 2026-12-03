@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: seerah-fb
@@ -33,14 +34,33 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           gh release view seerah --json assets -q '.assets[].name' > assets.txt 2>/dev/null || true
+          # Fallback: final episode videos from ep_trim ("fixed-video") made after Ep1
+          gh api "repos/${GH_REPO}/actions/artifacts?name=fixed-video&per_page=20" \
+            -q '.artifacts[]|select(.expired|not)|select(.created_at > "2026-12-02T16:00:00Z")|"\(.id) \(.created_at)"' > arts.txt || true
           python3 - <<'PY'
           import json, os, re
           done = json.load(open("long/fb_posted.json")) if os.path.exists("long/fb_posted.json") else []
-          eps = sorted(re.match(r"ep(\d+)\.mp4$", a).group(1) for a in open("assets.txt").read().split() if re.match(r"ep(\d+)\.mp4$", a))
+          eps = sorted(m.group(1) for a in open("assets.txt").read().split() if (m := re.match(r"ep(\d+)\.mp4$", a)))
           nxt = next((e for e in eps if "ep" + e not in done), "")
-          open(os.environ["GITHUB_OUTPUT"], "a").write(f"ep={nxt}\n")
+          art = ""
+          if not nxt:
+              arts = sorted((l.split() for l in open("arts.txt").read().splitlines() if l.strip()), key=lambda x: x[1])
+              new = [a for a in arts if "art:" + a[0] not in done]
+              if new:
+                  art = new[0][0]
+                  nxt = "%02d" % (1 + max([int(d[2:]) for d in done if re.match(r"ep\d+$", d)] or [0]))
+          # artifacts to mark as used after posting (so the same video never goes twice)
+          allarts = [a for a in (l.split() for l in open("arts.txt").read().splitlines() if l.strip())]
+          cut = next((a[1] for a in allarts if a[0] == art), None)
+          mark = [a[0] for a in allarts if cut is None or a[1] <= cut]
+          open("mark.txt", "w").write(" ".join(mark))
+          out = open(os.environ["GITHUB_OUTPUT"], "a")
+          out.write(f"ep={nxt}\nart={art}\n")
           if nxt:
-              j = json.load(open(f"long/ep{nxt}.json", encoding="utf-8"))
+              f = f"long/ep{nxt}.json"
+              j = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {
+                  "title": f"سیرت النبی ﷺ قسط {int(nxt)} | Islami Waqiat",
+                  "description": f"Seerah un-Nabi ﷺ series, episode {int(nxt)}.\n\n#Seerah #IslamicHistory #IslamiWaqiat"}
               open("title.txt", "w", encoding="utf-8").write(j["title"])
               open("caption.txt", "w", encoding="utf-8").write(j["title"] + "\n\n" + j["description"]
                   + "\n\nLike, share aur page follow karein taake agli qist aap tak pahunche.")
@@ -68,9 +88,15 @@ jobs:
         run: |
           [ -n "$PAGE_TOKEN$NEWSPULSE_DEPLOY_KEY" ] || { python3 fb_post.py /dev/null caption.txt; exit 0; }
           EP=${{ steps.pick.outputs.ep }}
-          gh release download seerah -p "ep${EP}.mp4" -O ep.mp4
+          ART=${{ steps.pick.outputs.art }}
+          if [ -n "$ART" ]; then
+            gh api "repos/${GH_REPO}/actions/artifacts/${ART}/zip" > art.zip && unzip -q art.zip -d art
+            mv "$(find art -name '*.mp4' | head -1)" ep.mp4
+          else
+            gh release download seerah -p "ep${EP}.mp4" -O ep.mp4
+          fi
           bash fb_send.sh ep.mp4 caption.txt "$(cat title.txt)"
-          python3 -c "import json,os;p='long/fb_posted.json';d=json.load(open(p)) if os.path.exists(p) else [];d.append('ep$EP');json.dump(d,open(p,'w'))"
+          python3 -c "import json,os;p='long/fb_posted.json';d=json.load(open(p)) if os.path.exists(p) else [];d+=['ep$EP']+['art:'+a for a in open('mark.txt').read().split()];json.dump(d,open(p,'w'))"
           git config user.name "islami-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add long/fb_posted.json
