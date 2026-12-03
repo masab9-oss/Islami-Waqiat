@@ -64,11 +64,14 @@ def shot_from_clip(clip, d, out):
 CHARON_MODELS = ["gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview"]
 PAUSE = ("Keep exactly the same voice, pitch and warmth from the first line to the last. "
          "Between paragraphs, take a clear, calm pause of about two seconds before continuing. ")
+CONTEXT = (" This is a respectful Islamic history (Seerah) narration for a family YouTube channel, based on authentic hadith. "
+           "Only read the following Urdu text aloud, exactly as written, as audio.")   # not part of the cache key
 GAP = 0.45     # natural gap kept between beats after the long marker pauses are shortened
 DEAD_KEYS = set()   # keys that hit today's free limit (429) in this run
 MAX_REQ = int(os.environ.get("MAX_VOICE_REQUESTS", "4"))   # hard cap per run, so a key's free limit is never burned
 USED = [0]          # Gemini voice requests sent in this run
 CUTS = {}      # audio file -> beat boundaries found before shortening
+EDGE = []      # lines voiced by the Microsoft fallback (told in review)
 BAD = []       # beats whose timing looks wrong (checked before the video goes to Telegram)
 JOINS = {}     # audio made of two halves -> (texts_a, file_a, texts_b, file_b)
 GROUPS = []   # beat texts of each voice part, filled in main()
@@ -111,7 +114,7 @@ def _speak_one(text, path, model):
             M.run(["ffmpeg", "-y", "-v", "error", "-i", cp, path]); print("voice part from cache", os.path.basename(cp), flush=True)
             return True
         os.remove(cp)     # a broken part was saved earlier: make it again
-    body = {"contents": [{"parts": [{"text": gemini_tts.STYLE.replace("\n\n", " ") + PAUSE + "\n\n" + text}]}],
+    body = {"contents": [{"parts": [{"text": gemini_tts.STYLE.replace("\n\n", " ") + PAUSE + CONTEXT + "\n\n" + text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}}},
             "safetySettings": [{"category": c, "threshold": "BLOCK_NONE"} for c in
@@ -157,6 +160,24 @@ def _speak_one(text, path, model):
     return False
 
 
+def _edge_one(text, path, model):
+    """Last resort for ONE line Gemini refuses again and again: free Microsoft Urdu male voice (no limit),
+    slowed a little and levelled like Charon, so the episode never stops. Saved, so it is made only once,
+    and reported in the log so the line is checked in review."""
+    import asyncio, edge_tts
+    mp3 = path + ".edge.mp3"
+    try:
+        asyncio.run(edge_tts.Communicate(text, "ur-PK-AsadNeural", rate="-8%", pitch="-4Hz").save(mp3))
+        M.run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-af", "loudnorm=I=-16:TP=-1.5:LRA=7,aresample=24000",
+               "-ac", "1", path]); os.remove(mp3)
+    except Exception as e:  # noqa: BLE001
+        print("edge voice failed too:", str(e)[:120], flush=True); return False
+    cp = _cache_path(text, model); os.makedirs(CACHE, exist_ok=True)
+    M.run(["ffmpeg", "-y", "-v", "error", "-i", path, cp]); open(cp + ".edge", "w").write(text + "\n")
+    EDGE.append(text[:40]); print("EDGE VOICE used for one refused line:", text[:60], flush=True)
+    return True
+
+
 def _speak_texts(texts, path, model):
     """Speak a group of beats; if Gemini gives no audio for the whole group, split it in halves (a pause
     between them, like between beats), so one unlucky sentence can't stop the episode."""
@@ -170,7 +191,8 @@ def _speak_texts(texts, path, model):
     if r != "blocked":
         return r
     if len(texts) == 1:
-        print("charon: no audio for this beat:", texts[0][:80], flush=True); return False
+        print("charon: no audio for this beat:", texts[0][:80], flush=True)
+        return _edge_one(texts[0], path, model)
     h = len(texts) // 2; a, b = path + ".a.wav", path + ".b.wav"
     ok_b = _speak_texts(texts[h:], b, model)     # later half first: a refused first line must not block the rest
     if _speak_texts(texts[:h], a, model) is not True or ok_b is not True:
