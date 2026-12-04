@@ -16,7 +16,7 @@ permissions:
 jobs:
   parts:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Get video
         env:
@@ -28,10 +28,13 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           B=${{ inputs.vbitrate }}
-          ffmpeg -y -v error -i fixed.mp4 -c:v libx264 -preset medium -b:v $B -pass 1 -an -f mp4 /dev/null
-          ffmpeg -y -v error -i fixed.mp4 -c:v libx264 -preset medium -b:v $B -pass 2 -pix_fmt yuv420p \
-            -c:a aac -b:a 160k -movflags +faststart small.mp4
+          ffmpeg -y -v error -i fixed.mp4 -c:v libx264 -preset slow -b:v $B -pass 1 -an -f mp4 /dev/null
+          ffmpeg -y -v error -i fixed.mp4 -c:v libx264 -preset slow -b:v $B -pass 2 -pix_fmt yuv420p \
+            -c:a copy -movflags +faststart small.mp4
           ls -la fixed.mp4 small.mp4
+          ffmpeg -v error -i small.mp4 -i fixed.mp4 -lavfi "[0:v][1:v]ssim=stats_file=-" -f null - 2>&1 | tail -1 > ssim.txt || true
+          ffmpeg -i small.mp4 -i fixed.mp4 -lavfi "[0:v][1:v]ssim" -f null - 2>&1 | grep -o 'All:[0-9.]* ([0-9.inf]*)' > ssim.txt || true
+          cat ssim.txt
           mv small.mp4 fixed.mp4
       - name: Split into parts on tmp-ep-upload (deleted after YouTube upload)
         env:
@@ -39,6 +42,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           mkdir parts && split -b 90M -d fixed.mp4 parts/fixed.mp4.part
+          [ -f ssim.txt ] && cp ssim.txt parts/ || true
           cd parts && git init -q -b tmp-ep-upload && git add . \
             && git -c user.name=islami-bot -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "temp video parts" \
             && git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}" tmp-ep-upload
