@@ -125,7 +125,18 @@ def tts_charon_only(groups_text):
         files = []
         for g, texts in enumerate(GROUPS):
             p = os.path.join(M.OUT, f"voice{g}.wav")
-            if not _speak_one("\n\n".join(texts), p, model):
+            ok = False
+            for attempt in range(3):     # Gemini sometimes skips or garbles a sentence: listen, and remake that part
+                if not _speak_one("\n\n".join(texts), p, model):
+                    break
+                bad = heard_problems(texts, p)
+                if not bad:
+                    ok = True; break
+                print(f"part {g + 1} voice not complete ({'; '.join(bad)}); making it again", flush=True)
+                cp = _cache_path("\n\n".join(texts), model)
+                if os.path.exists(cp):
+                    os.remove(cp)
+            if not ok:
                 print(f"model {model} failed on part {g + 1}; trying all parts with the next model", flush=True); break
             files.append(p)
         else:
@@ -258,6 +269,15 @@ def align_cuts(texts, audio):
     return cuts, sil
 
 
+def heard_problems(texts, audio):
+    """Listen to one voice part: returns the lines that are missing or garbled (empty list = complete)."""
+    before = len(SYNC_PROBLEMS)
+    align_cuts(texts, audio)
+    bad = SYNC_PROBLEMS[before:]
+    del SYNC_PROBLEMS[before:]
+    return bad
+
+
 def sync_report(parts):
     """Print every beat's time and stop the build if any line is missing, out of order or paced oddly
     (picture would not match the narration). Nothing is sent to Telegram then."""
@@ -295,11 +315,21 @@ def tighten(audio, texts):
         keep.append((t0, cut_a)); pos += cut_a - t0
         new_cuts.append(pos); t0 = cut_b
     L = END.get(audio, M.dur(audio)); keep.append((t0, L)); pos += L - t0
-    sel = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in keep)
-    out = audio.replace(".wav", "_tight.wav")
-    M.run(["ffmpeg", "-y", "-v", "error", "-i", audio, "-af",
-           f"aselect='{sel}',asetpts=N/SR/TB,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=24000", out])
-    L2 = M.dur(out); CUTS[out] = [0.0] + [min(x, L2) for x in new_cuts] + [L2]
+    import numpy as np      # cut the samples ourselves (ffmpeg aselect did not shorten on the CI runner)
+    SR = 24000
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", audio, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    pcm = np.frombuffer(raw, np.int16)
+    cut = np.concatenate([pcm[int(a * SR):int(b * SR)] for a, b in keep])
+    out = audio.replace(".wav", "_tight.wav"); tmp = out + ".raw"
+    cut.tofile(tmp)
+    M.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", tmp,
+           "-af", "loudnorm=I=-16:TP=-1.5:LRA=7,aresample=24000", out])
+    os.remove(tmp)
+    L2 = M.dur(out)
+    if abs(L2 - pos) > 0.3:
+        SYNC_PROBLEMS.append(f"{os.path.basename(audio)}: tightened voice is {L2:.1f}s, expected {pos:.1f}s")
+    CUTS[out] = [0.0] + [min(x, L2) for x in new_cuts] + [L2]
     print("beats in part:", [round(float(x), 1) for x in CUTS[out]], flush=True)
     return out
 
