@@ -6,6 +6,9 @@ on:
       ep:
         description: "Episode number (01, 02...) from the seerah release"
         required: true
+      vbitrate:
+        description: "Re-encode video to this bitrate (e.g. 3100k) so the file stays under ~240MB (bigger uploads get stuck on YouTube via Composio). Empty = no re-encode"
+        default: ""
 
 permissions:
   contents: write
@@ -13,14 +16,28 @@ permissions:
 jobs:
   parts:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
-      - name: Split release video into parts on tmp-ep-upload (deleted after YouTube upload)
+      - name: Get video
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release download seerah -p "ep${{ inputs.ep }}.mp4" -O fixed.mp4
+      - name: Re-encode smaller (optional)
+        if: inputs.vbitrate != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          B=${{ inputs.vbitrate }}
+          ffmpeg -y -v error -i fixed.mp4 -c:v libx264 -preset medium -b:v $B -pass 1 -an -f mp4 /dev/null
+          ffmpeg -y -v error -i fixed.mp4 -c:v libx264 -preset medium -b:v $B -pass 2 -pix_fmt yuv420p \
+            -c:a aac -b:a 160k -movflags +faststart small.mp4
+          ls -la fixed.mp4 small.mp4
+          mv small.mp4 fixed.mp4
+      - name: Split into parts on tmp-ep-upload (deleted after YouTube upload)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release download seerah -p "ep${{ inputs.ep }}.mp4" -O fixed.mp4
           mkdir parts && split -b 90M -d fixed.mp4 parts/fixed.mp4.part
           cd parts && git init -q -b tmp-ep-upload && git add . \
             && git -c user.name=islami-bot -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "temp video parts" \
