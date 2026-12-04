@@ -130,7 +130,9 @@ def tts_charon_only(groups_text):
             files.append(p)
         else:
             print("voice: Gemini Charon", model, "for all", len(files), "parts", flush=True)
-            return [tighten(f, texts) for f, texts in zip(files, GROUPS)]
+            out = [tighten(f, texts) for f, texts in zip(files, GROUPS)]
+            sync_report(out)
+            return out
     raise SystemExit("Gemini Charon voice failed (daily free limit?); parts made so far are saved for next time. No other voice is used.")
 
 
@@ -173,10 +175,101 @@ def find_cuts(texts, audio):
     return cuts, sil
 
 
+_WHISPER = []
+SYNC_PROBLEMS = []   # filled by align_cuts; the build stops if anything here
+
+
+def _norm(t):
+    """Urdu text -> bare letters only, so the script and Whisper's transcript can be compared."""
+    import re as _re
+    t = _re.sub(r"[\u064B-\u065F\u0670\u06D6-\u06ED]", "", t)
+    for a, b in (("ي", "ی"), ("ى", "ی"), ("ے", "ی"), ("ۓ", "ی"), ("ئ", "ی"), ("ك", "ک"), ("ه", "ہ"), ("ة", "ہ"),
+                 ("ۃ", "ہ"), ("ھ", "ہ"), ("ؤ", "و"), ("أ", "ا"), ("إ", "ا"), ("آ", "ا"), ("ٹ", "ت"), ("ڈ", "د"), ("ڑ", "ر")):
+        t = t.replace(a, b)
+    return "".join(ch for ch in t.lower() if ch.isalpha())
+
+
+def align_cuts(texts, audio):
+    """Find where each beat really starts in the voice: Whisper transcribes the part with word times,
+    the script is matched letter by letter to the transcript, and every cut goes in the pause between
+    the last word of one beat and the first word of the next. Problems go to SYNC_PROBLEMS."""
+    import difflib, re as _re
+    from faster_whisper import WhisperModel
+    if not _WHISPER:
+        _WHISPER.append(WhisperModel(os.environ.get("WHISPER_MODEL", "medium"), device="cpu", compute_type="int8"))
+    segs, _ = _WHISPER[0].transcribe(audio, language="ur", word_timestamps=True, beam_size=5, vad_filter=False)
+    tr, tt = [], []            # transcript letters and (start, end) of the word each letter is in
+    for sg in segs:
+        for w in sg.words or []:
+            n = _norm(w.word); tr.append(n); tt += [(w.start, w.end)] * len(n)
+    tr = "".join(tr)
+    norm = [_norm(t) for t in texts]; sc = "".join(norm)
+    starts, acc = [], 0
+    for n in norm:
+        starts.append(acc); acc += len(n)
+    m = [None] * len(sc)                      # script letter -> transcript letter
+    for a, b, size in difflib.SequenceMatcher(None, sc, tr, autojunk=False).get_matching_blocks():
+        for k in range(size):
+            m[a + k] = b + k
+    L = M.dur(audio)
+    err = subprocess.run(["ffmpeg", "-i", audio, "-af", "silencedetect=noise=-35dB:d=0.25", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    st = [float(x) for x in _re.findall(r"silence_start: ([\d.]+)", err)]
+    en = [float(x) for x in _re.findall(r"silence_end: ([\d.]+)", err)]
+    sil = [((a + b) / 2, b - a) for a, b in zip(st, en) if 0.3 < (a + b) / 2 < L - 0.3]
+    name = os.path.basename(audio)
+    for i, n in enumerate(norm):              # every line must really be spoken
+        cov = sum(1 for k in range(starts[i], starts[i] + len(n)) if m[k] is not None) / max(1, len(n))
+        if cov < 0.55:
+            SYNC_PROBLEMS.append(f"{name} beat {i + 1}: only {cov:.0%} of the line heard (missing/garbled voice?)")
+    cuts = []
+    for i in range(1, len(texts)):
+        p = starts[i]
+        nxt = next((m[k] for k in range(p, min(p + 25, len(sc))) if m[k] is not None), None)
+        prv = next((m[k] for k in range(p - 1, max(p - 26, -1), -1) if m[k] is not None), None)
+        if nxt is None or prv is None:
+            SYNC_PROBLEMS.append(f"{name} beat {i + 1}: start not found in the voice")
+            cuts.append(None); continue
+        a_end, b_start = tt[prv][1], tt[nxt][0]
+        if b_start < a_end:
+            b_start = a_end
+        inside = [s for s in sil if a_end - 0.35 <= s[0] <= b_start + 0.35]
+        c = max(inside, key=lambda s: s[1])[0] if inside else (a_end + b_start) / 2
+        if cuts and cuts[-1] is not None and c <= cuts[-1] + 0.5:
+            SYNC_PROBLEMS.append(f"{name} beat {i + 1}: cut not after the previous one")
+        cuts.append(c)
+    if None in cuts:                          # keep the build going for the report; it stops later
+        fb, _ = find_cuts(texts, audio)
+        cuts = [c if c is not None else fb[k] for k, c in enumerate(cuts)]
+    return cuts, sil
+
+
+def sync_report(parts):
+    """Print every beat's time and stop the build if any line is missing, out of order or paced oddly
+    (picture would not match the narration). Nothing is sent to Telegram then."""
+    import statistics
+    rows, n = [], 0
+    for f, texts in zip(parts, GROUPS):
+        c = CUTS[f]
+        for i, t in enumerate(texts):
+            n += 1; d = c[i + 1] - c[i]; rows.append((n, f, c[i], d, len(_norm(t)), i == len(texts) - 1))
+    med = statistics.median(d / max(1, k) for _, _, _, d, k, _ in rows)
+    for n, f, a, d, k, last in rows:
+        r = d / max(1, k) / med
+        flag = ""
+        if r > (2.6 if last else 1.9) or r < 0.5:
+            flag = "  <-- PACE"; SYNC_PROBLEMS.append(f"beat {n}: {d:.1f}s for {k} letters ({r:.1f}x normal pace)")
+        print(f"SYNC beat {n:2d} start {a:6.1f}s  {d:5.1f}s  {k:4d} letters  {r:4.2f}x{flag}", flush=True)
+    if SYNC_PROBLEMS:
+        print("SYNC CHECK FAILED:", *SYNC_PROBLEMS, sep="\n  ", flush=True)
+        raise SystemExit("SYNC CHECK FAILED: pictures would not match the narration. Not sent.")
+    print("SYNC CHECK OK: every beat starts exactly where its line is spoken", flush=True)
+
+
 def tighten(audio, texts):
     """Shorten the long marker pause between beats to a natural GAP and level the loudness,
     so every part flows and sounds the same. Remembers where each beat now starts."""
-    cuts, sil = find_cuts(texts, audio)
+    cuts, sil = align_cuts(texts, audio)
     dmap = {round(c, 3): d for c, d in sil}
     keep, t0, new_cuts, pos = [], 0.0, [], 0.0
     for c in cuts:

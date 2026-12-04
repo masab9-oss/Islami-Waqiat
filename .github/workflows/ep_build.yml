@@ -27,7 +27,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
-          pip install --quiet edge-tts pillow matplotlib cartopy
+          pip install --quiet edge-tts pillow matplotlib cartopy faster-whisper
       - name: Build video
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY_EPISODES }}
@@ -36,6 +36,7 @@ jobs:
           VOICE_ONLY: ${{ inputs.voice_only }}
           PYTHONUNBUFFERED: "1"
         run: |
+          set -o pipefail
           python long/build_from_library.py "${{ inputs.episode }}" 2>&1 | tee make.log
           [ "${{ inputs.voice_only }}" = "1" ] || test -f out_long/video.mp4
       - name: Save Charon voice parts (so rebuilds need no Gemini)
@@ -70,7 +71,7 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          WHY=$(grep -m1 -E "Charon voice failed|Error|error" make.log 2>/dev/null | cut -c1-200)
+          WHY=$(grep -m1 -E "SYNC CHECK FAILED|Charon voice failed|Error|error" make.log 2>/dev/null | cut -c1-200)
           curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=⚠️ ${{ inputs.episode }} nahi bani. ${WHY}"
       - uses: actions/upload-artifact@v4
