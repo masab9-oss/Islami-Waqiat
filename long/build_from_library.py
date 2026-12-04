@@ -100,7 +100,10 @@ def _speak_one(text, path, model):
                 req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
                                              data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
                 r = json.loads(urllib.request.urlopen(req, timeout=240).read())
-                pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+                c0 = (r.get("candidates") or [{}])[0]
+                if "content" not in c0:
+                    print("no audio:", c0.get("finishReason"), json.dumps(r.get("promptFeedback", {}))[:200], "chars", len(text), flush=True)
+                pcm = base64.b64decode(c0["content"]["parts"][0]["inlineData"]["data"])
                 if len(pcm) > 48000:
                     open(path + ".pcm", "wb").write(pcm)
                     M.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", path + ".pcm", path])
