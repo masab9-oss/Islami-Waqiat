@@ -176,6 +176,7 @@ def find_cuts(texts, audio):
 
 
 _WHISPER = []
+END = {}       # voice part -> where the last scripted word ends
 SYNC_PROBLEMS = []   # filled by align_cuts; the build stops if anything here
 
 
@@ -204,6 +205,7 @@ def align_cuts(texts, audio):
     segs, _ = _WHISPER[0].transcribe(pcm, language="ur", word_timestamps=True, beam_size=5, vad_filter=False)
     tr, tt = [], []            # transcript letters and (start, end) of the word each letter is in
     for sg in segs:
+        print(f"HEARD {os.path.basename(audio)} {sg.start:6.1f}-{sg.end:6.1f} {sg.text.strip()}", flush=True)
         for w in sg.words or []:
             n = _norm(w.word); tr.append(n); tt += [(w.start, w.end)] * len(n)
     tr = "".join(tr)
@@ -242,6 +244,14 @@ def align_cuts(texts, audio):
         if cuts and cuts[-1] is not None and c <= cuts[-1] + 0.5:
             SYNC_PROBLEMS.append(f"{name} beat {i + 1}: cut not after the previous one")
         cuts.append(c)
+    last = next((m[k] for k in range(len(sc) - 1, max(len(sc) - 40, -1), -1) if m[k] is not None), None)
+    if last is None:
+        SYNC_PROBLEMS.append(f"{name}: end of the last line not found in the voice")
+    else:
+        END[audio] = min(L, tt[last][1] + 0.7)            # drop trailing silence / extra babble after the script
+        extra = len(tr) - 1 - last
+        if extra > 12:
+            print(f"{name}: {extra} extra letters spoken after the script end were cut off", flush=True)
     if None in cuts:                          # keep the build going for the report; it stops later
         fb, _ = find_cuts(texts, audio)
         cuts = [c if c is not None else fb[k] for k, c in enumerate(cuts)]
@@ -284,13 +294,13 @@ def tighten(audio, texts):
             cut_a = cut_b = c
         keep.append((t0, cut_a)); pos += cut_a - t0
         new_cuts.append(pos); t0 = cut_b
-    L = M.dur(audio); keep.append((t0, L)); pos += L - t0
+    L = END.get(audio, M.dur(audio)); keep.append((t0, L)); pos += L - t0
     sel = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in keep)
     out = audio.replace(".wav", "_tight.wav")
     M.run(["ffmpeg", "-y", "-v", "error", "-i", audio, "-af",
            f"aselect='{sel}',asetpts=N/SR/TB,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=24000", out])
     L2 = M.dur(out); CUTS[out] = [0.0] + [min(x, L2) for x in new_cuts] + [L2]
-    print("beats in part:", [round(x, 1) for x in CUTS[out]], flush=True)
+    print("beats in part:", [round(float(x), 1) for x in CUTS[out]], flush=True)
     return out
 
 
