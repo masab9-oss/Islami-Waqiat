@@ -187,6 +187,7 @@ def find_cuts(texts, audio):
 
 
 _WHISPER = []
+_ALIGNED = {}
 END = {}       # voice part -> where the last scripted word ends
 SYNC_PROBLEMS = []   # filled by align_cuts; the build stops if anything here
 
@@ -205,6 +206,20 @@ def align_cuts(texts, audio):
     """Find where each beat really starts in the voice: Whisper transcribes the part with word times,
     the script is matched letter by letter to the transcript, and every cut goes in the pause between
     the last word of one beat and the first word of the next. Problems go to SYNC_PROBLEMS."""
+    key = (audio, os.path.getmtime(audio), tuple(texts))
+    if key in _ALIGNED:                       # same file already heard: reuse (problems too)
+        cuts, sil, end, probs = _ALIGNED[key]
+        if end is not None:
+            END[audio] = end
+        SYNC_PROBLEMS.extend(probs)
+        return cuts, sil
+    before = len(SYNC_PROBLEMS)
+    cuts, sil = _align(texts, audio)
+    _ALIGNED[key] = (cuts, sil, END.get(audio), SYNC_PROBLEMS[before:])
+    return cuts, sil
+
+
+def _align(texts, audio):
     import difflib, re as _re
     from faster_whisper import WhisperModel
     if not _WHISPER:
