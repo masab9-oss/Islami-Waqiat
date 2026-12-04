@@ -197,7 +197,11 @@ def align_cuts(texts, audio):
     from faster_whisper import WhisperModel
     if not _WHISPER:
         _WHISPER.append(WhisperModel(os.environ.get("WHISPER_MODEL", "medium"), device="cpu", compute_type="int8"))
-    segs, _ = _WHISPER[0].transcribe(audio, language="ur", word_timestamps=True, beam_size=5, vad_filter=False)
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", audio, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    pcm = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+    segs, _ = _WHISPER[0].transcribe(pcm, language="ur", word_timestamps=True, beam_size=5, vad_filter=False)
     tr, tt = [], []            # transcript letters and (start, end) of the word each letter is in
     for sg in segs:
         for w in sg.words or []:
