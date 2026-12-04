@@ -1,0 +1,28 @@
+name: Seerah re-upload parts
+
+on:
+  workflow_dispatch:
+    inputs:
+      ep:
+        description: "Episode number (01, 02...) from the seerah release"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  parts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Split release video into parts on tmp-ep-upload (deleted after YouTube upload)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release download seerah -p "ep${{ inputs.ep }}.mp4" -O fixed.mp4
+          mkdir parts && split -b 90M -d fixed.mp4 parts/fixed.mp4.part
+          cd parts && git init -q -b tmp-ep-upload && git add . \
+            && git -c user.name=islami-bot -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "temp video parts" \
+            && git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}" tmp-ep-upload
+          ls -la
