@@ -248,6 +248,11 @@ def main(ep_path):
     if cur:
         groups.append(cur)
     GROUPS[:] = [[beats[k]["text"] for k in g] for g in groups]
+    if os.environ.get("VOICE_ONLY") == "1":    # make + save the whole Charon voice now, pictures can come later
+        os.makedirs(M.OUT, exist_ok=True)
+        tts_charon_only(None)
+        print("VOICE READY: all", len(GROUPS), "parts saved in long/voice_cache", flush=True)
+        return 0
     M._write_ass_orig = M.write_ass; M.write_ass = write_ass
     sys.argv += ["--force"]
     return M.main(tmp)
