@@ -9,6 +9,12 @@ on:
       vbitrate:
         description: "Re-encode video to this bitrate (e.g. 3100k) so the file stays under ~240MB (bigger uploads get stuck on YouTube via Composio). Empty = no re-encode"
         default: ""
+      part_mb:
+        description: "Size of each part on tmp-ep-upload in MB (smaller = easier for Composio workbench)"
+        default: "90"
+      use_small:
+        description: "1 = start from release asset epNN_small.mp4 (already re-encoded)"
+        default: "0"
 
 permissions:
   contents: write
@@ -22,7 +28,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-        run: gh release download seerah -p "ep${{ inputs.ep }}.mp4" -O fixed.mp4
+        run: |
+          if [ "${{ inputs.use_small }}" = "1" ]; then N="ep${{ inputs.ep }}_small.mp4"; else N="ep${{ inputs.ep }}.mp4"; fi
+          gh release download seerah -p "$N" -O fixed.mp4
       - name: Re-encode smaller (optional)
         if: inputs.vbitrate != ''
         run: |
@@ -50,7 +58,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: |
-          mkdir parts && split -b 90M -d fixed.mp4 parts/fixed.mp4.part
+          mkdir parts && split -b ${{ inputs.part_mb }}M -d fixed.mp4 parts/fixed.mp4.part
           [ -f ssim.txt ] && cp ssim.txt parts/ || true
           cd parts && git init -q -b tmp-ep-upload && git add . \
             && git -c user.name=islami-bot -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "temp video parts" \
