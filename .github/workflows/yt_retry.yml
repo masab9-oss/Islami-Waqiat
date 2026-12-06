@@ -1,0 +1,62 @@
+name: Upload an already-made Short to YouTube
+
+# Dobara/baad mein upload: kisi Make Video / Hairat Facts run ki bani hui video YouTube par daalo.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Make Video ya Hairat Facts run id"
+        required: true
+      channel:
+        description: "islami ya hairat"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Not uploaded before?
+        run: python3 -c "import json,sys;sys.exit('pehle se upload ho chuki' if ${{ inputs.run_id }} in json.load(open('uploaded.json')) else 0)"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.channel == 'hairat' && 'facts-video' || 'video' }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: in
+      - name: Upload to YouTube
+        id: yt
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: |
+          pip install --quiet requests
+          python3 yt_upload.py --channel ${{ inputs.channel }} --short --video in/video.mp4 --meta in/meta.json \
+            --run-id ${{ inputs.run_id }}
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          python3 -c "import json;p='uploaded.json';l=json.load(open(p));l.append(${{ inputs.run_id }});json.dump(l,open(p,'w'))"
+          git add uploaded.json && git commit -qm "uploaded run ${{ inputs.run_id }}"
+          for i in 1 2 3; do git push -q && break; sleep 5; git pull --rebase -q || true; done
+      - name: Tell Telegram
+        if: always()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          VID: ${{ steps.yt.outputs.video_id }}
+          LANG_OK: ${{ steps.yt.outputs.lang_ok }}
+        run: |
+          [ -n "$TELEGRAM_TOKEN" ] || exit 0
+          if [ -n "$VID" ]; then
+            T="✅ (${{ inputs.channel }}) YouTube par upload ho gayi: https://youtu.be/$VID"
+            [ "$LANG_OK" = "yes" ] && T="$T (language Urdu ✔)"; [ "$LANG_OK" = "no" ] && T="$T ⚠️ language Urdu nahi lagi"
+          else
+            T="❌ (${{ inputs.channel }}) YouTube upload nahi hui: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=$T"

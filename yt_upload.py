@@ -241,4 +241,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except SystemExit as e:
+        if e.code not in (None, 0):
+            print("::error::" + str(e.code).replace("\n", " ")[:900])
+        raise
