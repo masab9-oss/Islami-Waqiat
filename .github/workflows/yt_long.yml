@@ -40,7 +40,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: |
-          EP="${{ inputs.ep }}"
+          EP="${{ inputs.ep }}"; FORCE="${{ inputs.force }}"
+          if [ -z "$EP" ]; then
+            # Aaj ke liye plan (long/yt_plan.json) mein qist likhi ho to wohi (dobara upload bhi)
+            EP=$(python3 -c "import json,datetime;print(json.load(open('long/yt_plan.json')).get(datetime.datetime.utcnow().strftime('%Y-%m-%d'),''))")
+            [ -n "$EP" ] && FORCE=yes
+          fi
+          echo "FORCE=$FORCE" >> $GITHUB_ENV
           if [ -z "$EP" ]; then
             # Schedule: release "seerah" mein epNN.mp4 (sirf approval ke baad rakhi jati hai) jo abhi YouTube par nahi
             gh release view seerah --json assets -q '.assets[].name' > assets.txt
@@ -60,7 +66,7 @@ jobs:
           import json, sys, os
           ep = os.environ["EP"]
           have = json.load(open("long/youtube.json"))["episodes"].get(ep)
-          if have and "${{ inputs.force }}" != "yes":
+          if have and os.environ.get("FORCE") != "yes":
               sys.exit(f"Ep{ep} pehle se YouTube par hai ({have}). Dobara ke liye force=yes.")
           open("long/ep%s.json" % ep)
           EOF
