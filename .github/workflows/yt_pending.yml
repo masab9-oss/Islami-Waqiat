@@ -1,0 +1,50 @@
+name: Upload new Shorts to YouTube
+
+# Bani hui Shorts (Islami Waqiat + Hairat Facts) khud YouTube par daalta hai, Claude ke baghair.
+# YouTube quota 08:00 UTC par wapas aata hai, is liye uske baad chalta hai.
+on:
+  schedule:
+    - cron: "40 8 * * *"    # subah wali Shorts (1:40 PM PKT)
+    - cron: "20 14 * * *"   # dopahar/shaam wali Shorts (7:20 PM PKT)
+    - cron: "10 19 * * *"   # jo reh gayi ho
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: yt-pending
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Upload
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          pip install --quiet requests
+          python3 yt_pending.py
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add uploaded.json && git commit -qm "uploaded Shorts" || true
+          for i in 1 2 3; do git push -q && break; sleep 5; git pull --rebase -q || true; done
+      - name: Tell Telegram
+        if: always()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$TELEGRAM_TOKEN" ] || exit 0
+          T=$(cat tg.txt 2>/dev/null || echo "❌ Shorts upload ka kaam hi toot gaya: $RUN_URL")
+          [ -n "$T" ] || exit 0
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=$T"

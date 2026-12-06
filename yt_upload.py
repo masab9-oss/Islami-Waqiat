@@ -44,8 +44,12 @@ def _rpc(method, params=None, notify=False):
         return None
     txt = r.text
     if "text/event-stream" in r.headers.get("content-type", ""):
-        datas = [l[5:].strip() for l in txt.splitlines() if l.startswith("data:")]
-        msgs = [json.loads(d) for d in datas if d]
+        msgs = []
+        for ev in txt.replace("\r\n", "\n").split("\n\n"):
+            data = "\n".join(l[5:].lstrip() if l.startswith("data: ") else l[5:]
+                             for l in ev.split("\n") if l.startswith("data:"))
+            if data.strip():
+                msgs.append(json.loads(data))
         msgs = [m for m in msgs if m.get("id") == msg["id"]] or msgs
         res = msgs[-1]
     else:
@@ -127,6 +131,8 @@ def proxy_channel():
     d = proxy("GET", "/youtube/v3/channels", params=[("part", "id,snippet", "query"), ("mine", "true", "query")])
     items = (d.get("data") or {}).get("items") or []
     if not items:
+        if "quotaExceeded" in json.dumps(d):
+            raise SystemExit("QUOTA: YouTube ka aaj ka quota khatam (08:00 UTC par wapas aata hai)")
         print("::warning::proxy channels reply: " + json.dumps(d)[:700])
     return [(c["id"], c["snippet"]["title"]) for c in items]
 
