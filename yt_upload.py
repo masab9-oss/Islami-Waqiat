@@ -21,9 +21,15 @@ YT = "https://www.googleapis.com"
 CHUNK = 16 * 1024 * 1024
 
 
+KEY = os.environ.get("COMPOSIO_API_KEY", "").strip()
+HDR = ["x-api-key"]
+
+
 def composio(method, path, **kw):
-    r = requests.request(method, API + path, headers={"x-api-key": os.environ["COMPOSIO_API_KEY"]},
-                         timeout=120, **kw)
+    r = requests.request(method, API + path, headers={HDR[0]: KEY}, timeout=120, **kw)
+    if r.status_code == 401 and HDR[0] == "x-api-key":  # user/consumer keys use another header
+        HDR[0] = "x-user-api-key"
+        r = requests.request(method, API + path, headers={HDR[0]: KEY}, timeout=120, **kw)
     if r.status_code >= 400:
         raise SystemExit(f"Composio {path} -> {r.status_code}: {r.text[:500]}")
     return r.json()
