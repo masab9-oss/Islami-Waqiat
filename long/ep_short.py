@@ -26,7 +26,9 @@ def main():
     done = json.load(open(DONE)) if os.path.exists(DONE) else []
     assets = json.loads(sh("gh", "release", "view", "seerah", "--json", "assets"))["assets"]
     eps = sorted(m.group(1) for a in assets if (m := re.fullmatch(r"ep(\d+)\.mp4", a["name"])))
-    todo = [e for e in eps if e not in done]
+    # Short sirf us qist ka jo YouTube par aa chuki (taake description mein us ka link ho)
+    on_yt = (json.load(open(YT)).get("episodes", {}) if os.path.exists(YT) else {})
+    todo = [e for e in eps if e not in done and e in on_yt]
     if not todo:
         print("Koi nayi qist nahi jis ka Short bane.")
         sys.exit(1)
