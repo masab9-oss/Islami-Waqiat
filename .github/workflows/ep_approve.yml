@@ -1,0 +1,28 @@
+name: Seerah approve episode
+
+# Masab ne Telegram par video approve ki -> draft ko epNN.mp4 bana do.
+# epNN.mp4 release mein aate hi yt_long.yml (15:30 UTC) YouTube par aur seerah_fb.yml Facebook par daalta hai.
+on:
+  workflow_dispatch:
+    inputs:
+      ep:
+        description: "Episode number (04, 05...)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Draft -> approved
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release download seerah -p "ep${{ inputs.ep }}_draft.mp4" -O "ep${{ inputs.ep }}.mp4"
+          gh release upload seerah "ep${{ inputs.ep }}.mp4" --clobber
+          gh release delete-asset seerah "ep${{ inputs.ep }}_draft.mp4" -y
+          ls -la "ep${{ inputs.ep }}.mp4"

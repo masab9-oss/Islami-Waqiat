@@ -62,12 +62,12 @@ jobs:
           name: fixed-video
           path: fixed.mp4
           retention-days: 1
-      - name: Save final video for Facebook (seerah release)
+      - name: Save final video as DRAFT (epNN_draft.mp4; becomes epNN.mp4 only after Masab approves, via ep_approve.yml)
         if: inputs.ep != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: |
-          cp fixed.mp4 "ep${{ inputs.ep }}.mp4"
+          cp fixed.mp4 "ep${{ inputs.ep }}_draft.mp4"
           gh release view seerah >/dev/null 2>&1 || gh release create seerah --title "Seerah episodes" --notes "Final Seerah episode videos (used by seerah_fb.yml)"
-          gh release upload seerah "ep${{ inputs.ep }}.mp4" --clobber
+          gh release upload seerah "ep${{ inputs.ep }}_draft.mp4" --clobber
