@@ -95,13 +95,18 @@ def put_file(url, path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--channel", required=True, choices=CHANNELS)
-    ap.add_argument("--video", required=True)
-    ap.add_argument("--meta", required=True)
+    ap.add_argument("--channel", choices=CHANNELS)
+    ap.add_argument("--video")
+    ap.add_argument("--meta")
+    ap.add_argument("--check", action="store_true", help="only check the key reaches both channels")
     ap.add_argument("--short", action="store_true")
     ap.add_argument("--playlist", default="")
     ap.add_argument("--privacy", default="public")
     a = ap.parse_args()
+    if a.check:
+        for name, cid in CHANNELS.items():
+            print(name, "OK, account", find_account(cid))
+        return
 
     meta = json.load(open(a.meta, encoding="utf-8"))
     title = (meta.get("yt_title") or meta["title"]).strip()

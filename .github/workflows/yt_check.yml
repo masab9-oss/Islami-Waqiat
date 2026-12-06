@@ -1,0 +1,18 @@
+name: Check YouTube upload key
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: |
+          [ -n "$COMPOSIO_API_KEY" ] || { echo "::error::COMPOSIO_API_KEY secret nahi mila"; exit 1; }
+          pip install --quiet requests
+          python3 yt_upload.py --check
