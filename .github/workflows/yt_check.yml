@@ -15,4 +15,5 @@ jobs:
         run: |
           [ -n "$COMPOSIO_API_KEY" ] || { echo "::error::COMPOSIO_API_KEY secret nahi mila"; exit 1; }
           pip install --quiet requests
-          python3 yt_upload.py --check
+          python3 yt_upload.py --check > out.txt 2>&1 || { cat out.txt; echo "::error::$(tail -c 600 out.txt | tr '\n' ' ')"; exit 1; }
+          cat out.txt; echo "::notice::$(tr '\n' ' ' < out.txt)"
