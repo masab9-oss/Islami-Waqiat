@@ -108,12 +108,19 @@ jobs:
         run: |
           python3 - <<'EOF'
           import json, os
+          import glob
           p = "long/youtube.json"; d = json.load(open(p))
+          old = d["episodes"].get(os.environ["EP"])
           d["episodes"][os.environ["EP"]] = os.environ["VID"]
           json.dump(d, open(p, "w"), ensure_ascii=False, indent=1)
+          if old:  # dobara upload: baaqi qiston ki description mein purana link naya karo
+              for f in glob.glob("long/ep[0-9][0-9].json"):
+                  t = open(f, encoding="utf-8").read()
+                  if old in t:
+                      open(f, "w", encoding="utf-8").write(t.replace(old, os.environ["VID"]))
           EOF
           git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
-          git add long/youtube.json && git commit -qm "Ep${{ env.EP }} on YouTube: $VID"
+          git add long/youtube.json long/ep*.json && git commit -qm "Ep${{ env.EP }} on YouTube: $VID"
           for i in 1 2 3; do git push -q && break; sleep 5; git pull --rebase -q; done
           if [ "$FROM" = "branch" ]; then
             gh release view seerah >/dev/null 2>&1 || gh release create seerah --title "Seerah episodes" --notes "Final Seerah episode videos"
