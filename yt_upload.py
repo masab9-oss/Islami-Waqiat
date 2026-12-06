@@ -16,50 +16,76 @@ import argparse, json, os, sys, time
 import requests
 
 CHANNELS = {"islami": "UCvNQEsBcww9tXC_z4ypXRrg", "hairat": "UCGVJPhwxU-UnWlUMui3mXVQ"}
-API = "https://backend.composio.dev/api/v3"
+MCP = "https://connect.composio.dev/mcp"
 YT = "https://www.googleapis.com"
 CHUNK = 16 * 1024 * 1024
+KEY = os.environ.get("COMPOSIO_API_KEY", "").strip()   # Composio "consumer" key (ck_...)
+_sid = {}
+_n = [0]
 
 
-KEY = os.environ.get("COMPOSIO_API_KEY", "").strip()
-HDR = ["x-api-key"]
-
-
-def composio(method, path, **kw):
-    r = requests.request(method, API + path, headers={HDR[0]: KEY}, timeout=120, **kw)
-    if r.status_code == 401 and HDR[0] == "x-api-key":  # user/consumer keys use another header
-        HDR[0] = "x-user-api-key"
-        r = requests.request(method, API + path, headers={HDR[0]: KEY}, timeout=120, **kw)
+def _rpc(method, params=None, notify=False):
+    h = {"x-consumer-api-key": KEY, "Content-Type": "application/json",
+         "Accept": "application/json, text/event-stream"}
+    if _sid.get("id"):
+        h["Mcp-Session-Id"] = _sid["id"]
+    msg = {"jsonrpc": "2.0", "method": method}
+    if params is not None:
+        msg["params"] = params
+    if not notify:
+        _n[0] += 1
+        msg["id"] = _n[0]
+    r = requests.post(MCP, json=msg, headers=h, timeout=300)
+    if r.headers.get("mcp-session-id"):
+        _sid["id"] = r.headers["mcp-session-id"]
     if r.status_code >= 400:
-        raise SystemExit(f"Composio {path} -> {r.status_code}: {r.text[:500]}")
-    return r.json()
+        raise SystemExit(f"Composio MCP {method} -> {r.status_code}: {r.text[:400]}")
+    if notify:
+        return None
+    txt = r.text
+    if "text/event-stream" in r.headers.get("content-type", ""):
+        datas = [l[5:].strip() for l in txt.splitlines() if l.startswith("data:")]
+        msgs = [json.loads(d) for d in datas if d]
+        msgs = [m for m in msgs if m.get("id") == msg["id"]] or msgs
+        res = msgs[-1]
+    else:
+        res = r.json()
+    if "error" in res:
+        raise SystemExit(f"Composio MCP {method} error: {str(res['error'])[:400]}")
+    return res["result"]
 
 
-def proxy(account, method, endpoint, body=None, params=()):
-    data = {"connected_account_id": account, "endpoint": YT + endpoint, "method": method,
-            "parameters": [{"name": n, "value": v, "type": t} for n, v, t in params]}
+def tool(name, args):
+    if not _sid.get("init"):
+        _rpc("initialize", {"protocolVersion": "2025-03-26", "capabilities": {},
+                            "clientInfo": {"name": "islami-waqiat-actions", "version": "1"}})
+        _rpc("notifications/initialized", notify=True)
+        _sid["init"] = True
+    res = _rpc("tools/call", {"name": name, "arguments": args})
+    text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
+    try:
+        out = json.loads(text)
+    except ValueError:
+        raise SystemExit(f"{name}: unexpected reply {text[:400]}")
+    if res.get("isError"):
+        raise SystemExit(f"{name} failed: {text[:400]}")
+    return out
+
+
+def proxy(method, endpoint, body=None, params=()):
+    a = {"toolkit_slug": "youtube", "endpoint": YT + endpoint, "method": method}
+    if params:
+        a["parameters"] = [{"name": n, "value": v, "type": t} for n, v, t in params]
     if body is not None:
-        data["body"] = body
-    return composio("POST", "/tools/execute/proxy", json=data)
+        a["body"] = body
+    out = tool("COMPOSIO_PROXY_EXECUTE", a)
+    return out.get("data", out)
 
 
-def find_account(channel_id):
-    accounts, cursor = [], None
-    while True:
-        q = {"toolkit_slugs": "youtube", "statuses": "ACTIVE", "limit": 50}
-        if cursor:
-            q["cursor"] = cursor
-        page = composio("GET", "/connected_accounts", params=q)
-        accounts += [a["id"] for a in page.get("items", [])]
-        cursor = page.get("next_cursor")
-        if not cursor:
-            break
-    for acc in accounts:
-        res = proxy(acc, "GET", "/youtube/v3/channels", params=[("part", "id", "query"), ("mine", "true", "query")])
-        ids = [c.get("id") for c in ((res.get("data") or {}).get("items") or [])]
-        if channel_id in ids:
-            return acc
-    raise SystemExit(f"Composio mein channel {channel_id} ka YouTube connection nahi mila ({len(accounts)} accounts dekhe)")
+def proxy_channel():
+    d = proxy("GET", "/youtube/v3/channels", params=[("part", "id,snippet", "query"), ("mine", "true", "query")])
+    items = (d.get("data") or {}).get("items") or []
+    return [(c["id"], c["snippet"]["title"]) for c in items]
 
 
 def put_file(url, path):
@@ -110,8 +136,7 @@ def main():
     ap.add_argument("--privacy", default="public")
     a = ap.parse_args()
     if a.check:
-        for name, cid in CHANNELS.items():
-            print(name, "OK, account", find_account(cid))
+        print("Composio YouTube (default) channel:", proxy_channel())
         return
 
     meta = json.load(open(a.meta, encoding="utf-8"))
@@ -130,12 +155,14 @@ def main():
             break
         keep.append(t)
 
-    acc = find_account(CHANNELS[a.channel])
+    chans = proxy_channel()
+    if [c[0] for c in chans] != [CHANNELS[a.channel]]:
+        raise SystemExit(f"Composio ka YouTube abhi {chans} hai, {a.channel} nahi. Galat channel par upload nahi karunga.")
     size = os.path.getsize(a.video)
     body = {"snippet": {"title": title, "description": desc, "tags": keep, "categoryId": "27",
                         "defaultLanguage": "ur", "defaultAudioLanguage": "ur"},
             "status": {"privacyStatus": a.privacy, "selfDeclaredMadeForKids": False}}
-    res = proxy(acc, "POST", "/upload/youtube/v3/videos", body=body, params=[
+    res = proxy("POST", "/upload/youtube/v3/videos", body=body, params=[
         ("uploadType", "resumable", "query"), ("part", "snippet,status", "query"),
         ("X-Upload-Content-Type", "video/mp4", "header"), ("X-Upload-Content-Length", str(size), "header")])
     url = (res.get("headers") or {}).get("location") or (res.get("headers") or {}).get("Location")
@@ -148,7 +175,7 @@ def main():
     print("languages:", sn.get("defaultLanguage"), sn.get("defaultAudioLanguage"))
 
     if a.playlist:
-        pr = proxy(acc, "POST", "/youtube/v3/playlistItems", params=[("part", "snippet", "query")],
+        pr = proxy("POST", "/youtube/v3/playlistItems", params=[("part", "snippet", "query")],
                    body={"snippet": {"playlistId": a.playlist, "resourceId": {"kind": "youtube#video", "videoId": vid}}})
         print("playlist:", pr.get("status"))
 
