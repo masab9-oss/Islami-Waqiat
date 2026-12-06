@@ -54,6 +54,17 @@ jobs:
           ffmpeg -y -v error -i out_long/video.mp4 -vf scale=1280:720 -c:v libx264 -preset veryfast -b:v ${VB}k \
             -maxrate ${VB}k -bufsize $((VB*2))k -c:a aac -b:a 96k -movflags +faststart out_long/telegram.mp4
           ls -la out_long/telegram.mp4
+      - name: Save as draft in release 'seerah' (where Masab's 'theek hai' approval looks)
+        if: inputs.voice_only != '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          EP=$(basename "${{ inputs.episode }}" .json | sed 's/^ep//')
+          gh release view seerah >/dev/null 2>&1 || gh release create seerah --title "Seerah episodes" --notes "Final Seerah episode videos"
+          cp out_long/video.mp4 "ep${EP}_draft.mp4"
+          gh release upload seerah "ep${EP}_draft.mp4" --clobber
+          echo "draft saved: ep${EP}_draft.mp4"
       - name: Send to Telegram
         if: inputs.voice_only != '1'
         env:
@@ -63,7 +74,7 @@ jobs:
           MIN=$(python3 -c "import json;print(json.load(open('out_long/meta.json'))['minutes'])")
           curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
             --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
-            --form-string "caption=🎬 ${{ inputs.episode }} tayyar: ${MIN} min (aap ki Flow tasveerein + Charon awaz). Full 1080p GitHub Actions artifact mein hai. YouTube par nahi gai." \
+            --form-string "caption=🎬 ${{ inputs.episode }} tayyar: ${MIN} min (aap ki Flow tasveerein + Charon awaz). Pasand ho to is video par reply kar ke 'theek hai' likhein (ya 'EpN theek hai'). YouTube par abhi nahi gai." \
             -F "video=@out_long/telegram.mp4"
       - name: Tell Telegram if it failed
         if: false   # Masab 4 Dec: only finished videos on Telegram, no failure alerts (Claude watches runs)
