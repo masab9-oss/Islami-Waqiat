@@ -1,0 +1,112 @@
+name: Upload Seerah episode to YouTube
+
+# Uploads an APPROVED Seerah episode straight from GitHub (no Claude, no phone).
+# Video: tmp-ep-upload branch parts (made by ep_trim), else release "seerah" asset epNN.mp4.
+# Title/description/tags: long/epNN.json (yt_title / yt_description / yt_tags win if present).
+# Video AND audio language = Urdu at upload time; metadata is never edited afterwards.
+on:
+  workflow_dispatch:
+    inputs:
+      ep:
+        description: "Episode number, two digits (03, 04...)"
+        required: true
+      force:
+        description: "yes = upload even if long/youtube.json already has this episode"
+        default: "no"
+      privacy:
+        description: "public / unlisted / private"
+        default: "public"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yt-long
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check it is not already uploaded
+        run: |
+          python3 - <<'EOF'
+          import json, sys
+          ep = "${{ inputs.ep }}"
+          have = json.load(open("long/youtube.json"))["episodes"].get(ep)
+          if have and "${{ inputs.force }}" != "yes":
+              sys.exit(f"Ep{ep} pehle se YouTube par hai ({have}). Dobara ke liye force=yes.")
+          open("long/ep%s.json" % ep)
+          EOF
+
+      - name: Get the approved video
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Pehle release ki epNN.mp4 (naam se pakki qist). Na ho to ep_trim ki tmp-ep-upload branch.
+          if gh release download seerah -p "ep${{ inputs.ep }}.mp4" -O ep.mp4; then
+            echo "FROM=release" >> $GITHUB_ENV
+          else
+            git fetch -q --depth 1 origin tmp-ep-upload
+            mkdir parts && git --work-tree=parts checkout FETCH_HEAD -- .
+            cat parts/fixed.mp4.part* > ep.mp4
+            echo "FROM=branch" >> $GITHUB_ENV
+          fi
+          ls -la ep.mp4
+
+      - name: Upload to YouTube
+        id: yt
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: |
+          pip install --quiet requests
+          PL=$(python3 -c "import json;print(json.load(open('long/youtube.json'))['playlist'])")
+          python3 yt_upload.py --channel islami --video ep.mp4 --meta long/ep${{ inputs.ep }}.json \
+            --playlist "$PL" --privacy "${{ inputs.privacy }}"
+
+      - name: Save video id (Shorts link to it) and keep the file for Facebook
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          VID: ${{ steps.yt.outputs.video_id }}
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          p = "long/youtube.json"; d = json.load(open(p))
+          d["episodes"]["${{ inputs.ep }}"] = os.environ["VID"]
+          json.dump(d, open(p, "w"), ensure_ascii=False, indent=1)
+          EOF
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add long/youtube.json && git commit -qm "Ep${{ inputs.ep }} on YouTube: $VID"
+          for i in 1 2 3; do git push -q && break; sleep 5; git pull --rebase -q; done
+          if [ "$FROM" = "branch" ]; then
+            gh release view seerah >/dev/null 2>&1 || gh release create seerah --title "Seerah episodes" --notes "Final Seerah episode videos"
+            cp ep.mp4 "ep${{ inputs.ep }}.mp4" && gh release upload seerah "ep${{ inputs.ep }}.mp4" --clobber
+          fi
+          # Facebook (seerah_fb.yml) tab tak rukta hai jab tak ye branch hai
+          git push -q origin --delete tmp-ep-upload || true
+
+      - name: Tell Telegram
+        if: always()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          VID: ${{ steps.yt.outputs.video_id }}
+          LANG_OK: ${{ steps.yt.outputs.lang_ok }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$TELEGRAM_TOKEN" ] || exit 0
+          if [ -n "$VID" ]; then
+            T="✅ Seerah Ep${{ inputs.ep }} YouTube par upload ho gayi: https://youtu.be/$VID"
+            [ "$LANG_OK" = "yes" ] && T="$T (video + audio language Urdu ✔)" || T="$T ⚠️ language Urdu nahi lagi, Studio mein check karein"
+          else
+            T="❌ Seerah Ep${{ inputs.ep }} YouTube upload nahi hui. Details: $RUN_URL"
+          fi
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=$T"
