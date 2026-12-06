@@ -61,7 +61,7 @@ jobs:
         with:
           name: fixed-video
           path: fixed.mp4
-          retention-days: 7
+          retention-days: 1
       - name: Save final video for Facebook (seerah release)
         if: inputs.ep != ''
         env:
