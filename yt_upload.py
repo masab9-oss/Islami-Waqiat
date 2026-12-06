@@ -82,6 +82,47 @@ def proxy(method, endpoint, body=None, params=()):
     return out.get("data", out)
 
 
+HAIRAT_CODE = r"""
+import json, zipfile, io, requests
+RUN, ART, META = %(run)s, %(art)r, %(meta)r
+a, e = proxy_execute('GET', f'https://api.github.com/repos/masab9-oss/Islami-Waqiat/actions/runs/{RUN}/artifacts', 'github')
+aid = [x['id'] for x in a['artifacts'] if x['name'] == ART][0]
+r, e = run_composio_tool('GITHUB_DOWNLOAD_AN_ARTIFACT', {'owner': 'masab9-oss', 'repo': 'Islami-Waqiat', 'artifact_id': aid}, account='github_henry-rue')
+z = zipfile.ZipFile(io.BytesIO(requests.get(r['data']['artifact_file']['s3url'], timeout=150).content))
+z.extract('video.mp4', '/home/user/hf_up')
+u, e = upload_local_file('/home/user/hf_up/video.mp4')
+args = dict(META, categoryId='27', privacyStatus='public',
+            videoFile={'name': 'video.mp4', 'mimetype': 'video/mp4', 's3key': u['s3key']})
+y, e = run_composio_tool('YOUTUBE_MULTIPART_UPLOAD_VIDEO', args, account='hairat-facts')
+print('RESULT ' + json.dumps({'err': str(e)[:300], 'data': y if not e else None}, default=str)[:3000])
+"""
+
+
+def upload_hairat(run_id, artifact, title, desc, tags):
+    sess = tool("COMPOSIO_SEARCH_TOOLS", {"queries": [{"use_case": "upload a video to youtube channel"}],
+                                          "session": {"generate_id": True}})
+    sid = (sess.get("data") or {}).get("session", {}).get("id") or (sess.get("session") or {}).get("id")
+    code = HAIRAT_CODE % {"run": int(run_id), "art": artifact,
+                          "meta": {"title": title, "description": desc, "tags": tags}}
+    args = {"code_to_execute": code, "thought": "Upload Hairat Facts Short"}
+    if sid:
+        args["session_id"] = sid
+    out = tool("COMPOSIO_REMOTE_WORKBENCH", args)
+    stdout = str((out.get("data") or {}).get("stdout", "")) or json.dumps(out)
+    line = [l for l in stdout.splitlines() if l.startswith("RESULT ")]
+    if not line:
+        raise SystemExit("Hairat upload: workbench ne jawab nahi diya: " + stdout[-800:])
+    res = json.loads(line[-1][7:])
+    if res.get("err"):
+        raise SystemExit("Hairat upload error: " + res["err"])
+    d = res["data"] or {}
+    d = d.get("data", d)
+    vid = d.get("id") or (d.get("response_data") or {}).get("id") or (d.get("video") or {}).get("id")
+    if not vid:
+        raise SystemExit("Hairat upload: video id nahi mili: " + json.dumps(d)[:500])
+    return vid
+
+
 def proxy_channel():
     d = proxy("GET", "/youtube/v3/channels", params=[("part", "id,snippet", "query"), ("mine", "true", "query")])
     items = (d.get("data") or {}).get("items") or []
@@ -134,6 +175,8 @@ def main():
     ap.add_argument("--short", action="store_true")
     ap.add_argument("--playlist", default="")
     ap.add_argument("--privacy", default="public")
+    ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", ""))
+    ap.add_argument("--artifact", default="facts-video")
     a = ap.parse_args()
     if a.check:
         print("Composio YouTube (default) channel:", proxy_channel())
@@ -154,6 +197,16 @@ def main():
         if total > 480:
             break
         keep.append(t)
+
+    if a.channel == "hairat":
+        # Hairat Facts: Composio ka apna upload tool (account hairat-facts); channel ki default language Urdu hai
+        vid = upload_hairat(a.run_id, a.artifact, title, desc, keep)
+        out = os.environ.get("GITHUB_OUTPUT")
+        if out:
+            with open(out, "a") as fh:
+                fh.write(f"video_id={vid}\n")
+        print(vid)
+        return
 
     chans = proxy_channel()
     if [c[0] for c in chans] != [CHANNELS[a.channel]]:

@@ -104,7 +104,7 @@ jobs:
           [ -n "$TELEGRAM_TOKEN" ] || exit 0
           if [ -n "$VID" ]; then
             T="✅ Seerah Ep${{ inputs.ep }} YouTube par upload ho gayi: https://youtu.be/$VID"
-            [ "$LANG_OK" = "yes" ] && T="$T (video + audio language Urdu ✔)" || T="$T ⚠️ language Urdu nahi lagi, Studio mein check karein"
+            [ "$LANG_OK" = "yes" ] && T="$T (video + audio language Urdu ✔)"; [ "$LANG_OK" = "no" ] && T="$T ⚠️ language Urdu nahi lagi, Studio mein check karein"
           else
             T="❌ Seerah Ep${{ inputs.ep }} YouTube upload nahi hui. Details: $RUN_URL"
           fi

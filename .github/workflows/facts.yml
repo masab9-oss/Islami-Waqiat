@@ -98,7 +98,7 @@ jobs:
           [ -n "$TELEGRAM_TOKEN" ] && [ "$HAS_KEY" = "true" ] || exit 0
           if [ -n "$VID" ]; then
             T="✅ YouTube par upload ho gayi: https://youtu.be/$VID"
-            [ "$LANG_OK" = "yes" ] && T="$T (language Urdu ✔)" || T="$T ⚠️ language Urdu nahi lagi, Studio mein check karein"
+            [ "$LANG_OK" = "yes" ] && T="$T (language Urdu ✔)"; [ "$LANG_OK" = "no" ] && T="$T ⚠️ language Urdu nahi lagi, Studio mein check karein"
           else
             T="❌ YouTube upload nahi hui. Details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           fi
