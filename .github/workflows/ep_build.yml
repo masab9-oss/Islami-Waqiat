@@ -83,5 +83,4 @@ jobs:
             out_long/meta.json
             make.log
           retention-days: 2
-          retention-days: 7
           if-no-files-found: ignore
