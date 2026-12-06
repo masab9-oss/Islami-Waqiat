@@ -126,6 +126,8 @@ def upload_hairat(run_id, artifact, title, desc, tags):
 def proxy_channel():
     d = proxy("GET", "/youtube/v3/channels", params=[("part", "id,snippet", "query"), ("mine", "true", "query")])
     items = (d.get("data") or {}).get("items") or []
+    if not items:
+        print("::warning::proxy channels reply: " + json.dumps(d)[:700])
     return [(c["id"], c["snippet"]["title"]) for c in items]
 
 
@@ -246,4 +248,8 @@ if __name__ == "__main__":
     except SystemExit as e:
         if e.code not in (None, 0):
             print("::error::" + str(e.code).replace("\n", " ")[:900])
+        raise
+    except Exception:
+        import traceback
+        print("::error::" + traceback.format_exc()[-900:].replace("\n", " | "))
         raise
