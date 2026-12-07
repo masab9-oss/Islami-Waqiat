@@ -87,6 +87,7 @@ jobs:
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=⚠️ ${{ inputs.episode }} nahi bani. ${WHY}"
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true   # storage can be full; the video is already saved in release 'seerah' as a draft
         with:
           name: episode-video
           path: |
