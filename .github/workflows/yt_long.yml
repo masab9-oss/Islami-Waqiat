@@ -6,7 +6,7 @@ name: Upload Seerah episode to YouTube
 # Video AND audio language = Urdu at upload time; metadata is never edited afterwards.
 on:
   schedule:
-    - cron: "30 15 * * *"   # roz 8:30 PM PKT: release mein nayi (approved) qist ho to upload
+    - cron: "7 10 * * *"    # subah hi upload (private), YouTube khud 8:30 PM PKT (15:30 UTC) par public karega
   workflow_dispatch:
     inputs:
       ep:
@@ -97,7 +97,7 @@ jobs:
           pip install --quiet requests
           PL=$(python3 -c "import json;print(json.load(open('long/youtube.json'))['playlist'])")
           python3 yt_upload.py --channel islami --video ep.mp4 --meta long/ep${{ env.EP }}.json \
-            --playlist "$PL" --privacy "${{ inputs.privacy || 'public' }}"
+            --playlist "$PL" --privacy "${{ inputs.privacy || 'public' }}" --publish-at "$(date -u +%Y-%m-%d)T15:30:00Z"
 
       - name: Save video id (Shorts link to it) and keep the file for Facebook
         if: env.EP != ''
@@ -140,7 +140,7 @@ jobs:
         run: |
           [ -n "$TELEGRAM_TOKEN" ] || exit 0
           if [ -n "$VID" ]; then
-            T="✅ Seerah Ep${{ env.EP }} YouTube par upload ho gayi: https://youtu.be/$VID"
+            T="✅ Seerah Ep${{ env.EP }} YouTube par upload ho gayi (aaj 8:30 PM PKT par public hogi): https://youtu.be/$VID"
             [ "$LANG_OK" = "yes" ] && T="$T (video + audio language Urdu ✔)"; [ "$LANG_OK" = "no" ] && T="$T ⚠️ language Urdu nahi lagi, Studio mein check karein"
           else
             T="❌ Seerah Ep${{ env.EP }} YouTube upload nahi hui. Details: $RUN_URL"

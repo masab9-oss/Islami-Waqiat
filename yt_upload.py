@@ -183,6 +183,7 @@ def main():
     ap.add_argument("--short", action="store_true")
     ap.add_argument("--playlist", default="")
     ap.add_argument("--privacy", default="public")
+    ap.add_argument("--publish-at", default="", help="UTC time 'YYYY-MM-DDTHH:MM:00Z': upload private now, YouTube publishes then")
     ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", ""))
     ap.add_argument("--artifact", default="facts-video")
     a = ap.parse_args()
@@ -223,6 +224,12 @@ def main():
     body = {"snippet": {"title": title, "description": desc, "tags": keep, "categoryId": "27",
                         "defaultLanguage": "ur", "defaultAudioLanguage": "ur"},
             "status": {"privacyStatus": a.privacy, "selfDeclaredMadeForKids": False}}
+    if a.publish_at:
+        from datetime import datetime, timezone, timedelta
+        t = datetime.fromisoformat(a.publish_at.replace("Z", "+00:00"))
+        if t > datetime.now(timezone.utc) + timedelta(minutes=15):  # warna abhi public
+            body["status"].update(privacyStatus="private", publishAt=t.strftime("%Y-%m-%dT%H:%M:%SZ"))
+            print("scheduled for", body["status"]["publishAt"])
     res = proxy("POST", "/upload/youtube/v3/videos", body=body, params=[
         ("uploadType", "resumable", "query"), ("part", "snippet,status", "query"),
         ("X-Upload-Content-Type", "video/mp4", "header"), ("X-Upload-Content-Length", str(size), "header")])

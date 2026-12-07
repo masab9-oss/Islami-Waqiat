@@ -44,7 +44,21 @@ jobs:
             python make.py
           fi
 
+      - name: Schedule on YouTube right away (Urdu; publishes at 1:40 PM / 7:20 PM PKT)
+        id: yt
+        continue-on-error: true   # na ho saka to yt_pending.yml baad mein artifact se daal dega
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: |
+          [ -n "$COMPOSIO_API_KEY" ] || exit 0
+          pip install --quiet requests
+          H=$(date -u +%H)
+          if [ "$H" -lt 12 ]; then AT="$(date -u +%Y-%m-%d)T08:40:00Z"; else AT="$(date -u +%Y-%m-%d)T14:20:00Z"; fi
+          python3 yt_upload.py --channel islami --short --video out/video.mp4 --meta out/meta.json --publish-at "$AT"
+          echo "AT=$AT" >> $GITHUB_ENV
+
       - name: Save video
+        if: steps.yt.outputs.video_id == ''
         continue-on-error: true   # storage full ho to bhi Telegram/FB wale steps chalein
         uses: actions/upload-artifact@v4
         with:
@@ -56,6 +70,10 @@ jobs:
         run: |
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
+          if [ -n "${{ steps.yt.outputs.video_id }}" ]; then
+            python3 -c "import json;p='uploaded.json';l=json.load(open(p));l.append(${{ github.run_id }});json.dump(sorted(l),open(p,'w'))"
+            git add uploaded.json
+          fi
           git add used.json long/shorts_cut.json
           git commit -m "used topic" || true
           git pull --rebase || true
@@ -69,6 +87,8 @@ jobs:
           [ -n "$TELEGRAM_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
           TITLE=$(python3 -c "import json;m=json.load(open('out/meta.json'));print(m['title']+chr(10)+'Hawala: '+m['source'])")
           CAP=$(printf '🎬 Islami Waqiat: nai video tayyar\n%s' "$TITLE")
+          VID="${{ steps.yt.outputs.video_id }}"
+          [ -n "$VID" ] && CAP=$(printf '%s\n✅ YouTube par schedule: https://youtu.be/%s (%s UTC par public, Urdu)' "$CAP" "$VID" "$AT")
           curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
             --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
             --form-string "supports_streaming=true" \
