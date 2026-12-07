@@ -98,7 +98,9 @@ u, e = upload_local_file('/home/user/hf_up/video.mp4')
 args = dict(META, categoryId='27', privacyStatus='public',
             videoFile={'name': 'video.mp4', 'mimetype': 'video/mp4', 's3key': u['s3key']})
 y, e = run_composio_tool('YOUTUBE_MULTIPART_UPLOAD_VIDEO', args, account='hairat-facts')
-print('RESULT ' + json.dumps({'err': str(e)[:300], 'data': y if not e else None}, default=str)[:3000])
+d = (y or {}).get('data', y) or {}
+vid = d.get('id') or (d.get('response_data') or {}).get('id') or (d.get('video') or {}).get('id')
+print('RESULT ' + json.dumps({'err': str(e)[:300] if e else '', 'id': vid, 'raw': str(y)[:400]}))
 """
 
 
@@ -119,11 +121,9 @@ def upload_hairat(run_id, artifact, title, desc, tags):
     res = json.loads(line[-1][7:])
     if res.get("err"):
         raise SystemExit("Hairat upload error: " + res["err"])
-    d = res["data"] or {}
-    d = d.get("data", d)
-    vid = d.get("id") or (d.get("response_data") or {}).get("id") or (d.get("video") or {}).get("id")
+    vid = res.get("id")
     if not vid:
-        raise SystemExit("Hairat upload: video id nahi mili: " + json.dumps(d)[:500])
+        raise SystemExit("Hairat upload: video id nahi mili: " + res.get("raw", ""))
     return vid
 
 
