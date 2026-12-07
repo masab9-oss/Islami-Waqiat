@@ -88,12 +88,18 @@ def proxy(method, endpoint, body=None, params=()):
 
 HAIRAT_CODE = r"""
 import json, zipfile, io, requests
-RUN, ART, META = %(run)s, %(art)r, %(meta)r
-a, e = proxy_execute('GET', f'https://api.github.com/repos/masab9-oss/Islami-Waqiat/actions/runs/{RUN}/artifacts', 'github')
-aid = [x['id'] for x in a['artifacts'] if x['name'] == ART][0]
-r, e = run_composio_tool('GITHUB_DOWNLOAD_AN_ARTIFACT', {'owner': 'masab9-oss', 'repo': 'Islami-Waqiat', 'artifact_id': aid}, account='github_henry-rue')
-z = zipfile.ZipFile(io.BytesIO(requests.get(r['data']['artifact_file']['s3url'], timeout=150).content))
-z.extract('video.mp4', '/home/user/hf_up')
+import os
+RUN, ART, META, BRANCH = %(run)s, %(art)r, %(meta)r, %(branch)r
+os.makedirs('/home/user/hf_up', exist_ok=True)
+if BRANCH:  # video ek temp branch par (artifact storage ki zaroorat nahi)
+    c, e = proxy_execute('GET', f'https://api.github.com/repos/masab9-oss/Islami-Waqiat/contents/video.mp4?ref={BRANCH}', 'github')
+    open('/home/user/hf_up/video.mp4', 'wb').write(requests.get(c['download_url'], timeout=150).content)
+else:
+    a, e = proxy_execute('GET', f'https://api.github.com/repos/masab9-oss/Islami-Waqiat/actions/runs/{RUN}/artifacts', 'github')
+    aid = [x['id'] for x in a['artifacts'] if x['name'] == ART][0]
+    r, e = run_composio_tool('GITHUB_DOWNLOAD_AN_ARTIFACT', {'owner': 'masab9-oss', 'repo': 'Islami-Waqiat', 'artifact_id': aid}, account='github_henry-rue')
+    z = zipfile.ZipFile(io.BytesIO(requests.get(r['data']['artifact_file']['s3url'], timeout=150).content))
+    z.extract('video.mp4', '/home/user/hf_up')
 u, e = upload_local_file('/home/user/hf_up/video.mp4')
 args = dict(META, categoryId='27', privacyStatus='public',
             videoFile={'name': 'video.mp4', 'mimetype': 'video/mp4', 's3key': u['s3key']})
@@ -104,11 +110,11 @@ print('RESULT ' + json.dumps({'err': str(e)[:300] if e else '', 'id': vid, 'raw'
 """
 
 
-def upload_hairat(run_id, artifact, title, desc, tags):
+def upload_hairat(run_id, artifact, title, desc, tags, branch=""):
     sess = tool("COMPOSIO_SEARCH_TOOLS", {"queries": [{"use_case": "upload a video to youtube channel"}],
                                           "session": {"generate_id": True}})
     sid = (sess.get("data") or {}).get("session", {}).get("id") or (sess.get("session") or {}).get("id")
-    code = HAIRAT_CODE % {"run": int(run_id), "art": artifact,
+    code = HAIRAT_CODE % {"run": int(run_id or 0), "art": artifact, "branch": branch,
                           "meta": {"title": title, "description": desc, "tags": tags}}
     args = {"code_to_execute": code, "thought": "Upload Hairat Facts Short"}
     if sid:
@@ -186,6 +192,7 @@ def main():
     ap.add_argument("--publish-at", default="", help="UTC time 'YYYY-MM-DDTHH:MM:00Z': upload private now, YouTube publishes then")
     ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", ""))
     ap.add_argument("--artifact", default="facts-video")
+    ap.add_argument("--branch", default="", help="Hairat: video.mp4 is on this temp branch")
     a = ap.parse_args()
     if a.check:
         print("Composio YouTube (default) channel:", proxy_channel())
@@ -209,7 +216,7 @@ def main():
 
     if a.channel == "hairat":
         # Hairat Facts: Composio ka apna upload tool (account hairat-facts); channel ki default language Urdu hai
-        vid = upload_hairat(a.run_id, a.artifact, title, desc, keep)
+        vid = upload_hairat(a.run_id, a.artifact, title, desc, keep, a.branch)
         out = os.environ.get("GITHUB_OUTPUT")
         if out:
             with open(out, "a") as fh:
