@@ -1,7 +1,7 @@
 """Upload every finished Short that is not on YouTube yet (no Claude needed).
 
 Looks at successful 'Make Video' (Islami Waqiat) and 'Hairat Facts' runs of the last 36 hours,
-skips run ids in uploaded.json, uploads oldest first (max 1 per channel per run), records them.
+skips run ids in uploaded.json, uploads oldest first (max 2 per channel per run), records them.
 Stops on YouTube quota (it comes back at 08:00 UTC; the next scheduled run tries again).
 Prints one Telegram line per result to tg.txt.
 """
@@ -9,7 +9,7 @@ import json, os, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 
 JOBS = [("make.yml", "islami", "video"), ("facts.yml", "hairat", "facts-video")]
-MAX_PER_CHANNEL = 1
+MAX_PER_CHANNEL = 2
 
 
 def gh(*a):
