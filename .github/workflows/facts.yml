@@ -41,11 +41,12 @@ jobs:
         run: python hairatfacts/make.py ${{ inputs.n }}
 
       - name: Save video
+        continue-on-error: true   # storage full ho to bhi Telegram/FB wale steps chalein
         uses: actions/upload-artifact@v4
         with:
           name: facts-video
           path: hairatfacts/out/
-          retention-days: 3
+          retention-days: 2
 
       - name: Save used topics
         run: |

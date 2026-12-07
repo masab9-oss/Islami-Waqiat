@@ -40,6 +40,12 @@ def main():
             name = "Islami Waqiat" if ch == "islami" else "Hairat Facts"
             if p.returncode == 0 and out.get("video_id"):
                 done.add(rid); changed = True
+                try:  # upload ho gayi: artifact ki jagah khali karo (GitHub storage chhota hai)
+                    for a in json.loads(gh("api", f"repos/{os.environ['GH_REPO']}/actions/runs/{rid}/artifacts"))["artifacts"]:
+                        if a["name"] == art:
+                            gh("api", "-X", "DELETE", f"repos/{os.environ['GH_REPO']}/actions/artifacts/{a['id']}")
+                except subprocess.CalledProcessError as e:
+                    print("artifact delete failed:", e.stderr[:200])
                 t = f"✅ {name} Short YouTube par: https://youtu.be/{out['video_id']}"
                 if out.get("lang_ok") == "yes":
                     t += " (Urdu ✔)"
