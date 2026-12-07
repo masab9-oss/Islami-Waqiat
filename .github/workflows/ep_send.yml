@@ -1,48 +1,66 @@
-name: Send reviewed episode to Telegram
+name: Send episode draft to Telegram
 
-# After Claude has checked a built episode (ep_build.yml with send=no), this sends that exact video to Telegram.
+# Sends a finished episode (release 'seerah': epNN_draft.mp4, or epNN.mp4 if already approved) to Masab on
+# Telegram so he can approve it. Used by the Telegram bot (Jarvis) when Masab asks "video bhejo".
 on:
   workflow_dispatch:
     inputs:
-      run_id:
-        description: "ep_build run whose episode-video artifact to send"
-        required: true
       episode:
-        description: "Episode name, e.g. ep02"
-        default: "ep02"
+        description: "Episode number, e.g. 05"
+        required: true
 
 permissions:
   contents: read
-  actions: read
+
+concurrency:
+  group: ep-send
+  cancel-in-progress: false
 
 jobs:
   send:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: episode-video
-          run-id: ${{ inputs.run_id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: .
-      - name: Small copy for Telegram (if the build did not make one)
+      - name: Get the video from release 'seerah'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          if [ ! -f out_long/telegram.mp4 ]; then
-            sudo apt-get update -qq && sudo apt-get install -y -qq --fix-missing ffmpeg >/dev/null
-            D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out_long/video.mp4)
-            VB=$(python3 -c "print(max(300, int(49*8*1024/float($D) - 100)))")
-            ffmpeg -y -v error -i out_long/video.mp4 -vf scale=1280:720 -c:v libx264 -preset veryfast -b:v ${VB}k \
-              -maxrate ${VB}k -bufsize $((VB*2))k -c:a aac -b:a 96k -movflags +faststart out_long/telegram.mp4
+          EP=$(printf "%02d" "$((10#$(echo '${{ inputs.episode }}' | tr -cd '0-9')))")
+          echo "EP=$EP" >> $GITHUB_ENV
+          if gh release download seerah -p "ep${EP}_draft.mp4" -O video.mp4 2>/dev/null; then
+            echo "KIND=draft" >> $GITHUB_ENV
+          elif gh release download seerah -p "ep${EP}.mp4" -O video.mp4 2>/dev/null; then
+            echo "KIND=approved" >> $GITHUB_ENV
+          else
+            echo "KIND=none" >> $GITHUB_ENV
           fi
-          ls -la out_long/
+      - name: Small copy for Telegram (under 49 MB)
+        if: env.KIND != 'none'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --fix-missing ffmpeg >/dev/null
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4)
+          echo "MIN=$(python3 -c "print(round($D/60,1))")" >> $GITHUB_ENV
+          VB=$(python3 -c "print(max(300, int(49*8*1024/float($D) - 100)))")
+          ffmpeg -y -v error -i video.mp4 -vf scale=1280:720 -c:v libx264 -preset veryfast -b:v ${VB}k \
+            -maxrate ${VB}k -bufsize $((VB*2))k -c:a aac -b:a 96k -movflags +faststart telegram.mp4
       - name: Send to Telegram
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          MIN=$(python3 -c "import json;print(json.load(open('out_long/meta.json'))['minutes'])")
-          curl -s -o /dev/null -w "%{http_code}\n" "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
+          if [ "$KIND" = "none" ]; then
+            curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+              --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "text=ℹ️ Ep${EP} ki video abhi bani hi nahi, is liye bhej nahi saka."
+            exit 0
+          fi
+          if [ "$KIND" = "draft" ]; then
+            CAP="🎬 Ep${EP} (${MIN} min). Pasand ho to is video par reply kar ke 'theek hai' likhein. YouTube par abhi nahi gai."
+          else
+            CAP="🎬 Ep${EP} (${MIN} min). Ye pehle hi approve ho chuki hai aur upload ki line mein hai."
+          fi
+          CODE=$(curl -s -o resp.json -w "%{http_code}" "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
             --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
-            --form-string "caption=🎬 ${{ inputs.episode }} tayyar: ${MIN} min. Claude ne har beat ki timing check kar li hai. YouTube/Facebook par nahi gai, aap ki haan ka intezar." \
-            -F "video=@out_long/telegram.mp4"
+            --form-string "caption=${CAP}" -F "video=@telegram.mp4")
+          echo "telegram $CODE"
+          [ "$CODE" = "200" ]
