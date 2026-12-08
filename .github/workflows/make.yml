@@ -44,7 +44,7 @@ jobs:
             python make.py
           fi
 
-      - name: Schedule on YouTube right away (Urdu; publishes at 8:43 PM / 9:13 PM PKT)
+      - name: Schedule on YouTube (Urdu; next free daily slot 8:43 PM / 9:13 PM PKT)
         id: yt
         continue-on-error: true   # na ho saka to yt_pending.yml baad mein artifact se daal dega
         env:
@@ -52,9 +52,9 @@ jobs:
         run: |
           [ -n "$COMPOSIO_API_KEY" ] || exit 0
           pip install --quiet requests
-          H=$(date -u +%H)
-          # Purana waqt jab views aate the: 8:43 PM PKT (15:43 UTC); doosri Short 9:13 PM PKT
-          if [ "$H" -lt 12 ]; then AT="$(date -u +%Y-%m-%d)T15:43:00Z"; else AT="$(date -u +%Y-%m-%d)T16:13:00Z"; fi
+          # Roz 8:43 PM aur 9:13 PM PKT (15:43/16:13 UTC); agla khali waqt (pehle se schedule wali ke baad)
+          git pull -q --rebase || true
+          AT=$(python3 next_slot.py)
           python3 yt_upload.py --channel islami --short --video out/video.mp4 --meta out/meta.json --publish-at "$AT"
           echo "AT=$AT" >> $GITHUB_ENV
 
@@ -73,7 +73,8 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           if [ -n "${{ steps.yt.outputs.video_id }}" ]; then
             python3 -c "import json;p='uploaded.json';l=json.load(open(p));l.append(${{ github.run_id }});json.dump(sorted(l),open(p,'w'))"
-            git add uploaded.json
+            python3 next_slot.py --take "$AT"
+            git add uploaded.json shorts_slots.json
           fi
           git add used.json long/shorts_cut.json
           git commit -m "used topic" || true
