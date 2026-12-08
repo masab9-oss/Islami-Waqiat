@@ -73,8 +73,19 @@ jobs:
           echo "PUB=$PUB" >> $GITHUB_ENV
           echo "publish: $PUB 15:30 UTC"
 
-      - name: Check it is not already uploaded
+      - name: Already uploaded (private, waiting for approval)? Then only give it its publish time
         if: env.EP != ''
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: |
+          VID=$(python3 -c "import json;print(json.load(open('long/youtube.json')).get('pending',{}).get('${{ env.EP }}',''))")
+          [ -n "$VID" ] || exit 0
+          pip install --quiet requests
+          python3 yt_schedule.py "$VID" "${PUB}T15:30:00Z"
+          echo "SCHEDULED_ONLY=$VID" >> $GITHUB_ENV
+
+      - name: Check it is not already uploaded
+        if: env.EP != '' && env.SCHEDULED_ONLY == ''
         run: |
           python3 - <<'EOF'
           import json, sys, os
@@ -86,7 +97,7 @@ jobs:
           EOF
 
       - name: Get the approved video
-        if: env.EP != ''
+        if: env.EP != '' && env.SCHEDULED_ONLY == ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
@@ -103,7 +114,7 @@ jobs:
           ls -la ep.mp4
 
       - name: Upload to YouTube
-        if: env.EP != ''
+        if: env.EP != '' && env.SCHEDULED_ONLY == ''
         id: yt
         env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
@@ -127,13 +138,14 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-          VID: ${{ steps.yt.outputs.video_id }}
+          VID: ${{ steps.yt.outputs.video_id || env.SCHEDULED_ONLY }}
         run: |
           python3 - <<'EOF'
           import json, os
           import glob
           p = "long/youtube.json"; d = json.load(open(p))
           old = d["episodes"].get(os.environ["EP"])
+          d.get("pending", {}).pop(os.environ["EP"], None)
           d["episodes"][os.environ["EP"]] = os.environ["VID"]
           d.setdefault("dates", {})[os.environ["EP"]] = os.environ["PUB"]
           json.dump(d, open(p, "w"), ensure_ascii=False, indent=1)
@@ -158,7 +170,7 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          VID: ${{ steps.yt.outputs.video_id }}
+          VID: ${{ steps.yt.outputs.video_id || env.SCHEDULED_ONLY }}
           LANG_OK: ${{ steps.yt.outputs.lang_ok }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |

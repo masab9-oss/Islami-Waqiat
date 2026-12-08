@@ -1,7 +1,7 @@
 name: Seerah approve episode
 
 # Masab ne Telegram par video approve ki -> draft ko epNN.mp4 bana do.
-# epNN.mp4 release mein aate hi yt_long.yml (15:30 UTC) YouTube par aur seerah_fb.yml Facebook par daalta hai.
+# Phir yt_long.yml isay agle khali 8:30 PM PKT par YouTube par schedule karta hai (Urdu).
 on:
   workflow_dispatch:
     inputs:
@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   approve:
@@ -26,3 +27,8 @@ jobs:
           gh release upload seerah "ep${{ inputs.ep }}.mp4" --clobber
           gh release delete-asset seerah "ep${{ inputs.ep }}_draft.mp4" -y
           ls -la "ep${{ inputs.ep }}.mp4"
+      - name: Schedule on YouTube now (next free 8:30 PM PKT)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run yt_long.yml -f ep=${{ inputs.ep }}
