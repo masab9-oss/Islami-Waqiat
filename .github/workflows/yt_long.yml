@@ -6,7 +6,7 @@ name: Upload Seerah episode to YouTube
 # Video AND audio language = Urdu at upload time; metadata is never edited afterwards.
 on:
   schedule:
-    - cron: "7 10 * * *"    # subah hi upload (private), YouTube khud 8:30 PM PKT (15:30 UTC) par public karega
+    - cron: "7 10 * * *"    # agli approved qist upload (private), pichli ke agle din 8:30 PM PKT par khud public
   workflow_dispatch:
     inputs:
       ep:
@@ -18,6 +18,9 @@ on:
       privacy:
         description: "public / unlisted / private"
         default: "public"
+      date:
+        description: "Publish date YYYY-MM-DD (8:30 PM PKT). Khali = pichli scheduled qist ke agle din"
+        default: ""
 
 permissions:
   contents: write
@@ -58,6 +61,17 @@ jobs:
           fi
           echo "EP=$EP" >> $GITHUB_ENV
           echo "episode: ${EP:-none}"
+          # Publish din: roz ek qist, 8:30 PM PKT (15:30 UTC), pichli scheduled qist ke agle din
+          PUB=$(DATE_IN="${{ inputs.date }}" python3 -c "
+          import json,os,datetime as dt
+          if os.environ['DATE_IN']: print(os.environ['DATE_IN']); raise SystemExit
+          now=dt.datetime.utcnow(); d=now.date()
+          if now.hour*60+now.minute>15*60+5: d+=dt.timedelta(days=1)
+          ds=json.load(open('long/youtube.json')).get('dates',{}).values()
+          if ds: d=max(d, max(dt.date.fromisoformat(x) for x in ds)+dt.timedelta(days=1))
+          print(d.isoformat())")
+          echo "PUB=$PUB" >> $GITHUB_ENV
+          echo "publish: $PUB 15:30 UTC"
 
       - name: Check it is not already uploaded
         if: env.EP != ''
@@ -96,8 +110,17 @@ jobs:
         run: |
           pip install --quiet requests
           PL=$(python3 -c "import json;print(json.load(open('long/youtube.json'))['playlist'])")
-          python3 yt_upload.py --channel islami --video ep.mp4 --meta long/ep${{ env.EP }}.json \
-            --playlist "$PL" --privacy "${{ inputs.privacy || 'public' }}" --publish-at "$(date -u +%Y-%m-%d)T15:30:00Z"
+          # {03} jaise nishan = us qist ki YouTube id (pichli qist ka link)
+          python3 -c "
+          import json,re
+          ids=json.load(open('long/youtube.json'))['episodes']
+          d=json.load(open('long/ep${{ env.EP }}.json',encoding='utf-8'))
+          for k in ('yt_description','description'):
+              if k in d: d[k]=re.sub(r'\{(\d\d)\}',lambda m: ids.get(m.group(1),'').strip() or m.group(0),d[k])
+          assert not re.search(r'youtu.be/\{\d\d\}',d.get('yt_description','')), 'pichli qist ki id nahi'
+          json.dump(d,open('meta.json','w',encoding='utf-8'),ensure_ascii=False)"
+          python3 yt_upload.py --channel islami --video ep.mp4 --meta meta.json \
+            --playlist "$PL" --privacy "${{ inputs.privacy || 'public' }}" --publish-at "${PUB}T15:30:00Z"
 
       - name: Save video id (Shorts link to it) and keep the file for Facebook
         if: env.EP != ''
@@ -112,6 +135,7 @@ jobs:
           p = "long/youtube.json"; d = json.load(open(p))
           old = d["episodes"].get(os.environ["EP"])
           d["episodes"][os.environ["EP"]] = os.environ["VID"]
+          d.setdefault("dates", {})[os.environ["EP"]] = os.environ["PUB"]
           json.dump(d, open(p, "w"), ensure_ascii=False, indent=1)
           if old:  # dobara upload: baaqi qiston ki description mein purana link naya karo
               for f in glob.glob("long/ep[0-9][0-9].json"):
@@ -140,7 +164,7 @@ jobs:
         run: |
           [ -n "$TELEGRAM_TOKEN" ] || exit 0
           if [ -n "$VID" ]; then
-            T="✅ Seerah Ep${{ env.EP }} YouTube par upload ho gayi (aaj 8:30 PM PKT par public hogi): https://youtu.be/$VID"
+            T="✅ Seerah Ep${{ env.EP }} YouTube par schedule ho gayi ($PUB, 8:30 PM PKT par public hogi): https://youtu.be/$VID"
             [ "$LANG_OK" = "yes" ] && T="$T (video + audio language Urdu ✔)"; [ "$LANG_OK" = "no" ] && T="$T ⚠️ language Urdu nahi lagi, Studio mein check karein"
           else
             T="❌ Seerah Ep${{ env.EP }} YouTube upload nahi hui. Details: $RUN_URL"
