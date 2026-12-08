@@ -6,6 +6,7 @@ name: Upload Seerah episode to YouTube
 # Video AND audio language = Urdu at upload time; metadata is never edited afterwards.
 on:
   schedule:
+    - cron: "17 8 * * *"    # quota 08:00 UTC par wapas: pehle yahi koshish
     - cron: "7 10 * * *"    # agli approved qist upload (private), pichli ke agle din 8:30 PM PKT par khud public
   workflow_dispatch:
     inputs:
@@ -130,11 +131,18 @@ jobs:
               if k in d: d[k]=re.sub(r'\{(\d\d)\}',lambda m: ids.get(m.group(1),'').strip() or m.group(0),d[k])
           assert not re.search(r'youtu.be/\{\d\d\}',d.get('yt_description','')), 'pichli qist ki id nahi'
           json.dump(d,open('meta.json','w',encoding='utf-8'),ensure_ascii=False)"
+          set +e
           python3 yt_upload.py --channel islami --video ep.mp4 --meta meta.json \
-            --playlist "$PL" --privacy "${{ inputs.privacy || 'public' }}" --publish-at "${PUB}T15:30:00Z"
+            --playlist "$PL" --privacy "${{ inputs.privacy || 'public' }}" --publish-at "${PUB}T15:30:00Z" 2>&1 | tee up.log
+          RC=${PIPESTATUS[0]}
+          if grep -q "QUOTA:" up.log; then
+            # Kuch upload nahi hua; kal 08:17 UTC wala run khud dobara karega
+            echo "QUOTA=1" >> $GITHUB_ENV; echo "::notice::quota khatam, kal subah khud upload"; exit 0
+          fi
+          exit $RC
 
       - name: Save video id (Shorts link to it) and keep the file for Facebook
-        if: env.EP != ''
+        if: env.EP != '' && env.QUOTA != '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
@@ -180,6 +188,7 @@ jobs:
             [ "$LANG_OK" = "yes" ] && T="$T (video + audio language Urdu ✔)"; [ "$LANG_OK" = "no" ] && T="$T ⚠️ language Urdu nahi lagi, Studio mein check karein"
           else
             T="❌ Seerah Ep${{ env.EP }} YouTube upload nahi hui. Details: $RUN_URL"
+            [ "$QUOTA" = "1" ] && T="⏳ Seerah Ep${{ env.EP }}: YouTube ka aaj ka quota khatam. Kuch upload nahi hua; kal subah 1:17 PM PKT par khud upload ho kar ${PUB} 8:30 PM ke liye schedule hogi."
           fi
           curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=$T"
