@@ -24,7 +24,7 @@ def main():
         runs = json.loads(gh("api", f"repos/{os.environ['GH_REPO']}/actions/workflows/{wf}/runs?status=success&per_page=10"))["workflow_runs"]
         runs = [r for r in runs if r["id"] not in done
                 and datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) > since]
-        for r in sorted(runs, key=lambda r: r["created_at"])[:MAX_PER_CHANNEL]:
+        for r in sorted(runs, key=lambda r: r["created_at"])[:(1 if ch == "islami" else MAX_PER_CHANNEL)]:
             rid = r["id"]
             d = f"dl/{rid}"
             try:
@@ -32,8 +32,15 @@ def main():
             except subprocess.CalledProcessError as e:
                 print(f"run {rid}: artifact nahi mila ({e.stderr.strip()[:200]})")
                 continue
-            p = subprocess.run([sys.executable, "yt_upload.py", "--channel", ch, "--short",
-                                "--video", f"{d}/video.mp4", "--meta", f"{d}/meta.json", "--run-id", str(rid)],
+            cmd = [sys.executable, "yt_upload.py", "--channel", ch, "--short",
+                   "--video", f"{d}/video.mp4", "--meta", f"{d}/meta.json", "--run-id", str(rid)]
+            if ch == "islami":  # Islami Shorts sirf 8:43 PM PKT (15:43 UTC) par public, ek din mein ek
+                now = datetime.now(timezone.utc)
+                at = now.replace(hour=15, minute=43, second=0, microsecond=0)
+                if now > at - timedelta(minutes=20):
+                    at += timedelta(days=1)
+                cmd += ["--publish-at", at.strftime("%Y-%m-%dT%H:%M:%SZ")]
+            p = subprocess.run(cmd,
                                text=True, capture_output=True, env={**os.environ, "GITHUB_OUTPUT": f"{d}/out.txt"})
             print(p.stdout[-1500:], p.stderr[-1500:])
             out = dict(l.split("=", 1) for l in open(f"{d}/out.txt").read().split() if "=" in l) if os.path.exists(f"{d}/out.txt") else {}
@@ -46,7 +53,7 @@ def main():
                             gh("api", "-X", "DELETE", f"repos/{os.environ['GH_REPO']}/actions/artifacts/{a['id']}")
                 except subprocess.CalledProcessError as e:
                     print("artifact delete failed:", e.stderr[:200])
-                t = f"✅ {name} Short YouTube par: https://youtu.be/{out['video_id']}"
+                t = f"✅ {name} Short YouTube par: https://youtu.be/{out['video_id']}" + (" (8:43 PM PKT par public)" if ch == "islami" else "")
                 if out.get("lang_ok") == "yes":
                     t += " (Urdu ✔)"
                 elif out.get("lang_ok") == "no":

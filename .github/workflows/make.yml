@@ -44,7 +44,7 @@ jobs:
             python make.py
           fi
 
-      - name: Schedule on YouTube right away (Urdu; publishes at 1:40 PM / 7:20 PM PKT)
+      - name: Schedule on YouTube right away (Urdu; publishes at 8:43 PM / 9:13 PM PKT)
         id: yt
         continue-on-error: true   # na ho saka to yt_pending.yml baad mein artifact se daal dega
         env:
@@ -53,7 +53,8 @@ jobs:
           [ -n "$COMPOSIO_API_KEY" ] || exit 0
           pip install --quiet requests
           H=$(date -u +%H)
-          if [ "$H" -lt 12 ]; then AT="$(date -u +%Y-%m-%d)T08:40:00Z"; else AT="$(date -u +%Y-%m-%d)T14:20:00Z"; fi
+          # Purana waqt jab views aate the: 8:43 PM PKT (15:43 UTC); doosri Short 9:13 PM PKT
+          if [ "$H" -lt 12 ]; then AT="$(date -u +%Y-%m-%d)T15:43:00Z"; else AT="$(date -u +%Y-%m-%d)T16:13:00Z"; fi
           python3 yt_upload.py --channel islami --short --video out/video.mp4 --meta out/meta.json --publish-at "$AT"
           echo "AT=$AT" >> $GITHUB_ENV
 
