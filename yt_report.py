@@ -3,6 +3,14 @@ import json, os, subprocess
 from datetime import datetime, timedelta, timezone
 from yt_upload import proxy
 
+
+def items(*a, **k):
+    r = proxy(*a, **k)
+    for _ in range(3):
+        if isinstance(r, dict) and "items" in r: return r["items"]
+        r = r.get("data", r) if isinstance(r, dict) else r
+    raise RuntimeError(json.dumps(r)[:200])
+
 now = datetime.now(timezone.utc)
 since = (now - timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
 L, bad = ["🌅 Roz ki report (GitHub khud)"], []
@@ -23,11 +31,11 @@ for n, (ok, fail) in cnt.items():
 
 # 2) Islami Waqiat: aakhri 15 videos (language, schedule, views) ~3 quota units
 try:
-    ch = proxy("GET", "/youtube/v3/channels", params=[("part", "contentDetails", "query"), ("mine", "true", "query")])
-    up = ch["data"]["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
-    pl = proxy("GET", "/youtube/v3/playlistItems", params=[("part", "contentDetails", "query"), ("playlistId", up, "query"), ("maxResults", "15", "query")])
-    ids = ",".join(i["contentDetails"]["videoId"] for i in pl["data"]["items"])
-    vs = proxy("GET", "/youtube/v3/videos", params=[("part", "snippet,status,statistics", "query"), ("id", ids, "query")])["data"]["items"]
+    ch = items("GET", "/youtube/v3/channels", params=[("part", "contentDetails", "query"), ("mine", "true", "query")])
+    up = ch[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    pl = items("GET", "/youtube/v3/playlistItems", params=[("part", "contentDetails", "query"), ("playlistId", up, "query"), ("maxResults", "15", "query")])
+    ids = ",".join(i["contentDetails"]["videoId"] for i in pl)
+    vs = items("GET", "/youtube/v3/videos", params=[("part", "snippet,status,statistics", "query"), ("id", ids, "query")])
     sched, wrong, days, views = [], [], {}, 0
     for v in vs:
         s, st = v["snippet"], v["status"]

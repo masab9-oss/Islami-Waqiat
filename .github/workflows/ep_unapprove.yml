@@ -1,0 +1,26 @@
+name: Seerah back to waiting for approval
+
+# epNN.mp4 -> epNN_draft.mp4 (Masab ne abhi nahi dekhi), phir video Telegram par bhejo approval ke liye.
+on:
+  workflow_dispatch:
+    inputs:
+      ep:
+        description: "Episode number (04, 05...)"
+        required: true
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  back:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          A=$(gh api repos/$GH_REPO/releases/tags/seerah --jq '.assets[] | select(.name=="ep${{ inputs.ep }}.mp4") | .id')
+          [ -n "$A" ] && gh api -X PATCH repos/$GH_REPO/releases/assets/$A -f name="ep${{ inputs.ep }}_draft.mp4" --jq .name
+          gh workflow run ep_send.yml -f episode=${{ inputs.ep }}
