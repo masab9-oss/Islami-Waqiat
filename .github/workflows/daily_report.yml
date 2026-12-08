@@ -1,0 +1,31 @@
+name: Daily report to Telegram
+
+# Roz 9 AM PKT: GitHub runs + YouTube schedule/language/views ki ek report Telegram par. Claude ke tokens nahi lagte.
+on:
+  schedule:
+    - cron: "3 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Report
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          pip install --quiet requests
+          python3 yt_report.py || echo "⚠️ Report script fail hua: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > report.txt
+          [ -n "$TELEGRAM_TOKEN" ] || exit 0
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text@report.txt"
