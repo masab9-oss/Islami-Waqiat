@@ -6,9 +6,11 @@ from yt_upload import proxy
 
 def items(*a, **k):
     r = proxy(*a, **k)
-    for _ in range(3):
+    for _ in range(8):
         if isinstance(r, dict) and "items" in r: return r["items"]
-        r = r.get("data", r) if isinstance(r, dict) else r
+        if isinstance(r, dict) and r.get("results"): r = r["results"][0]
+        elif isinstance(r, dict): r = r.get("response") or r.get("data") or r.get("data_preview") or {}
+        else: break
     raise RuntimeError(json.dumps(r)[:200])
 
 now = datetime.now(timezone.utc)
@@ -33,9 +35,10 @@ for n, (ok, fail) in cnt.items():
 try:
     ch = items("GET", "/youtube/v3/channels", params=[("part", "contentDetails", "query"), ("mine", "true", "query")])
     up = ch[0]["contentDetails"]["relatedPlaylists"]["uploads"]
-    pl = items("GET", "/youtube/v3/playlistItems", params=[("part", "contentDetails", "query"), ("playlistId", up, "query"), ("maxResults", "15", "query")])
+    pl = items("GET", "/youtube/v3/playlistItems", params=[("part", "contentDetails", "query"), ("playlistId", up, "query"), ("maxResults", "15", "query"), ("fields", "items(contentDetails(videoId))", "query")])
     ids = ",".join(i["contentDetails"]["videoId"] for i in pl)
-    vs = items("GET", "/youtube/v3/videos", params=[("part", "snippet,status,statistics", "query"), ("id", ids, "query")])
+    vs = items("GET", "/youtube/v3/videos", params=[("part", "snippet,status,statistics", "query"), ("id", ids, "query"),
+                                                    ("fields", "items(snippet(title,publishedAt,defaultLanguage,defaultAudioLanguage),status(uploadStatus,privacyStatus,publishAt),statistics(viewCount))", "query")])
     sched, wrong, days, views = [], [], {}, 0
     for v in vs:
         s, st = v["snippet"], v["status"]
