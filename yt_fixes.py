@@ -55,6 +55,22 @@ def retitle(vid, title, swap):
         raise SystemExit(f"::error::{vid} language ur nahi rahi: {langs}. Studio mein theek karein!")
 
 
+EP_OF = {"nBhiDw-FiK8": "03", "inMO4MfqJ0M": "04", "68jLaomnsz8": "05", "Zt_YcJADzuE": "06"}
+
+
+def comment(vid):
+    """Short ke neeche channel ki taraf se comment: poori qist ka link (Related video API se nahi lagta)."""
+    ep = EP_OF[vid]
+    long_id = json.load(open("long/youtube.json"))["episodes"][ep]
+    text = f"▶ Poori qist yahan dekhein (Seerat un Nabi ﷺ qist {int(ep)}): https://youtu.be/{long_id}"
+    r = data(proxy("POST", "/youtube/v3/commentThreads", params=[("part", "snippet", "query")],
+                   body={"snippet": {"channelId": CHANNELS["islami"], "videoId": vid,
+                                     "topLevelComment": {"snippet": {"textOriginal": text}}}}))
+    if not (r or {}).get("id"):
+        raise SystemExit(f"{vid}: comment nahi laga: {str(r)[:300]}")
+    print(vid, "comment:", text)
+
+
 def channel():
     r = data(proxy("GET", "/youtube/v3/channels", params=[("part", "brandingSettings", "query"),
                                                           ("mine", "true", "query")]))
@@ -82,6 +98,11 @@ def main():
         if vid not in done:
             retitle(vid, title, swap)
             done.append(vid)
+            json.dump(done, open(DONE, "w"), indent=1)
+    for vid in EP_OF:
+        if "c:" + vid not in done:
+            comment(vid)
+            done.append("c:" + vid)
             json.dump(done, open(DONE, "w"), indent=1)
     if "channel" not in done:
         channel()

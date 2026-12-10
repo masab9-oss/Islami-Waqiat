@@ -24,7 +24,7 @@ jobs:
           ref: main
       - name: Skip if all done
         run: |
-          python3 -c "import json,os,sys;d=json.load(open('long/fixes_done.json')) if os.path.exists('long/fixes_done.json') else [];sys.exit(0 if len(d)>=5 else 1)" && echo "ALL_DONE=1" >> $GITHUB_ENV || true
+          python3 -c "import json,os,sys;d=json.load(open('long/fixes_done.json')) if os.path.exists('long/fixes_done.json') else [];sys.exit(0 if len(d)>=9 else 1)" && echo "ALL_DONE=1" >> $GITHUB_ENV || true
       - name: Fix
         if: env.ALL_DONE != '1'
         env:
