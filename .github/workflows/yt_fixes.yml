@@ -1,0 +1,42 @@
+name: Channel fixes (ek dafa)
+
+# yt_fixes.py: purane Seerah Shorts ke naye title (Urdu language pakki) + channel description.
+# Jo ho chuka woh long/fixes_done.json mein; sab ho jaye to yeh run kuch nahi karta.
+on:
+  schedule:
+    - cron: "25 8 * * *"    # quota 08:00 UTC par wapas
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yt-fixes
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Skip if all done
+        run: |
+          python3 -c "import json,os,sys;d=json.load(open('long/fixes_done.json')) if os.path.exists('long/fixes_done.json') else [];sys.exit(0 if len(d)>=5 else 1)" && echo "ALL_DONE=1" >> $GITHUB_ENV || true
+      - name: Fix
+        if: env.ALL_DONE != '1'
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: |
+          pip install --quiet requests
+          python3 yt_fixes.py
+      - name: Save progress
+        if: always() && env.ALL_DONE != '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add long/fixes_done.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "Channel fixes progress" && (git pull -q --rebase && git push -q || (sleep 5; git pull -q --rebase && git push -q))

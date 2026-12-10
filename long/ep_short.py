@@ -53,13 +53,17 @@ def main():
        "-movflags", "+faststart", "out/video.mp4")
     os.remove(src)
     name, tag = NAMES.get(ep, (f"Seerat un Nabi Qist {int(ep)}", "Seerah"))
+    # Naye dekhne walon ke liye sawal wala title ("Qist N" ka un ke liye koi matlab nahi)
+    epj = os.path.join(HERE, f"ep{ep}.json")
+    hook = json.load(open(epj, encoding="utf-8")).get("short_title") if os.path.exists(epj) else None
     vid = (json.load(open(YT)).get("episodes", {}) if os.path.exists(YT) else {}).get(ep)
     pl = json.load(open(YT)).get("playlist") if os.path.exists(YT) else None
     link = f"https://youtu.be/{vid}" if vid else "Islami Waqiat channel par"
     desc = (f"▶ Poori video ({name}, Seerat un Nabi ﷺ qist {int(ep)}): {link}\n"
             + (f"▶ Poori Seerah series: https://www.youtube.com/playlist?list={pl}\n" if pl else "")
             + f"\n#Shorts #SeeratUnNabi #{tag} #IslamicStory #IslamiWaqiat")
-    meta = {"title": f"{name} | Seerat un Nabi ﷺ Qist {int(ep)} #Shorts"[:95],
+    title = f"{hook} | Seerat un Nabi ﷺ #Shorts" if hook else f"{name} | Seerat un Nabi ﷺ Qist {int(ep)} #Shorts"
+    meta = {"title": title[:95],
             "description": desc,
             "tags": ["seerat un nabi", "seerah", "islamic stories in urdu", "islami waqiat", "shorts"],
             "source": f"Seerat un Nabi qist {int(ep)} (lambi video ka hissa)",

@@ -1,0 +1,93 @@
+"""Ek dafa ke channel fixes (Masab ne 11 Dec ko OK kiya). Jo ho jaye long/fixes_done.json mein likha jata hai.
+
+1. Purane Seerah Shorts ke title "Qist N" se sawal wale title. Video ka POORA snippet wapas bheja jata hai
+   (defaultLanguage/defaultAudioLanguage = ur pakka), phir check ke language ur hi hai.
+2. Channel description + keywords (brandingSettings; videos ko haath nahi lagta).
+"""
+import json, os, sys
+from yt_upload import proxy, proxy_channel, CHANNELS
+
+DONE = "long/fixes_done.json"
+SHORTS = {  # video id -> (naya title, description mein purani->nayi link)
+    "nBhiDw-FiK8": ("Isai Rahib Ne 12 Saal Ke Bachay Mein Kya Pehchana? | Seerat un Nabi ﷺ #Shorts",
+                    ("SSegVO1hkuk", "-dVhyb2sHUo")),
+    "inMO4MfqJ0M": ("Makkah Ki Sab Se Ameer Khatoon Ne Rishta Kyun Bheja? | Seerat un Nabi ﷺ #Shorts", None),
+    "68jLaomnsz8": ("Hajr-e-Aswad Par Talwarein Kyun Nikal Aayin? | Seerat un Nabi ﷺ #Shorts", None),
+    "Zt_YcJADzuE": ("Ghar-e-Hira Mein Us Raat Kya Hua? | Seerat un Nabi ﷺ #Shorts", None),
+}
+CHANNEL_DESC = """Islami Waqiat: Seerat un Nabi ﷺ aur Quran o Hadith ke sachay waqiat, aasan Urdu mein.
+
+▶ Seerat un Nabi ﷺ series: har qist tarteeb se. Nayi qist raat 8:30 baje (Pakistan time).
+▶ Roz Shorts: Anbiya (AS) ke qissay, Quran aur Hadith ke waqiat.
+
+سیرت النبی ﷺ اور قرآن و حدیث کے سچے واقعات، آسان اردو میں۔ ہر قسط ترتیب سے، نئی قسط رات ساڑھے آٹھ بجے۔
+
+Poori Seerah series: https://www.youtube.com/playlist?list=PLU5OqG9bXwYs
+Subscribe karein taake koi qist na chhoote."""
+KEYWORDS = ('"seerat un nabi" "seerah in urdu" "islamic stories in urdu" "qasas ul anbiya" '
+            '"islami waqiat" "prophet stories" "سیرت النبی"')
+
+
+def data(r):
+    return r.get("data", r) if isinstance(r, dict) else r
+
+
+def retitle(vid, title, swap):
+    r = data(proxy("GET", "/youtube/v3/videos", params=[("part", "snippet", "query"), ("id", vid, "query")]))
+    items = (r or {}).get("items") or []
+    if not items:
+        raise SystemExit(f"{vid}: video nahi mili: {str(r)[:300]}")
+    sn = items[0]["snippet"]
+    new = {k: sn[k] for k in ("title", "description", "tags", "categoryId") if k in sn}
+    new["title"] = title[:100]
+    if swap:
+        new["description"] = new.get("description", "").replace(*swap)
+    new["defaultLanguage"] = "ur"
+    new["defaultAudioLanguage"] = "ur"
+    u = data(proxy("PUT", "/youtube/v3/videos", params=[("part", "snippet", "query")],
+                   body={"id": vid, "snippet": new}))
+    got = (u or {}).get("snippet") or {}
+    if got.get("title") != new["title"]:
+        raise SystemExit(f"{vid}: title nahi badla: {str(u)[:400]}")
+    langs = (got.get("defaultLanguage"), got.get("defaultAudioLanguage"))
+    print(vid, "->", got["title"], "| languages:", langs)
+    if not all((l or "").startswith("ur") for l in langs):
+        raise SystemExit(f"::error::{vid} language ur nahi rahi: {langs}. Studio mein theek karein!")
+
+
+def channel():
+    r = data(proxy("GET", "/youtube/v3/channels", params=[("part", "brandingSettings", "query"),
+                                                          ("mine", "true", "query")]))
+    ch = r["items"][0]
+    bs = ch.get("brandingSettings", {})
+    bs.setdefault("channel", {})
+    bs["channel"]["description"] = CHANNEL_DESC
+    bs["channel"]["keywords"] = KEYWORDS
+    bs["channel"]["defaultLanguage"] = "ur"
+    bs.pop("image", None)
+    bs.pop("hints", None)
+    u = data(proxy("PUT", "/youtube/v3/channels", params=[("part", "brandingSettings", "query")],
+                   body={"id": ch["id"], "brandingSettings": bs}))
+    if ((u or {}).get("brandingSettings") or {}).get("channel", {}).get("description") != CHANNEL_DESC:
+        raise SystemExit(f"channel description nahi badli: {str(u)[:400]}")
+    print("channel description set")
+
+
+def main():
+    chans = proxy_channel()
+    if [c[0] for c in chans] != [CHANNELS["islami"]]:
+        raise SystemExit(f"Composio ka YouTube abhi {chans} hai, Islami Waqiat nahi. Kuch nahi badla.")
+    done = json.load(open(DONE)) if os.path.exists(DONE) else []
+    for vid, (title, swap) in SHORTS.items():
+        if vid not in done:
+            retitle(vid, title, swap)
+            done.append(vid)
+            json.dump(done, open(DONE, "w"), indent=1)
+    if "channel" not in done:
+        channel()
+        done.append("channel")
+        json.dump(done, open(DONE, "w"), indent=1)
+
+
+if __name__ == "__main__":
+    main()
