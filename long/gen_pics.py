@@ -128,6 +128,33 @@ def ask_eye(models, jpg, question):
             except Exception as e:  # noqa: BLE001
                 log("   eye", model, str(e)[:120])
             time.sleep(3)
+    return gemini_eye(jpg, question)
+
+
+def gemini_eye(jpg, question):
+    """Backup checker when Cloudflare's free daily limit is used up."""
+    keys = [k for k in (os.environ.get("GEMINI_EYE_KEY", "").strip(), os.environ.get("GEMINI_EYE_KEY_2", "").strip()) if k]
+    data = url_b64 = small(jpg).split(",", 1)[1]
+    for key in keys:
+        for model in ["gemini-flash-lite-latest", "gemini-flash-latest"]:
+            if (key[-6:] + model) in DEAD:
+                continue
+            body = {"contents": [{"parts": [{"text": question + "\nAnswer with JSON only."},
+                                            {"inline_data": {"mime_type": "image/jpeg", "data": data}}]}],
+                    "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
+            try:
+                req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
+                                             data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+                out = json.loads(urllib.request.urlopen(req, timeout=90).read())
+                txt = "".join(x.get("text", "") for x in out["candidates"][0]["content"]["parts"] if not x.get("thought"))
+                STATS["checks"] += 1
+                return json.loads(re.search(r"\{.*\}", txt, re.S).group(0))
+            except urllib.error.HTTPError as e:
+                log("   eye gemini", model, e.code)
+                if e.code in (429, 403, 404):
+                    DEAD.add(key[-6:] + model)
+            except Exception as e:  # noqa: BLE001
+                log("   eye gemini", model, str(e)[:100])
     return None
 
 
@@ -238,7 +265,9 @@ def main():
         log(f"\n== beat {b['n']}: {b['need']}")
         res = {"placed": False, "tries": []}
         for t in range(1, TRIES + 1):
-            jpg, model = make_picture(b["prompt"])
+            pr = b["prompt"] if t <= 2 else b["prompt"] + (" Simple clear composition, the main subject large in the centre, "
+                                                            "fewer people, any people small and seen from behind.")
+            jpg, model = make_picture(pr)
             if not jpg:
                 res["tries"].append("no picture made (free limit?)"); break
             steps = []

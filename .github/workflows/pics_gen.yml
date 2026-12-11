@@ -15,6 +15,8 @@ on:
       build:
         description: "1 = when every picture is placed, start ep_build (video then goes to Telegram for approval)"
         default: "1"
+  schedule:
+    - cron: "20 0 * * *"   # 5:20 AM PKT, right after Cloudflare's free daily limit resets: finish any half-done episode
 
 permissions:
   contents: write
@@ -37,14 +39,33 @@ jobs:
           CF_TOKEN: ${{ secrets.CF_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GEMINI_EYE_KEY: ${{ secrets.GEMINI_KEY_EPISODES_2 }}
+          GEMINI_EYE_KEY_2: ${{ secrets.GEMINI_KEY }}
           PYTHONUNBUFFERED: "1"
         run: |
-          EP=$(printf "%02d" "${{ inputs.episode }}")
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            EP=$(python3 -c "import json;q=json.load(open('long/gen/queue.json'));print(q[0] if q else '')" 2>/dev/null)
+            [ -n "$EP" ] || { echo "nothing waiting"; exit 0; }
+          else
+            EP=$(printf "%02d" "${{ inputs.episode }}")
+          fi
           echo "ep=$EP" >> "$GITHUB_OUTPUT"
           ARGS="$EP"
           [ -n "${{ inputs.beats }}" ] && ARGS="$ARGS --beats ${{ inputs.beats }}"
           [ "${{ inputs.test }}" = "1" ] && ARGS="$ARGS --test"
           python long/gen_pics.py $ARGS 2>&1 | tee gen.log
+      - name: Remember unfinished episode (tomorrow's run finishes it by itself)
+        if: always() && steps.gen.outputs.ep != '' && inputs.test != '1'
+        run: |
+          python3 - <<'PY'
+          import json, os
+          ep = "${{ steps.gen.outputs.ep }}"; done = "${{ steps.gen.outputs.complete }}" == "1"
+          p = "long/gen/queue.json"; os.makedirs("long/gen", exist_ok=True)
+          q = json.load(open(p)) if os.path.exists(p) else []
+          q = [e for e in q if e != ep] + ([] if done else [ep])
+          json.dump(q, open(p, "w"))
+          print("waiting episodes:", q)
+          PY
       - name: Save pictures + map
         if: always()
         run: |
@@ -53,7 +74,7 @@ jobs:
           git add library/gen long/gen long/ep*_map.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "auto pictures Ep${{ steps.gen.outputs.ep }}" && git pull --rebase && git push)
       - name: Build the episode (all pictures placed)
-        if: inputs.test != '1' && inputs.build == '1' && steps.gen.outputs.complete == '1'
+        if: inputs.test != '1' && inputs.build != '0' && steps.gen.outputs.complete == '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -62,14 +83,3 @@ jobs:
               -f ref=main -f "inputs[episode]=long/ep${{ steps.gen.outputs.ep }}.json" -f "inputs[voice_only]=0" && break
             sleep 20
           done
-      - name: Tell Masab which beats still need a picture
-        if: inputs.test != '1' && steps.gen.outputs.complete != '1'
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          MISS=$(python3 -c "import json;print(', '.join(map(str,json.load(open('long/gen/ep${{ steps.gen.outputs.ep }}_report.json'))['still_missing'])))" 2>/dev/null)
-          [ -n "$MISS" ] || exit 0
-          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-            --data-urlencode "text=🖼 Ep${{ steps.gen.outputs.ep }}: in beats ki tasveer automation ke 4 checks paas nahi kar saki: ${MISS}. In beats ki tasveer aap bot par bhej dein (baqi sab lag chuki hain)."
