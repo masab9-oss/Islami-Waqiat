@@ -74,7 +74,7 @@ jobs:
           MIN=$(python3 -c "import json;print(json.load(open('out_long/meta.json'))['minutes'])")
           curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
             --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
-            --form-string "caption=🎬 ${{ inputs.episode }} tayyar: ${MIN} min (aap ki Flow tasveerein + Charon awaz). Pasand ho to is video par reply kar ke 'theek hai' likhein (ya 'EpN theek hai'). YouTube par abhi nahi gai." \
+            --form-string "caption=🎬 ${{ inputs.episode }} tayyar: ${MIN} min (tasveerein + Charon awaz). Pasand ho to is video par reply kar ke 'theek hai' likhein (ya 'EpN theek hai'). YouTube par abhi nahi gai." \
             -F "video=@out_long/telegram.mp4"
       - name: Tell Telegram if it failed
         if: false   # Masab 4 Dec: only finished videos on Telegram, no failure alerts (Claude watches runs)

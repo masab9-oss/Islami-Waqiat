@@ -21,7 +21,7 @@ CF = f"https://api.cloudflare.com/client/v4/accounts/{A}/ai/run/"
 GEN_MODELS = ["@cf/black-forest-labs/flux-2-klein-9b", "@cf/black-forest-labs/flux-2-klein-4b", "@cf/black-forest-labs/flux-1-schnell"]
 # two different families so check 4 is a real second opinion
 EYE_A = ["@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/mistralai/mistral-small-3.1-24b-instruct"]
-EYE_B = ["@cf/google/gemma-3-12b-it", "@cf/mistralai/mistral-small-3.1-24b-instruct"]
+EYE_B = ["@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-3.2-11b-vision-instruct"]
 DEAD = set()
 STATS = {"made": 0, "checks": 0}
 
@@ -47,8 +47,6 @@ def beats_of(ep):
              "paper grain, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark.")
         if "light" in v.get("prompt", "").lower() and "no figure" not in p:
             p += " The white light has no shape, no figure, no person inside it."
-        p += (" Faces are never shown: any person wears a cloth veil over the face, or the face is in solid shadow, "
-              "or is seen from behind or far away.")
         out.append({"n": i, "text": b["text"], "type": v.get("type"), "need": v.get("need") or v.get("prompt", "")[:80],
                     "scene": v.get("prompt", ""), "prompt": p})
     return out
@@ -80,7 +78,7 @@ def make_picture(prompt):
             return base64.b64decode(r["image"]), model
         except urllib.error.HTTPError as e:
             msg = e.read().decode(errors="replace")[:200]; log("   gen", model, e.code, msg)
-            if e.code in (400, 404) or "allocation" in msg or "quota" in msg.lower():
+            if e.code in (400, 403, 404) or "allocation" in msg or "quota" in msg.lower():
                 DEAD.add(model)
         except Exception as e:  # noqa: BLE001
             log("   gen", model, str(e)[:150])
@@ -125,7 +123,7 @@ def ask_eye(models, jpg, question):
                 log("   eye", model, "no JSON:", str(txt)[:120])
             except urllib.error.HTTPError as e:
                 msg = e.read().decode(errors="replace")[:200]; log("   eye", model, e.code, msg)
-                if e.code in (400, 404) or "allocation" in msg:
+                if e.code in (400, 403, 404) or "allocation" in msg:
                     DEAD.add(model); break
             except Exception as e:  # noqa: BLE001
                 log("   eye", model, str(e)[:120])
@@ -209,6 +207,10 @@ def check4_second(jpg, beat):
     if r is None:
         return False, "checker gave no answer"
     ok = r.get("shows") is True and r.get("face") is not True and r.get("wrong") is not True
+    if ok and "no people" in beat["scene"].lower():
+        r2 = ask_eye(EYE_B, jpg, 'Is there any person or human figure in this picture, even small or far away? {"person": true/false}')
+        if r2 is None or r2.get("person") is True:
+            return False, "prompt says no people, but a person is in the picture"
     return ok, json.dumps(r)[:120]
 
 
