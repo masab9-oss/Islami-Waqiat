@@ -1,0 +1,102 @@
+{
+ "ep": "07",
+ "test": true,
+ "made": 5,
+ "checks": 15,
+ "placed": [
+  1,
+  5,
+  9,
+  22,
+  30
+ ],
+ "failed": [],
+ "still_missing": [],
+ "report": {
+  "1": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-9b",
+     "seen": "a cave with a glowing light at night",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (Cave entrance with glow and stars.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep07_test/b01.jpg"
+  },
+  "5": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-9b",
+     "seen": "a man sitting in a traditional room with people in background",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (matches all elements in the image)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep07_test/b05.jpg"
+  },
+  "9": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-9b",
+     "seen": "desert village with mountains and people in traditional clothing",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (No people, morning light, desert valley.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep07_test/b09.jpg"
+  },
+  "22": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-9b",
+     "seen": "a man in a robe and headscarf in an old city street",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked D, right D (matches the scene and time of day)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep07_test/b22.jpg"
+  },
+  "30": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-9b",
+     "seen": "people in traditional clothes carrying goods in old city",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (matches the scene of workers/slaves, heavy loads, dusty stre)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep07_test/b30.jpg"
+  }
+ }
+}
