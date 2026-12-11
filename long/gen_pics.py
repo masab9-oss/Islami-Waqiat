@@ -84,7 +84,7 @@ def make_picture(prompt):
             log("   gen", model, str(e)[:150])
     if "pollinations" not in DEAD:  # backup 1: Pollinations (free, no key)
 
-        for _ in range(3):
+        for _ in range(10):
             try:
                 u = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:1500]) +
                      f"?width=1280&height=720&model=flux&nologo=true&private=true&seed={random.randint(1, 10**6)}")
@@ -92,13 +92,13 @@ def make_picture(prompt):
                 if jpg[:3] == b"\xff\xd8\xff" or jpg[:4] == b"\x89PNG":
                     from PIL import Image
                     b = io.BytesIO(); Image.open(io.BytesIO(jpg)).convert("RGB").save(b, "JPEG", quality=93)
-                    STATS["made"] += 1; time.sleep(5)
+                    STATS["made"] += 1; time.sleep(46)   # free limit: 1 picture / 45 s
                     return b.getvalue(), "pollinations-flux"
                 log("   gen pollinations: not an image", jpg[:80])
             except urllib.error.HTTPError as e:
-                log("   gen pollinations", e.code, e.read()[:120]); time.sleep(20)
+                log("   gen pollinations", e.code, e.read()[:120]); time.sleep(60)
             except Exception as e:  # noqa: BLE001
-                log("   gen pollinations", str(e)[:120]); time.sleep(10)
+                log("   gen pollinations", str(e)[:120]); time.sleep(30)
         DEAD.add("pollinations")
     try:  # backup 2: Hugging Face FLUX space
         from gradio_client import Client
