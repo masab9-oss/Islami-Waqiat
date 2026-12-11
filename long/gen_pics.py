@@ -12,7 +12,7 @@ A picture is placed only if it passes all 4 checks:
 Any failure -> the picture is made again (max TRIES). A beat that still fails is listed, never placed.
 Free services: Cloudflare Workers AI (FLUX pictures + vision checkers), Hugging Face FLUX space as backup.
 """
-import base64, io, json, os, random, re, sys, time, urllib.request, urllib.error, uuid
+import base64, io, json, os, random, re, sys, time, urllib.parse, urllib.request, urllib.error, uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 TRIES = int(os.environ.get("GEN_TRIES", "4"))
@@ -83,7 +83,7 @@ def make_picture(prompt):
         except Exception as e:  # noqa: BLE001
             log("   gen", model, str(e)[:150])
     if "pollinations" not in DEAD:  # backup 1: Pollinations (free, no key)
-        import urllib.parse
+
         for _ in range(3):
             try:
                 u = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:1500]) +
