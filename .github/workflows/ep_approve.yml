@@ -31,4 +31,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-        run: gh workflow run yt_long.yml -f ep=${{ inputs.ep }}
+        # REST (no GraphQL) + retries. If it still fails, the approval stays valid:
+        # yt_long's daily cron (08:17 / 10:07 UTC) uploads epNN.mp4 anyway.
+        run: |
+          for i in 1 2 3 4 5; do
+            gh api -X POST "repos/$GH_REPO/actions/workflows/yt_long.yml/dispatches" \
+              -f ref=main -f "inputs[ep]=${{ inputs.ep }}" && exit 0
+            sleep $((i*20))
+          done
+          echo "::warning::yt_long dispatch failed; daily yt_long run will upload ep${{ inputs.ep }}"
