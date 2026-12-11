@@ -62,7 +62,7 @@ def main():
     desc = (f"▶ Poori video ({name}, Seerat un Nabi ﷺ qist {int(ep)}): {link}\n"
             + (f"▶ Poori Seerah series: https://www.youtube.com/playlist?list={pl}\n" if pl else "")
             + f"\n#Shorts #SeeratUnNabi #{tag} #IslamicStory #IslamiWaqiat")
-    title = f"{hook} | Seerat un Nabi ﷺ #Shorts" if hook else f"{name} | Seerat un Nabi ﷺ Qist {int(ep)} #Shorts"
+    title = f"{hook} | سیرت النبی ﷺ | Seerat un Nabi #Shorts" if hook else f"{name} | Seerat un Nabi ﷺ Qist {int(ep)} #Shorts"
     meta = {"title": title[:95],
             "description": desc,
             "tags": ["seerat un nabi", "seerah", "islamic stories in urdu", "islami waqiat", "shorts"],
