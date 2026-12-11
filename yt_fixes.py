@@ -32,25 +32,39 @@ def data(r):
     return r.get("data", r) if isinstance(r, dict) else r
 
 
+PL = "PLU5OqG9bXwYs"
+
+
+def short_desc(ep, long_id):
+    # ep_short.py wala hi format; GET ka text proxy se ghalat encoding mein aata hai, is liye khud banao
+    return (f"\u25b6 Poori video (Seerat un Nabi Qist {int(ep)}, Seerat un Nabi \ufdfa qist {int(ep)}): https://youtu.be/{long_id}\n"
+            f"\u25b6 Poori Seerah series: https://www.youtube.com/playlist?list={PL}\n"
+            "\n#Shorts #SeeratUnNabi #Seerah #IslamicStory #IslamiWaqiat")
+
+
+def same(got, want):
+    return got == want or got == want.encode("utf-8").decode("latin-1", "replace")
+
+
 def retitle(vid, title, swap):
     r = data(proxy("GET", "/youtube/v3/videos", params=[("part", "snippet", "query"), ("id", vid, "query")]))
     items = (r or {}).get("items") or []
     if not items:
         raise SystemExit(f"{vid}: video nahi mili: {str(r)[:300]}")
     sn = items[0]["snippet"]
-    new = {k: sn[k] for k in ("title", "description", "tags", "categoryId") if k in sn}
-    new["title"] = title[:100]
-    if swap:
-        new["description"] = new.get("description", "").replace(*swap)
-    new["defaultLanguage"] = "ur"
-    new["defaultAudioLanguage"] = "ur"
+    ep = EP_OF[vid]
+    long_id = json.load(open("long/youtube.json"))["episodes"][ep]
+    new = {"title": title[:100], "description": short_desc(ep, long_id), "categoryId": sn.get("categoryId", "27"),
+           "tags": [t for t in sn.get("tags", []) if t.isascii()] or
+                   ["seerat un nabi", "seerah", "islamic stories in urdu", "islami waqiat", "shorts"],
+           "defaultLanguage": "ur", "defaultAudioLanguage": "ur"}
     u = data(proxy("PUT", "/youtube/v3/videos", params=[("part", "snippet", "query")],
                    body={"id": vid, "snippet": new}))
     got = (u or {}).get("snippet") or {}
-    if got.get("title") != new["title"]:
+    if not same(got.get("title"), new["title"]):
         raise SystemExit(f"{vid}: title nahi badla: {str(u)[:400]}")
     langs = (got.get("defaultLanguage"), got.get("defaultAudioLanguage"))
-    print(vid, "->", got["title"], "| languages:", langs)
+    print(vid, "-> title + description set | languages:", langs)
     if not all((l or "").startswith("ur") for l in langs):
         raise SystemExit(f"::error::{vid} language ur nahi rahi: {langs}. Studio mein theek karein!")
 
@@ -84,7 +98,7 @@ def channel():
     bs.pop("hints", None)
     u = data(proxy("PUT", "/youtube/v3/channels", params=[("part", "brandingSettings", "query")],
                    body={"id": ch["id"], "brandingSettings": bs}))
-    if ((u or {}).get("brandingSettings") or {}).get("channel", {}).get("description") != CHANNEL_DESC:
+    if not same(((u or {}).get("brandingSettings") or {}).get("channel", {}).get("description"), CHANNEL_DESC):
         raise SystemExit(f"channel description nahi badli: {str(u)[:400]}")
     print("channel description set")
 

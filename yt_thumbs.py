@@ -42,6 +42,8 @@ def set_thumb(vid, jpg):
         raise SystemExit(f"thumbnail shuru nahi hua: {res.get('status')} {body}")
     r = requests.put(url, data=open(jpg, "rb").read(), timeout=120,
                      headers={"Content-Type": "image/jpeg", "Content-Length": str(size)})
+    if r.status_code == 403 and "permissions" in r.text:
+        raise SystemExit("VERIFY: channel verified nahi, custom thumbnail ki ijazat nahi (youtube.com/verify)")
     if r.status_code not in (200, 201):
         raise SystemExit(f"thumbnail upload error {r.status_code}: {r.text[:500]}")
     print(vid, "thumbnail set:", r.json().get("items", [{}])[0].get("maxres", {}).get("url", "ok"))

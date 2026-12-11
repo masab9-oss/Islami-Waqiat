@@ -42,6 +42,7 @@ jobs:
           python3 yt_thumbs.py ${{ inputs.eps }} 2>&1 | tee t.log
           RC=${PIPESTATUS[0]}
           grep -q "QUOTA:" t.log && { echo "::notice::quota khatam, agla run karega"; RC=0; }
+          grep -q "VERIFY:" t.log && { echo "::notice::channel verify hone ka intezar (youtube.com/verify)"; RC=0; }
           exit $RC
       - name: Save progress
         if: always()
