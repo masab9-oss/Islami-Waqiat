@@ -82,7 +82,25 @@ def make_picture(prompt):
                 DEAD.add(model)
         except Exception as e:  # noqa: BLE001
             log("   gen", model, str(e)[:150])
-    try:  # backup: Hugging Face FLUX space
+    if "pollinations" not in DEAD:  # backup 1: Pollinations (free, no key)
+        import urllib.parse
+        for _ in range(3):
+            try:
+                u = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:1500]) +
+                     f"?width=1280&height=720&model=flux&nologo=true&private=true&seed={random.randint(1, 10**6)}")
+                jpg = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "islami-waqiat-bot"}), timeout=240).read()
+                if jpg[:3] == b"\xff\xd8\xff" or jpg[:4] == b"\x89PNG":
+                    from PIL import Image
+                    b = io.BytesIO(); Image.open(io.BytesIO(jpg)).convert("RGB").save(b, "JPEG", quality=93)
+                    STATS["made"] += 1; time.sleep(5)
+                    return b.getvalue(), "pollinations-flux"
+                log("   gen pollinations: not an image", jpg[:80])
+            except urllib.error.HTTPError as e:
+                log("   gen pollinations", e.code, e.read()[:120]); time.sleep(20)
+            except Exception as e:  # noqa: BLE001
+                log("   gen pollinations", str(e)[:120]); time.sleep(10)
+        DEAD.add("pollinations")
+    try:  # backup 2: Hugging Face FLUX space
         from gradio_client import Client
         from PIL import Image
         o = Client("black-forest-labs/FLUX.1-schnell", token=os.environ.get("HF_TOKEN", "").strip() or None).predict(
@@ -101,6 +119,26 @@ def small(jpg):
     im = Image.open(io.BytesIO(jpg)).convert("RGB"); im.thumbnail((768, 768))
     b = io.BytesIO(); im.save(b, "JPEG", quality=85)
     return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
+
+
+def pollinations_eye(jpg, question):
+    if "pol-eye" in DEAD:
+        return None
+    body = {"model": "openai", "temperature": 0, "messages": [{"role": "user", "content": [
+        {"type": "text", "text": question + "\nAnswer with JSON only, no other words."},
+        {"type": "image_url", "image_url": {"url": small(jpg)}}]}]}
+    for _ in range(3):
+        try:
+            req = urllib.request.Request("https://text.pollinations.ai/openai", data=json.dumps(body).encode(),
+                                         headers={"Content-Type": "application/json", "User-Agent": "islami-waqiat-bot"})
+            out = json.loads(urllib.request.urlopen(req, timeout=120).read())
+            txt = out["choices"][0]["message"]["content"]
+            STATS["checks"] += 1
+            return json.loads(re.search(r"\{.*\}", txt, re.S).group(0))
+        except Exception as e:  # noqa: BLE001
+            log("   eye pollinations", str(e)[:120]); time.sleep(15)
+    DEAD.add("pol-eye")
+    return None
 
 
 def ask_eye(models, jpg, question):
@@ -128,7 +166,9 @@ def ask_eye(models, jpg, question):
             except Exception as e:  # noqa: BLE001
                 log("   eye", model, str(e)[:120])
             time.sleep(3)
-    return gemini_eye(jpg, question)
+    if models is EYE_A:   # keep the two checkers different families even on backups
+        return gemini_eye(jpg, question) or pollinations_eye(jpg, question)
+    return pollinations_eye(jpg, question) or gemini_eye(jpg, question)
 
 
 def gemini_eye(jpg, question):
