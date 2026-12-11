@@ -90,6 +90,7 @@ jobs:
           git push
 
       - name: Send the video to Telegram
+        continue-on-error: true   # Telegram ka masla video ko fail na dikhaye (video ban chuki/upload ho chuki)
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -99,7 +100,7 @@ jobs:
           CAP=$(printf '🎬 Islami Waqiat: nai video tayyar\n%s' "$TITLE")
           VID="${{ steps.yt.outputs.video_id }}"
           [ -n "$VID" ] && CAP=$(printf '%s\n✅ YouTube par schedule: https://youtu.be/%s (%s UTC par public, Urdu)' "$CAP" "$VID" "$AT")
-          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
+          curl -s -o /dev/null --retry 3 --retry-all-errors --retry-delay 10 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
             --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
             --form-string "supports_streaming=true" \
             --form-string "caption=${CAP}" \
