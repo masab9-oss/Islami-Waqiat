@@ -1,0 +1,75 @@
+name: Make episode pictures (auto)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode number, e.g. 10"
+        required: true
+      beats:
+        description: "Only these beats (e.g. 1,5,9); empty = every missing picture"
+        default: ""
+      test:
+        description: "1 = test only (map untouched, no build)"
+        default: "0"
+      build:
+        description: "1 = when every picture is placed, start ep_build (video then goes to Telegram for approval)"
+        default: "1"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: pics-gen
+  cancel-in-progress: false
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow gradio_client
+      - name: Make + check pictures
+        id: gen
+        env:
+          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          EP=$(printf "%02d" "${{ inputs.episode }}")
+          echo "ep=$EP" >> "$GITHUB_OUTPUT"
+          ARGS="$EP"
+          [ -n "${{ inputs.beats }}" ] && ARGS="$ARGS --beats ${{ inputs.beats }}"
+          [ "${{ inputs.test }}" = "1" ] && ARGS="$ARGS --test"
+          python long/gen_pics.py $ARGS 2>&1 | tee gen.log
+      - name: Save pictures + map
+        if: always()
+        run: |
+          git config user.name "islami-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add library/gen long/gen long/ep*_map.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "auto pictures Ep${{ steps.gen.outputs.ep }}" && git pull --rebase && git push)
+      - name: Build the episode (all pictures placed)
+        if: inputs.test != '1' && inputs.build == '1' && steps.gen.outputs.complete == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for i in 1 2 3 4 5; do
+            gh api -X POST repos/${{ github.repository }}/actions/workflows/ep_build.yml/dispatches \
+              -f ref=main -f "inputs[episode]=long/ep${{ steps.gen.outputs.ep }}.json" -f "inputs[voice_only]=0" && break
+            sleep 20
+          done
+      - name: Tell Masab which beats still need a picture
+        if: inputs.test != '1' && steps.gen.outputs.complete != '1'
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          MISS=$(python3 -c "import json;print(', '.join(map(str,json.load(open('long/gen/ep${{ steps.gen.outputs.ep }}_report.json'))['still_missing'])))" 2>/dev/null)
+          [ -n "$MISS" ] || exit 0
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=🖼 Ep${{ steps.gen.outputs.ep }}: in beats ki tasveer automation ke 4 checks paas nahi kar saki: ${MISS}. In beats ki tasveer aap bot par bhej dein (baqi sab lag chuki hain)."
