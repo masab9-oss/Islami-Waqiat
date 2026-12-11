@@ -67,6 +67,13 @@ jobs:
           path: out/
           retention-days: 2
 
+      - name: Reach (Seerah Short par qist ka link comment, qissa Short playlist mein)
+        if: steps.yt.outputs.video_id != ''
+        continue-on-error: true
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: python3 yt_after.py "${{ steps.yt.outputs.video_id }}" out/meta.json
+
       - name: Save used topics
         run: |
           git config user.name "bot"
@@ -75,6 +82,7 @@ jobs:
             python3 -c "import json;p='uploaded.json';l=json.load(open(p));l.append(${{ github.run_id }});json.dump(sorted(l),open(p,'w'))"
             python3 next_slot.py --take "$AT"
             git add uploaded.json shorts_slots.json
+            git add long/stories_playlist.json 2>/dev/null || true
           fi
           git add used.json long/shorts_cut.json
           git commit -m "used topic" || true
