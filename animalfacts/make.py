@@ -186,42 +186,106 @@ def shows_animal(thumb_url, animal):
     return True
 
 
-def get_clips(fact, n):
-    """Mostly clips of the animal itself (AI-checked). Scenery only if fewer than 4 animal clips exist."""
-    files, used = [], set()
-    word = fact["animal"].split()[-1].lower()
-    animal_terms = [t for t in fact["keywords"] if word in t.lower()] or [fact["animal"]]
-    scenery = [t for t in fact["keywords"] if t not in animal_terms]
-    for terms, check, limit in ((animal_terms, True, n), (scenery, False, 4)):
-        if terms is scenery and len(files) >= 4:
+def _llm(prompt):
+    k = os.environ.get("GEMINI_KEY", "").strip()
+    for m in ("gemini-flash-latest", "gemini-flash-lite-latest"):
+        if not k:
             break
-        start = len(files)
-        for term in terms:
-            try:
-                hits = pexels(term) + pixabay(term)
-            except Exception as e:  # noqa: BLE001
-                print("search failed", term, type(e).__name__)
-                continue
-            hits = [h for h in hits if h[:2] not in used]
-            random.shuffle(hits)
-            for src, vid, url, thumb in hits[:12]:
-                if len(files) - start >= limit or len(files) >= n:
-                    break
-                used.add((src, vid))
-                if check and not shows_animal(thumb, fact["animal"]):
-                    print(f"rejected (not a {fact['animal']}): {src} {vid}")
-                    continue
-                try:
-                    data = _get(url, timeout=90)
-                except Exception:  # noqa: BLE001
-                    continue
-                if len(data) < 50000:
-                    continue
-                fn = os.path.join(OUT, f"clip{len(files)}.mp4")
-                open(fn, "wb").write(data)
-                files.append(fn)
-                print(f"clip {len(files)}: '{term}' ({src} {vid})")
-    return files
+        try:
+            r = json.load(urllib.request.urlopen(urllib.request.Request(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={k}",
+                data=json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode(),
+                headers={"Content-Type": "application/json"}), timeout=60))
+            return r["candidates"][0]["content"]["parts"][0]["text"]
+        except Exception as e:  # noqa: BLE001
+            print("llm", m, str(e)[:100])
+    g = os.environ.get("GROQ_KEY", "").strip()
+    if g:
+        try:
+            r = json.load(urllib.request.urlopen(urllib.request.Request(
+                "https://api.groq.com/openai/v1/chat/completions",
+                data=json.dumps({"model": "llama-3.3-70b-versatile", "messages": [{"role": "user", "content": prompt}]}).encode(),
+                headers={"Content-Type": "application/json", "Authorization": "Bearer " + g, "User-Agent": "af/1.0"}), timeout=60))
+            return r["choices"][0]["message"]["content"]
+        except Exception as e:  # noqa: BLE001
+            print("llm groq", str(e)[:100])
+    return ""
+
+
+def sentences(script):
+    return [x for x in re.split(r"(?<=[.!?])\s+", script.strip()) if x]
+
+
+def shot_terms(fact, sents):
+    """One stock-video search per sentence, ALWAYS containing the animal, matching what that sentence says
+    (e.g. 'wombat digging', 'wombat poop'). Fallback: the fact's own animal keywords."""
+    a = fact["animal"]
+    base = [t for t in fact["keywords"] if a.split()[-1].lower() in t.lower()] or [a]
+    prompt = (f"For each numbered sentence of a video about the {a}, write ONE short stock-video search query "
+              f"(2-4 words) that shows a real {a} doing or showing what the sentence is about. Every query MUST "
+              f"contain the word '{a}'. Never name any other animal. If the sentence has nothing visual, just "
+              f"write '{a} close up'. Reply as a JSON list of strings only.\n\n"
+              + "\n".join(f"{i + 1}. {x}" for i, x in enumerate(sents)))
+    try:
+        t = _llm(prompt)
+        terms = json.loads(t[t.index("["):t.rindex("]") + 1])
+        terms = [str(x).strip() for x in terms][:len(sents)]
+    except Exception:  # noqa: BLE001
+        terms = []
+    out = []
+    for i in range(len(sents)):
+        x = terms[i] if i < len(terms) else ""
+        if a.split()[-1].lower() not in x.lower():
+            x = base[i % len(base)]
+        out.append(x)
+    print("shots:", out)
+    return out
+
+
+def fetch(term, fact, used, k):
+    """Up to k AI-checked clips (must show the animal) for one search term."""
+    got = []
+    try:
+        hits = pexels(term) + pixabay(term)
+    except Exception as e:  # noqa: BLE001
+        print("search failed", term, type(e).__name__)
+        return got
+    hits = [h for h in hits if h[:2] not in used]
+    for src, vid, url, thumb in hits[:8]:      # best-ranked first (more relevant)
+        if len(got) >= k:
+            break
+        used.add((src, vid))
+        if not shows_animal(thumb, fact["animal"]):
+            print(f"rejected (not a {fact['animal']}): {src} {vid} for '{term}'")
+            continue
+        try:
+            data = _get(url, timeout=90)
+        except Exception:  # noqa: BLE001
+            continue
+        if len(data) < 50000:
+            continue
+        fn = os.path.join(OUT, f"clip{len(used)}_{vid}.mp4")
+        open(fn, "wb").write(data)
+        got.append(fn)
+        print(f"clip: '{term}' ({src} {vid})")
+    return got
+
+
+def get_clips(fact, sents):
+    """Per sentence: clips of the animal matching that sentence; plus a pool of the animal (never another animal)."""
+    used, per_sent, cache = set(), [], {}
+    for term in shot_terms(fact, sents):
+        if term not in cache:
+            cache[term] = fetch(term, fact, used, 2)
+        per_sent.append(cache[term])
+    pool = [c for cs in per_sent for c in cs]
+    for term in fact["keywords"]:
+        if len(pool) >= 6:
+            break
+        if fact["animal"].split()[-1].lower() in term.lower() and term not in cache:
+            cache[term] = fetch(term, fact, used, 2)
+            pool += cache[term]
+    return per_sent, pool
 
 
 def segment(src, per, out, n, offset=0.0):
@@ -251,19 +315,32 @@ def make_video(fact):
     write_ass(fact["hook"], script, total, ass)
     rest = max(3, int((total - 4.5) // 2.8))           # fast cuts: 3 x 1.5 s, then ~2.8 s each
     durs = [1.5, 1.5, 1.5] + [(total - 4.5) / rest] * rest
-    clips = get_clips(fact, min(len(durs), 12))
-    if len(clips) < 2:
-        raise SystemExit(f"only {len(clips)} stock clips found: not making a weak video")
-    segs = []
+    sents = sentences(script)
+    per_sent, pool = get_clips(fact, sents)
+    if len(pool) < 2:
+        raise SystemExit(f"only {len(pool)} clips of the {fact['animal']} found: not making a weak video")
+    # when is each sentence spoken (same weighting as the captions)
+    w = [len(x) + 12 for x in sents]
+    ends, acc = [], 0.25
+    for x in w:
+        acc += x * (total - 0.6) / sum(w)
+        ends.append(acc)
+    segs, t, uses = [], 0.0, {}
     for n, per in enumerate(durs):
+        mid = t + per / 2
+        si = next((i for i, e in enumerate(ends) if mid <= e), len(sents) - 1)
+        cands = per_sent[si] or pool
+        src = min(cands, key=lambda c: uses.get(c, 0))   # least used clip that fits this sentence
+        rep = uses.get(src, 0)
+        uses[src] = rep + 1
         seg = os.path.join(OUT, f"seg{n}.mp4")
         try:
-            src = clips[n % len(clips)]
-            rep = n // len(clips)
-            segment(src, per, seg, n, offset=0 if rep == 0 else min(duration(src) * 0.45 * rep, max(0, duration(src) - per - 0.3)))
+            d = duration(src)
+            segment(src, per, seg, n, offset=0 if rep == 0 else min(d * 0.4 * rep, max(0, d - per - 0.3)))
         except subprocess.CalledProcessError:
             plain(per, n, seg)
         segs.append(seg)
+        t += per
     cmd = ["ffmpeg", "-y", "-v", "error"]
     for s in segs:
         cmd += ["-i", s]
