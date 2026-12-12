@@ -11,6 +11,17 @@ def _examples(kind):
     except Exception:
         return []
 
+def _formulas():
+    """Hook shapes from ytskills/hooks.json (MIT, github.com/Jakeschincariol/youtube-agent-skill)."""
+    try:
+        hs = json.load(open(os.path.join(HERE, "..", "ytskills", "hooks.json"), encoding="utf-8"))["hooks"]
+        pick = ("the-statistic", "the-question", "the-impossible", "the-warning", "the-superlative")
+        return ("Pick the best of these hook formulas:\n"
+                + "\n".join(f"- {h['name']}: {h['shape']}" for h in hs if h["id"] in pick) + "\n")
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def _ask(prompt):
     k = os.environ.get("GEMINI_KEY", "").strip()
     if k:
@@ -42,6 +53,7 @@ def add_hook(title, script, kind):
     prompt = (
         "You write the first spoken line of a viral YouTube Short in Urdu (Urdu script only).\n"
         "Goal: stop the scroll in the first 2 seconds. Use a curiosity gap, a surprising question or a bold teaser.\n"
+        + _formulas() +
         "Learn the energy from these viral titles (do NOT copy them):\n" + ex + "\n\n"
         "Rules: 6 to 14 words. Only use what is in the script below, add NO new fact, name, number or claim. "
         + ("This is an Islamic story: be respectful, no exaggeration, no clickbait lies, never put words in the mouth of the Prophet or Allah. " if religious else "")

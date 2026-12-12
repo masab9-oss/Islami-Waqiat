@@ -15,6 +15,7 @@ USED = os.path.join(HERE, "used.json")
 FACTS = json.load(open(os.path.join(HERE, "facts.json"), encoding="utf-8"))
 CH = json.load(open(os.path.join(HERE, "channel.json"), encoding="utf-8"))
 W, H = 1080, 1920
+PACK = {}
 FONT = "Noto Sans"
 UA = {"User-Agent": "AnimalFactsShorts/1.0"}
 EDGE_VOICE = "en-US-GuyNeural"
@@ -339,6 +340,15 @@ class FewClips(Exception):
 def make_video(fact):
     os.makedirs(OUT, exist_ok=True)
     script = fact["script"].strip() + " " + CH.get("cta", "Follow for more weird animal facts!")
+    PACK.clear()
+    # better first line + title + description/tags (ytskills, MIT youtube-agent-skill); fail-safe
+    try:
+        sys.path.insert(0, os.path.join(HERE, ".."))
+        from ytskills.pack import pack_english
+        script, t, d, tg = pack_english(fact, script, CH.get("name", "Wild Fact Zoo"), _llm)
+        PACK.update(title=t, description=d, tags=tg)
+    except Exception as e:  # noqa: BLE001
+        print("ytskills skipped:", e)
     audio = os.path.join(OUT, "voice.mp3")
     voice(script, audio)
     total = duration(audio) + 0.7
@@ -402,6 +412,9 @@ def make_video(fact):
 
 
 def meta(fact, script):
+    if PACK.get("title"):
+        return {"n": fact["n"], "title": f"{PACK['title']} 🤯 #shorts"[:100],
+                "description": PACK["description"][:4900], "tags": PACK["tags"]}
     a = fact["animal"]
     title = f"{fact['title']} 🤯 #shorts"
     tags = [a, f"{a} facts", "animal facts", "funny animals", "weird animal facts", "did you know",

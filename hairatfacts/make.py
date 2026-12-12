@@ -266,7 +266,18 @@ def meta(fact):
     desc = (f"{fact['script']}\n\nHairat Facts — roz naye hairat angez haqaiq, Urdu mein. Subscribe karein!\n\n"
             "#HairatFacts #UrduFacts #facts #shorts")
     return {"n": fact["n"], "title": title[:100], "description": desc,
-            "tags": ["facts", "Urdu facts", "Hairat Facts", "did you know", "shorts"]}
+            "tags": _tags(fact)}
+
+
+def _tags(fact):
+    base = ["facts", "Urdu facts", "Hairat Facts", "did you know", "shorts", "hairat angez haqaiq"]
+    try:  # ytskills (yt-seo rules): subject + the fact's own search words, max 15
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+        from ytskills.pack import tags_urdu
+        return tags_urdu(fact.get("subject", ""), fact.get("keywords", []), base)
+    except Exception as e:  # noqa: BLE001
+        print("tags fallback", e)
+        return base
 
 
 if __name__ == "__main__":
