@@ -3,7 +3,6 @@ name: Make Video
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 6 * * *"    # roz 11:17 AM Pakistan time (06:17 UTC)
     - cron: "47 13 * * *"   # roz 6:47 PM Pakistan time (13:47 UTC)
 
 permissions:
@@ -38,13 +37,17 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           # Shaam wala Short: nayi lambi qist ho to usi ka hook kaat kar (Gemini nahi), warna normal.
-          if [ "${{ github.event.schedule }}" = "47 13 * * *" ] && python long/ep_short.py; then
+          # 12 Dec Masab: Islami Waqiat par roz sirf 2: Seerah qist + uska Short. Doosri Shorts band.
+          if python long/ep_short.py; then
             echo "Short lambi qist se bana"
-          else
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             python make.py
+          else
+            echo "Aaj Seerah Short nahi (nayi qist nahi): kuch upload nahi"; echo "SKIP=1" >> $GITHUB_ENV
           fi
 
       - name: Schedule on YouTube (Urdu; next free daily slot 8:43 PM / 9:13 PM PKT)
+        if: env.SKIP != '1'
         id: yt
         continue-on-error: true   # na ho saka to yt_pending.yml baad mein artifact se daal dega
         env:
@@ -59,7 +62,7 @@ jobs:
           echo "AT=$AT" >> $GITHUB_ENV
 
       - name: Save video
-        if: steps.yt.outputs.video_id == ''
+        if: env.SKIP != '1' && steps.yt.outputs.video_id == ''
         continue-on-error: true   # storage full ho to bhi Telegram/FB wale steps chalein
         uses: actions/upload-artifact@v4
         with:
@@ -68,13 +71,14 @@ jobs:
           retention-days: 2
 
       - name: Reach (Seerah Short par qist ka link comment, qissa Short playlist mein)
-        if: steps.yt.outputs.video_id != ''
+        if: env.SKIP != '1' && (steps.yt.outputs.video_id != '')
         continue-on-error: true
         env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
         run: python3 yt_after.py "${{ steps.yt.outputs.video_id }}" out/meta.json
 
       - name: Save used topics
+        if: env.SKIP != '1'
         run: |
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
@@ -90,6 +94,7 @@ jobs:
           git push
 
       - name: Send the video to Telegram
+        if: env.SKIP != '1'
         continue-on-error: true   # Telegram ka masla video ko fail na dikhaye (video ban chuki/upload ho chuki)
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -107,6 +112,7 @@ jobs:
             -F "video=@out/video.mp4"
 
       - name: Post the same video to the Facebook page
+        if: env.SKIP != '1'
         continue-on-error: true
         env:
           PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
