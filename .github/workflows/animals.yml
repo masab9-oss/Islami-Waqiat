@@ -32,7 +32,15 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-dejavu-core
           pip install edge-tts
 
+      - name: Channel ready? (scheduled runs wait until channel.json upload is true)
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && ! python3 -c "import json,sys;sys.exit(0 if json.load(open('animalfacts/channel.json')).get('upload') else 1)"; then
+            echo "skip=1" >> "$GITHUB_OUTPUT"; echo "channel not ready: skipping"
+          fi
+
       - name: Make video
+        if: steps.gate.outputs.skip != '1'
         env:
           PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
@@ -45,6 +53,7 @@ jobs:
         run: python animalfacts/make.py ${{ inputs.n }}
 
       - name: Upload to YouTube right away (Animal Facts)
+        if: steps.gate.outputs.skip != '1'
         id: yt
         continue-on-error: true   # na ho saka to yt_pending.yml baad mein artifact se daal dega
         env:
@@ -67,7 +76,7 @@ jobs:
           exit $RC
 
       - name: Preview frames (test mode, for checking)
-        if: steps.yt.outputs.video_id == ''
+        if: steps.gate.outputs.skip != '1' && (steps.yt.outputs.video_id == '')
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -79,7 +88,7 @@ jobs:
             && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" tmp-animal-preview
 
       - name: Save video
-        if: steps.yt.outputs.video_id == ''
+        if: steps.gate.outputs.skip != '1' && (steps.yt.outputs.video_id == '')
         continue-on-error: true   # storage full ho to bhi Telegram/FB wale steps chalein
         uses: actions/upload-artifact@v4
         with:
@@ -88,6 +97,7 @@ jobs:
           retention-days: 2
 
       - name: Save used topics
+        if: steps.gate.outputs.skip != '1'
         run: |
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
@@ -102,7 +112,7 @@ jobs:
           git push
 
       - name: Send the video to Telegram
-        if: inputs.n == ''   # test runs (fact number given) are checked by Claude first, not sent to Masab
+        if: steps.gate.outputs.skip != '1' && (inputs.n == '')
         continue-on-error: true   # Telegram ka masla video ko fail na dikhaye (video ban chuki/upload ho chuki)
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
