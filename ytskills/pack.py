@@ -15,7 +15,7 @@ import hookscore  # noqa: E402
 import title as title_lint  # noqa: E402
 
 FORMULA_IDS = ["the-statistic", "the-question", "the-impossible", "the-warning", "the-superlative",
-               "the-direct-address", "the-mistake", "contrarian-flip"]
+               "the-direct-address"]
 NUMWORDS = {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
             "twelve", "twenty", "thirty", "forty", "fifty", "hundred", "hundreds", "thousand",
             "thousands", "million", "millions", "billion", "half", "double", "triple", "dozen"}
