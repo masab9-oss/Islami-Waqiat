@@ -16,7 +16,7 @@ on:
         description: "1 = when every picture is placed, start ep_build (video then goes to Telegram for approval)"
         default: "1"
   schedule:
-    - cron: "20 0 * * *"   # 5:20 AM PKT, right after Cloudflare's free daily limit resets: finish any half-done episode
+    - cron: "5 0 * * *"   # 5:05 AM PKT, right after Cloudflare's free daily limit resets: finish any half-done episode
 
 permissions:
   contents: write
