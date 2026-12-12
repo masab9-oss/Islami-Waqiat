@@ -38,6 +38,9 @@ jobs:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           GROQ_KEY: ${{ secrets.GROQ_KEY }}
           PEXELS_KEY: ${{ secrets.PEXELS_KEY }}
+          GEMINI_KEY_2: ${{ secrets.GEMINI_KEY_EPISODES_2 }}
+          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           GEMINI_VOICE: Puck
         run: python animalfacts/make.py ${{ inputs.n }}
 
@@ -49,6 +52,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           [ -n "$COMPOSIO_API_KEY" ] || exit 0
+          [ -z "${{ inputs.n }}" ] || { echo "test run (fact number given): not uploading"; exit 0; }
           # channel.json "upload": true only after the channel is connected in Composio (alias animal-facts)
           python3 -c "import json,sys;sys.exit(0 if json.load(open('animalfacts/channel.json')).get('upload') else 1)" || { echo "upload off (test mode)"; exit 0; }
           pip install --quiet requests

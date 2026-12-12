@@ -151,39 +151,59 @@ def pexels(term):
     return res
 
 
+_LAST = [0.0]
+
+
+def _gemini_eye(key, model, q, img):
+    body = {"contents": [{"parts": [{"text": q}, {"inline_data": {"mime_type": "image/jpeg", "data": img}}]}]}
+    r = json.load(urllib.request.urlopen(urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
+        data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}), timeout=60))
+    return r["candidates"][0]["content"]["parts"][0]["text"]
+
+
+def _cf_eye(q, img):
+    acc, tok = os.environ.get("CF_ACCOUNT_ID", "").strip(), os.environ.get("CF_TOKEN", "").strip()
+    if not (acc and tok):
+        raise RuntimeError("no CF")
+    body = {"messages": [{"role": "user", "content": [{"type": "text", "text": q},
+            {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img}}]}], "max_tokens": 10, "temperature": 0}
+    r = json.load(urllib.request.urlopen(urllib.request.Request(
+        f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/mistralai/mistral-small-3.1-24b-instruct",
+        data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "Authorization": "Bearer " + tok}), timeout=90))
+    return str(r.get("result", {}).get("response", ""))
+
+
 def shows_animal(thumb_url, animal):
-    """Gemini vision check: does this stock clip really show the animal? (Pixabay search is fuzzy.)"""
-    key = os.environ.get("GEMINI_KEY", "").strip()
-    if not key or not thumb_url:
-        return True
+    """AI eye: does this stock clip really show the animal? Fail-closed: no answer = clip NOT used."""
     import base64
+    if not thumb_url:
+        return False
     try:
         img = base64.b64encode(_get(thumb_url, timeout=30)).decode()
     except Exception:  # noqa: BLE001
-        return True
-    q = (f"Does this picture clearly show a real {animal} (the animal itself, not a toy, drawing, person or "
-         f"another animal)? Answer only YES or NO.")
-    for m in ("gemini-flash-latest", "gemini-flash-lite-latest"):
+        return False
+    q = (f"Is the main subject of this photo a real {animal}? Answer NO if it is any other animal "
+         f"(for example a kangaroo, bird, rodent, dog), a toy, a drawing, only a landscape, or if you are unsure. "
+         f"Answer only YES or NO.")
+    keys = [k for k in (os.environ.get("GEMINI_KEY", ""), os.environ.get("GEMINI_KEY_2", "")) if k.strip()]
+    for attempt in range(3):
+        for key in keys:
+            for m in ("gemini-flash-latest", "gemini-flash-lite-latest"):
+                wait = 4.5 - (time.time() - _LAST[0])          # free tier: stay under ~15 requests/min
+                if wait > 0:
+                    time.sleep(wait)
+                _LAST[0] = time.time()
+                try:
+                    return _gemini_eye(key.strip(), m, q, img).strip().upper().startswith("YES")
+                except Exception as e:  # noqa: BLE001
+                    print("eye", m, str(e)[:60])
         try:
-            body = {"contents": [{"parts": [{"text": q}, {"inline_data": {"mime_type": "image/jpeg", "data": img}}]}]}
-            r = json.load(urllib.request.urlopen(urllib.request.Request(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}",
-                data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}), timeout=60))
-            return "YES" in r["candidates"][0]["content"]["parts"][0]["text"].upper()
+            return _cf_eye(q, img).strip().upper().startswith("YES")
         except Exception as e:  # noqa: BLE001
-            print("vision check", m, str(e)[:100])
-    g = os.environ.get("GROQ_KEY", "").strip()
-    if g:
-        try:
-            body = {"model": "meta-llama/llama-4-scout-17b-16e-instruct", "messages": [{"role": "user", "content": [
-                {"type": "text", "text": q}, {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img}}]}]}
-            r = json.load(urllib.request.urlopen(urllib.request.Request(
-                "https://api.groq.com/openai/v1/chat/completions", data=json.dumps(body).encode(),
-                headers={"Content-Type": "application/json", "Authorization": "Bearer " + g, "User-Agent": "af/1.0"}), timeout=60))
-            return "YES" in r["choices"][0]["message"]["content"].upper()
-        except Exception as e:  # noqa: BLE001
-            print("vision check groq", str(e)[:100])
-    return True
+            print("eye cf", str(e)[:60])
+        time.sleep(20 * (attempt + 1))
+    return False
 
 
 def _llm(prompt):
@@ -305,6 +325,10 @@ def plain(per, n, out):
                     "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", out], check=True)
 
 
+class FewClips(Exception):
+    pass
+
+
 def make_video(fact):
     os.makedirs(OUT, exist_ok=True)
     script = fact["script"].strip() + " " + CH.get("cta", "Follow for more weird animal facts!")
@@ -317,8 +341,8 @@ def make_video(fact):
     durs = [1.5, 1.5, 1.5] + [(total - 4.5) / rest] * rest
     sents = sentences(script)
     per_sent, pool = get_clips(fact, sents)
-    if len(pool) < 2:
-        raise SystemExit(f"only {len(pool)} clips of the {fact['animal']} found: not making a weak video")
+    if len(pool) < 4:
+        raise FewClips(f"only {len(pool)} checked clips of the {fact['animal']}: not making a weak video")
     # when is each sentence spoken (same weighting as the captions)
     w = [len(x) + 12 for x in sents]
     ends, acc = [], 0.25
@@ -370,8 +394,19 @@ def meta(fact, script):
 
 
 if __name__ == "__main__":
-    f = pick(int(sys.argv[1]) if len(sys.argv) > 1 else None)
-    print(f"Fact {f['n']}: {f['title']}")
-    path, script = make_video(f)
+    force = int(sys.argv[1]) if len(sys.argv) > 1 else None
+    for _ in range(1 if force is not None else 4):
+        f = pick(force)
+        print(f"Fact {f['n']}: {f['title']}")
+        try:
+            path, script = make_video(f)
+            break
+        except FewClips as e:      # this animal has too few real stock clips: skip it (stays marked used)
+            print("SKIP:", e)
+            for x in os.listdir(OUT):
+                if x.startswith(("clip", "seg")):
+                    os.remove(os.path.join(OUT, x))
+    else:
+        sys.exit("no fact with enough real clips")
     json.dump(meta(f, script), open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print("Video ready:", path, f"{duration(path):.1f}s")
