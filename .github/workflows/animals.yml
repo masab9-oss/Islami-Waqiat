@@ -91,7 +91,8 @@ jobs:
             python3 -c "import json;p='uploaded.json';l=json.load(open(p));l.append(${{ github.run_id }});json.dump(sorted(l),open(p,'w'))"
             git add uploaded.json
           fi
-          git add animalfacts/used.json
+          # fact counts as used only after it is on YouTube (failed upload = same fact next time)
+          if [ -n "${{ steps.yt.outputs.video_id }}" ]; then git add animalfacts/used.json; fi
           git commit -m "used topic" || true
           git pull --rebase || true
           git push

@@ -124,7 +124,7 @@ def pixabay(term):
     key = os.environ.get("PIXABAY_KEY", "").strip()
     if not key:
         return []
-    q = urllib.parse.urlencode({"key": key, "q": term, "safesearch": "true", "per_page": 20})
+    q = urllib.parse.urlencode({"key": key, "q": term, "safesearch": "true", "per_page": 50})
     hits = json.loads(_get(f"https://pixabay.com/api/videos/?{q}")).get("hits", [])
     res = []
     for h in hits:
@@ -172,15 +172,31 @@ def shows_animal(thumb_url, animal):
             return "YES" in r["candidates"][0]["content"]["parts"][0]["text"].upper()
         except Exception as e:  # noqa: BLE001
             print("vision check", m, str(e)[:100])
+    g = os.environ.get("GROQ_KEY", "").strip()
+    if g:
+        try:
+            body = {"model": "meta-llama/llama-4-scout-17b-16e-instruct", "messages": [{"role": "user", "content": [
+                {"type": "text", "text": q}, {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img}}]}]}
+            r = json.load(urllib.request.urlopen(urllib.request.Request(
+                "https://api.groq.com/openai/v1/chat/completions", data=json.dumps(body).encode(),
+                headers={"Content-Type": "application/json", "Authorization": "Bearer " + g, "User-Agent": "af/1.0"}), timeout=60))
+            return "YES" in r["choices"][0]["message"]["content"].upper()
+        except Exception as e:  # noqa: BLE001
+            print("vision check groq", str(e)[:100])
     return True
 
 
 def get_clips(fact, n):
-    files, used, terms = [], set(), fact["keywords"]
-    for rnd in range(3):
+    """Mostly clips of the animal itself (AI-checked). Scenery only if fewer than 4 animal clips exist."""
+    files, used = [], set()
+    word = fact["animal"].split()[-1].lower()
+    animal_terms = [t for t in fact["keywords"] if word in t.lower()] or [fact["animal"]]
+    scenery = [t for t in fact["keywords"] if t not in animal_terms]
+    for terms, check, limit in ((animal_terms, True, n), (scenery, False, 4)):
+        if terms is scenery and len(files) >= 4:
+            break
+        start = len(files)
         for term in terms:
-            if len(files) >= n:
-                return files
             try:
                 hits = pexels(term) + pixabay(term)
             except Exception as e:  # noqa: BLE001
@@ -188,15 +204,12 @@ def get_clips(fact, n):
                 continue
             hits = [h for h in hits if h[:2] not in used]
             random.shuffle(hits)
-            need_check = fact["animal"].split()[-1].lower() in term.lower()   # scenery terms: no check
-            tried = 0
-            for src, vid, url, thumb in hits:
-                if tried >= 4:
+            for src, vid, url, thumb in hits[:12]:
+                if len(files) - start >= limit or len(files) >= n:
                     break
-                tried += 1
-                if need_check and not shows_animal(thumb, fact["animal"]):
+                used.add((src, vid))
+                if check and not shows_animal(thumb, fact["animal"]):
                     print(f"rejected (not a {fact['animal']}): {src} {vid}")
-                    used.add((src, vid))
                     continue
                 try:
                     data = _get(url, timeout=90)
@@ -206,21 +219,19 @@ def get_clips(fact, n):
                     continue
                 fn = os.path.join(OUT, f"clip{len(files)}.mp4")
                 open(fn, "wb").write(data)
-                used.add((src, vid))
                 files.append(fn)
                 print(f"clip {len(files)}: '{term}' ({src} {vid})")
-                break
     return files
 
 
-def segment(src, per, out, n):
+def segment(src, per, out, n, offset=0.0):
     z = "min(1+0.0015*on,1.15)" if n % 2 == 0 else "max(1.15-0.0015*on,1)"
     fade = "" if n == 0 else "fade=t=in:st=0:d=0.12,"
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,setsar=1,"
           f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps=30,"
           f"eq=contrast=1.06:saturation=1.2,{fade}fade=t=out:st={per - 0.12:.2f}:d=0.12")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", src, "-t", f"{per:.2f}",
-                    "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-ss", f"{offset:.2f}", "-i", src,
+                    "-t", f"{per:.2f}", "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                     "-pix_fmt", "yuv420p", out], check=True)
 
 
@@ -241,13 +252,15 @@ def make_video(fact):
     rest = max(3, int((total - 4.5) // 2.8))           # fast cuts: 3 x 1.5 s, then ~2.8 s each
     durs = [1.5, 1.5, 1.5] + [(total - 4.5) / rest] * rest
     clips = get_clips(fact, min(len(durs), 12))
-    if len(clips) < 3:
+    if len(clips) < 2:
         raise SystemExit(f"only {len(clips)} stock clips found: not making a weak video")
     segs = []
     for n, per in enumerate(durs):
         seg = os.path.join(OUT, f"seg{n}.mp4")
         try:
-            segment(clips[n % len(clips)], per, seg, n)
+            src = clips[n % len(clips)]
+            rep = n // len(clips)
+            segment(src, per, seg, n, offset=0 if rep == 0 else min(duration(src) * 0.45 * rep, max(0, duration(src) - per - 0.3)))
         except subprocess.CalledProcessError:
             plain(per, n, seg)
         segs.append(seg)
