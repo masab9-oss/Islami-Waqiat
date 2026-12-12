@@ -319,6 +319,13 @@ def segment(src, per, out, n, offset=0.0):
                     "-pix_fmt", "yuv420p", out], check=True)
 
 
+def too_dark(path):
+    """True if the segment is mostly black (some stock clips start/end black, or a seek lands on black)."""
+    r = subprocess.run(["ffmpeg", "-v", "info", "-i", path, "-vf", "blackdetect=d=0.3:pix_th=0.12", "-an", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    return "black_start" in r.stderr
+
+
 def plain(per, n, out):
     c = ["0x1b4332", "0x14213d", "0x3d0e61", "0x5a189a"][n % 4]
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=c={c}:s={W}x{H}:d={per:.2f}:r=30",
@@ -358,11 +365,23 @@ def make_video(fact):
         rep = uses.get(src, 0)
         uses[src] = rep + 1
         seg = os.path.join(OUT, f"seg{n}.mp4")
-        try:
-            d = duration(src)
-            segment(src, per, seg, n, offset=0 if rep == 0 else min(d * 0.4 * rep, max(0, d - per - 0.3)))
-        except subprocess.CalledProcessError:
-            plain(per, n, seg)
+        ok = False
+        for cand in [src] + [c for c in pool if c != src]:
+            try:
+                d = duration(cand)
+                off = 0 if rep == 0 else min(d * 0.4 * rep, max(0, d - per - 0.3))
+                for o in (off, 0.0):
+                    segment(cand, per, seg, n, offset=o)
+                    if not too_dark(seg):
+                        ok = True
+                        break
+            except subprocess.CalledProcessError:
+                pass
+            if ok:
+                break
+            print("dark/failed segment, trying another clip:", os.path.basename(cand))
+        if not ok:
+            raise FewClips("could not make a non-black segment")
         segs.append(seg)
         t += per
     cmd = ["ffmpeg", "-y", "-v", "error"]
