@@ -7,7 +7,7 @@ name: Upload Seerah episode to YouTube
 on:
   schedule:
     - cron: "17 8 * * *"    # quota 08:00 UTC par wapas: pehle yahi koshish
-    - cron: "7 10 * * *"    # agli approved qist upload (private), pichli ke agle din 8:30 PM PKT par khud public
+    - cron: "7 10 * * *"    # agli approved qist upload (private), pichli ke agle din 7:00 PM PKT par khud public
   workflow_dispatch:
     inputs:
       ep:
@@ -20,7 +20,7 @@ on:
         description: "public / unlisted / private"
         default: "public"
       date:
-        description: "Publish date YYYY-MM-DD (8:30 PM PKT). Khali = pichli scheduled qist ke agle din"
+        description: "Publish date YYYY-MM-DD (7:00 PM PKT). Khali = pichli scheduled qist ke agle din"
         default: ""
 
 permissions:
@@ -62,17 +62,17 @@ jobs:
           fi
           echo "EP=$EP" >> $GITHUB_ENV
           echo "episode: ${EP:-none}"
-          # Publish din: roz ek qist, 8:30 PM PKT (15:30 UTC), pichli scheduled qist ke agle din
+          # Publish din: roz ek qist, 7:00 PM PKT (14:00 UTC), pichli scheduled qist ke agle din
           PUB=$(DATE_IN="${{ inputs.date }}" python3 -c "
           import json,os,datetime as dt
           if os.environ['DATE_IN']: print(os.environ['DATE_IN']); raise SystemExit
           now=dt.datetime.utcnow(); d=now.date()
-          if now.hour*60+now.minute>15*60+5: d+=dt.timedelta(days=1)
+          if now.hour*60+now.minute>13*60+35: d+=dt.timedelta(days=1)
           ds=json.load(open('long/youtube.json')).get('dates',{}).values()
           if ds: d=max(d, max(dt.date.fromisoformat(x) for x in ds)+dt.timedelta(days=1))
           print(d.isoformat())")
           echo "PUB=$PUB" >> $GITHUB_ENV
-          echo "publish: $PUB 15:30 UTC"
+          echo "publish: $PUB 14:00 UTC"
 
       - name: Already uploaded (private, waiting for approval)? Then only give it its publish time
         if: env.EP != ''
@@ -82,7 +82,7 @@ jobs:
           VID=$(python3 -c "import json;print(json.load(open('long/youtube.json')).get('pending',{}).get('${{ env.EP }}',''))")
           [ -n "$VID" ] || exit 0
           pip install --quiet requests
-          python3 yt_schedule.py "$VID" "${PUB}T15:30:00Z"
+          python3 yt_schedule.py "$VID" "${PUB}T14:00:00Z"
           echo "SCHEDULED_ONLY=$VID" >> $GITHUB_ENV
 
       - name: Check it is not already uploaded
@@ -133,7 +133,7 @@ jobs:
           json.dump(d,open('meta.json','w',encoding='utf-8'),ensure_ascii=False)"
           set +e
           python3 yt_upload.py --channel islami --video ep.mp4 --meta meta.json \
-            --playlist "$PL" --privacy "${{ inputs.privacy || 'public' }}" --publish-at "${PUB}T15:30:00Z" 2>&1 | tee up.log
+            --playlist "$PL" --privacy "${{ inputs.privacy || 'public' }}" --publish-at "${PUB}T14:00:00Z" 2>&1 | tee up.log
           RC=${PIPESTATUS[0]}
           if grep -q "QUOTA:" up.log; then
             # Kuch upload nahi hua; kal 08:17 UTC wala run khud dobara karega
@@ -184,11 +184,11 @@ jobs:
         run: |
           [ -n "$TELEGRAM_TOKEN" ] || exit 0
           if [ -n "$VID" ]; then
-            T="✅ Seerah Ep${{ env.EP }} YouTube par schedule ho gayi ($PUB, 8:30 PM PKT par public hogi): https://youtu.be/$VID"
+            T="✅ Seerah Ep${{ env.EP }} YouTube par schedule ho gayi ($PUB, 7:00 PM PKT par public hogi): https://youtu.be/$VID"
             [ "$LANG_OK" = "yes" ] && T="$T (video + audio language Urdu ✔)"; [ "$LANG_OK" = "no" ] && T="$T ⚠️ language Urdu nahi lagi, Studio mein check karein"
           else
             T="❌ Seerah Ep${{ env.EP }} YouTube upload nahi hui. Details: $RUN_URL"
-            [ "$QUOTA" = "1" ] && T="⏳ Seerah Ep${{ env.EP }}: YouTube ka aaj ka quota khatam. Kuch upload nahi hua; kal subah 1:17 PM PKT par khud upload ho kar ${PUB} 8:30 PM ke liye schedule hogi."
+            [ "$QUOTA" = "1" ] && T="⏳ Seerah Ep${{ env.EP }}: YouTube ka aaj ka quota khatam. Kuch upload nahi hua; kal subah 1:17 PM PKT par khud upload ho kar ${PUB} 7:00 PM ke liye schedule hogi."
           fi
           curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=$T"

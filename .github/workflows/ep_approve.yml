@@ -1,7 +1,7 @@
 name: Seerah approve episode
 
 # Masab ne Telegram par video approve ki -> draft ko epNN.mp4 bana do.
-# Phir yt_long.yml isay agle khali 8:30 PM PKT par YouTube par schedule karta hai (Urdu).
+# Phir yt_long.yml isay agle khali 7:00 PM PKT par YouTube par schedule karta hai (Urdu).
 on:
   workflow_dispatch:
     inputs:
@@ -27,7 +27,7 @@ jobs:
           gh release upload seerah "ep${{ inputs.ep }}.mp4" --clobber
           gh release delete-asset seerah "ep${{ inputs.ep }}_draft.mp4" -y
           ls -la "ep${{ inputs.ep }}.mp4"
-      - name: Schedule on YouTube now (next free 8:30 PM PKT)
+      - name: Schedule on YouTube now (next free 7:00 PM PKT)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
