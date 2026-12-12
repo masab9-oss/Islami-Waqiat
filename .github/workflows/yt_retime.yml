@@ -1,0 +1,26 @@
+name: Seerah move to 7 PM (one time)
+
+# 12 Dec: pehle se scheduled qistein (abhi public nahi) 7:00 PM PKT (14:00 UTC) par. Sirf status badalta hai, language ur rehti hai.
+on:
+  schedule:
+    - cron: "6 8 12 12 *"
+  workflow_dispatch:
+
+jobs:
+  retime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: |
+          pip install --quiet requests
+          python3 - <<'PY'
+          import json, subprocess, datetime as dt
+          d = json.load(open("long/youtube.json"))
+          today = dt.datetime.utcnow().date().isoformat()
+          for ep, day in sorted(d.get("dates", {}).items()):
+              if day >= today and dt.datetime.utcnow() < dt.datetime.fromisoformat(day + "T13:45:00"):
+                  subprocess.run(["python3", "yt_schedule.py", d["episodes"][ep], day + "T14:00:00Z"], check=True)
+          PY
