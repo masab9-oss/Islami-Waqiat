@@ -1,0 +1,114 @@
+name: Make Animal Facts Short (English)
+
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "Fact number (optional)"
+        default: ""
+  schedule:
+    - cron: "37 17 * * *"   # Europe evening (10:37 PM PKT)
+    - cron: "37 23 * * *"   # USA afternoon/evening (4:37 AM PKT)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: make-animal
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-dejavu-core
+          pip install edge-tts
+
+      - name: Make video
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GROQ_KEY: ${{ secrets.GROQ_KEY }}
+          PEXELS_KEY: ${{ secrets.PEXELS_KEY }}
+          GEMINI_VOICE: Puck
+        run: python animalfacts/make.py ${{ inputs.n }}
+
+      - name: Upload to YouTube right away (Animal Facts)
+        id: yt
+        continue-on-error: true   # na ho saka to yt_pending.yml baad mein artifact se daal dega
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [ -n "$COMPOSIO_API_KEY" ] || exit 0
+          # channel.json "upload": true only after the channel is connected in Composio (alias animal-facts)
+          python3 -c "import json,sys;sys.exit(0 if json.load(open('animalfacts/channel.json')).get('upload') else 1)" || { echo "upload off (test mode)"; exit 0; }
+          pip install --quiet requests
+          B="tmp-animal-${{ github.run_id }}"
+          mkdir hf && cp animalfacts/out/video.mp4 hf/ && cd hf && git init -q -b "$B" && git add . \
+            && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "temp video" \
+            && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" "$B" && cd ..
+          set +e
+          python3 yt_upload.py --channel animal --short --video animalfacts/out/video.mp4 --meta animalfacts/out/meta.json --branch "$B"
+          RC=$?
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" --delete "$B"
+          exit $RC
+
+      - name: Save video
+        if: steps.yt.outputs.video_id == ''
+        continue-on-error: true   # storage full ho to bhi Telegram/FB wale steps chalein
+        uses: actions/upload-artifact@v4
+        with:
+          name: animal-video
+          path: animalfacts/out/
+          retention-days: 2
+
+      - name: Save used topics
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          if [ -n "${{ steps.yt.outputs.video_id }}" ]; then
+            python3 -c "import json;p='uploaded.json';l=json.load(open(p));l.append(${{ github.run_id }});json.dump(sorted(l),open(p,'w'))"
+            git add uploaded.json
+          fi
+          git add animalfacts/used.json
+          git commit -m "used topic" || true
+          git pull --rebase || true
+          git push
+
+      - name: Send the video to Telegram
+        continue-on-error: true   # Telegram ka masla video ko fail na dikhaye (video ban chuki/upload ho chuki)
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -n "$TELEGRAM_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
+          TITLE=$(python3 -c "import json;m=json.load(open('animalfacts/out/meta.json'));print(m['title'])")
+          CAP=$(printf '🐾 Animal Facts (English): nai Short tayyar\n%s' "$TITLE")
+          VID="${{ steps.yt.outputs.video_id }}"
+          [ -n "$VID" ] && CAP=$(printf '%s\n✅ YouTube par: https://youtu.be/%s' "$CAP" "$VID")
+          curl -s -o /dev/null --retry 3 --retry-all-errors --retry-delay 10 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
+            --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+            --form-string "supports_streaming=true" \
+            --form-string "caption=${CAP}" \
+            -F "video=@animalfacts/out/video.mp4"
+
+      - name: Tell Telegram if something broke
+        if: failure()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$TELEGRAM_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=❌ Animal Facts Short nahi bana. Details: ${RUN_URL}"
