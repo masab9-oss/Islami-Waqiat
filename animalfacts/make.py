@@ -130,8 +130,9 @@ def pixabay(term):
     for h in hits:
         v = h.get("videos", {})
         src = (v.get("medium") or {}).get("url") or (v.get("small") or {}).get("url")
+        thumb = (v.get("medium") or {}).get("thumbnail") or (v.get("small") or {}).get("thumbnail")
         if src and h.get("duration", 0) >= 3:
-            res.append(("pixabay", h["id"], src))
+            res.append(("pixabay", h["id"], src, thumb))
     return res
 
 
@@ -146,8 +147,32 @@ def pexels(term):
         fs = sorted([f for f in v.get("video_files", []) if f.get("width") and f["width"] <= 1080],
                     key=lambda f: -f["width"])
         if fs and v.get("duration", 0) >= 3:
-            res.append(("pexels", v["id"], fs[0]["link"]))
+            res.append(("pexels", v["id"], fs[0]["link"], v.get("image")))
     return res
+
+
+def shows_animal(thumb_url, animal):
+    """Gemini vision check: does this stock clip really show the animal? (Pixabay search is fuzzy.)"""
+    key = os.environ.get("GEMINI_KEY", "").strip()
+    if not key or not thumb_url:
+        return True
+    import base64
+    try:
+        img = base64.b64encode(_get(thumb_url, timeout=30)).decode()
+    except Exception:  # noqa: BLE001
+        return True
+    q = (f"Does this picture clearly show a real {animal} (the animal itself, not a toy, drawing, person or "
+         f"another animal)? Answer only YES or NO.")
+    for m in ("gemini-flash-latest", "gemini-flash-lite-latest"):
+        try:
+            body = {"contents": [{"parts": [{"text": q}, {"inline_data": {"mime_type": "image/jpeg", "data": img}}]}]}
+            r = json.load(urllib.request.urlopen(urllib.request.Request(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}",
+                data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}), timeout=60))
+            return "YES" in r["candidates"][0]["content"]["parts"][0]["text"].upper()
+        except Exception as e:  # noqa: BLE001
+            print("vision check", m, str(e)[:100])
+    return True
 
 
 def get_clips(fact, n):
@@ -163,7 +188,16 @@ def get_clips(fact, n):
                 continue
             hits = [h for h in hits if h[:2] not in used]
             random.shuffle(hits)
-            for src, vid, url in hits[:2]:
+            need_check = fact["animal"].split()[-1].lower() in term.lower()   # scenery terms: no check
+            tried = 0
+            for src, vid, url, thumb in hits:
+                if tried >= 4:
+                    break
+                tried += 1
+                if need_check and not shows_animal(thumb, fact["animal"]):
+                    print(f"rejected (not a {fact['animal']}): {src} {vid}")
+                    used.add((src, vid))
+                    continue
                 try:
                     data = _get(url, timeout=90)
                 except Exception:  # noqa: BLE001
