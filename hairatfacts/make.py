@@ -37,10 +37,21 @@ def pick(force):
         return next(f for f in FACTS if f["n"] == force)
     used = json.load(open(USED)) if os.path.exists(USED) else []
     left = [f for f in FACTS if f["n"] not in used]
+    if len(left) < 6:  # har qisam ke naye facts AI se (fact-check ke saath)
+        try:
+            from new_facts import add
+            if add(os.path.join(HERE, "facts.json")):
+                FACTS[:] = json.load(open(os.path.join(HERE, "facts.json"), encoding="utf-8"))
+                left = [f for f in FACTS if f["n"] not in used]
+        except Exception as e:  # noqa: BLE001
+            print("new facts failed", e)
     if not left:
         print("All facts used: add new ones to facts.json")
         sys.exit(1)
-    f = left[0]                                   # in order, one by one
+    # category badalti rahe: pichli 3 videos wali category dobara na aaye (har umar ke liye variety)
+    byn = {x["n"]: x.get("cat") for x in FACTS}
+    last = [byn.get(u) for u in used[-3:]]
+    f = next((x for x in left if x.get("cat") and x.get("cat") not in last), left[0])
     json.dump(used + [f["n"]], open(USED, "w"))
     return f
 

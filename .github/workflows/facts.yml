@@ -76,7 +76,7 @@ jobs:
             python3 -c "import json;p='uploaded.json';l=json.load(open(p));l.append(${{ github.run_id }});json.dump(sorted(l),open(p,'w'))"
             git add uploaded.json
           fi
-          git add hairatfacts/used.json
+          git add hairatfacts/used.json hairatfacts/facts.json
           git commit -m "used topic" || true
           git pull --rebase || true
           git push
