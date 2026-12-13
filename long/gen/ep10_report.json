@@ -1,10 +1,9 @@
 {
  "ep": "10",
  "test": false,
- "made": 96,
- "checks": 111,
- "placed": [],
- "failed": [
+ "made": 49,
+ "checks": 91,
+ "placed": [
   19,
   20,
   21,
@@ -22,7 +21,9 @@
   34,
   35,
   36,
-  37,
+  37
+ ],
+ "failed": [
   38,
   39,
   40,
@@ -31,24 +32,6 @@
   43
  ],
  "still_missing": [
-  19,
-  20,
-  21,
-  22,
-  23,
-  24,
-  25,
-  26,
-  27,
-  28,
-  29,
-  30,
-  32,
-  33,
-  34,
-  35,
-  36,
-  37,
   38,
   39,
   40,
@@ -58,788 +41,412 @@
  ],
  "report": {
   "19": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "pollinations-flux",
-     "seen": "Close up of an open antique book with illustrations inside.",
+     "model": "@cf/black-forest-labs/flux-2-klein-9b",
+     "seen": "ancient scrolls and metal items on a patterned rug",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: ok",
+      "3 blind: picked C, right C (The image shows rolls of leather and various items on a carp)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A tied bundle of old manuscript pages with a pen.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "Several rolled ancient manuscripts or textiles displayed on a surface.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "Several rolled ancient parchment scrolls resting on a dusty surface.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep10/b19.jpg"
   },
   "20": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "pollinations-flux",
-     "seen": "Two figures in dark cloaks inside a stone hall.",
+     "model": "@cf/black-forest-labs/flux-2-klein-9b",
+     "seen": "a man in brown robe handing scrolls to a group of people",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: forbidden: face"
      ],
      "pass": false
     },
     {
-     "model": "pollinations-flux",
-     "seen": "A lone person stands inside a stone-paved historical corridor.",
+     "model": "@cf/black-forest-labs/flux-2-klein-9b",
+     "seen": "a group of people in robes exchanging scrolls in a stone hallway",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: ok",
+      "3 blind: picked A, right A (Matches the scene and details.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A historic stone interior with arches, pillars, and a doorway.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A cloaked figure standing inside a dark vaulted hallway with arches.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep10/b20.jpg"
   },
   "21": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "pollinations-flux",
-     "seen": "Interior of an ancient hall with stone columns and arches.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "Interior of an ancient stone temple with large columns and arches.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "An ancient stone hall with large columns and sunlight streaming.",
+     "model": "@cf/black-forest-labs/flux-2-klein-9b",
+     "seen": "Ancient stone hall with figures in robes and a throne",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked A, right A (The image shows an ancient royal hall with stone pillars and)",
-      "4 second: {\"shows\": false, \"face\": false, \"wrong\": true}"
+      "3 blind: picked B, right B (matches the scene and details)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
      ],
      "pass": false
     },
     {
-     "model": "pollinations-flux",
-     "seen": "A long stone hall with arches and a small watermark at bottom right.",
+     "model": "@cf/black-forest-labs/flux-2-klein-9b",
+     "seen": "An illustration of three figures in robes in a historical building",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: ok",
+      "3 blind: picked C, right C (ancient hall, stone pillars, envoys bowing to a king)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep10/b21.jpg"
   },
   "22": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "pollinations-flux",
-     "seen": "An ornate wooden throne with a carved figure sits outdoors.",
+     "model": "@cf/black-forest-labs/flux-2-klein-9b",
+     "seen": "a man in a robe sitting on a throne surrounded by people",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: face,text,haram"
+      "2 adab: ok",
+      "3 blind: picked C, right C (King on throne with envoys and elders.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A dark figure seen from behind sitting on a throne.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A robed figure sitting on a throne with a cross above.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text,haram"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "An ornate wooden throne sits in a plain, bare room.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep10/b22.jpg"
   },
   "23": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "pollinations-flux",
-     "seen": "Figures walking down a bright wooden corridor with arched entryways.",
+     "model": "@cf/black-forest-labs/flux-2-klein-9b",
+     "seen": "people in robes walking through a decorated hallway",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: ok",
+      "3 blind: picked A, right A (Matches the scene, setting, and description.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "Figures walking inside a dimly lit traditional wooden building with large windows.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A lone figure walking down a long, dark, arched hallway.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "Three silhouetted figures walking through large open wooden doors inside.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep10/b23.jpg"
   },
   "24": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "pollinations-flux",
-     "seen": "A person walks down a long, dimly lit stone hallway.",
+     "model": "@cf/black-forest-labs/flux-2-klein-9b",
+     "seen": "three robed figures in a stone corridor with a torch",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: figure_in_light,text,modern"
+      "2 adab: ok",
+      "3 blind: picked C, right C (Stone corridor, cloaks, lamp on wall.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A long stone hallway with vaulted arches and distant figures.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "Two figures walk down a dimly lit ancient stone corridor.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A person in a green robe walking through a stone archway.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep10/b24.jpg"
   },
   "25": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "pollinations-flux",
-     "seen": "A robed figure stands inside a dark, stone-columned hall.",
+     "model": "@cf/black-forest-labs/flux-2-klein-9b",
+     "seen": "a man in a green robe stands before a seated figure in a throne",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: forbidden: face"
      ],
      "pass": false
     },
     {
-     "model": "pollinations-flux",
-     "seen": "A cloaked figure stands inside a large colonnaded hall.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a person in a robe looks at another robed figure on a throne with a glow",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: forbidden: figure_in_light"
      ],
      "pass": false
     },
     {
-     "model": "pollinations-flux",
-     "seen": "A cloaked figure standing inside a large historic stone building.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "An illustration of a man in a robe walking in a colonnaded hall",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: ok",
+      "3 blind: picked B, right B (matches the scene and description.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A cloaked figure standing from behind inside an ancient hall.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep10/b25.jpg"
   },
   "26": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "pollinations-flux",
-     "seen": "Ancient stone courtyard with ancient buildings, pillars, and sandy ground.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "Ancient courtyard with statues, pots, and columns",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: ok",
+      "3 blind: picked A, right A (matches the scene)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "An ancient stone courtyard with stone pillars under a cloudy sky.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A person walking through ancient stone ruins with grand columns.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "Ancient stone ruins in a desert courtyard under cloudy skies with watermark",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep10/b26.jpg"
   },
   "27": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "pollinations-flux",
-     "seen": "A wide landscape view of mountains and a city at dawn.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A wide shot showing misty mountains during sunrise or sunset.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A starry night sky over a tranquil mountain landscape.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "Ancient desert town with small houses and mountains",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked B, right B (The image shows a soft white light glowing above a valley of)",
-      "4 second: {\"shows\": false, \"face\": false, \"wrong\": true}"
+      "3 blind: picked A, right A (bright light over valley with houses)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A vast mountain desert landscape at night under starry sky with artificial text.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep10/b27.jpg"
   },
   "28": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "pollinations-flux",
-     "seen": "A close up view of two hands touching sand.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "Two figures in robes exchanging a cloth indoors",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: ok",
+      "3 blind: picked A, right A (Hands exchanging cloth bundle at doorway.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A close up of a hand touching desert sand dunes",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A detailed charcoal sketch of two hands holding together.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A close-up shot of a textured hand resting on fabric.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep10/b28.jpg"
   },
   "29": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "pollinations-flux",
-     "seen": "A cloaked figure viewed from behind standing before misty mountains.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a man in a robe faces a seated figure in a niqab and robe",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: forbidden: face"
      ],
      "pass": false
     },
     {
-     "model": "pollinations-flux",
-     "seen": "A person viewed from behind standing inside a dimly lit hallway.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a man sits on a throne with people around him",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: face"
+     ],
+     "pass": false
+    },
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a man in a robe faces a seated figure in a throne",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked B, right B (Shows a lone figure in a cloak viewed from behind inside a g)",
-      "4 second: {\"shows\": false, \"face\": false, \"wrong\": true}"
+      "3 blind: picked D, right D (Depicts a man before a king's throne with robed elders.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "Two cloaked figures walking away near ancient ruins under a gloomy sky.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A cloaked figure stands inside a classical stone hall with a cross.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text,haram"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep10/b29.jpg"
   },
   "30": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "pollinations-flux",
-     "seen": "A solitary figure stands in a large vaulted church interior.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a person in a robe stands in a historic building",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text,haram"
+      "2 adab: ok",
+      "3 blind: picked A, right A (indoor setting with cloaked figures)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A monochrome interior of a grand hall with arched windows.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A person viewed from behind in a vaulted stone hall.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A solitary figure stands inside a vast, arched stone hall.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep10/b30.jpg"
   },
   "32": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "pollinations-flux",
-     "seen": "Ancient manuscripts or scrolls with text illuminated by sunlight.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a scroll on a wooden table by a window",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: ok",
+      "3 blind: picked A, right A (matches the visual elements)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "An open book on a wooden surface showing a landscape sketch.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A close-up of a traditional writing tool on parchment.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A close up view of a wooden surface with a watermark.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep10/b32.jpg"
   },
   "33": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "pollinations-flux",
-     "seen": "A dark, textured stone archway with a small watermark in the corner.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A dark cave interior with glowing fire and stone structures.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A miniature model of ancient stone structures with arches in sand.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A dark stone cave entrance with lit torches nearby.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "An old oil lamp on a stone shelf",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked D, right D (Shows an oil lamp burning brightly in a stone niche without )",
-      "4 second: {\"shows\": false, \"face\": false, \"wrong\": true}"
+      "3 blind: picked B, right B (The image shows a single old oil lamp in a stone niche.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep10/b33.jpg"
   },
   "34": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "pollinations-flux",
-     "seen": "A person draped in a heavy dark hooded cloak sitting inside.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face,text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "Two figures in traditional cloaks inside a grand stone hall.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A robed figure stands inside a vaulted historical interior hallway.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: figure_in_light,text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A draped figure seated on an ornate throne on a balcony.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "35": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "pollinations-flux",
-     "seen": "A cloaked figure viewed from behind inside a colonnade with a watermark.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A person seen from behind inside a grand hall.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a person in a robe bows before an empty throne",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked B, right D (Shows a cloaked man standing alone in a grand hall seen from)"
+      "3 blind: picked D, right D (Man in cloak near throne.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A person in historical robes stands inside a grand hall.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A person viewed from behind standing inside a large cathedral",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep10/b34.jpg"
+  },
+  "35": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a figure in light standing in a historical building",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: figure_in_light"
+     ],
+     "pass": false
+    },
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a person in a robe standing in a hallway",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (The image shows a tall young man in a simple cloak standing )",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep10/b35.jpg"
   },
   "36": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "pollinations-flux",
-     "seen": "Close-up of a human hand resting on sandy ground.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a hand holding a twig with a ring",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: ok",
+      "3 blind: picked C, right C (Shows a hand with a ring holding a twig.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A close-up of a human hand resting on a surface.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A surreal blue object on sand with a watermark.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A close-up of a human hand carving a wooden surface.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep10/b36.jpg"
   },
   "37": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "pollinations-flux",
-     "seen": "A large caravan carrying a structure through a desert landscape.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "Two people riding camels to a castle",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: ok",
+      "3 blind: picked D, right D (Two cloaked figures leading camels away from a stone structu)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A person leading loaded camels through a desert with mountains.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "Two figures walking down a dusty ancient city street.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "Travelers riding camels through a hazy desert landscape with mountains.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep10/b37.jpg"
   },
   "38": {
    "placed": false,
    "tries": [
     {
-     "model": "pollinations-flux",
-     "seen": "A lone person walking through a vast desert landscape.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a group of people in robes standing in desert towards sun",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: forbidden: figure_in_light"
      ],
      "pass": false
     },
     {
-     "model": "pollinations-flux",
-     "seen": "A lone traveler walking across a vast, dusty desert landscape.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a group of people in robes facing a bright light",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: forbidden: figure_in_light"
      ],
      "pass": false
     },
     {
-     "model": "pollinations-flux",
-     "seen": "A wide desert landscape with rolling dunes and distant travelers.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in robes facing a bright light in the desert",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: forbidden: figure_in_light"
      ],
      "pass": false
     },
     {
-     "model": "pollinations-flux",
-     "seen": "Several robed figures walking across a vast sandy desert landscape.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in robes facing a bright light in the desert",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: forbidden: figure_in_light"
      ],
      "pass": false
     }
@@ -850,7 +457,7 @@
    "tries": [
     {
      "model": "pollinations-flux",
-     "seen": "Serene coastal landscape during sunset with mountains in the background.",
+     "seen": "A calm ocean view at sunset with a watermark logo.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: text"
@@ -859,7 +466,7 @@
     },
     {
      "model": "pollinations-flux",
-     "seen": "Scenic view of a tranquil ocean shore with gentle waves at sunset.",
+     "seen": "Serene sunset over the ocean with gentle waves crashing ashore.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: text"
@@ -868,18 +475,16 @@
     },
     {
      "model": "pollinations-flux",
-     "seen": "A calm sea view with a bright sun at sunset.",
+     "seen": "A scenic coastal view with a sandy beach and calm ocean.",
      "steps": [
       "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (The image shows a calm sea with a sunset sky and no people.)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+      "2 adab: forbidden: text"
      ],
      "pass": false
     },
     {
      "model": "pollinations-flux",
-     "seen": "A calm ocean under a hazy sunset sky with rippling waves",
+     "seen": "Aerial view of ocean waves breaking on a sandy beach at sunset.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: text"
@@ -893,7 +498,7 @@
    "tries": [
     {
      "model": "pollinations-flux",
-     "seen": "A monochrome landscape featuring palm trees and mountains under an overcast sky.",
+     "seen": "A desert landscape featuring palm trees, sand dunes, and mountains.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: text"
@@ -902,7 +507,7 @@
     },
     {
      "model": "pollinations-flux",
-     "seen": "Monochrome desert landscape with palm trees and distant mountains",
+     "seen": "An oasis landscape with palm trees under a cloudy sky.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: text"
@@ -911,7 +516,7 @@
     },
     {
      "model": "pollinations-flux",
-     "seen": "Monochrome desert landscape featuring palm trees, a cactus, and sand.",
+     "seen": "A desert landscape with palm trees and a sandy path.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: text"
@@ -920,7 +525,7 @@
     },
     {
      "model": "pollinations-flux",
-     "seen": "A desert landscape featuring palm trees and distant hazy mountains.",
+     "seen": "Desert landscape with palm trees and rock formations under cloudy sky.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: text"
@@ -934,7 +539,7 @@
    "tries": [
     {
      "model": "pollinations-flux",
-     "seen": "A wide view of a calm blue sea at sunset.",
+     "seen": "A calm ocean beach at sunset with small waves rolling in.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: text"
@@ -943,7 +548,7 @@
     },
     {
      "model": "pollinations-flux",
-     "seen": "A bright sun setting over a vast calm ocean.",
+     "seen": "ocean waves rolling onto a sandy beach at sunrise",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: text"
@@ -952,18 +557,16 @@
     },
     {
      "model": "pollinations-flux",
-     "seen": "A scenic view of an ocean beach at sunset.",
+     "seen": "A calm ocean view with sun setting and waves breaking.",
      "steps": [
       "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked A, right A (The image shows a sunrise over the sea and coast with no peo)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+      "2 adab: forbidden: text"
      ],
      "pass": false
     },
     {
      "model": "pollinations-flux",
-     "seen": "Scenic sunset over the ocean with mountains and waves rolling.",
+     "seen": "A scenic view of waves crashing on a sandy beach during sunset.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: text"
@@ -977,7 +580,7 @@
    "tries": [
     {
      "model": "pollinations-flux",
-     "seen": "Two figures walking down a misty, ancient town street.",
+     "seen": "Three figures in historical garments walk down a sandy street between classical buildings.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: text"
@@ -986,7 +589,7 @@
     },
     {
      "model": "pollinations-flux",
-     "seen": "Foggy ancient street scene with distant large landmark silhouette",
+     "seen": "A man in traditional robe looks across an ancient dusty square.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: text"
@@ -995,7 +598,7 @@
     },
     {
      "model": "pollinations-flux",
-     "seen": "Figures in historical garb walking down a dusty stone street.",
+     "seen": "Two figures in traditional cloaks walking through a dusty ancient courtyard.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: text"
@@ -1004,7 +607,7 @@
     },
     {
      "model": "pollinations-flux",
-     "seen": "A person in a dark cloak walking in an ancient courtyard.",
+     "seen": "Figures walking across a dusty courtyard toward a large building.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: text"
@@ -1018,7 +621,7 @@
    "tries": [
     {
      "model": "pollinations-flux",
-     "seen": "A high angle view of an ancient rooftop during sunset.",
+     "seen": "A dark historical building structure under a warm twilight sky.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: text"
@@ -1027,7 +630,16 @@
     },
     {
      "model": "pollinations-flux",
-     "seen": "A dome structure surrounded by ancient buildings under a sunset.",
+     "seen": "dark geometric structures and pavilions illuminated by low golden evening sunlight",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: text,modern"
+     ],
+     "pass": false
+    },
+    {
+     "model": "pollinations-flux",
+     "seen": "A dark ancient building structure standing outdoors at sunset with text watermark.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: text"
@@ -1036,18 +648,7 @@
     },
     {
      "model": "pollinations-flux",
-     "seen": "A dark wooden chest sitting on a roof at sunset.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (The image clearly depicts a cuboid structure resembling the )",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A desolate ancient courtyard at sunset with dark structures.",
+     "seen": "A dark building stands under a bright glowing sky with watermark.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: text"
