@@ -86,7 +86,7 @@ jobs:
           WHY=$(grep -m1 -E "SYNC CHECK FAILED|Charon voice failed|Error|error" make.log 2>/dev/null | cut -c1-200)
           curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=⚠️ ${{ inputs.episode }} nahi bani. ${WHY}"
-      - name: Start the next complete episode (Masab 13 Dec: all received episodes, one after another)
+      - name: Start the next complete episode (Masab 13 Dec - all received episodes, one after another)
         if: always() && inputs.voice_only != '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
