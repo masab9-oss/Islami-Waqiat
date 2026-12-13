@@ -94,7 +94,7 @@ def _speak_one(text, path, model):
     body = {"contents": [{"parts": [{"text": gemini_tts.STYLE.replace("\n\n", " ") + PAUSE + "\n\n" + text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}}}}
-    for attempt in range(3):
+    for attempt in range(2):
         for key in _keys():
             try:
                 req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
@@ -117,6 +117,24 @@ def _speak_one(text, path, model):
     return False
 
 
+def _speak_split(texts, path, model, depth=0):
+    """Gemini sometimes refuses one exact text (finishReason OTHER, no audio) every time - that is NOT the daily
+    limit (13 Dec Ep10 part 2). Then speak the part in two halves (at beat boundaries) and join them."""
+    if _speak_one("\n\n".join(texts), path, model):
+        return True
+    if len(texts) < 2 or depth > 3:
+        return False
+    h = len(texts) // 2
+    a, b = path + ".a.wav", path + ".b.wav"
+    print(f"part refused; speaking it in 2 halves ({h} + {len(texts) - h} beats)", flush=True)
+    if not (_speak_split(texts[:h], a, model, depth + 1) and _speak_split(texts[h:], b, model, depth + 1)):
+        return False
+    lst = path + ".txt"
+    open(lst, "w").write(f"file '{os.path.abspath(a)}'\nfile '{os.path.abspath(b)}'\n")
+    M.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-ar", "24000", "-ac", "1", path])
+    return True
+
+
 def tts_charon_only(groups_text):
     """Only Gemini Charon, and the SAME model for every part (so the voice never changes).
     A model that already has saved parts is tried first, so rebuilds cost no Gemini calls."""
@@ -127,7 +145,7 @@ def tts_charon_only(groups_text):
             p = os.path.join(M.OUT, f"voice{g}.wav")
             ok = False
             for attempt in range(3):     # Gemini sometimes skips or garbles a sentence: listen, and remake that part
-                if not _speak_one("\n\n".join(texts), p, model):
+                if not _speak_split(texts, p, model):
                     break
                 bad = heard_problems(texts, p)
                 if not bad:
