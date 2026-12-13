@@ -4,6 +4,8 @@ name: Save auto-mapped Seerah pictures (+ build when an episode is complete)
 # never build with a missing picture, never build twice, video goes to Telegram first,
 # YouTube only after "EpN theek hai" (ep_approve -> yt_long next 8:30 PM PKT slot, Urdu ur/ur).
 on:
+  schedule:
+    - cron: "30 8 * * *"   # after Gemini voice limit resets: retry building any complete episode
   workflow_dispatch:
     inputs:
       episode:
