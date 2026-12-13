@@ -272,12 +272,30 @@ def make_video(fact):
 
 
 def meta(fact):
-    title = fact["subject"]
+    title = _curious_title(fact) or fact["subject"]
     title += " 🤯 #shorts #facts"
     desc = (f"{fact['script']}\n\nHairat Facts — roz naye hairat angez haqaiq, Urdu mein. Subscribe karein!\n\n"
             "#HairatFacts #UrduFacts #facts #shorts")
     return {"n": fact["n"], "title": title[:100], "description": desc,
             "tags": _tags(fact)}
+
+
+def _curious_title(fact):
+    """Title jawab na khole, sawal/tajassus paida kare (pehle titles poora fact bata dete the, click ki wajah nahi thi)."""
+    try:
+        from hook import _ask
+        t = _ask("Write ONE YouTube Shorts title for this Urdu fact video, in Roman Urdu (Pakistani style), max 55 characters. "
+                 "Make people curious so they MUST watch: ask a question or tease, do NOT give away the full answer. "
+                 "No new numbers or claims that are not in the script, no clickbait lies, no emojis, no hashtags. "
+                 "Reply with the title only.\nSubject: " + fact["subject"] + "\nScript: " + fact["script"])
+        t = re.sub(r"[\"*#]", "", (t or "").strip().splitlines()[0] if t and t.strip() else "").strip()
+        nums_ok = all(n in fact["script"] + fact["subject"] for n in re.findall(r"\d+", t))
+        if 12 <= len(t) <= 60 and nums_ok:
+            print("title:", t)
+            return t
+    except Exception as e:  # noqa: BLE001
+        print("title fallback", e)
+    return ""
 
 
 def _tags(fact):
