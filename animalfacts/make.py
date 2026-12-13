@@ -311,10 +311,9 @@ def get_clips(fact, sents):
 
 def segment(src, per, out, n, offset=0.0):
     z = "min(1+0.0015*on,1.15)" if n % 2 == 0 else "max(1.15-0.0015*on,1)"
-    fade = "" if n == 0 else "fade=t=in:st=0:d=0.12,"
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,setsar=1,"
           f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps=30,"
-          f"eq=contrast=1.06:saturation=1.2,{fade}fade=t=out:st={per - 0.12:.2f}:d=0.12")
+          f"eq=contrast=1.06:saturation=1.2")   # hard cuts: no black flash between clips
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-ss", f"{offset:.2f}", "-i", src,
                     "-t", f"{per:.2f}", "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                     "-pix_fmt", "yuv420p", out], check=True)
@@ -333,6 +332,14 @@ def plain(per, n, out):
                     "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", out], check=True)
 
 
+def dedupe(text):
+    out = []
+    for x in re.split(r"(?<=[.!?])\s+", text.strip()):
+        if x and (not out or x.strip().lower() != out[-1].strip().lower()):
+            out.append(x)
+    return " ".join(out)
+
+
 class FewClips(Exception):
     pass
 
@@ -349,6 +356,10 @@ def make_video(fact):
         PACK.update(title=t, description=d, tags=tg)
     except Exception as e:  # noqa: BLE001
         print("ytskills skipped:", e)
+    # never say the same sentence twice in a row (a new hook line can repeat the script's own opening)
+    script = dedupe(script)
+    if PACK.get("description"):
+        PACK["description"] = "\n".join(dedupe(line) for line in PACK["description"].split("\n"))
     audio = os.path.join(OUT, "voice.mp3")
     voice(script, audio)
     total = duration(audio) + 0.7
