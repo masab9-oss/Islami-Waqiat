@@ -82,7 +82,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir pv && for t in 1 3 5 8 12 16 20 25 30 35; do ffmpeg -v error -y -ss $t -i animalfacts/out/video.mp4 -frames:v 1 -vf scale=270:480 pv/f$t.png || true; done
-          cd pv && ffmpeg -v error -y -pattern_type glob -i 'f*.png' -vf tile=5x2 grid.jpg && rm f*.png
+          cp animalfacts/out/meta.json pv/ 2>/dev/null; cd pv && ffmpeg -v error -y -pattern_type glob -i 'f*.png' -vf tile=5x2 grid.jpg && rm f*.png
           ffmpeg -v error -y -i ../animalfacts/out/video.mp4 -t 12 -vn -c:a libmp3lame -b:a 64k voice12.mp3
           git init -q -b tmp-animal-preview && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm preview \
             && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" tmp-animal-preview
