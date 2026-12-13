@@ -106,6 +106,7 @@ Style: Brand,{FONT},44,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,{ts(0)},{ts(total)},Brand,,0,0,0,,{brand}
+Dialogue: 2,{ts(max(0, total - 2.2))},{ts(total)},Hook,,0,0,0,,{{\\fad(150,0)}}FOLLOW FOR MORE!
 Dialogue: 2,{ts(0)},{ts(3.0)},Hook,,0,0,0,,{{\\fad(0,250)\\t(0,300,\\fscx110\\fscy110)}}{title.upper()}
 """
     t, rows = 0.25, []
@@ -346,7 +347,8 @@ class FewClips(Exception):
 
 def make_video(fact):
     os.makedirs(OUT, exist_ok=True)
-    script = fact["script"].strip() + " " + CH.get("cta", "Follow for more weird animal facts!")
+    # end on the punchline (no spoken "follow" line) so the Short loops; follow shows as text instead
+    script = fact["script"].strip()
     PACK.clear()
     # better first line + title + description/tags (ytskills, MIT youtube-agent-skill); fail-safe
     try:
@@ -365,7 +367,7 @@ def make_video(fact):
     total = duration(audio) + 0.7
     ass = os.path.join(OUT, "subs.ass")
     write_ass(fact["hook"], script, total, ass)
-    rest = max(3, int((total - 4.5) // 2.8))           # fast cuts: 3 x 1.5 s, then ~2.8 s each
+    rest = max(3, int((total - 4.5) // 2.2))           # fast cuts: 3 x 1.5 s, then ~2.2 s each
     durs = [1.5, 1.5, 1.5] + [(total - 4.5) / rest] * rest
     sents = sentences(script)
     per_sent, pool = get_clips(fact, sents)
