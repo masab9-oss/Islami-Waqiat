@@ -202,7 +202,7 @@ def plain_segment(per, n, out):
                     "-preset", "veryfast", "-pix_fmt", "yuv420p", out], check=True)
 
 
-SUBSCRIBE = "ویڈیو اچھی لگی تو لائک اور شیئر کریں، اور ایسے ہی حیرت انگیز حقائق کے لیے Hairat Facts کو Subscribe کریں۔"
+SUBSCRIBE = "ایسے مزید حقائق کے لیے Subscribe کریں۔"
 
 
 def shape(script):
@@ -216,28 +216,32 @@ def shape(script):
     parts = [p.strip() for p in re.split(r"(?<=[۔؟!])\s+", s) if p.strip()]
     if parts and parts[0].endswith("؟"):
         parts[0] = parts[0][:-1] + "!"
-    body = [p for p in parts if "سبسکرائب" not in p and "Subscribe" not in p][:9]
+    body, words = [], 0   # 13 Dec: 38 s Shorts pe sirf 28% dekha gaya -> ab ~20-25 s (taqreeban 55 alfaz)
+    for p in [p for p in parts if "سبسکرائب" not in p and "Subscribe" not in p]:
+        if body and words + len(p.split()) > 55:
+            break
+        body.append(p)
+        words += len(p.split())
     return " ".join(body + [SUBSCRIBE])
 
 
 def make_video(fact):
     os.makedirs(OUT, exist_ok=True)
     fact = dict(fact, script=shape(fact["script"]))
-    try:
-        from hook import add_hook
-        fact = dict(fact, script=add_hook(fact.get("subject", ""), fact["script"], "hairat"))
-    except Exception as e:  # noqa: BLE001
-        print("hook skipped", e)
+    # AI teaser line pehle nahi lagti: seedha sab se hairat wali baat pehle second mein (teaser intro ko slow bana raha tha)
     audio = os.path.join(OUT, "voice.mp3")
     voice(fact["script"], audio)
+    fast = os.path.join(OUT, "voice_fast.mp3")   # thori tez awaz = zyada energy, kam second
+    if subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", audio, "-af", "atempo=1.1", fast]).returncode == 0:
+        audio = fast
     total = duration(audio) + 0.8
     ass = os.path.join(OUT, "subs.ass")
     write_ass(fact["subject"], fact["script"], total, ass)
 
-    # fast cuts at the start (3 x 2 s) to hold attention, then a new clip about every 3.5 s
-    rest = max(3, int((total - 6) // 3.5))
-    durs = [2.0, 2.0, 2.0] + [(total - 6) / rest] * rest
-    clips = pixabay_clips(fact, min(len(durs), 10))
+    # fast cuts: 1.5 s clips at the start, then a new clip about every 2.5 s
+    rest = max(3, int((total - 4.5) // 2.5))
+    durs = [1.5, 1.5, 1.5] + [(total - 4.5) / rest] * rest
+    clips = pixabay_clips(fact, min(len(durs), 12))
     segs = []
     for n, per in enumerate(durs):
         seg = os.path.join(OUT, f"seg{n}.mp4")
