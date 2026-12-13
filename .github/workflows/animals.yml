@@ -7,8 +7,8 @@ on:
         description: "Fact number (optional)"
         default: ""
   schedule:
-    - cron: "37 17 * * *"   # Europe evening (10:37 PM PKT)
-    - cron: "37 23 * * *"   # USA afternoon/evening (4:37 AM PKT)
+    - cron: "41 16 * * *"   # target ~17:30 UTC (GitHub cron runs ~1h late)
+    - cron: "41 22 * * *"   # target ~23:30 UTC
 
 permissions:
   contents: write
@@ -37,6 +37,10 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] && ! python3 -c "import json,sys;sys.exit(0 if json.load(open('animalfacts/channel.json')).get('upload') else 1)"; then
             echo "skip=1" >> "$GITHUB_OUTPUT"; echo "channel not ready: skipping"
+          fi
+          # never two uploads within 4 h (a manual run + a late cron run)
+          if [ -z "${{ inputs.n }}" ] && [ -f animalfacts/last_upload.txt ] && [ $(( $(date +%s) - $(cat animalfacts/last_upload.txt) )) -lt 14400 ]; then
+            echo "skip=1" >> "$GITHUB_OUTPUT"; echo "uploaded less than 4h ago: skipping"
           fi
 
       - name: Make video
@@ -106,7 +110,7 @@ jobs:
             git add uploaded.json
           fi
           # fact counts as used only after it is on YouTube (failed upload = same fact next time)
-          if [ -n "${{ steps.yt.outputs.video_id }}" ]; then git add animalfacts/used.json; fi
+          if [ -n "${{ steps.yt.outputs.video_id }}" ]; then git add animalfacts/used.json; date +%s > animalfacts/last_upload.txt; git add animalfacts/last_upload.txt; fi
           git commit -m "used topic" || true
           git pull --rebase || true
           git push
