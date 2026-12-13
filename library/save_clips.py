@@ -36,7 +36,10 @@ def review(path):
     else:
         frames=[open(path,"rb").read()]
     parts=[{"text":ASK}]+[{"inline_data":{"mime_type":"image/jpeg","data":base64.b64encode(b).decode()}} for b in frames]
-    for m in ("gemini-flash-latest","gemini-flash-lite-latest"):
+    import time
+    # 13 Dec: 35 pictures at once hit Gemini's per-minute limit (429) -> "check nahi ho saka". Wait and retry.
+    for m in ("gemini-flash-latest","gemini-flash-lite-latest")*4:
+        time.sleep(7)
         try:
             req=urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={G}",
                 data=json.dumps({"contents":[{"parts":parts}]}).encode(), headers={"Content-Type":"application/json"})
@@ -44,6 +47,7 @@ def review(path):
             return "".join(p.get("text","") for p in r["candidates"][0]["content"]["parts"]).strip()
         except Exception as e:
             print("gemini", m, e)
+            if "429" in str(e): time.sleep(25)
     return "(check nahi ho saka)"
 
 lines=[]
