@@ -1,0 +1,68 @@
+name: Save auto-mapped Seerah pictures (+ build when an episode is complete)
+
+# Dispatched by managaer automap.py (Jarvis) after its 4 checks passed. Rules (Masab):
+# never build with a missing picture, never build twice, video goes to Telegram first,
+# YouTube only after "EpN theek hai" (ep_approve -> yt_long next 8:30 PM PKT slot, Urdu ur/ur).
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "NN"
+        default: ""
+      entries:
+        description: 'JSON {"beat": "library/clips/x.jpg"}'
+        default: "{}"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: map-save
+  cancel-in-progress: false
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Merge into map
+        if: inputs.episode != ''
+        env:
+          EP: ${{ inputs.episode }}
+          ENTRIES: ${{ inputs.entries }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          ep = os.environ["EP"].zfill(2); p = f"long/ep{ep}_map.json"
+          mp = json.load(open(p)) if os.path.exists(p) else {}
+          new = {k: v for k, v in json.loads(os.environ["ENTRIES"]).items() if k not in mp}
+          mp.update(new)
+          json.dump(dict(sorted(mp.items(), key=lambda kv: int(kv[0]))), open(p, "w"), indent=1, ensure_ascii=False)
+          print("placed", len(new), "in", p)
+          PY
+          git config user.name "islami-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add long/ep*_map.json
+          git diff --cached --quiet || (git commit -m "auto-map Ep${{ inputs.episode }} (4 checks)" && git pull --rebase && git push)
+      - name: Build next complete episode (one at a time)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          git pull -q --rebase || true
+          BUSY=$(gh api "repos/$GH_REPO/actions/workflows/ep_build.yml/runs?per_page=5" --jq '[.workflow_runs[]|select(.status!="completed")]|length')
+          if [ "$BUSY" != "0" ]; then echo "a build is running; it starts the next one itself"; exit 0; fi
+          REL=$(gh release view seerah --json assets --jq '[.assets[].name]|join(" ")' 2>/dev/null || true)
+          EP=$(REPORT=missing.txt python3 long/next_ready.py "$REL")
+          if [ -n "$EP" ]; then
+            gh api -X POST "repos/$GH_REPO/actions/workflows/ep_build.yml/dispatches" -f ref=main \
+              -f "inputs[episode]=long/ep$EP.json" -f "inputs[voice_only]=0"
+            echo "build started: Ep$EP"
+          elif [ -s missing.txt ] && [ "${{ inputs.episode }}" != "" ]; then
+            curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=🖼 Tasveerein lag gayin. $(cat missing.txt)"
+          fi

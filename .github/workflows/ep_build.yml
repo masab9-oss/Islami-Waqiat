@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: long-video
@@ -85,6 +86,19 @@ jobs:
           WHY=$(grep -m1 -E "SYNC CHECK FAILED|Charon voice failed|Error|error" make.log 2>/dev/null | cut -c1-200)
           curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=⚠️ ${{ inputs.episode }} nahi bani. ${WHY}"
+      - name: Start the next complete episode (Masab 13 Dec: all received episodes, one after another)
+        if: always() && inputs.voice_only != '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          git pull -q --rebase || true
+          THIS=$(basename "${{ inputs.episode }}" .json | sed 's/^ep//')
+          REL=$(gh release view seerah --json assets --jq '[.assets[].name]|join(" ")' 2>/dev/null || true)
+          EP=$(python3 long/next_ready.py "$REL" "$THIS")
+          [ -z "$EP" ] || gh api -X POST "repos/$GH_REPO/actions/workflows/ep_build.yml/dispatches" -f ref=main \
+            -f "inputs[episode]=long/ep$EP.json" -f "inputs[voice_only]=0"
+          echo "next: ${EP:-none}"
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true   # storage can be full; the video is already saved in release 'seerah' as a draft
