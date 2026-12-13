@@ -17,10 +17,6 @@ permissions:
   contents: write
   actions: write
 
-concurrency:
-  group: map-save
-  cancel-in-progress: false
-
 jobs:
   save:
     runs-on: ubuntu-latest
@@ -45,7 +41,7 @@ jobs:
           git config user.name "islami-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add long/ep*_map.json
-          git diff --cached --quiet || (git commit -m "auto-map Ep${{ inputs.episode }} (4 checks)" && git pull --rebase && git push)
+          git diff --cached --quiet || (git commit -m "auto-map Ep${{ inputs.episode }} (4 checks)" && for i in 1 2 3 4 5; do git pull -q --rebase && git push && break; sleep $((RANDOM%10+3)); done)
       - name: Build next complete episode (one at a time)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
