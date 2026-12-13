@@ -502,13 +502,19 @@ def segment_from_picture(img: str, per: float, n: int, out: str) -> None:
 CTA = "اگر یہ واقعہ دل کو لگا تو ویڈیو کو لائک اور شیئر کریں، اور ایسے ہی واقعات کے لیے Islami Waqiat کو Subscribe کریں۔"
 
 
+HOOK = {"line": ""}   # bola gaya pehla curiosity jumla, wahi title mein bhi
+
+
 def make_video(story: dict, idx: int) -> str:
     os.makedirs(OUT, exist_ok=True)
     if "Subscribe" not in story["script"]:
         story = dict(story, script=story["script"].rstrip() + " " + CTA)
     try:
         from hook import add_hook
-        story = dict(story, script=add_hook(story["title"], story["script"], "islami"))
+        hooked = add_hook(story["title"], story["script"], "islami")
+        if hooked != story["script"] and hooked.endswith(story["script"]):
+            HOOK["line"] = hooked[: len(hooked) - len(story["script"])].strip()
+        story = dict(story, script=hooked)
     except Exception as e:  # noqa: BLE001
         print("hook skipped", e)
     audio = os.path.join(OUT, "voice.mp3")
@@ -519,7 +525,7 @@ def make_video(story: dict, idx: int) -> str:
 
     rng = random.Random(idx * 7919 + random.randrange(10000))
     pal = rng.choice(PALETTES)
-    n_seg = max(6, min(10, int(total // 6)))          # a new picture about every 6 seconds
+    n_seg = max(8, min(16, int(total // 4)))          # har ~4 second nayi tasveer (retention)
     per = total / n_seg
     clips = pixabay_clips(story, n_seg, per)
     kinds = ["mosque", "dunes", "mountains", "night"]
@@ -568,7 +574,9 @@ def make_video(story: dict, idx: int) -> str:
 
 
 def meta(story: dict) -> dict:
-    title = f"{story['title']} | {story['en']}"
+    # curiosity title: wahi hook jo pehle 2 second mein bola gaya (title aur video ka wada ek), phir qissa
+    h = HOOK["line"]
+    title = f"{h} | {story['title']}" if h and len(h) + len(story["title"]) < 88 else f"{story['title']} | {story['en']}"
     desc = (f"{story['title']}\n\n{story['script']}\n\n"
             f"{story['en']}\nSource: {story['source']}\n\n"
             "Background nasheed: \"Alhamdulillah (Vocal Only)\" by Jawad Syed (CC BY 3.0)\n\n#IslamiWaqiat #IslamicStories #Urdu #Shorts")
