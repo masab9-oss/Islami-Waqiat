@@ -299,7 +299,7 @@ def get_clips(fact, sents):
         if term not in cache:
             cache[term] = fetch(term, fact, used, 2)
         per_sent.append(cache[term])
-    pool = [c for cs in per_sent for c in cs]
+    pool = list(dict.fromkeys(c for cs in per_sent for c in cs))   # unique clips only
     for term in fact["keywords"]:
         if len(pool) >= 6:
             break
