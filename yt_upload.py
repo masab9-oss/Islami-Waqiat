@@ -105,10 +105,22 @@ else:
 u, e = upload_local_file('/home/user/hf_up/video.mp4')
 args = dict(META, categoryId=CAT, privacyStatus='public',
             videoFile={'name': 'video.mp4', 'mimetype': 'video/mp4', 's3key': u['s3key']})
-y, e = run_composio_tool('YOUTUBE_MULTIPART_UPLOAD_VIDEO', args, account=ACC)
+y, e = None, 'skip'
+if CAT == '15':  # Wild Fact Zoo: ask for English video+audio language (tool may not support it -> retry plain)
+    y, e = run_composio_tool('YOUTUBE_MULTIPART_UPLOAD_VIDEO', dict(args, defaultLanguage='en', defaultAudioLanguage='en'), account=ACC)
+if e:
+    y, e = run_composio_tool('YOUTUBE_MULTIPART_UPLOAD_VIDEO', args, account=ACC)
 d = (y or {}).get('data', y) or {}
 vid = d.get('id') or (d.get('response_data') or {}).get('id') or (d.get('video') or {}).get('id')
-print('RESULT ' + json.dumps({'err': str(e)[:300] if e else '', 'id': vid, 'raw': str(y)[:400]}))
+lang = ''
+if vid and CAT == '15':
+    try:
+        dd, ee = run_composio_tool('YOUTUBE_GET_VIDEO_DETAILS_BATCH', {'id': [vid], 'parts': ['snippet']}, account=ACC)
+        sn = ((dd or {}).get('data', dd) or {}).get('items', [{}])[0].get('snippet', {})
+        lang = f"{sn.get('defaultLanguage')}/{sn.get('defaultAudioLanguage')}"
+    except Exception as x:
+        lang = 'check failed ' + str(x)[:80]
+print('RESULT ' + json.dumps({'err': str(e)[:300] if e else '', 'id': vid, 'raw': str(y)[:400], 'lang': lang}))
 """
 
 
@@ -131,6 +143,8 @@ def upload_hairat(run_id, artifact, title, desc, tags, branch="", channel="haira
     if res.get("err"):
         raise SystemExit("Hairat upload error: " + res["err"])
     vid = res.get("id")
+    if res.get("lang"):
+        print("languages (video/audio):", res["lang"])
     if not vid:
         raise SystemExit("Hairat upload: video id nahi mili: " + res.get("raw", ""))
     return vid
