@@ -360,6 +360,14 @@ def make_video(fact):
         print("ytskills skipped:", e)
     # never say the same sentence twice in a row (a new hook line can repeat the script's own opening)
     script = dedupe(script)
+    # first second decides the swipe: keep our punchy opener unless the new one is short AND direct
+    orig_first = sentences(fact["script"])[0]
+    new_first = sentences(script)[0]
+    weak = ("you are about", "you're about", "in this video", "let me", "today", "here's why", "have you ever",
+            "did you know", "get ready", "you won't believe", "you will learn", "learn why")
+    if new_first != orig_first and (new_first.lower().startswith(weak) or len(new_first.split()) > 11):
+        print("hook: kept original opener:", orig_first, "| rejected:", new_first)
+        script = dedupe(orig_first + " " + " ".join(sentences(script)[1:]))
     if PACK.get("description"):
         PACK["description"] = "\n".join(dedupe(line) for line in PACK["description"].split("\n"))
     audio = os.path.join(OUT, "voice.mp3")
