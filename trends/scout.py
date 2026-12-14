@@ -343,7 +343,54 @@ def notes_text(a):
     return "\n".join(f"- {k}: " + "; ".join(map(str, a.get(k, [])[:10])) for k in ("topics", "angles", "hook_styles", "humor"))
 
 
+STUDY = [  # viral fact videos ka study (Masab 14 Dec): kya cheez viral karti hai
+    ("EN facts", {"q": "facts", "regionCode": "US", "relevanceLanguage": "en"}),
+    ("EN earth/space", {"q": "interesting facts about earth", "regionCode": "US", "relevanceLanguage": "en"}),
+    ("UR GK quiz", {"q": "gk quiz urdu", "regionCode": "PK"}),
+    ("UR maloomat", {"q": "معلومات حیرت انگیز", "regionCode": "PK"}),
+]
+
+
+def _secs(d):
+    m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", d or "")
+    return sum(int(x or 0) * k for x, k in zip(m.groups(), (3600, 60, 1))) if m else 0
+
+
+def study(tok):
+    since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out = {}
+    for name, q in STUDY:
+        r = yt(tok, "search", part="snippet", type="video", videoDuration="short", order="viewCount",
+               publishedAfter=since, maxResults=50, **q)
+        ids = [i["id"]["videoId"] for i in r.get("items", [])]
+        v = yt(tok, "videos", part="snippet,statistics,contentDetails", id=",".join(ids)).get("items", [])
+        rows = sorted(({"t": x["snippet"]["title"], "views": int(x["statistics"].get("viewCount", 0)),
+                        "likes": int(x["statistics"].get("likeCount", 0)), "comments": int(x["statistics"].get("commentCount", 0)),
+                        "sec": _secs(x["contentDetails"]["duration"]), "ch": x["snippet"]["channelTitle"]} for x in v),
+                      key=lambda z: -z["views"])
+        top = rows[:20]
+        if not top:
+            continue
+        def pct(f):
+            return round(100 * sum(1 for z in top if f(z)) / len(top))
+        secs = sorted(z["sec"] for z in top)
+        st = {"median_sec": secs[len(secs) // 2], "under_20s_%": pct(lambda z: z["sec"] < 20),
+              "20_40s_%": pct(lambda z: 20 <= z["sec"] < 40), "over_40s_%": pct(lambda z: z["sec"] >= 40),
+              "number_in_title_%": pct(lambda z: re.search(r"\d", z["t"])),
+              "question_%": pct(lambda z: "?" in z["t"] or "؟" in z["t"]),
+              "quiz_%": pct(lambda z: re.search(r"quiz|guess|answer|sawal|jawab|سوال|جواب|کون|کس", z["t"], re.I)),
+              "emoji_%": pct(lambda z: re.search(r"[\U0001F300-\U0001FAFF]", z["t"])),
+              "comments_per_1k_views": round(1000 * sum(z["comments"] for z in top) / max(1, sum(z["views"] for z in top)), 2)}
+        out[name] = {"stats": st, "top": top}
+        print(f"\n=== {name}: {json.dumps(st)}")
+        for z in top[:12]:
+            print(f"  {z['views']:>10,}  {z['sec']:>3}s  {z['t'][:85]}")
+    json.dump(out, open(os.path.join(HERE, "study.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 def main():
+    if sys.argv[1:] == ["--study"]:
+        return study(token())
     which = sys.argv[1:] or list(CHANNELS)
     tok = token()
     week = dt.date.today().isocalendar()
