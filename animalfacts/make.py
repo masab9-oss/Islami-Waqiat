@@ -529,6 +529,21 @@ def make_video(fact):
         except Exception as e:  # noqa: BLE001
             print("quiz skipped:", e)
             QUIZ.clear()
+    if not QUIZ and str(CH.get("quiz", "")) == "alt" and os.environ.get("ANIMAL_QUIZ") != "0":
+        # the other half: How/Why question first (Masab 14 Dec: 50% quiz, 50% How/Why, compare after a week)
+        try:
+            qq = _llm("Write ONE short curiosity question (max 9 words) that starts with How or Why, answered by this "
+                      "fact script, for a YouTube Short title and first spoken line. No numbers, no new facts. "
+                      "Reply with the question only.\n\n" + script).strip().strip('"').split("\n")[0]
+            if re.match(r"^(How|Why)\b", qq) and qq.endswith("?") and len(qq.split()) <= 10 and not re.search(r"\d", qq) \
+                    and fact["animal"].split()[-1].lower().rstrip("s") in qq.lower():
+                script = qq + " " + script
+                fact = dict(fact, hook=qq.rstrip("?") + "?")
+                if PACK.get("title"):
+                    PACK["title"] = qq
+                print("HOWWHY:", qq)
+        except Exception as e:  # noqa: BLE001
+            print("how/why skipped:", e)
     if not QUIZ:
         audio = os.path.join(OUT, "voice.mp3")
         voice(script, audio)
