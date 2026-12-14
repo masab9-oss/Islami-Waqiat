@@ -385,6 +385,8 @@ def make_video(fact):
             PACK["description"] = PACK["description"].replace(a_, b_)
         if PACK.get("tags"):
             PACK["tags"] = [t.replace(a_, b_) for t in PACK["tags"]]
+    if CH.get("drop_tags") and PACK.get("tags"):
+        PACK["tags"] = [t for t in PACK["tags"] if t not in CH["drop_tags"]]
     if CH.get("extra_tags") and PACK.get("tags"):
         PACK["tags"] = list(dict.fromkeys(PACK["tags"] + CH["extra_tags"]))
     # first second decides the swipe: keep our punchy opener unless the new one is short AND direct
@@ -395,6 +397,8 @@ def make_video(fact):
     if new_first != orig_first and (new_first.lower().startswith(weak) or len(new_first.split()) > 11):
         print("hook: kept original opener:", orig_first, "| rejected:", new_first)
         script = dedupe(orig_first + " " + " ".join(sentences(script)[1:]))
+        if PACK.get("description"):
+            PACK["description"] = "\n".join(dedupe(l) for l in PACK["description"].replace(new_first, orig_first).split("\n"))
     if PACK.get("description"):
         PACK["description"] = "\n".join(dedupe(line) for line in PACK["description"].split("\n"))
     audio = os.path.join(OUT, "voice.mp3")

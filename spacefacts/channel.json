@@ -1,4 +1,33 @@
-{"name": "Cosmic Fact Zone", "handle": "Cosmic Fact Zone", "upload": false, "nasa": true,
+{
+ "name": "Cosmic Fact Zone",
+ "handle": "Cosmic Fact Zone",
+ "upload": false,
+ "nasa": true,
  "eye_q": "Does this picture clearly show {x} or something directly about {x} in space (a real photo, telescope image, spacecraft view or realistic space render)? Answer NO if it shows a person talking, text slides, a logo, an unrelated object, or if you are unsure. Answer only YES or NO.",
- "swap": {"animal facts every day": "space facts every day", "#AnimalFacts": "#SpaceFacts #Space", "Clips: Pexels / Pixabay (free license).": "Clips: NASA (public domain) / Pixabay (free license).", "animal facts": "space facts", "funny animal facts": "space facts", "weird animal facts": "weird space facts"},
- "extra_tags": ["space facts", "universe", "space", "astronomy", "NASA", "did you know", "science facts", "cosmos", "shorts"]}
+ "swap": {
+  "animal facts every day": "space facts every day",
+  "#AnimalFacts": "#SpaceFacts #Space",
+  "Clips: Pexels / Pixabay (free license).": "Clips: NASA (public domain) / Pixabay (free license).",
+  "animal facts": "space facts",
+  "funny animal facts": "space facts",
+  "weird animal facts": "weird space facts",
+  "funny, weird and 100% true space facts": "mind-blowing, 100% true space facts"
+ },
+ "extra_tags": [
+  "space facts",
+  "universe",
+  "space",
+  "astronomy",
+  "NASA",
+  "did you know",
+  "science facts",
+  "cosmos",
+  "shorts"
+ ],
+ "drop_tags": [
+  "wildlife",
+  "nature",
+  "funny animals",
+  "animals"
+ ]
+}
