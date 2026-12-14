@@ -8,6 +8,11 @@ on:
       code:
         description: "Google wala code (4/0A...)"
         required: true
+      channel:
+        description: "Kis channel ka login"
+        type: choice
+        options: [islami, hairat, animal, space]
+        default: islami
 jobs:
   save:
     runs-on: ubuntu-latest
@@ -19,6 +24,7 @@ jobs:
           ID: ${{ secrets.YT_CLIENT_ID }}
           SEC: ${{ secrets.YT_CLIENT_SECRET }}
           CODE: ${{ inputs.code }}
+          CH: ${{ inputs.channel }}
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
         run: |
           pip install --quiet requests pynacl
@@ -39,7 +45,7 @@ jobs:
           print("EXPIRES IN (sec):", j.get("refresh_token_expires_in", "kabhi nahi"))
           ch = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet", "mine": "true"},
                             headers={"Authorization": "Bearer " + j["access_token"]}, timeout=30).json()
-          print("CHANNEL:", [c["snippet"]["title"] for c in ch.get("items", [])])
+          print("CHANNEL:", [(c["snippet"]["title"], c["id"]) for c in ch.get("items", [])])
           def run(slug, args):
               out = tool("COMPOSIO_MULTI_EXECUTE_TOOL", {"tools": [{"tool_slug": slug, "account": "github_henry-rue",
                          "arguments": args}], "sync_response_to_workbench": False})
@@ -51,7 +57,7 @@ jobs:
           kid = re.search(r'"key_id": "([^"]+)"', txt.replace('\\"', '"')).group(1)
           box = public.SealedBox(public.PublicKey(key.encode(), encoding.Base64Encoder()))
           enc = base64.b64encode(box.encrypt(rt.encode())).decode()
-          res = run("GITHUB_CREATE_OR_UPDATE_A_REPOSITORY_SECRET", dict(own, secret_name="YT_REFRESH_ISLAMI",
+          res = run("GITHUB_CREATE_OR_UPDATE_A_REPOSITORY_SECRET", dict(own, secret_name="YT_REFRESH_" + os.environ["CH"].upper(),
                     encrypted_value=enc, key_id=kid))
           ok = '"successful": true' in res.replace('\\"', '"')
           print("SECRET SAVED:", ok)

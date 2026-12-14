@@ -15,6 +15,9 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
+          YT_REFRESH_HAIRAT: ${{ secrets.YT_REFRESH_HAIRAT }}
+          YT_REFRESH_ANIMAL: ${{ secrets.YT_REFRESH_ANIMAL }}
+          YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
         run: |
           [ -n "$COMPOSIO_API_KEY" ] || { echo "::error::COMPOSIO_API_KEY secret nahi mila"; exit 1; }
           pip install --quiet requests

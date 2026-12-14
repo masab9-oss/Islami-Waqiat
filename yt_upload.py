@@ -79,32 +79,38 @@ def tool(name, args):
 
 
 _tok = {}
+CUR = ["islami"]   # proxy() kis channel ke apne token se chale
+LANG = {"islami": ("ur", "27"), "hairat": ("ur", "27"), "animal": ("en", "15"), "space": ("en", "28")}
 
 
-def google_token():
-    """Masab ka apna Google OAuth client (apna quota). Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_ISLAMI."""
-    if _tok.get("exp", 0) > time.time() + 60:
-        return _tok["t"]
+def google_token(ch=None):
+    """Masab ka apna Google OAuth client (apna quota). Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_<CHANNEL>."""
+    ch = ch or CUR[0]
+    t = _tok.get(ch)
+    if t and t[1] > time.time() + 60:
+        return t[0]
     r = requests.post("https://oauth2.googleapis.com/token", timeout=30, data={
         "client_id": os.environ["YT_CLIENT_ID"].strip(), "client_secret": os.environ["YT_CLIENT_SECRET"].strip(),
-        "refresh_token": os.environ["YT_REFRESH_ISLAMI"].strip(), "grant_type": "refresh_token"})
+        "refresh_token": os.environ.get("YT_REFRESH_" + ch.upper(), "").strip(), "grant_type": "refresh_token"})
     if r.status_code != 200:
-        raise SystemExit(f"apna Google token nahi mila: {r.status_code} {r.text[:300]}")
+        raise SystemExit(f"apna Google token ({ch}) nahi mila: {r.status_code} {r.text[:300]}")
     j = r.json()
-    _tok.update(t=j["access_token"], exp=time.time() + int(j.get("expires_in", 3600)))
-    return _tok["t"]
+    _tok[ch] = (j["access_token"], time.time() + int(j.get("expires_in", 3600)))
+    return j["access_token"]
 
 
-def direct():
-    if "ok" not in _tok:
-        _tok["ok"] = all(os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_ISLAMI"))
-        if _tok["ok"]:
+def direct(ch=None):
+    ch = ch or CUR[0]
+    key = "ok_" + ch
+    if key not in _tok:
+        _tok[key] = all(os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_" + ch.upper()))
+        if _tok[key]:
             try:
-                google_token()
-            except SystemExit as e:   # ghalat token: Composio par wapas, kaam na ruke
+                google_token(ch)
+            except Exception as e:  # noqa: BLE001  ghalat token: Composio par wapas, kaam na ruke
                 print("::warning::" + str(e) + " -> Composio se chalega")
-                _tok["ok"] = False
-    return _tok["ok"]
+                _tok[key] = False
+    return _tok[key]
 
 
 def proxy(method, endpoint, body=None, params=()):
@@ -252,6 +258,14 @@ def main():
     ap.add_argument("--branch", default="", help="Hairat: video.mp4 is on this temp branch")
     ap.add_argument("--make-public", default="", help="workbench channels: set this video id public")
     a = ap.parse_args()
+    if a.make_public and direct(a.channel):   # apna token: sirf status badlo (title/language ko haath nahi)
+        CUR[0] = a.channel
+        r = proxy("PUT", "/youtube/v3/videos", params=[("part", "status", "query")],
+                  body={"id": a.make_public, "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}})
+        if r.get("status") != 200:
+            raise SystemExit(f"make public failed: {r.get('status')} {str(r.get('data'))[:400]}")
+        print("public:", a.make_public)
+        return
     if a.make_public:
         acc = WB_ACCOUNTS[a.channel][0]
         code = ("r, e = run_composio_tool('YOUTUBE_UPDATE_VIDEO', {'video_id': %r, 'privacy_status': 'public'}, account=%r)\n"
@@ -288,7 +302,9 @@ def main():
             break
         keep.append(t)
 
-    if a.channel in WB_ACCOUNTS:
+    if a.channel in WB_ACCOUNTS and direct(a.channel):
+        CUR[0] = a.channel        # apne token se seedha upload (neeche wala Islami jaisa raasta)
+    elif a.channel in WB_ACCOUNTS:
         # Hairat Facts: Composio ka apna upload tool (account hairat-facts); channel ki default language Urdu hai
         vid = upload_hairat(a.run_id, a.artifact, title, desc, keep, a.branch, a.channel, a.privacy)
         out = os.environ.get("GITHUB_OUTPUT")
@@ -299,11 +315,12 @@ def main():
         return
 
     chans = proxy_channel()
-    if [c[0] for c in chans] != [CHANNELS[a.channel]]:
+    if CHANNELS.get(a.channel) and [c[0] for c in chans] != [CHANNELS[a.channel]]:
         raise SystemExit(f"Composio ka YouTube abhi {chans} hai, {a.channel} nahi. Galat channel par upload nahi karunga.")
     size = os.path.getsize(a.video)
-    body = {"snippet": {"title": title, "description": desc, "tags": keep, "categoryId": "27",
-                        "defaultLanguage": "ur", "defaultAudioLanguage": "ur"},
+    lang, cat = LANG.get(a.channel, ("ur", "27"))
+    body = {"snippet": {"title": title, "description": desc, "tags": keep, "categoryId": cat,
+                        "defaultLanguage": lang, "defaultAudioLanguage": lang},
             "status": {"privacyStatus": a.privacy, "selfDeclaredMadeForKids": False}}
     if a.publish_at:
         from datetime import datetime, timezone, timedelta
@@ -332,7 +349,7 @@ def main():
     if out:
         with open(out, "a") as fh:
             fh.write(f"video_id={vid}\n")
-            fh.write(f"lang_ok={'yes' if sn.get('defaultAudioLanguage', '').startswith('ur') and sn.get('defaultLanguage', '').startswith('ur') else 'no'}\n")
+            fh.write(f"lang_ok={'yes' if sn.get('defaultAudioLanguage', '').startswith(lang) and sn.get('defaultLanguage', '').startswith(lang) else 'no'}\n")
     print(vid)
 
 

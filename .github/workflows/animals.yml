@@ -68,6 +68,11 @@ jobs:
         continue-on-error: true   # na ho saka to yt_pending.yml baad mein artifact se daal dega
         env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_HAIRAT: ${{ secrets.YT_REFRESH_HAIRAT }}
+          YT_REFRESH_ANIMAL: ${{ secrets.YT_REFRESH_ANIMAL }}
+          YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           [ -n "$COMPOSIO_API_KEY" ] || exit 0
@@ -111,6 +116,11 @@ jobs:
         if: steps.gate.outputs.skip != '1' && steps.yt.outputs.video_id != '' && steps.gate.outputs.publish_at != ''
         env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_HAIRAT: ${{ secrets.YT_REFRESH_HAIRAT }}
+          YT_REFRESH_ANIMAL: ${{ secrets.YT_REFRESH_ANIMAL }}
+          YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
         run: |
           W=$(( ${{ steps.gate.outputs.publish_at }} - $(date +%s) )); [ "$W" -gt 0 ] && echo "waiting ${W}s" && sleep "$W"
           for i in 1 2 3; do python3 yt_upload.py --channel animal --make-public "${{ steps.yt.outputs.video_id }}" && exit 0; sleep 60; done
