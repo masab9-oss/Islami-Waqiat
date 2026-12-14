@@ -252,10 +252,11 @@ Drama and jokes only in the TONE, never in the facts: every factual sentence mus
 {visual}
 Do NOT repeat these subjects: {old}
 Return ONLY a JSON array, each item:
-{{"animal": "<{subj_word}, 1-3 words, exactly what must be on screen>", "title": "<max 55 chars, curiosity, no spoiler>",
- "hook": "<4-8 word scroll-stopping opener>",
+{{"animal": "<{subj_word}, 1-3 words, exactly what must be on screen>",
+ "title": "<max 55 chars: a How / Why / What-happens-if QUESTION the video answers (viral fact Shorts use this most), no spoiler>",
+ "hook": "<4-8 word scroll-stopping opener that poses the same question or its most shocking part>",
  "keywords": ["<4 English stock-video search terms, each containing the {subj_word}>"],
- "script": "<85-110 words, spoken, punchy short sentences: line 1 = the surprising claim, then why/how with 2-3
+ "script": "<85-110 words, spoken, punchy short sentences: line 1 = the question + the surprising claim (no intro, no 'did you know'), then why/how with 2-3
  details, light funny remarks, ends with a one-line funny punchline. No 'subscribe' line.>"}}"""
 
 EN_SUBJ = {
@@ -333,7 +334,8 @@ def new_hairat(notes, path, week):
     hint = ("\nThis week these themes trend on Urdu/Hindi fact Shorts (patterns only, write your OWN original "
             "facts and words, never copy anyone's lines):\n" + notes +
             "\nPick subjects that ride these trends where they fit the categories; a light, clean, desi-funny "
-            "remark is welcome. IGNORE any religious, political, sectarian, romantic or scary theme in these notes. "
+            "remark is welcome. Viral Urdu/Hindi fact Shorts use a How/Why question as subject "
+            "(e.g. 'X kaise hota hai?', 'Y kyun hota hai?'), answered in the video. IGNORE any religious, political, sectarian, romantic or scary theme in these notes. "
             "Keywords must show only objects, nature, animals, food, machines or space: never women, beaches, "
             "parties or people in revealing clothes.")
     return new_facts.add(path, k=CHANNELS["hairat"]["n_new"] * 2, hint=hint, tag=week, check=lambda t: strict(t, "hairat"))
