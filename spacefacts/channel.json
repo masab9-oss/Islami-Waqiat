@@ -1,7 +1,7 @@
 {
  "name": "Cosmic Fact Zone",
  "handle": "Cosmic Fact Zone",
- "upload": false,
+ "upload": true,
  "nasa": true,
  "eye_q": "Does this picture clearly show {x} or something directly about {x} in space (a real photo, telescope image, spacecraft view or realistic space render)? Answer NO if it shows a person talking, text slides, a logo, an unrelated object, or if you are unsure. Answer only YES or NO.",
  "swap": {
@@ -29,5 +29,6 @@
   "nature",
   "funny animals",
   "animals"
- ]
+ ],
+ "channel_id": "UCMyPZ_yEPXSec2jYXZwiokA"
 }

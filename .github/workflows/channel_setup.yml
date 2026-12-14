@@ -1,0 +1,21 @@
+name: Channel setup (description/keywords, own token)
+on:
+  workflow_dispatch:
+    inputs:
+      channel: {description: "space | animal", default: "space"}
+      id: {description: "channel id", default: "UCMyPZ_yEPXSec2jYXZwiokA"}
+      meta: {description: "json file", default: "spacefacts/brand/channel_meta.json"}
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet requests
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
+          YT_REFRESH_ANIMAL: ${{ secrets.YT_REFRESH_ANIMAL }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: python3 channel_setup.py "${{ inputs.channel }}" "${{ inputs.id }}" "${{ inputs.meta }}"
