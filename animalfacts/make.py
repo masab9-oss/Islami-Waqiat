@@ -50,7 +50,7 @@ async def _edge(text, path):
 def voice(text, path):
     sys.path.insert(0, os.path.dirname(HERE))
     from gemini_tts import speak
-    if os.environ.get("GEMINI_VOICE") and speak(text, path, voice=CH.get("voice"), style=STYLE2 if (CH.get("voice_v2") or os.environ.get("VOICE_V2") == "1") else STYLE):
+    if os.environ.get("GEMINI_VOICE") and speak(text, path, voice=CH.get("voice"), style=CH.get("voice_style") or (STYLE2 if (CH.get("voice_v2") or os.environ.get("VOICE_V2") == "1") else STYLE)):
         return
     for attempt in range(4):
         try:
