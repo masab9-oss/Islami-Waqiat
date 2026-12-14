@@ -64,7 +64,7 @@ def add(path, k=6, hint="", tag=None, check=None):
             continue
         if f["subject"].lower() in old.lower():
             continue
-        if not (check(s) if check else _ask(CHECK.format(s=s)).strip().upper().startswith("YES")):
+        if not (check(f"{f['subject']}. {s}\nVISUALS: " + "; ".join(map(str, f["keywords"]))) if check else _ask(CHECK.format(s=s)).strip().upper().startswith("YES")):
             print("skip (fact check)", f["subject"])
             continue
         n += 1

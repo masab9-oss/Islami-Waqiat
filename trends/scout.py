@@ -173,6 +173,59 @@ def true_fact(text):
     return v1.startswith("YES") and v2.startswith("YES")
 
 
+# ---------------------------------------------------------------- sakht qawaid (fail-closed)
+SEEN = []   # is run ke trending titles: hamara text in se milta ho to phenk do (copy nahi)
+
+BAD_ALL = r"\b(sex|sexy|nude|naked|bikini|lingerie|kiss|dating|boyfriend|girlfriend|drunk|alcohol|beer|wine|drug|gore|blood|suicide|gun|bomb|terror|you(?:'re| are) dead|killing us|end of the world|doomsday|apocalypse|secretly|scientists (?:are )?(?:baffled|shocked)|nobody knows)\b"
+BAD_HAIRAT = BAD_ALL[:-3] + r"|woman|women|girl|girls|lady|model|fashion|swimsuit|swim|beach|pool|dance|dancing|party|couple|wedding|gym|yoga|fitness|bath|shower|massage|religion|religious|god|temple|church|mosque|quran|bible|islam|hindu|christian|jew|sect|shia|sunni|politic|election|army|war|india|israel|pakistan army|masjid|mandir|nabi|paighambar|mazhab|siyasat|fauj|jang|aurat|larki|shadi|عورت|عورتیں|لڑکی|لڑکیاں|ناچ|شراب|مذہب|مذہبی|سیاست|سیاسی|مسجد|مندر|قرآن|نبی|پیغمبر|فوج|جنگ|فرقہ)\b"
+
+SAFE = """You are a strict content-safety reviewer for a {who}.
+Reply SAFE only if ALL are true, otherwise reply UNSAFE:
+- family friendly for kids and elders; no sexual or romantic content, no nudity, nothing that needs people in revealing clothes on screen
+- no violence/gore, no scaring with fake danger or doom, no clickbait claims that aren't literally true
+{extra}- no insult to any group, country, religion or person; no medical/financial advice
+Text: {t}
+Reply with one word: SAFE or UNSAFE."""
+HAIRAT_EXTRA = ("- NOTHING about religion, prophets, holy books, temples/mosques, sects, politics, wars, armies or "
+                "India-Pakistan; nothing a conservative Pakistani family would find offensive or immodest\n")
+
+
+def copied(text):
+    """Kisi trending title se 5 lafz ka tukra ya bahut milta julta title = copy."""
+    import difflib
+    words = lambda t: re.findall(r"\w+", t.lower())  # noqa: E731
+    w = words(text)
+    grams = {" ".join(w[i:i + 5]) for i in range(len(w) - 4)}
+    for t in SEEN:
+        tw = words(t)
+        if grams & {" ".join(tw[i:i + 5]) for i in range(len(tw) - 4)}:
+            return t
+        if len(tw) > 3 and any(difflib.SequenceMatcher(None, " ".join(tw), " ".join(w[i:i + len(tw)])).ratio() > 0.8
+                               for i in range(0, max(1, len(w) - len(tw) + 1), 3)):
+            return t
+    return None
+
+
+def strict(text, ch):
+    """Sab qawaid: blocklist -> copy check -> 2 safety checkers -> 2 fact checkers. Koi bhi NO = fact phenk do."""
+    bad = re.search(BAD_HAIRAT if ch == "hairat" else BAD_ALL, text, re.I)
+    if bad:
+        print("   blocked word:", bad.group(0))
+        return False
+    c = copied(text)
+    if c:
+        print("   too close to a trending video:", c[:60])
+        return False
+    q = SAFE.format(who=("Urdu facts channel for conservative Pakistani families of all ages" if ch == "hairat"
+                         else "English facts channel for all ages"),
+                    extra=HAIRAT_EXTRA if ch == "hairat" else "", t=text)
+    v1, v2 = _gemini(q).strip().upper(), (_groq(q) or _cf(q)).strip().upper()
+    print("   safety:", v1[:8] or "-", "/", v2[:8] or "-")
+    if not (v1.startswith("SAFE") and v2.startswith("SAFE")):
+        return False
+    return true_fact(text.split("\nVISUALS:")[0])
+
+
 ANALYZE = """You are a YouTube Shorts strategist for the channel "{name}" ({about}).
 These are the most viewed Shorts of the last 2 weeks in this niche (views, title):
 {lst}
@@ -182,7 +235,8 @@ Find WHY they work. Reply ONLY with JSON:
  "angles": ["<5-8 angles that work, e.g. 'animal compared to a human job', 'gross but true'>"],
  "hook_styles": ["<5-8 opening-line patterns described in your own words, no copied titles>"],
  "humor": ["<4-6 kinds of jokes/punchlines that land in this niche, described generically>"]}}
-Never copy a title or joke; describe patterns only."""
+Never copy a title or joke; describe patterns only. Leave out any religious, political, sectarian, sexual,
+violent or fake-scary theme completely."""
 
 
 # ---------------------------------------------------------------- naye facts (har channel ka apna format)
@@ -259,7 +313,7 @@ def new_english(ch, notes, path, week):
         if ch == "animal" and not pixabay_ok(an):
             print("skip (few clips)", an)
             continue
-        if not true_fact(sc):
+        if not strict(f"{f['title']}. {f.get('hook', '')}. {sc}\nVISUALS: {an}; " + "; ".join(map(str, f["keywords"])), ch):
             print("skip (fact check)", f["title"])
             continue
         n += 1
@@ -279,8 +333,10 @@ def new_hairat(notes, path, week):
     hint = ("\nThis week these themes trend on Urdu/Hindi fact Shorts (patterns only, write your OWN original "
             "facts and words, never copy anyone's lines):\n" + notes +
             "\nPick subjects that ride these trends where they fit the categories; a light, clean, desi-funny "
-            "remark is welcome.")
-    return new_facts.add(path, k=CHANNELS["hairat"]["n_new"] * 2, hint=hint, tag=week, check=true_fact)
+            "remark is welcome. IGNORE any religious, political, sectarian, romantic or scary theme in these notes. "
+            "Keywords must show only objects, nature, animals, food, machines or space: never women, beaches, "
+            "parties or people in revealing clothes.")
+    return new_facts.add(path, k=CHANNELS["hairat"]["n_new"] * 2, hint=hint, tag=week, check=lambda t: strict(t, "hairat"))
 
 
 def notes_text(a):
@@ -301,6 +357,7 @@ def main():
             print(f"  {v['views']:>10,}  {v['title'][:90]}")
         if not vids:
             continue
+        SEEN[:] = [v["title"] for v in vids]
         about = EN_SUBJ.get(ch, {}).get("about", "Urdu general amazing-facts channel for Pakistani audience of all ages")
         name = EN_SUBJ.get(ch, {}).get("name", "Hairat Facts")
         lst = "\n".join(f"{v['views']:,} | {v['title']}" for v in vids)
