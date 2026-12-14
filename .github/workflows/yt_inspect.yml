@@ -1,0 +1,22 @@
+name: Inspect YouTube videos
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Video ids (space se alag)"
+        required: true
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          pip install --quiet requests
+          python3 yt_inspect.py $IDS
