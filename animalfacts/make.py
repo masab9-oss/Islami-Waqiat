@@ -422,6 +422,8 @@ def make_video(fact):
         PACK["tags"] = [t for t in PACK["tags"] if t not in CH["drop_tags"]]
     if CH.get("extra_tags") and PACK.get("tags"):
         PACK["tags"] = list(dict.fromkeys(PACK["tags"] + CH["extra_tags"]))
+    if fact.get("tags") and PACK.get("tags"):   # search phrases from Studio trends go first
+        PACK["tags"] = list(dict.fromkeys(fact["tags"] + PACK["tags"]))[:18]
     # first second decides the swipe: keep our punchy opener unless the new one is short AND direct
     orig_first = sentences(fact["script"])[0]
     new_first = sentences(script)[0]
