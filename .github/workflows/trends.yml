@@ -56,7 +56,7 @@ jobs:
             mkdir -p /tmp/tr && cp trends/*.json trends/last_report.txt /tmp/tr/ 2>/dev/null
             git fetch -q origin main && git reset -q --hard origin/main
             cp /tmp/tr/* trends/ && python3 trends/scout.py --reapply
-            git add trends/ animalfacts/facts.json spacefacts/facts.json hairatfacts/facts.json
+            git add trends/ animalfacts/facts.json spacefacts/facts.json hairatfacts/facts.json animalfacts/used.json spacefacts/used.json hairatfacts/used.json
             git commit -qm "trend scout: naye trend facts" || exit 0
             if [ "${{ inputs.save }}" = "0" ]; then
               git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" HEAD:tmp-trends; exit 0

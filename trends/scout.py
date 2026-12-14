@@ -208,6 +208,24 @@ def copied(text):
     return None
 
 
+NOVEL = """You judge facts for a viral facts channel whose viewers are ADULTS who already watch lots of fact videos.
+Fact: {t}
+Would most such adults ALREADY know the main point (school-textbook basics, kids' facts, very common trivia like
+"the body is mostly water", "the Sun is a star", "cheetahs are fast", "Venus is the hottest planet", "giraffes have long necks")?
+Reply KNOWN if it is common/basic, or SURPRISING only if most adults would genuinely say "wow, I didn't know that".
+One word: KNOWN or SURPRISING."""
+
+
+def novel(text, need_both=True):
+    """Bachon wali / sab ko pata baat = phenk do. need_both=False: sirf pakka KNOWN ho to phenko (purani queue)."""
+    q = NOVEL.format(t=text[:1500])
+    v1, v2 = _gemini(q).strip().upper(), (_groq(q) or _cf(q)).strip().upper()
+    print("   surprise:", v1[:10] or "-", "/", v2[:10] or "-")
+    if need_both:
+        return v1.startswith("SURPRISING") and v2.startswith("SURPRISING")
+    return not (v1.startswith("KNOWN") or v2.startswith("KNOWN"))
+
+
 def strict(text, ch):
     """Sab qawaid: blocklist -> copy check -> 2 safety checkers -> 2 fact checkers. Koi bhi NO = fact phenk do."""
     bad = re.search(BAD_HAIRAT if ch == "hairat" else BAD_ALL, text, re.I)
@@ -224,6 +242,8 @@ def strict(text, ch):
     v1, v2 = _gemini(q).strip().upper(), (_groq(q) or _cf(q)).strip().upper()
     print("   safety:", v1[:8] or "-", "/", v2[:8] or "-")
     if not (v1.startswith("SAFE") and v2.startswith("SAFE")):
+        return False
+    if not novel(text.split("\nVISUALS:")[0]):
         return False
     return true_fact(text.split("\nVISUALS:")[0])
 
@@ -250,6 +270,8 @@ Use those topics, angles, hook styles and humor TYPES, but write 100% ORIGINAL t
 or joke from any other channel.
 Rules: only facts that are 100% true and well established (encyclopedia, NASA, scientific consensus); no myths, no
 "studies suggest", no exaggerated numbers (round carefully, say "about"); numbers written as words.
+Only facts that genuinely SURPRISE adults who watch lots of fact videos: no school-textbook basics, no kids'
+facts, no famous trivia everyone has heard.
 Drama and jokes only in the TONE, never in the facts: every factual sentence must be literally true as written
 (no "secretly", no "killing us", no "you are dead", no fake danger). Prefer one solid fact explained well over many.
 {visual}
@@ -340,7 +362,8 @@ def new_hairat(notes, path, week):
     hint = ("\nThis week these themes trend on Urdu/Hindi fact Shorts (patterns only, write your OWN original "
             "facts and words, never copy anyone's lines):\n" + notes +
             "\nPick subjects that ride these trends where they fit the categories; a light, clean, desi-funny "
-            "remark is welcome. Viral Urdu/Hindi fact Shorts use a How/Why question as subject "
+            "remark is welcome. Only facts that genuinely surprise ADULTS (no school-book or kids' basics, nothing most "
+            "people already know). Viral Urdu/Hindi fact Shorts use a How/Why question as subject "
             "(e.g. 'X kaise hota hai?', 'Y kyun hota hai?'), answered in the video. IGNORE any religious, political, sectarian, romantic or scary theme in these notes. "
             "Keywords must show only objects, nature, animals, food, machines or space: never women, beaches, "
             "parties or people in revealing clothes.")
@@ -450,9 +473,31 @@ def main():
         fh.write(week + "\n" + "\n".join(report) + "\n")
 
 
+def prune():
+    """Queue mein pari bachon wali / aam facts hata do (used.json ke shuru mein daal kar; fact file waisi hi rahe)."""
+    for ch, cfg in CHANNELS.items():
+        d = cfg["dir"]
+        used = json.load(open(os.path.join(ROOT, d, "used.json")))
+        left = [f for f in json.load(open(os.path.join(ROOT, d, "facts.json"), encoding="utf-8")) if f["n"] not in used]
+        drop = []
+        for f in left:
+            t = (f.get("title") or f.get("subject") or "") + ". " + f.get("script", "")
+            if not novel(t, need_both=False):
+                drop.append(f["n"])
+                print("DROP", d, f["n"], f.get("title") or f.get("subject"))
+        ADDED.setdefault("_pruned", {})[d] = drop
+        print(d, "left", len(left), "dropped", len(drop))
+    json.dump(ADDED, open(os.path.join(HERE, "added.json"), "w", encoding="utf-8"), ensure_ascii=False)
+
+
 def reapply():
     """Save step: main badal gaya ho to apne naye facts taaza main ke aakhir mein (naye number ke saath) jorho."""
     added = json.load(open(os.path.join(HERE, "added.json"), encoding="utf-8"))
+    for d, drop in added.pop("_pruned", {}).items():
+        p = os.path.join(ROOT, d, "used.json")
+        used = json.load(open(p))
+        json.dump([n for n in drop if n not in used] + used, open(p, "w"))   # shuru mein: category rotation na bigre
+        print(d, "pruned", len(drop))
     for d, new in added.items():
         path = os.path.join(ROOT, d, "facts.json")
         cur = json.load(open(path, encoding="utf-8"))
@@ -470,5 +515,7 @@ def reapply():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--reapply"]:
         reapply()
+    elif sys.argv[1:] == ["--prune"]:
+        prune()
     else:
         main()
