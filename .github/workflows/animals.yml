@@ -7,8 +7,8 @@ on:
         description: "Fact number (optional)"
         default: ""
   schedule:
-    - cron: "41 16 * * *"   # target ~17:30 UTC (GitHub cron runs ~1h late)
-    - cron: "41 22 * * *"   # target ~23:30 UTC
+    - cron: "17 13 * * *"   # build early; goes PUBLIC at 15:00 UTC (Lisbon 3 PM, New York 10 AM)
+    - cron: "47 21 * * *"   # build early; goes PUBLIC at 23:30 UTC
 
 permissions:
   contents: write
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 200   # may wait (private) until the publish slot
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,6 +37,12 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] && ! python3 -c "import json,sys;sys.exit(0 if json.load(open('animalfacts/channel.json')).get('upload') else 1)"; then
             echo "skip=1" >> "$GITHUB_OUTPUT"; echo "channel not ready: skipping"
+          fi
+          # publish slot: scheduled runs upload PRIVATE, then go public exactly at 15:00 / 23:30 UTC
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            H=$(date -u +%H); D=$(date -u +%F)
+            if [ "$H" -lt 19 ]; then T="$D 15:00"; else T="$D 23:30"; fi
+            TS=$(date -u -d "$T" +%s); [ "$TS" -gt $(( $(date +%s) + 300 )) ] && echo "publish_at=$TS" >> "$GITHUB_OUTPUT" && echo "will publish at $T UTC"
           fi
           # never two uploads within 4 h (a manual run + a late cron run)
           if [ -z "${{ inputs.n }}" ] && [ -f animalfacts/last_upload.txt ] && [ $(( $(date +%s) - $(cat animalfacts/last_upload.txt) )) -lt 14400 ]; then
@@ -74,7 +80,8 @@ jobs:
             && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "temp video" \
             && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" "$B" && cd ..
           set +e
-          python3 yt_upload.py --channel animal --short --video animalfacts/out/video.mp4 --meta animalfacts/out/meta.json --branch "$B"
+          PRIV=public; [ -n "${{ steps.gate.outputs.publish_at }}" ] && PRIV=private
+          python3 yt_upload.py --channel animal --short --video animalfacts/out/video.mp4 --meta animalfacts/out/meta.json --branch "$B" --privacy "$PRIV"
           RC=$?
           git push -q "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" --delete "$B"
           exit $RC
@@ -99,6 +106,15 @@ jobs:
           name: animal-video
           path: animalfacts/out/
           retention-days: 2
+
+      - name: Go public at the slot time
+        if: steps.gate.outputs.skip != '1' && steps.yt.outputs.video_id != '' && steps.gate.outputs.publish_at != ''
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: |
+          W=$(( ${{ steps.gate.outputs.publish_at }} - $(date +%s) )); [ "$W" -gt 0 ] && echo "waiting ${W}s" && sleep "$W"
+          for i in 1 2 3; do python3 yt_upload.py --channel animal --make-public "${{ steps.yt.outputs.video_id }}" && exit 0; sleep 60; done
+          exit 1
 
       - name: Save used topics
         if: steps.gate.outputs.skip != '1'

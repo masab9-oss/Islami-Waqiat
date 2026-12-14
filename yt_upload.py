@@ -91,7 +91,7 @@ def proxy(method, endpoint, body=None, params=()):
 HAIRAT_CODE = r"""
 import json, zipfile, io, requests
 import os
-RUN, ART, META, BRANCH, ACC, CAT = %(run)s, %(art)r, %(meta)r, %(branch)r, %(acc)r, %(cat)r
+RUN, ART, META, BRANCH, ACC, CAT, PRIV = %(run)s, %(art)r, %(meta)r, %(branch)r, %(acc)r, %(cat)r, %(priv)r
 os.makedirs('/home/user/hf_up', exist_ok=True)
 if BRANCH:  # video ek temp branch par (artifact storage ki zaroorat nahi)
     c, e = proxy_execute('GET', f'https://api.github.com/repos/masab9-oss/Islami-Waqiat/contents/video.mp4?ref={BRANCH}', 'github')
@@ -103,7 +103,7 @@ else:
     z = zipfile.ZipFile(io.BytesIO(requests.get(r['data']['artifact_file']['s3url'], timeout=150).content))
     z.extract('video.mp4', '/home/user/hf_up')
 u, e = upload_local_file('/home/user/hf_up/video.mp4')
-args = dict(META, categoryId=CAT, privacyStatus='public',
+args = dict(META, categoryId=CAT, privacyStatus=PRIV,
             videoFile={'name': 'video.mp4', 'mimetype': 'video/mp4', 's3key': u['s3key']})
 y, e = None, 'skip'
 if CAT == '15':  # Wild Fact Zoo: ask for English video+audio language (tool may not support it -> retry plain)
@@ -124,13 +124,13 @@ print('RESULT ' + json.dumps({'err': str(e)[:300] if e else '', 'id': vid, 'raw'
 """
 
 
-def upload_hairat(run_id, artifact, title, desc, tags, branch="", channel="hairat"):
+def upload_hairat(run_id, artifact, title, desc, tags, branch="", channel="hairat", privacy="public"):
     acc, cat = WB_ACCOUNTS[channel]
     sess = tool("COMPOSIO_SEARCH_TOOLS", {"queries": [{"use_case": "upload a video to youtube channel"}],
                                           "session": {"generate_id": True}})
     sid = (sess.get("data") or {}).get("session", {}).get("id") or (sess.get("session") or {}).get("id")
     code = HAIRAT_CODE % {"run": int(run_id or 0), "art": artifact, "branch": branch,
-                          "meta": {"title": title, "description": desc, "tags": tags}, "acc": acc, "cat": cat}
+                          "meta": {"title": title, "description": desc, "tags": tags}, "acc": acc, "cat": cat, "priv": privacy}
     args = {"code_to_execute": code, "thought": f"Upload {channel} Short"}
     if sid:
         args["session_id"] = sid
@@ -210,7 +210,24 @@ def main():
     ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", ""))
     ap.add_argument("--artifact", default="facts-video")
     ap.add_argument("--branch", default="", help="Hairat: video.mp4 is on this temp branch")
+    ap.add_argument("--make-public", default="", help="workbench channels: set this video id public")
     a = ap.parse_args()
+    if a.make_public:
+        acc = WB_ACCOUNTS[a.channel][0]
+        code = ("r, e = run_composio_tool('YOUTUBE_UPDATE_VIDEO', {'video_id': %r, 'privacy_status': 'public'}, account=%r)\n"
+                "print('RESULT ' + json.dumps({'err': str(e)[:300] if e else '', 'raw': str(r)[:300]}))") % (a.make_public, acc)
+        sess = tool("COMPOSIO_SEARCH_TOOLS", {"queries": [{"use_case": "update youtube video privacy"}], "session": {"generate_id": True}})
+        sid = (sess.get("data") or {}).get("session", {}).get("id") or (sess.get("session") or {}).get("id")
+        wargs = {"code_to_execute": "import json\n" + code, "thought": "Publish Short"}
+        if sid:
+            wargs["session_id"] = sid
+        out = tool("COMPOSIO_REMOTE_WORKBENCH", wargs)
+        stdout = str((out.get("data") or {}).get("stdout", "")) or json.dumps(out)
+        line = [l for l in stdout.splitlines() if l.startswith("RESULT ")]
+        if not line or json.loads(line[-1][7:]).get("err"):
+            raise SystemExit("make public failed: " + stdout[-600:])
+        print("public:", a.make_public)
+        return
     if a.check:
         print("Composio YouTube (default) channel:", proxy_channel())
         return
@@ -233,7 +250,7 @@ def main():
 
     if a.channel in WB_ACCOUNTS:
         # Hairat Facts: Composio ka apna upload tool (account hairat-facts); channel ki default language Urdu hai
-        vid = upload_hairat(a.run_id, a.artifact, title, desc, keep, a.branch, a.channel)
+        vid = upload_hairat(a.run_id, a.artifact, title, desc, keep, a.branch, a.channel, a.privacy)
         out = os.environ.get("GITHUB_OUTPUT")
         if out:
             with open(out, "a") as fh:
