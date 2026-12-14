@@ -220,7 +220,7 @@ def shape(script):
         parts[0] = parts[0][:-1] + "!"
     body, words = [], 0   # 13 Dec: 38 s Shorts pe sirf 28% dekha gaya -> ab ~20-25 s (taqreeban 55 alfaz)
     for p in [p for p in parts if "سبسکرائب" not in p and "Subscribe" not in p]:
-        if body and words + len(p.split()) > 55:
+        if body and words + len(p.split()) > 85:
             break
         body.append(p)
         words += len(p.split())
@@ -233,10 +233,11 @@ def _chatty(script):
         from hook import _ask
         t = _ask("Rewrite this Urdu Shorts script so it sounds like a real Pakistani friend excitedly TALKING, not reading: "
                  "everyday spoken Urdu, very short sentences, 1-2 natural reactions (e.g. ذرا سوچیں!، یقین نہیں آتا نا؟، ہے نا کمال؟), "
-                 "keep the first sentence as the surprising fact. Same facts and numbers ONLY, add nothing new. "
-                 "Max 60 words, keep the last line exactly as it is. Urdu script only. Reply with the script only.\n\n" + script)
+                 "keep the first sentence as the surprising fact, then explain why/how with the details and numbers given, "
+                 "end the explanation with one wow line. Same facts and numbers ONLY, add nothing new. "
+                 "75-90 words, keep the last line exactly as it is. Urdu script only. Reply with the script only.\n\n" + script)
         t = " ".join((t or "").split())
-        if 25 <= len(t.split()) <= 75 and not re.search(r"[A-Za-z]{3,}", t.replace("Subscribe", "")) \
+        if 50 <= len(t.split()) <= 105 and not re.search(r"[A-Za-z]{3,}", t.replace("Subscribe", "")) \
                 and set(re.findall(r"\d+", t)) <= set(re.findall(r"\d+", script)):
             if "Subscribe" not in t:
                 t += " " + SUBSCRIBE
