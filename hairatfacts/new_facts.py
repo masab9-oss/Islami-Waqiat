@@ -46,13 +46,14 @@ def _json(txt):
         return []
 
 
-def add(path, k=6):
+def add(path, k=6, hint="", tag=None, check=None):
+    """hint: trend notes (trends/scout.py); tag: hafte ka nishan, aise facts pehle chalte hain; check: extra fact checker."""
     facts = json.load(open(path, encoding="utf-8"))
     recent = [f.get("cat") for f in facts[-12:]]
     order = sorted(CATS, key=lambda c: recent.count(c))[:k]  # kam istemal hui categories pehle
     cats = "\n".join(f"- {c}: {CATS[c]}" for c in order)
     old = "; ".join(f["subject"] for f in facts)
-    got = _json(_ask(PROMPT.format(k=k, cats=cats, old=old)))
+    got = _json(_ask(PROMPT.format(k=k, cats=cats, old=old) + hint))
     n = max(f["n"] for f in facts)
     added = 0
     for f in got:
@@ -63,12 +64,12 @@ def add(path, k=6):
             continue
         if f["subject"].lower() in old.lower():
             continue
-        if not _ask(CHECK.format(s=s)).strip().upper().startswith("YES"):
+        if not (check(s) if check else _ask(CHECK.format(s=s)).strip().upper().startswith("YES")):
             print("skip (fact check)", f["subject"])
             continue
         n += 1
         facts.append({"n": n, "cat": f["cat"], "subject": f["subject"][:60],
-                      "keywords": f["keywords"][:5], "script": s.strip()})
+                      "keywords": f["keywords"][:5], "script": s.strip(), **({"trend": tag} if tag else {})})
         added += 1
         print("new fact", n, f["cat"], f["subject"])
     if added:
