@@ -96,7 +96,15 @@ def google_token():
 
 
 def direct():
-    return all(os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_ISLAMI"))
+    if "ok" not in _tok:
+        _tok["ok"] = all(os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_ISLAMI"))
+        if _tok["ok"]:
+            try:
+                google_token()
+            except SystemExit as e:   # ghalat token: Composio par wapas, kaam na ruke
+                print("::warning::" + str(e) + " -> Composio se chalega")
+                _tok["ok"] = False
+    return _tok["ok"]
 
 
 def proxy(method, endpoint, body=None, params=()):
