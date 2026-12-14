@@ -237,7 +237,12 @@ def new_english(ch, notes, path, week):
     facts = json.load(open(path, encoding="utf-8"))
     old = "; ".join(f"{f['animal']}: {f['title']}" for f in facts)
     s = EN_SUBJ[ch]
-    got = _json(_ask(EN_FORMAT.format(k=CHANNELS[ch]["n_new"] + 2, notes=notes, old=old, **s))) or []
+    got = []
+    for _ in range(2):   # ~half fail the strict 2-checker test, so ask for plenty
+        got += _json(_ask(EN_FORMAT.format(k=CHANNELS[ch]["n_new"] * 2, notes=notes, old=old, **s))) or []
+        if len(got) >= CHANNELS[ch]["n_new"] * 2:
+            break
+    print(len(got), "candidates")
     n, added = max(f["n"] for f in facts), 0
     for f in got:
         if added >= CHANNELS[ch]["n_new"]:
@@ -273,7 +278,7 @@ def new_hairat(notes, path, week):
             "facts and words, never copy anyone's lines):\n" + notes +
             "\nPick subjects that ride these trends where they fit the categories; a light, clean, desi-funny "
             "remark is welcome.")
-    return new_facts.add(path, k=CHANNELS["hairat"]["n_new"], hint=hint, tag=week, check=true_fact)
+    return new_facts.add(path, k=CHANNELS["hairat"]["n_new"] * 2, hint=hint, tag=week, check=true_fact)
 
 
 def notes_text(a):
