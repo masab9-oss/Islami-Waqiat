@@ -12,7 +12,7 @@ on:
         description: "1 = facts.json mein save, 0 = sirf test (tmp-trends branch par)"
         default: "1"
   schedule:
-    - cron: "40 8 * * *"   # roz 08:40 UTC; YouTube search sirf har 3 din (quota bachao)
+    - cron: "40 8,20 * * *"   # roz 2 baar; YouTube search sirf har 3 din (quota bachao)
 
 permissions:
   contents: write

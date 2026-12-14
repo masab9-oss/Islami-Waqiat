@@ -28,12 +28,12 @@ UA = {"User-Agent": "TrendScout/1.0"}
 
 # har channel: kya dhoondna hai (kam searches = kam quota)
 CHANNELS = {
-    "animal": {"dir": "animalfacts", "n_new": 3, "searches": [
+    "animal": {"dir": "animalfacts", "n_new": 4, "searches": [
         {"q": "funny animal facts", "regionCode": "US", "relevanceLanguage": "en"},
         {"q": "weird animal facts", "regionCode": "GB", "relevanceLanguage": "en"}]},
-    "space": {"dir": "spacefacts", "n_new": 2, "searches": [
+    "space": {"dir": "spacefacts", "n_new": 3, "searches": [
         {"q": "space facts #shorts", "regionCode": "US", "relevanceLanguage": "en"}]},
-    "hairat": {"dir": "hairatfacts", "n_new": 3, "searches": [
+    "hairat": {"dir": "hairatfacts", "n_new": 4, "searches": [
         {"q": "حیرت انگیز حقائق", "regionCode": "PK", "relevanceLanguage": "ur"},
         {"q": "amazing facts urdu", "regionCode": "PK"},
         {"q": "रोचक तथ्य", "regionCode": "IN", "relevanceLanguage": "hi"}]},
