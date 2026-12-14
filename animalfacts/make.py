@@ -398,6 +398,85 @@ def tighten(script, maxw=62):
     return out
 
 
+QUIZ = {}
+LET = ["A", "B", "C", "D"]
+
+
+def _quiz(fact, script):
+    """Quiz Short (Masab 14 Dec): question + A/B/C/D on screen, 3-2-1, then the answer + the fact. Answer from the script only."""
+    t = _llm("From this checked fact script make ONE multiple-choice quiz for a US YouTube Short. JSON only: "
+             '{"q": "<question, max 10 words>", "opts": ["<4 options, max 4 words each>"], "ans": <0-3 index of the correct option>, '
+             '"title": "<curiosity quiz title, a question, max 55 chars, no emoji>"}. The correct option must be stated in the script; '
+             "the 3 wrong options must be clearly wrong but tempting/funny. Do not add any new fact.\n\nScript: " + script)
+    m = re.search(r"\{.*\}", t or "", re.S)
+    q = json.loads(m.group(0))
+    q["ans"] = int(q["ans"])
+    assert len(q["opts"]) == 4 and 0 <= q["ans"] <= 3 and q["q"] and 10 <= len(q["title"]) <= 70
+    assert all(len(o.split()) <= 5 for o in q["opts"]) and len(q["q"].split()) <= 14
+    nums = lambda x: set(re.findall(r"\d+", x))
+    assert nums(q["q"] + q["opts"][q["ans"]]) <= nums(script) | {w for w in nums(script)}
+    return q
+
+
+def _speak_trim(text, name, tempo="1.08"):
+    raw, fast = os.path.join(OUT, name + ".mp3"), os.path.join(OUT, name + "_f.mp3")
+    voice(text, raw)
+    if subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af",
+                       f"silenceremove=start_periods=1:start_threshold=-45dB,atempo={tempo}", fast]).returncode == 0 \
+            and duration(fast) > 1:
+        return fast
+    return raw
+
+
+def quiz_audio_ass(fact, script, q, ass):
+    p1 = q["q"] + " " + ". ".join(f"{LET[i]}: {o}" for i, o in enumerate(q["opts"])) + ". Comment your answer!"
+    a1 = _speak_trim(p1, "q1")
+    sil = os.path.join(OUT, "sil.mp3")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "3",
+                    "-b:a", "128k", sil], check=True)
+    p2 = f"It's {LET[q['ans']]}, {q['opts'][q['ans']]}! " + script
+    a2 = _speak_trim(p2, "q2")
+    audio = os.path.join(OUT, "voice_quiz.mp3")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", a1, "-i", sil, "-i", a2, "-filter_complex",
+                    "[0:a]aresample=24000,aformat=channel_layouts=mono[x];[1:a]aresample=24000,aformat=channel_layouts=mono[y];"
+                    "[2:a]aresample=24000,aformat=channel_layouts=mono[z];[x][y][z]concat=n=3:v=0:a=1[a]",
+                    "-map", "[a]", "-b:a", "160k", audio], check=True)
+    t1 = duration(a1)
+    t2 = t1 + 3
+    total = duration(audio) + 0.7
+    write_ass("", p2, total - t2, ass)
+    head, events = open(ass, encoding="utf-8").read().split("[Events]")
+    keep = [ln for ln in events.splitlines() if ln.startswith("Dialogue: 1,")]
+
+    def tt(x):
+        h, m, sec = x.split(":")
+        return int(h) * 3600 + int(m) * 60 + float(sec)
+
+    def sh(ln):
+        parts = ln.split(",", 3)
+        return f"{parts[0]},{ts(tt(parts[1]) + t2)},{ts(tt(parts[2]) + t2)},{parts[3]}"
+    head = head.replace("Style: Brand,", "Style: Q,{f},84,&H00FFFFFF,&H00FFFFFF,&H00000000,&HC8000000,1,0,0,0,100,100,0,0,3,16,0,8,60,60,260,1\n"
+                        "Style: Opt,{f},74,&H00FFFFFF,&H00FFFFFF,&H00602000,&HB4602000,1,0,0,0,100,100,0,0,3,18,0,5,90,90,0,1\n"
+                        "Style: Cnt,{f},300,&H0000E5FF,&H0000E5FF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,12,4,5,0,0,0,1\n"
+                        "Style: Brand,".format(f=FONT))
+    brand = CH.get("handle") or CH.get("name", "")
+    ev = ["Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+          f"Dialogue: 0,{ts(0)},{ts(total)},Brand,,0,0,0,,{brand}",
+          f"Dialogue: 2,{ts(0)},{ts(t2 + 2.2)},Q,,0,0,0,,{{\\fad(0,200)}}{q['q'].upper()}",
+          f"Dialogue: 2,{ts(max(0, total - 2.2))},{ts(total)},Hook,,0,0,0,,{{\\fad(150,0)}}FOLLOW FOR MORE!"]
+    for i, o in enumerate(q["opts"]):
+        y = 760 + i * 180
+        ev.append(f"Dialogue: 2,{ts(0.15 * i)},{ts(t2)},Opt,,0,0,0,,{{\\pos(540,{y})\\fad(120,0)}}{LET[i]})  {o.upper()}")
+        if i == q["ans"]:
+            ev.append(f"Dialogue: 3,{ts(t2)},{ts(t2 + 2.2)},Opt,,0,0,0,,{{\\pos(540,{y})\\3c&H00B000&\\4c&H00B000&}}{LET[i]})  {o.upper()}  ✓")
+    for k in range(3):
+        ev.append(f"Dialogue: 4,{ts(t1 + k)},{ts(t1 + k + 1)},Cnt,,0,0,0,,{{\\fad(0,150)\\t(0,200,\\fscx120\\fscy120)}}{3 - k}")
+    # answer captions start once the green answer box is gone
+    ev += [sh(ln) for ln in keep if tt(ln.split(",")[1]) + t2 >= t2 + 2.0]
+    open(ass, "w", encoding="utf-8").write(head + "[Events]\n" + "\n".join(ev) + "\n")
+    return audio, total, p2
+
+
 def make_video(fact):
     os.makedirs(OUT, exist_ok=True)
     # end on the punchline (no spoken "follow" line) so the Short loops; follow shows as text instead
@@ -436,21 +515,35 @@ def make_video(fact):
             PACK["description"] = "\n".join(dedupe(l) for l in PACK["description"].replace(new_first, orig_first).split("\n"))
     if PACK.get("description"):
         PACK["description"] = "\n".join(dedupe(line) for line in PACK["description"].split("\n"))
-    script = tighten(script, int(CH.get("max_words", 62)))
-    audio = os.path.join(OUT, "voice.mp3")
-    voice(script, audio)
-    # no dead air before the first word: the first second decides the swipe
-    try:
-        tmpa = audio + ".trim.mp3"
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", audio, "-af",
-                        "silenceremove=start_periods=1:start_threshold=-45dB,atempo=1.06", tmpa], check=True)
-        if duration(tmpa) > 3:
-            os.replace(tmpa, audio)
-    except Exception as e:  # noqa: BLE001
-        print("trim skipped:", e)
-    total = duration(audio) + 0.7
+    qmode = os.environ.get("ANIMAL_QUIZ") or str(CH.get("quiz", ""))
+    quiz_on = qmode == "1" or (qmode == "alt" and fact["n"] % 2 == 0)
+    script = tighten(script, 48 if quiz_on else int(CH.get("max_words", 62)))   # quiz adds ~10 s up front
     ass = os.path.join(OUT, "subs.ass")
-    write_ass(fact["hook"], script, total, ass)
+    QUIZ.clear()
+    mode = os.environ.get("ANIMAL_QUIZ") or str(CH.get("quiz", ""))
+    if mode == "1" or (mode == "alt" and fact["n"] % 2 == 0):
+        try:
+            QUIZ.update(_quiz(fact, script))
+            audio, total, _ = quiz_audio_ass(fact, script, QUIZ, ass)
+            print("QUIZ:", json.dumps(QUIZ))
+        except Exception as e:  # noqa: BLE001
+            print("quiz skipped:", e)
+            QUIZ.clear()
+    if not QUIZ:
+        audio = os.path.join(OUT, "voice.mp3")
+        voice(script, audio)
+        # no dead air before the first word: the first second decides the swipe
+        try:
+            tmpa = audio + ".trim.mp3"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", audio, "-af",
+                            "silenceremove=start_periods=1:start_threshold=-45dB,atempo=1.06", tmpa], check=True)
+            if duration(tmpa) > 3:
+                os.replace(tmpa, audio)
+        except Exception as e:  # noqa: BLE001
+            print("trim skipped:", e)
+        total = duration(audio) + 0.7
+        ass = os.path.join(OUT, "subs.ass")
+        write_ass(fact["hook"], script, total, ass)
     rest = max(3, int((total - 4.5) // 2.2))           # fast cuts: 3 x 1.5 s, then ~2.2 s each
     durs = [1.5, 1.5, 1.5] + [(total - 4.5) / rest] * rest
     sents = sentences(script)
@@ -509,6 +602,11 @@ def make_video(fact):
 
 
 def meta(fact, script):
+    if QUIZ and PACK.get("title"):
+        qtxt = QUIZ["q"] + "\n" + "\n".join(f"{LET[i]}) {o}" for i, o in enumerate(QUIZ["opts"])) + "\nComment your answer before the reveal!\n\n"
+        return {"n": fact["n"], "title": f"{QUIZ['title']} #quiz #shorts"[:100],
+                "description": (qtxt + PACK["description"])[:4900],
+                "tags": list(dict.fromkeys(["quiz", "trivia", "guess the answer"] + PACK["tags"]))[:18]}
     if PACK.get("title"):
         return {"n": fact["n"], "title": f"{PACK['title']} 🤯 #shorts"[:100],
                 "description": PACK["description"][:4900], "tags": PACK["tags"]}

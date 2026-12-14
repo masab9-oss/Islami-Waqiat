@@ -6,6 +6,10 @@ on:
       n:
         description: "Fact number (optional)"
         default: ""
+      quiz:
+        description: "1 = make a quiz Short (A/B/C/D), 0 = plain fact; empty = channel.json setting"
+        required: false
+        default: ""
       sample:
         description: "1 = send this test video to Telegram as a voice sample"
         default: ""
@@ -64,6 +68,7 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           GEMINI_VOICE: Puck
           VOICE_V2: ${{ inputs.sample }}
+          ANIMAL_QUIZ: ${{ inputs.quiz }}
         run: python animalfacts/make.py ${{ inputs.n }}
 
       - name: Upload to YouTube right away (Animal Facts)
