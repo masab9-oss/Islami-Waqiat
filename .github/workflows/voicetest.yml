@@ -9,6 +9,9 @@ on:
       story:
         description: "Islami story number"
         default: "5"
+      fact:
+        description: "Hairat fact number (agar diya to Hairat Facts test; voices mein edge:ur-PK-UzmaNeural jaisa bhi chalta hai)"
+        default: ""
 
 jobs:
   test:
@@ -29,13 +32,21 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           VOICES: ${{ inputs.voices }}
           STORY: ${{ inputs.story }}
+          FACT: ${{ inputs.fact }}
         run: |
           [ -n "$GEMINI_KEY" ] || { curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=Voice test: GEMINI_KEY secret Islami-Waqiat repo mein nahi hai."; exit 1; }
           i=0
           for v in $(echo "$VOICES" | tr ',' ' '); do
             i=$((i+1))
             rm -rf out
-            GEMINI_VOICE="$v" python make.py "$STORY" || continue
+            if [ -n "$FACT" ]; then
+              rm -rf hairatfacts/out
+              case "$v" in edge:*) GV=""; EV="${v#edge:}";; *) GV="$v"; EV="";; esac
+              GEMINI_VOICE="$GV" EDGE_VOICE="$EV" python hairatfacts/make.py "$FACT" || continue
+              mkdir -p out && cp hairatfacts/out/video.mp4 out/video.mp4
+            else
+              GEMINI_VOICE="$v" python make.py "$STORY" || continue
+            fi
             curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
               --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
               --form-string "caption=Awaz test ${i}: ${v}" -F "video=@out/video.mp4"

@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 USED = os.path.join(HERE, "used.json")
 FACTS = json.load(open(os.path.join(HERE, "facts.json"), encoding="utf-8"))
-VOICE = "ur-PK-AsadNeural"
+VOICE = os.environ.get("EDGE_VOICE", "").strip() or "ur-PK-AsadNeural"
 W, H = 1080, 1920
 URDU_FONT = "Noto Naskh Arabic"
 TITLE_FONT = "DejaVu Sans"
@@ -65,7 +65,9 @@ async def _tts(text, path):
 def voice(text, path):
     sys.path.insert(0, os.path.dirname(HERE))
     from gemini_tts import speak
-    if speak(text, path):
+    style = ("Read this Urdu facts script like an excited, energetic YouTube Shorts host: fast pace, amazed and "
+             "punchy tone, smile in the voice, short pauses only, clear Pakistani Urdu accent.\n\n")
+    if speak(text, path, style=style):
         return
     for attempt in range(4):
         try:
