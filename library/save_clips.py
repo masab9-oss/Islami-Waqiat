@@ -21,12 +21,23 @@ for f in files:
     except Exception as e:
         print("fail", f["u"], e)
 
+# 14 Dec: the slow Gemini review made the job hit its timeout BEFORE the commit, so whole batches were lost.
+# Now: STAGE=save only downloads (then the workflow commits), STAGE=review only reviews (time-boxed).
+STAGE=os.environ.get("STAGE","")
+if STAGE=="save":
+    json.dump([saved,big],open("/tmp/saved.json","w")); print("saved",len(saved)); raise SystemExit(0)
+if STAGE=="review":
+    saved,big=json.load(open("/tmp/saved.json"))
+import time as _t
+START=_t.time()
+
 ASK=("You review one clip for an Urdu Islamic history YouTube channel (6th-7th century Arabia, cinematic graphic-novel style). "
      "Look at the frames. Answer in simple Roman Urdu (Latin letters only), max 2 short lines: what it shows, and any problem: "
      "a clearly visible human face (not allowed), modern things (not allowed), wrong era, distorted hands/bodies, glitches, text/watermark. "
      "Start with a score like 7/10.")
 def review(path):
     if not G: return "(Gemini key nahi)"
+    if _t.time()-START > 480: return "(waqt khatam, check nahi kiya; tasveer save hai)"
     frames=[]
     if path.endswith(".mp4"):
         for t in ("0.5","3","6"):
