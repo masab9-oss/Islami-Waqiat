@@ -228,7 +228,7 @@ def novel(text, need_both=True):
             print("   surprise tie-break:", v3[:10] or "-")
             votes.append(v3.startswith("SURPRISING"))
         return sum(votes) >= 2
-    return not (v1.startswith("KNOWN") or v2.startswith("KNOWN"))
+    return not (v1.startswith("KNOWN") and v2.startswith("KNOWN"))   # purani queue: dono kahein "pata hai" tabhi hatao
 
 
 def strict(text, ch):
