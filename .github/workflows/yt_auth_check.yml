@@ -1,0 +1,25 @@
+name: Check own YouTube OAuth secrets
+# Sirf haan/na jaanch: koi secret value ya uska hissa print nahi hota.
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          ID: ${{ secrets.YT_CLIENT_ID }}
+          SEC: ${{ secrets.YT_CLIENT_SECRET }}
+          REF: ${{ secrets.YT_REFRESH_ISLAMI }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse
+          i, s, r = os.environ["ID"], os.environ["SEC"], os.environ["REF"]
+          print("CHK id_ok_shape", i.strip().endswith(".apps.googleusercontent.com"), "id_has_space", i != i.strip() or " " in i.strip())
+          print("CHK secret_ok_shape", s.strip().startswith("GOCSPX-"), "secret_has_space", s != s.strip() or " " in s.strip())
+          print("CHK refresh_ok_shape", r.strip().startswith("1//"), "refresh_has_space", r != r.strip() or " " in r.strip())
+          d = urllib.parse.urlencode({"client_id": i.strip(), "client_secret": s.strip(), "refresh_token": r.strip(), "grant_type": "refresh_token"}).encode()
+          try:
+              ok = bool(json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", d)).get("access_token"))
+              print("CHK token", ok)
+          except Exception as e:
+              print("CHK token_fail", json.loads(e.read() or b"{}").get("error"))
+          PY
