@@ -15,6 +15,11 @@ b = c["brandingSettings"]
 before = dict(b.get("channel", {}))
 print("BEFORE:", c["snippet"]["title"], "country", before.get("country"), "lang", before.get("defaultLanguage"), "| banner", bool(b.get("image")))
 b.setdefault("channel", {}).update(country=country, defaultLanguage=lang)
+import os
+if os.environ.get("DESC", "").strip():
+    b["channel"]["description"] = os.environ["DESC"].strip()
+if os.environ.get("KW", "").strip():
+    b["channel"]["keywords"] = os.environ["KW"].strip()
 r = proxy("PUT", "/youtube/v3/channels", params=[("part", "brandingSettings", "query")], body={"id": c["id"], "brandingSettings": b})
 if r.get("status") != 200:
     raise SystemExit(f"fail {r.get('status')} {str(r.get('data'))[:400]}")

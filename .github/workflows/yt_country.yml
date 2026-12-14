@@ -9,6 +9,10 @@ on:
         default: PK
       lang:
         default: ur
+      description:
+        default: ""
+      keywords:
+        default: ""
 jobs:
   set:
     runs-on: ubuntu-latest
@@ -26,6 +30,8 @@ jobs:
           CH: ${{ inputs.channel }}
           CO: ${{ inputs.country }}
           LG: ${{ inputs.lang }}
+          DESC: ${{ inputs.description }}
+          KW: ${{ inputs.keywords }}
         run: |
           pip install --quiet requests
           python3 yt_country.py "$CH" "$CO" "$LG"
