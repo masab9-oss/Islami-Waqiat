@@ -193,6 +193,8 @@ Use those topics, angles, hook styles and humor TYPES, but write 100% ORIGINAL t
 or joke from any other channel.
 Rules: only facts that are 100% true and well established (encyclopedia, NASA, scientific consensus); no myths, no
 "studies suggest", no exaggerated numbers (round carefully, say "about"); numbers written as words.
+Drama and jokes only in the TONE, never in the facts: every factual sentence must be literally true as written
+(no "secretly", no "killing us", no "you are dead", no fake danger). Prefer one solid fact explained well over many.
 {visual}
 Do NOT repeat these subjects: {old}
 Return ONLY a JSON array, each item:
@@ -239,8 +241,8 @@ def new_english(ch, notes, path, week):
     s = EN_SUBJ[ch]
     got = []
     for _ in range(2):   # ~half fail the strict 2-checker test, so ask for plenty
-        got += _json(_ask(EN_FORMAT.format(k=CHANNELS[ch]["n_new"] * 2, notes=notes, old=old, **s))) or []
-        if len(got) >= CHANNELS[ch]["n_new"] * 2:
+        got += _json(_ask(EN_FORMAT.format(k=CHANNELS[ch]["n_new"] * 3, notes=notes, old=old, **s))) or []
+        if len(got) >= CHANNELS[ch]["n_new"] * 3:
             break
     print(len(got), "candidates")
     n, added = max(f["n"] for f in facts), 0
