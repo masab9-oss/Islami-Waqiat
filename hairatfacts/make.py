@@ -231,13 +231,16 @@ def _chatty(script):
     """Script ko 'parhne' ki jagah 'baat karne' wale andaaz mein (Masab 14 Dec: robot jaisa lagta hai). Naya fact/number nahi."""
     try:
         from hook import _ask
-        t = _ask("Rewrite this Urdu Shorts script so it sounds like a real Pakistani friend excitedly TALKING, not reading: "
+        fun = ("Add ONE short light desi joke or funny relatable comparison from everyday Pakistani life "
+               "(e.g. ammi, school, load-shedding, chai, rishta wali aunty), playful but respectful, clearly a joke, never mocking anyone. "
+               if os.environ.get("HAIRAT_FUN") else "")
+        t = _ask(fun + "Rewrite this Urdu Shorts script so it sounds like a real Pakistani friend excitedly TALKING, not reading: "
                  "everyday spoken Urdu, very short sentences, 1-2 natural reactions (e.g. ذرا سوچیں!، یقین نہیں آتا نا؟، ہے نا کمال؟), "
                  "keep the first sentence as the surprising fact, then explain why/how with the details and numbers given, "
                  "end the explanation with one wow line. Same facts and numbers ONLY, add nothing new. "
                  "75-90 words, keep the last line exactly as it is. Urdu script only. Reply with the script only.\n\n" + script)
         t = " ".join((t or "").split())
-        if 50 <= len(t.split()) <= 105 and not re.search(r"[A-Za-z]{3,}", t.replace("Subscribe", "")) \
+        if 50 <= len(t.split()) <= 115 and not re.search(r"[A-Za-z]{3,}", t.replace("Subscribe", "")) \
                 and set(re.findall(r"\d+", t)) <= set(re.findall(r"\d+", script)):
             if "Subscribe" not in t:
                 t += " " + SUBSCRIBE

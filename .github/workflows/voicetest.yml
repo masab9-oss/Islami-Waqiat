@@ -43,7 +43,7 @@ jobs:
             if [ -n "$FACT" ]; then
               rm -rf hairatfacts/out
               case "$v" in edge:*) GV=""; EV="${v#edge:}";; *) GV="$v"; EV="";; esac
-              GEMINI_VOICE="$GV" EDGE_VOICE="$EV" python hairatfacts/make.py "$FACT" || continue
+              HAIRAT_FUN=1 GEMINI_VOICE="$GV" EDGE_VOICE="$EV" python hairatfacts/make.py "$FACT" || continue
               mkdir -p out && cp hairatfacts/out/video.mp4 out/video.mp4
             else
               GEMINI_VOICE="$v" python make.py "$STORY" || continue
