@@ -251,7 +251,7 @@ def _llm(prompt):
         try:
             r = json.load(urllib.request.urlopen(urllib.request.Request(
                 "https://api.groq.com/openai/v1/chat/completions",
-                data=json.dumps({"model": "llama-3.3-70b-versatile", "messages": [{"role": "user", "content": prompt}]}).encode(),
+                data=json.dumps({"model": "openai/gpt-oss-120b", "messages": [{"role": "user", "content": prompt}]}).encode(),
                 headers={"Content-Type": "application/json", "Authorization": "Bearer " + g, "User-Agent": "af/1.0"}), timeout=60))
             return r["choices"][0]["message"]["content"]
         except Exception as e:  # noqa: BLE001
