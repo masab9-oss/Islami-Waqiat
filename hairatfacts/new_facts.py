@@ -65,7 +65,7 @@ def add(path, k=6, hint="", tag=None, check=None, only=None):
         s = f.get("script", "")
         if f.get("cat") not in CATS or not f.get("subject") or len(f.get("keywords", [])) < 3 \
                 or not (300 < len(s) < 900) or "کیا آپ جانتے ہیں" not in s:
-            print("skip (format)", f.get("subject"))
+            print("skip (format)", f.get("subject"), f.get("cat"), len(s), len(f.get("keywords", [])), "کیا آپ جانتے ہیں" in s)
             continue
         if f["subject"].lower() in old.lower():
             continue
