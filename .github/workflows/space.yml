@@ -136,9 +136,23 @@ jobs:
           fi
           # fact counts as used only after it is on YouTube (failed upload = same fact next time)
           if [ -n "${{ steps.yt.outputs.video_id }}" ]; then git add spacefacts/used.json; date +%s > spacefacts/last_upload.txt; git add spacefacts/last_upload.txt; fi
+          N=$(python3 -c "import json;print(json.load(open('spacefacts/used.json'))[-1])")
           git commit -m "used topic" || true
-          git pull --rebase || true
-          git push
+          # another workflow may have changed used.json meanwhile: never fail after a good upload, merge instead
+          for i in 1 2 3 4; do
+            if git pull --rebase && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            git fetch origin main && git reset --hard origin/main
+            if [ -n "${{ steps.yt.outputs.video_id }}" ]; then
+              python3 -c "import json;p='spacefacts/used.json';l=json.load(open(p));l+=[] if $N in l else [$N];json.dump(l,open(p,'w'))"
+              python3 -c "import json;p='uploaded.json';l=json.load(open(p));l+=[] if ${{ github.run_id }} in l else [${{ github.run_id }}];json.dump(sorted(l),open(p,'w'))"
+              date +%s > spacefacts/last_upload.txt
+              git add spacefacts/used.json spacefacts/last_upload.txt uploaded.json
+              git commit -m "used topic" || true
+            fi
+            sleep $((i*5))
+          done
+          echo "could not save used topic (video is uploaded)"
 
       - name: Send the video to Telegram
         if: steps.gate.outputs.skip != '1' && (inputs.n == '')
