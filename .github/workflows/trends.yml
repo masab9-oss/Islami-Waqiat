@@ -1,6 +1,6 @@
 name: Trend scout (funny/fun-fact Shorts -> naye facts)
 
-# Hafte mein 1 baar: YouTube par chalte funny / fun-fact Shorts dekh kar har channel ke liye
+# Hafte mein 2 baar: YouTube par chalte funny / fun-fact Shorts dekh kar har channel ke liye
 # trend wale ORIGINAL facts (fact-checked) facts.json mein. ~610 quota units / hafta.
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ on:
         description: "1 = facts.json mein save, 0 = sirf test (tmp-trends branch par)"
         default: "1"
   schedule:
-    - cron: "40 8 * * 1"   # Monday 08:40 UTC (YouTube quota reset ke baad)
+    - cron: "40 8 * * 2,5"   # Tue + Fri 08:40 UTC (YouTube quota reset ke baad)
 
 permissions:
   contents: write

@@ -6,7 +6,7 @@ jo pick() sab se pehle uthata hai.
 
 Rules (YouTube reused-content se bachne ke liye): doosre channel ka script, joke ya title kabhi copy nahi;
 sirf topic/andaz. Har fact do AI checkers se pass ho (Gemini + Groq), shak = phenk do.
-Quota: search.list = 100 units, is liye sirf 6 searches / hafta (~610 units), apne OAuth token par.
+Quota: search.list = 100 units, is liye sirf 6 searches / run (~610 units), 2 run / hafta, apne OAuth token par.
 
 Run: python trends/scout.py [animal|space|hairat ...]   (khali = teeno)
 Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_HAIRAT (ya ANIMAL/SPACE), GEMINI_KEY, GROQ_KEY, PIXABAY_KEY
