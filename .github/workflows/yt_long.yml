@@ -78,6 +78,9 @@ jobs:
         if: env.EP != ''
         env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
         run: |
           VID=$(python3 -c "import json;print(json.load(open('long/youtube.json')).get('pending',{}).get('${{ env.EP }}',''))")
           [ -n "$VID" ] || exit 0
@@ -119,6 +122,9 @@ jobs:
         id: yt
         env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
         run: |
           pip install --quiet requests
           PL=$(python3 -c "import json;print(json.load(open('long/youtube.json'))['playlist'])")

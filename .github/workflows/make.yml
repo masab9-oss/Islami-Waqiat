@@ -52,6 +52,9 @@ jobs:
         continue-on-error: true   # na ho saka to yt_pending.yml baad mein artifact se daal dega
         env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
         run: |
           [ -n "$COMPOSIO_API_KEY" ] || exit 0
           pip install --quiet requests
@@ -75,6 +78,9 @@ jobs:
         continue-on-error: true
         env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
         run: python3 yt_after.py "${{ steps.yt.outputs.video_id }}" out/meta.json
 
       - name: Save used topics

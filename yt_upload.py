@@ -78,7 +78,39 @@ def tool(name, args):
     return out
 
 
+_tok = {}
+
+
+def google_token():
+    """Masab ka apna Google OAuth client (apna quota). Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_ISLAMI."""
+    if _tok.get("exp", 0) > time.time() + 60:
+        return _tok["t"]
+    r = requests.post("https://oauth2.googleapis.com/token", timeout=30, data={
+        "client_id": os.environ["YT_CLIENT_ID"].strip(), "client_secret": os.environ["YT_CLIENT_SECRET"].strip(),
+        "refresh_token": os.environ["YT_REFRESH_ISLAMI"].strip(), "grant_type": "refresh_token"})
+    if r.status_code != 200:
+        raise SystemExit(f"apna Google token nahi mila: {r.status_code} {r.text[:300]}")
+    j = r.json()
+    _tok.update(t=j["access_token"], exp=time.time() + int(j.get("expires_in", 3600)))
+    return _tok["t"]
+
+
+def direct():
+    return all(os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_ISLAMI"))
+
+
 def proxy(method, endpoint, body=None, params=()):
+    if direct():   # Composio ke shared quota ke bajaye seedha YouTube API (Composio jaisa jawab)
+        q = {n: v for n, v, t in params if t == "query"}
+        h = {n: v for n, v, t in params if t == "header"}
+        h["Authorization"] = "Bearer " + google_token()
+        r = requests.request(method, YT + endpoint, params=q, headers=h, timeout=120,
+                             json=body if body is not None else None)
+        try:
+            data = r.json()
+        except ValueError:
+            data = r.text
+        return {"status": r.status_code, "headers": dict(r.headers), "data": data}
     a = {"toolkit_slug": "youtube", "endpoint": YT + endpoint, "method": method}
     if params:
         a["parameters"] = [{"name": n, "value": v, "type": t} for n, v, t in params]

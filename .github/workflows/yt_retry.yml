@@ -35,6 +35,9 @@ jobs:
         id: yt
         env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
         run: |
           pip install --quiet requests
           python3 yt_upload.py --channel ${{ inputs.channel }} --short --video in/video.mp4 --meta in/meta.json \
