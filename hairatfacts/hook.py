@@ -37,7 +37,7 @@ def _ask(prompt):
                 print("hook gemini", m, e)
     g = os.environ.get("GROQ_KEY", "").strip()
     if g:
-        for m in ("llama-3.3-70b-versatile", "openai/gpt-oss-120b"):
+        for m in ("openai/gpt-oss-120b", "llama-3.3-70b-versatile"):
             try:
                 req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions",
                     data=json.dumps({"model": m, "messages": [{"role": "user", "content": prompt}]}).encode(),
