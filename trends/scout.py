@@ -161,7 +161,8 @@ def _ask(prompt):
 
 
 CHECK = ("Strict fact checker. Is EVERY claim and number in this text true and well established "
-         "(encyclopedia / NASA / scientific consensus level)? Jokes and opinions are fine, but any factual claim "
+         "(encyclopedia / NASA / scientific consensus level)? Answer NO if any claim is disputed among scientists, a popular "
+         "myth, an exaggeration, or only 'some studies suggest'. Jokes and opinions are fine, but any factual claim "
          "inside a joke must also be true. Text: {s}\nAnswer with one word: YES or NO.")
 
 
@@ -174,9 +175,10 @@ def true_fact(text):
 
 
 # ---------------------------------------------------------------- sakht qawaid (fail-closed)
+ADDED = {}  # is run mein jo facts jure (save step naye main par dobara jorta hai)
 SEEN = []   # is run ke trending titles: hamara text in se milta ho to phenk do (copy nahi)
 
-BAD_ALL = r"\b(sex|sexy|nude|naked|bikini|lingerie|kiss|dating|boyfriend|girlfriend|drunk|alcohol|beer|wine|drug|gore|blood|suicide|gun|bomb|terror|you(?:'re| are) dead|killing us|end of the world|doomsday|apocalypse|secretly|scientists (?:are )?(?:baffled|shocked)|nobody knows)\b"
+BAD_ALL = r"\b(sex|sexy|nude|naked|bikini|lingerie|kiss|dating|boyfriend|girlfriend|drunk|alcohol|beer|wine|drug|gore|bloody|suicide|gun|bomb|terror|you(?:'re| are) dead|killing us|end of the world|doomsday|apocalypse|secretly|scientists (?:are )?(?:baffled|shocked)|nobody knows)\b"
 BAD_HAIRAT = BAD_ALL[:-3] + r"|woman|women|girl|girls|lady|model|fashion|swimsuit|swim|beach|pool|dance|dancing|party|couple|wedding|gym|yoga|fitness|bath|shower|massage|religion|religious|god|temple|church|mosque|quran|bible|islam|hindu|christian|jew|sect|shia|sunni|politic|election|army|war|india|israel|pakistan army|masjid|mandir|nabi|paighambar|mazhab|siyasat|fauj|jang|aurat|larki|shadi|عورت|عورتیں|لڑکی|لڑکیاں|ناچ|شراب|مذہب|مذہبی|سیاست|سیاسی|مسجد|مندر|قرآن|نبی|پیغمبر|فوج|جنگ|فرقہ)\b"
 
 SAFE = """You are a strict content-safety reviewer for a {who}.
@@ -438,12 +440,35 @@ def main():
         SEEN[:] = [v["title"] for v in old.get("top", [])]
         notes = notes_text(old["analysis"])
         print(notes)
+        before = {f["n"] for f in json.load(open(path, encoding="utf-8"))}
         added = new_hairat(notes, path, week) if ch == "hairat" else new_english(ch, notes, path, week)
+        ADDED[cfg["dir"]] = [f for f in json.load(open(path, encoding="utf-8")) if f["n"] not in before]
         report.append(f"{ch}: {added} naye trend facts")
     print("\n" + "\n".join(report))
+    json.dump(ADDED, open(os.path.join(HERE, "added.json"), "w", encoding="utf-8"), ensure_ascii=False)
     with open(os.path.join(HERE, "last_report.txt"), "w") as fh:
         fh.write(week + "\n" + "\n".join(report) + "\n")
 
 
+def reapply():
+    """Save step: main badal gaya ho to apne naye facts taaza main ke aakhir mein (naye number ke saath) jorho."""
+    added = json.load(open(os.path.join(HERE, "added.json"), encoding="utf-8"))
+    for d, new in added.items():
+        path = os.path.join(ROOT, d, "facts.json")
+        cur = json.load(open(path, encoding="utf-8"))
+        have = {(f.get("subject") or f.get("title")) for f in cur}
+        new = [f for f in new if (f.get("subject") or f.get("title")) not in have]
+        n = max(f["n"] for f in cur)
+        for f in new:
+            n += 1
+            f["n"] = n
+        if new:
+            _append(path, new)
+        print(d, len(new))
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--reapply"]:
+        reapply()
+    else:
+        main()
