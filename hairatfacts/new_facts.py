@@ -26,6 +26,8 @@ CATS = {
 PROMPT = """You write facts for an Urdu YouTube Shorts channel "Hairat Facts" (Pakistani audience of ALL ages: kids, students, adults, elders).
 Write {k} surprising but 100% TRUE, well-established facts, one from EACH of these categories, in this order:
 {cats}
+Every fact must genuinely SURPRISE adults (Masab: "hairan karein, bachon wale na hon, jo zyada tar logon ko pata ho
+woh nahi"): no school-book basics, no famous trivia like "body is 60% water", "bats see with sound".
 Rules: only facts found in encyclopedias/NASA/scientific consensus; no myths, no "studies suggest", no medical advice, no religion, no politics;
 round numbers carefully (use "taqreeban"); must be easy to show with free stock video clips.
 Do NOT repeat any of these subjects: {old}

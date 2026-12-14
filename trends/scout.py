@@ -222,7 +222,12 @@ def novel(text, need_both=True):
     v1, v2 = _gemini(q).strip().upper(), (_groq(q) or _cf(q)).strip().upper()
     print("   surprise:", v1[:10] or "-", "/", v2[:10] or "-")
     if need_both:
-        return v1.startswith("SURPRISING") and v2.startswith("SURPRISING")
+        votes = [v1.startswith("SURPRISING"), v2.startswith("SURPRISING")]
+        if votes[0] != votes[1]:   # ikhtilaf: teesra AI faisla kare (2 mein se 2 ya 3 mein se 2)
+            v3 = _cf(q).strip().upper()
+            print("   surprise tie-break:", v3[:10] or "-")
+            votes.append(v3.startswith("SURPRISING"))
+        return sum(votes) >= 2
     return not (v1.startswith("KNOWN") or v2.startswith("KNOWN"))
 
 
@@ -271,7 +276,8 @@ or joke from any other channel.
 Rules: only facts that are 100% true and well established (encyclopedia, NASA, scientific consensus); no myths, no
 "studies suggest", no exaggerated numbers (round carefully, say "about"); numbers written as words.
 Only facts that genuinely SURPRISE adults who watch lots of fact videos: no school-textbook basics, no kids'
-facts, no famous trivia everyone has heard.
+facts, no famous trivia everyone has heard (NOT octopus three hearts, Venus day, crows remember faces, honey never
+spoils, flamingos pink from food). Go for lesser-known but solid facts about familiar animals/objects.
 Drama and jokes only in the TONE, never in the facts: every factual sentence must be literally true as written
 (no "secretly", no "killing us", no "you are dead", no fake danger). Prefer one solid fact explained well over many.
 {visual}
@@ -321,9 +327,9 @@ def new_english(ch, notes, path, week):
     old = "; ".join(f"{f['animal']}: {f['title']}" for f in facts)
     s = EN_SUBJ[ch]
     got = []
-    for _ in range(2):   # ~half fail the strict 2-checker test, so ask for plenty
-        got += _json(_ask(EN_FORMAT.format(k=CHANNELS[ch]["n_new"] * 3, notes=notes, old=old, **s))) or []
-        if len(got) >= CHANNELS[ch]["n_new"] * 3:
+    for _ in range(3):   # most fail the strict 2-checker test, so ask for plenty
+        got += _json(_ask(EN_FORMAT.format(k=CHANNELS[ch]["n_new"] * 4, notes=notes, old=old, **s))) or []
+        if len(got) >= CHANNELS[ch]["n_new"] * 6:
             break
     print(len(got), "candidates")
     n, added = max(f["n"] for f in facts), 0
@@ -341,7 +347,7 @@ def new_english(ch, notes, path, week):
             print("skip (few clips)", an)
             continue
         if not strict(f"{f['title']}. {f.get('hook', '')}. {sc}\nVISUALS: {an}; " + "; ".join(map(str, f["keywords"])), ch):
-            print("skip (fact check)", f["title"])
+            print("skip (rules)", f["title"])
             continue
         n += 1
         facts.append({"n": n, "animal": an, "title": f["title"][:60], "hook": (f.get("hook") or f["title"])[:60],
@@ -367,7 +373,7 @@ def new_hairat(notes, path, week):
             "(e.g. 'X kaise hota hai?', 'Y kyun hota hai?'), answered in the video. IGNORE any religious, political, sectarian, romantic or scary theme in these notes. "
             "Keywords must show only objects, nature, animals, food, machines or space: never women, beaches, "
             "parties or people in revealing clothes.")
-    return new_facts.add(path, k=CHANNELS["hairat"]["n_new"] * 2, hint=hint, tag=week, check=lambda t: strict(t, "hairat"))
+    return new_facts.add(path, k=CHANNELS["hairat"]["n_new"] * 3, hint=hint, tag=week, check=lambda t: strict(t, "hairat"))
 
 
 def notes_text(a):
