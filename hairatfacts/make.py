@@ -177,6 +177,10 @@ def pixabay_clips(fact, n):
                     continue
                 fn = os.path.join(OUT, f"clip{len(files)}.mp4")
                 open(fn, "wb").write(data)
+                if not family_safe(fn):
+                    print("clip rejected (not family-safe / unchecked):", h["id"])
+                    os.remove(fn)
+                    continue
                 used.add(h["id"])
                 files.append(fn)
                 print(f"clip {len(files)}: '{term}' (Pixabay {h['id']})")
@@ -184,6 +188,49 @@ def pixabay_clips(fact, n):
         except Exception as e:  # noqa: BLE001
             print("pixabay failed for", term, type(e).__name__)
     return files
+
+
+_LAST = [0.0]
+SAFE_Q = ("You check stock video frames for a conservative Pakistani family YouTube channel. Answer NO if ANY person shows "
+          "bare belly, cleavage, bare shoulders/back, short skirt or shorts, swimwear, underwear, tight revealing clothes, "
+          "kissing, dancing, or anything suggestive, or if you are unsure. Answer YES only if it is fully modest and family-safe "
+          "(animals, nature, objects, or fully clothed people). Answer only YES or NO.")
+
+
+def _eye(img):
+    import base64
+    b = base64.b64encode(img).decode()
+    keys = [k.strip() for k in (os.environ.get("GEMINI_KEY", ""), os.environ.get("GEMINI_KEY_2", "")) if k.strip()]
+    for key in keys:
+        for m in ("gemini-flash-latest", "gemini-flash-lite-latest"):
+            wait = 4.5 - (time.time() - _LAST[0])
+            if wait > 0:
+                time.sleep(wait)
+            _LAST[0] = time.time()
+            try:
+                body = {"contents": [{"parts": [{"text": SAFE_Q}, {"inline_data": {"mime_type": "image/jpeg", "data": b}}]}]}
+                r = json.load(urllib.request.urlopen(urllib.request.Request(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}",
+                    data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}), timeout=60))
+                return r["candidates"][0]["content"]["parts"][0]["text"].strip().upper().startswith("YES")
+            except Exception as e:  # noqa: BLE001
+                print("eye", m, str(e)[:60])
+    return False
+
+
+def family_safe(clip):
+    """Masab 14 Dec: Pakistani family audience -> koi be-parda / revealing clip kabhi nahi. 3 frames, FAIL-CLOSED."""
+    try:
+        d = duration(clip)
+    except Exception:  # noqa: BLE001
+        return False
+    for i, f in enumerate((0.15, 0.5, 0.85)):
+        jpg = clip + f".{i}.jpg"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{d * f:.2f}", "-i", clip, "-frames:v", "1",
+                        "-vf", "scale=512:-2", jpg])
+        if not os.path.exists(jpg) or not _eye(open(jpg, "rb").read()):
+            return False
+    return True
 
 
 def segment(src, per, out, n=0):
