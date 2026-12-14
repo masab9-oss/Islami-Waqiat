@@ -284,7 +284,7 @@ def _chatty(script):
                if os.environ.get("HAIRAT_FUN") else "")
         t = _ask(fun + "Rewrite this Urdu Shorts script so it sounds like a real Pakistani friend excitedly TALKING, not reading: "
                  "everyday spoken Urdu, very short sentences, 1-2 natural reactions (e.g. ذرا سوچیں!، یقین نہیں آتا نا؟، ہے نا کمال؟), "
-                 "keep the first sentence as the surprising fact, then explain why/how with the details and numbers given, "
+                 "The VERY FIRST words must be the most shocking claim itself as a short punchy line of max 8 words (no greeting, no یار, no کیا آپ جانتے/کیا آپ کو پتا), then explain why/how with the details and numbers given, "
                  "end the explanation with one wow line. Same facts and numbers ONLY, add nothing new. "
                  "75-90 words, keep the last line exactly as it is. Urdu script only. Reply with the script only.\n\n" + script)
         t = " ".join((t or "").split())
@@ -307,7 +307,7 @@ def make_video(fact):
     audio = os.path.join(OUT, "voice.mp3")
     voice(fact["script"], audio)
     fast = os.path.join(OUT, "voice_fast.mp3")   # thori tez awaz = zyada energy, kam second
-    if subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", audio, "-af", "atempo=1.1", fast]).returncode == 0:
+    if subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", audio, "-af", "silenceremove=start_periods=1:start_threshold=-45dB,atempo=1.1", fast]).returncode == 0:
         audio = fast
     total = duration(audio) + 0.8
     ass = os.path.join(OUT, "subs.ass")

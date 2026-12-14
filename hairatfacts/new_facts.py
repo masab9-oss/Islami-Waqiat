@@ -50,7 +50,9 @@ def add(path, k=6, hint="", tag=None, check=None):
     """hint: trend notes (trends/scout.py); tag: hafte ka nishan, aise facts pehle chalte hain; check: extra fact checker."""
     facts = json.load(open(path, encoding="utf-8"))
     recent = [f.get("cat") for f in facts[-12:]]
-    order = sorted(CATS, key=lambda c: recent.count(c))[:k]  # kam istemal hui categories pehle
+    # 14 Dec Studio: insani jism aur extreme qudrat sab se zyada chale -> har batch mein yeh do zaroor
+    order = ["insani jism", "qudrat"] + [c for c in sorted(CATS, key=lambda c: recent.count(c))
+                                         if c not in ("insani jism", "qudrat")][:k - 2]
     cats = "\n".join(f"- {c}: {CATS[c]}" for c in order)
     old = "; ".join(f["subject"] for f in facts)
     got = _json(_ask(PROMPT.format(k=k, cats=cats, old=old) + hint))
