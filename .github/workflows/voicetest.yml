@@ -9,6 +9,9 @@ on:
       story:
         description: "Islami story number"
         default: "5"
+      quiz:
+        description: "Hairat quiz format (1 = haan)"
+        default: ""
       fact:
         description: "Hairat fact number (agar diya to Hairat Facts test; voices mein edge:ur-PK-UzmaNeural jaisa bhi chalta hai)"
         default: ""
@@ -35,6 +38,7 @@ jobs:
           VOICES: ${{ inputs.voices }}
           STORY: ${{ inputs.story }}
           FACT: ${{ inputs.fact }}
+          HAIRAT_QUIZ: ${{ inputs.quiz }}
         run: |
           [ -n "$GEMINI_KEY" ] || { curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=Voice test: GEMINI_KEY secret Islami-Waqiat repo mein nahi hai."; exit 1; }
           i=0

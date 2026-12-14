@@ -299,19 +299,105 @@ def _chatty(script):
     return script
 
 
+QUIZ = {}
+LET = ["A", "B", "C", "D"]
+
+
+def _quiz(fact):
+    """Quiz Short (Masab 14 Dec): sawal + A/B/C/D, 3 second countdown, phir jawab. Sahi jawab script se hi."""
+    from hook import _ask
+    t = _ask("From this checked Urdu fact script make ONE quiz for a Pakistani family YouTube Short. JSON only: "
+             '{"q": "<short Urdu question, max 12 words, Urdu script>", "opts": ["<4 short Urdu options, max 4 words each>"], '
+             '"ans": <0-3 index of the correct option>, "title": "<Roman Urdu quiz title, max 50 chars, a question>"}. '
+             "The correct option must be stated in the script; the 3 wrong options must be clearly wrong. "
+             "No new facts.\n\nScript: " + fact["script"])
+    m = re.search(r"\{.*\}", t or "", re.S)
+    q = json.loads(m.group(0))
+    assert len(q["opts"]) == 4 and 0 <= int(q["ans"]) <= 3 and q["q"] and len(q["title"]) <= 70
+    assert set(re.findall(r"\d+", json.dumps(q, ensure_ascii=False))) - {str(q["ans"])} <= set(re.findall(r"\d+", fact["script"]))
+    q["ans"] = int(q["ans"])
+    return q
+
+
+def _silence(sec, path):
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", str(sec),
+                    "-b:a", "128k", path], check=True)
+
+
+def _speak_fast(text, name):
+    raw, fast = os.path.join(OUT, name + ".mp3"), os.path.join(OUT, name + "_f.mp3")
+    voice(text, raw)
+    if subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af",
+                       "silenceremove=start_periods=1:start_threshold=-45dB,atempo=1.1", fast]).returncode == 0:
+        return fast
+    return raw
+
+
+def quiz_audio_ass(fact, q, ass):
+    """Audio = sawal+options | 3 s countdown | jawab + detail. Screen par sawal, A-D options, 3-2-1, sahi option hara."""
+    p1 = q["q"] + " " + "، ".join(f"{LET[i]}: {o}" for i, o in enumerate(q["opts"])) + "۔ کمنٹ میں اپنا جواب لکھیں!"
+    a1 = _speak_fast(p1, "q1")
+    sil = os.path.join(OUT, "sil.mp3")
+    _silence(3, sil)
+    p2 = "جواب ہے " + LET[q["ans"]] + "، " + q["opts"][q["ans"]] + "! " + fact["script"]
+    a2 = _speak_fast(p2, "q2")
+    audio = os.path.join(OUT, "voice_quiz.mp3")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", a1, "-i", sil, "-i", a2, "-filter_complex",
+                    "[0:a]aresample=24000,aformat=channel_layouts=mono[x];[1:a]aresample=24000[y];"
+                    "[2:a]aresample=24000,aformat=channel_layouts=mono[z];[x][y][z]concat=n=3:v=0:a=1[a]",
+                    "-map", "[a]", "-b:a", "160k", audio], check=True)
+    t1 = duration(a1)
+    t2 = t1 + 3
+    total = duration(audio) + 0.8
+    write_ass(fact["subject"], p2, total - t2, ass)          # jawab wale subtitles (baad mein shift)
+    body = open(ass, encoding="utf-8").read()
+    head, events = body.split("[Events]")
+    keep = [ln for ln in events.splitlines() if ln.startswith("Dialogue: 1,")]
+    def sh(ln):  # shift answer subtitles by t2
+        parts = ln.split(",", 3)
+        def tt(x):
+            h, m, sec = x.split(":")
+            return int(h) * 3600 + int(m) * 60 + float(sec)
+        return f"{parts[0]},{ts(tt(parts[1]) + t2)},{ts(tt(parts[2]) + t2)},{parts[3]}"
+    head = head.replace("Style: Brand,", "Style: Q,{u},82,&H00FFFFFF,&H00FFFFFF,&H00801060,&HB4000000,1,0,0,0,100,100,0,0,3,14,0,8,60,60,300,1\n"
+                        "Style: Opt,{u},76,&H00FFFFFF,&H00FFFFFF,&H00904010,&HB4402000,1,0,0,0,100,100,0,0,3,16,0,5,100,100,0,1\n"
+                        "Style: Cnt,{d},300,&H0000E5FF,&H0000E5FF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,10,4,5,0,0,0,1\n"
+                        "Style: Brand,".format(u=URDU_FONT, d=TITLE_FONT))
+    ev = ["Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+          f"Dialogue: 0,{ts(0)},{ts(total)},Brand,,0,0,0,,? HAIRAT FACTS",
+          f"Dialogue: 2,{ts(0)},{ts(t2 + 2.5)},Q,,0,0,0,,{{\\fad(0,200)}}{q['q']}"]
+    for i, o in enumerate(q["opts"]):
+        y = 720 + i * 190
+        ev.append(f"Dialogue: 2,{ts(0)},{ts(t2)},Opt,,0,0,0,,{{\\pos(540,{y})}}{LET[i]})  {o}")
+        if i == q["ans"]:
+            ev.append(f"Dialogue: 3,{ts(t2)},{ts(t2 + 2.5)},Opt,,0,0,0,,{{\\pos(540,{y})\\3c&H00B000&\\4c&H00B000&}}{LET[i]})  {o}  ✓")
+    for k in range(3):
+        ev.append(f"Dialogue: 4,{ts(t1 + k)},{ts(t1 + k + 1)},Cnt,,0,0,0,,{{\\fad(0,150)}}{3 - k}")
+    ev += [sh(ln) for ln in keep]
+    with open(ass, "w", encoding="utf-8") as f:
+        f.write(head + "[Events]\n" + "\n".join(ev) + "\n")
+    return audio, total
+
+
 def make_video(fact):
     os.makedirs(OUT, exist_ok=True)
     fact = dict(fact, script=shape(fact["script"]))
     fact = dict(fact, script=_chatty(fact["script"]))
     # AI teaser line pehle nahi lagti: seedha sab se hairat wali baat pehle second mein (teaser intro ko slow bana raha tha)
-    audio = os.path.join(OUT, "voice.mp3")
-    voice(fact["script"], audio)
-    fast = os.path.join(OUT, "voice_fast.mp3")   # thori tez awaz = zyada energy, kam second
-    if subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", audio, "-af", "silenceremove=start_periods=1:start_threshold=-45dB,atempo=1.1", fast]).returncode == 0:
-        audio = fast
-    total = duration(audio) + 0.8
     ass = os.path.join(OUT, "subs.ass")
-    write_ass(fact["subject"], fact["script"], total, ass)
+    mode = os.environ.get("HAIRAT_QUIZ", "")
+    if mode == "1" or (mode == "alt" and fact["n"] % 2 == 0):
+        try:
+            QUIZ.update(_quiz(fact))
+            audio, total = quiz_audio_ass(fact, QUIZ, ass)
+            print("QUIZ:", json.dumps(QUIZ, ensure_ascii=False))
+        except Exception as e:  # noqa: BLE001
+            print("quiz skipped", e)
+            QUIZ.clear()
+    if not QUIZ:
+        audio = _speak_fast(fact["script"], "voice")   # thori tez awaz = zyada energy, kam second
+        total = duration(audio) + 0.8
+        write_ass(fact["subject"], fact["script"], total, ass)
 
     # fast cuts: 1.5 s clips at the start, then a new clip about every 2.5 s
     rest = max(3, int((total - 4.5) // 2.5))
@@ -351,12 +437,19 @@ def make_video(fact):
 
 
 def meta(fact):
-    title = _curious_title(fact) or fact["subject"]
-    title += " 🤯 #shorts #facts"
+    title = QUIZ.get("title") or _curious_title(fact) or fact["subject"]
+    title += " #urduquiz #quiz #shorts" if QUIZ else " 🤯 #shorts #facts"
     desc = (f"{fact['script']}\n\nHairat Facts — roz naye hairat angez haqaiq, Urdu mein. Subscribe karein!\n\n"
-            "#HairatFacts #UrduFacts #facts #shorts")
-    return {"n": fact["n"], "title": title[:100], "description": desc,
-            "tags": _tags(fact)}
+            + (f"{QUIZ['q']}\n" + "\n".join(f"{LET[i]}) {o}" for i, o in enumerate(QUIZ["opts"]))
+               + "\nAap ka jawab comment mein likhein!\n#urduquiz #generalknowledge #quiz " if QUIZ else "")
+            + ("interesting facts about earth #earthfacts " if fact.get("cat") == "zameen" else "")
+            + "#HairatFacts #UrduFacts #facts #shorts")
+    tags = _tags(fact)
+    if QUIZ:
+        tags = ["urdu quiz", "general knowledge", "gk quiz urdu", "quiz"] + tags
+    if fact.get("cat") == "zameen":
+        tags = ["interesting facts about earth", "earth facts"] + tags
+    return {"n": fact["n"], "title": title[:100], "description": desc, "tags": tags[:15]}
 
 
 def _curious_title(fact):

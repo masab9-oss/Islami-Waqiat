@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from hook import _ask  # noqa: E402  (Gemini, phir Groq)
 
 CATS = {
+    "zameen": "planet Earth (core, rotation, oceans, atmosphere, extreme places, age); trending search 'interesting facts about earth'",
     "insani jism": "human body (heart, brain, eyes, sleep, bones, skin)",
     "nafsiyat": "psychology and human behaviour (habits, memory, dreams, emotions)",
     "khala": "space (planets, stars, moon, sun, astronauts)",
@@ -46,13 +47,15 @@ def _json(txt):
         return []
 
 
-def add(path, k=6, hint="", tag=None, check=None):
+def add(path, k=6, hint="", tag=None, check=None, only=None):
     """hint: trend notes (trends/scout.py); tag: hafte ka nishan, aise facts pehle chalte hain; check: extra fact checker."""
     facts = json.load(open(path, encoding="utf-8"))
     recent = [f.get("cat") for f in facts[-12:]]
     # 14 Dec Studio: insani jism aur extreme qudrat sab se zyada chale -> har batch mein yeh do zaroor
     order = ["insani jism", "qudrat"] + [c for c in sorted(CATS, key=lambda c: recent.count(c))
                                          if c not in ("insani jism", "qudrat")][:k - 2]
+    if only:  # ek hi category ke k alag facts, e.g. zameen
+        order = [only] * k
     cats = "\n".join(f"- {c}: {CATS[c]}" for c in order)
     old = "; ".join(f["subject"] for f in facts)
     got = _json(_ask(PROMPT.format(k=k, cats=cats, old=old) + hint))
@@ -80,4 +83,6 @@ def add(path, k=6, hint="", tag=None, check=None):
 
 
 if __name__ == "__main__":
-    print("added", add(os.path.join(os.path.dirname(os.path.abspath(__file__)), "facts.json")))
+    a = sys.argv[1:]   # python new_facts.py [category] [k]
+    print("added", add(os.path.join(os.path.dirname(os.path.abspath(__file__)), "facts.json"),
+                       int(a[1]) if len(a) > 1 else 6, only=a[0] if a else None, tag=a[0] if a else None))

@@ -1,0 +1,37 @@
+name: Hairat Facts - add facts of one category
+
+on:
+  workflow_dispatch:
+    inputs:
+      cat:
+        description: "Category (e.g. zameen, insani jism)"
+        default: "zameen"
+      k:
+        description: "How many"
+        default: "6"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: make-facts
+  cancel-in-progress: false
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write + fact-check new facts
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GROQ_KEY: ${{ secrets.GROQ_KEY }}
+        run: python hairatfacts/new_facts.py "${{ inputs.cat }}" "${{ inputs.k }}"
+      - name: Save
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add hairatfacts/facts.json
+          git commit -m "new ${{ inputs.cat }} facts" || exit 0
+          git pull --rebase && git push
