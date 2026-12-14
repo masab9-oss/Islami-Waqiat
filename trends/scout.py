@@ -28,12 +28,12 @@ UA = {"User-Agent": "TrendScout/1.0"}
 
 # har channel: kya dhoondna hai (kam searches = kam quota)
 CHANNELS = {
-    "animal": {"dir": "animalfacts", "n_new": 4, "searches": [
+    "animal": {"dir": "animalfacts", "n_new": 3, "searches": [
         {"q": "funny animal facts", "regionCode": "US", "relevanceLanguage": "en"},
         {"q": "weird animal facts", "regionCode": "GB", "relevanceLanguage": "en"}]},
-    "space": {"dir": "spacefacts", "n_new": 3, "searches": [
+    "space": {"dir": "spacefacts", "n_new": 2, "searches": [
         {"q": "space facts #shorts", "regionCode": "US", "relevanceLanguage": "en"}]},
-    "hairat": {"dir": "hairatfacts", "n_new": 4, "searches": [
+    "hairat": {"dir": "hairatfacts", "n_new": 3, "searches": [
         {"q": "حیرت انگیز حقائق", "regionCode": "PK", "relevanceLanguage": "ur"},
         {"q": "amazing facts urdu", "regionCode": "PK"},
         {"q": "रोचक तथ्य", "regionCode": "IN", "relevanceLanguage": "hi"}]},
@@ -234,7 +234,8 @@ Find WHY they work. Reply ONLY with JSON:
 {{"topics": ["<8-12 subjects/themes people are watching now, generic, e.g. 'octopus intelligence'>"],
  "angles": ["<5-8 angles that work, e.g. 'animal compared to a human job', 'gross but true'>"],
  "hook_styles": ["<5-8 opening-line patterns described in your own words, no copied titles>"],
- "humor": ["<4-6 kinds of jokes/punchlines that land in this niche, described generically>"]}}
+ "humor": ["<4-6 kinds of jokes/punchlines that land in this niche, described generically>"],
+ "search_phrases": ["<8-12 short phrases people type into YouTube search for this niche now, lowercase, e.g. 'interesting facts about earth'>"]}}
 Never copy a title or joke; describe patterns only. Leave out any religious, political, sectarian, sexual,
 violent or fake-scary theme completely."""
 
@@ -256,6 +257,7 @@ Return ONLY a JSON array, each item:
  "title": "<max 55 chars: a How / Why / What-happens-if QUESTION the video answers (viral fact Shorts use this most), no spoiler>",
  "hook": "<4-8 word scroll-stopping opener that poses the same question or its most shocking part>",
  "keywords": ["<4 English stock-video search terms, each containing the {subj_word}>"],
+ "tags": ["<3-5 of this week's search_phrases that truly fit this fact, plus 1-2 specific phrases like '<subject> facts'>"],
  "script": "<85-110 words, spoken, punchy short sentences: line 1 = the question + the surprising claim (no intro, no 'did you know'), then why/how with 2-3
  details, light funny remarks, ends with a one-line funny punchline. No 'subscribe' line.>"}}"""
 
@@ -319,7 +321,9 @@ def new_english(ch, notes, path, week):
             continue
         n += 1
         facts.append({"n": n, "animal": an, "title": f["title"][:60], "hook": (f.get("hook") or f["title"])[:60],
-                      "keywords": f["keywords"][:4], "script": sc, "trend": week})
+                      "keywords": f["keywords"][:4], "script": sc, "trend": week,
+                      "tags": [str(t).lower()[:60] for t in f.get("tags", []) if isinstance(t, str)
+                               and not re.search(BAD_ALL, t, re.I)][:6]})
         added += 1
         print("NEW", ch, n, an, "|", f["title"])
     if added:
@@ -342,7 +346,7 @@ def new_hairat(notes, path, week):
 
 
 def notes_text(a):
-    return "\n".join(f"- {k}: " + "; ".join(map(str, a.get(k, [])[:10])) for k in ("topics", "angles", "hook_styles", "humor"))
+    return "\n".join(f"- {k}: " + "; ".join(map(str, a.get(k, [])[:10])) for k in ("topics", "angles", "hook_styles", "humor", "search_phrases"))
 
 
 STUDY = [  # viral fact videos ka study (Masab 14 Dec): kya cheez viral karti hai
@@ -394,30 +398,46 @@ def main():
     if sys.argv[1:] == ["--study"]:
         return study(token())
     which = sys.argv[1:] or list(CHANNELS)
-    tok = token()
+    _t = []
+    tok = lambda: _t[0] if _t else (_t.append(token()) or _t[0])  # noqa: E731  token sirf search ke waqt
     week = dt.date.today().isocalendar()
     week = f"{week[0]}-W{week[1]:02d}"
     report = []
+    force = os.environ.get("FRESH") == "1"
     for ch in which:
         cfg = CHANNELS[ch]
-        vids = trending(tok, cfg["searches"], desi if ch == "hairat" else english)
-        print(f"\n== {ch}: {len(vids)} trending Shorts")
-        for v in vids[:10]:
-            print(f"  {v['views']:>10,}  {v['title'][:90]}")
-        if not vids:
-            continue
-        SEEN[:] = [v["title"] for v in vids]
-        about = EN_SUBJ.get(ch, {}).get("about", "Urdu general amazing-facts channel for Pakistani audience of all ages")
-        name = EN_SUBJ.get(ch, {}).get("name", "Hairat Facts")
-        lst = "\n".join(f"{v['views']:,} | {v['title']}" for v in vids)
-        a = _json(_ask(ANALYZE.format(name=name, about=about, lst=lst)), "{") or {}
-        notes = notes_text(a)
-        print(notes)
-        json.dump({"week": week, "analysis": a, "top": vids[:15]},
-                  open(os.path.join(HERE, ch + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        if not a:
-            continue
         path = os.path.join(ROOT, cfg["dir"], "facts.json")
+        # roz chalta hai: trend wale facts kam hon tabhi naye likho (har video trend wali rahe, dher na lage)
+        used = set(json.load(open(os.path.join(ROOT, cfg["dir"], "used.json"))))
+        waiting = [f for f in json.load(open(path, encoding="utf-8")) if f.get("trend") and f["n"] not in used]
+        if len(waiting) >= cfg["n_new"] + 1 and not force:
+            print(f"{ch}: {len(waiting)} trend facts already waiting, skip")
+            continue
+        # YouTube search (100 units) sirf har 3 din; beech ke din pichla analysis
+        cache = os.path.join(HERE, ch + ".json")
+        old = json.load(open(cache, encoding="utf-8")) if os.path.exists(cache) else {}
+        fresh_needed = force or not old.get("analysis") or \
+            (dt.date.today() - dt.date.fromisoformat(old.get("date", "2000-01-01"))).days >= 3
+        if fresh_needed:
+            vids = trending(tok(), cfg["searches"], desi if ch == "hairat" else english)
+            print(f"\n== {ch}: {len(vids)} trending Shorts")
+            for v in vids[:10]:
+                print(f"  {v['views']:>10,}  {v['title'][:90]}")
+            if not vids:
+                continue
+            about = EN_SUBJ.get(ch, {}).get("about", "Urdu general amazing-facts channel for Pakistani audience of all ages")
+            name = EN_SUBJ.get(ch, {}).get("name", "Hairat Facts")
+            lst = "\n".join(f"{v['views']:,} | {v['title']}" for v in vids)
+            a = _json(_ask(ANALYZE.format(name=name, about=about, lst=lst)), "{") or {}
+            if not a:
+                continue
+            old = {"date": dt.date.today().isoformat(), "week": week, "analysis": a, "top": vids[:25]}
+            json.dump(old, open(cache, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        else:
+            print(f"\n== {ch}: using trends from {old['date']}")
+        SEEN[:] = [v["title"] for v in old.get("top", [])]
+        notes = notes_text(old["analysis"])
+        print(notes)
         added = new_hairat(notes, path, week) if ch == "hairat" else new_english(ch, notes, path, week)
         report.append(f"{ch}: {added} naye trend facts")
     print("\n" + "\n".join(report))
