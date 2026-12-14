@@ -370,6 +370,34 @@ class FewClips(Exception):
     pass
 
 
+def tighten(script, maxw=62):
+    """Shorts retention: ~20-26 s. LLM trims filler; keeps first + last sentence, adds nothing new."""
+    if len(script.split()) <= maxw:
+        return script
+    ss = sentences(script)
+    nums = lambda t: set(re.findall(r"\d[\d,.]*", t))
+    try:
+        out = _llm("Shorten this YouTube Shorts voiceover to 50-%d words. Keep the FIRST sentence and the LAST "
+                   "sentence exactly as written. Cut filler, keep the funniest/most surprising lines. Do NOT add any "
+                   "new fact, name or number. Reply with the voiceover text only.\n\n%s" % (maxw, script)).strip().strip('"')
+        ok = (out and len(out.split()) <= maxw + 4 and out.startswith(ss[0][:25]) and ss[-1][:20] in out
+              and nums(out) <= nums(script))
+        if ok:
+            print("tighten: llm", len(script.split()), "->", len(out.split()))
+            return out
+        print("tighten: llm output rejected")
+    except Exception as e:  # noqa: BLE001
+        print("tighten llm failed:", e)
+    keep = [ss[0]]
+    for x in ss[1:-1]:
+        if len(" ".join(keep + [x, ss[-1]]).split()) > maxw:
+            break
+        keep.append(x)
+    out = " ".join(keep + [ss[-1]])
+    print("tighten: rule", len(script.split()), "->", len(out.split()))
+    return out
+
+
 def make_video(fact):
     os.makedirs(OUT, exist_ok=True)
     # end on the punchline (no spoken "follow" line) so the Short loops; follow shows as text instead
@@ -406,8 +434,18 @@ def make_video(fact):
             PACK["description"] = "\n".join(dedupe(l) for l in PACK["description"].replace(new_first, orig_first).split("\n"))
     if PACK.get("description"):
         PACK["description"] = "\n".join(dedupe(line) for line in PACK["description"].split("\n"))
+    script = tighten(script, int(CH.get("max_words", 62)))
     audio = os.path.join(OUT, "voice.mp3")
     voice(script, audio)
+    # no dead air before the first word: the first second decides the swipe
+    try:
+        tmpa = audio + ".trim.mp3"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", audio, "-af",
+                        "silenceremove=start_periods=1:start_threshold=-45dB,atempo=1.06", tmpa], check=True)
+        if duration(tmpa) > 3:
+            os.replace(tmpa, audio)
+    except Exception as e:  # noqa: BLE001
+        print("trim skipped:", e)
     total = duration(audio) + 0.7
     ass = os.path.join(OUT, "subs.ass")
     write_ass(fact["hook"], script, total, ass)
