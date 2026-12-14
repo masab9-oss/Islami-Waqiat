@@ -22,7 +22,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
-from hook import _ask  # noqa: E402  (Gemini, phir Groq)
+import time  # noqa: E402
 
 UA = {"User-Agent": "TrendScout/1.0"}
 
@@ -30,13 +30,13 @@ UA = {"User-Agent": "TrendScout/1.0"}
 CHANNELS = {
     "animal": {"dir": "animalfacts", "n_new": 4, "searches": [
         {"q": "funny animal facts", "regionCode": "US", "relevanceLanguage": "en"},
-        {"q": "weird animal facts #shorts", "regionCode": "GB", "relevanceLanguage": "en"}]},
+        {"q": "weird animal facts", "regionCode": "GB", "relevanceLanguage": "en"}]},
     "space": {"dir": "spacefacts", "n_new": 3, "searches": [
         {"q": "space facts #shorts", "regionCode": "US", "relevanceLanguage": "en"}]},
     "hairat": {"dir": "hairatfacts", "n_new": 4, "searches": [
         {"q": "حیرت انگیز حقائق", "regionCode": "PK", "relevanceLanguage": "ur"},
-        {"q": "amazing facts in urdu hindi", "regionCode": "PK"},
-        {"q": "रोचक तथ्य funny facts", "regionCode": "IN", "relevanceLanguage": "hi"}]},
+        {"q": "amazing facts urdu", "regionCode": "PK"},
+        {"q": "रोचक तथ्य", "regionCode": "IN", "relevanceLanguage": "hi"}]},
 }
 
 
@@ -62,9 +62,9 @@ def yt(tok, path, **params):
     return json.load(urllib.request.urlopen(req, timeout=30))
 
 
-def trending(tok, searches, days=14, keep=25):
+def trending(tok, searches, keep_lang, days=14, keep=25):
     """Pichle 2 hafte ke sab se zyada dekhe gaye Shorts (title + views)."""
-    since = (dt.datetime.utcnow() - dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     ids = []
     for s in searches:
         try:
@@ -81,8 +81,24 @@ def trending(tok, searches, days=14, keep=25):
             vids.append({"title": v["snippet"]["title"], "channel": v["snippet"]["channelTitle"],
                          "views": int(v.get("statistics", {}).get("viewCount", 0)),
                          "desc": v["snippet"].get("description", "")[:200]})
+    vids = [v for v in vids if keep_lang(v["title"])]
     vids.sort(key=lambda v: -v["views"])
     return vids[:keep]
+
+
+def english(t):
+    """Title English mein? (Tamil/Telugu/Turkish wagaira nikaal do)"""
+    t = re.sub(r"#\S+|[^\w\s]", " ", t)
+    letters = [c for c in t if c.isalpha()]
+    return len(letters) > 8 and sum(c.isascii() for c in letters) / len(letters) > 0.95 \
+        and not re.search(r"\b(tamil|telugu|hindi|bangla|kannada|malayalam|gerçek|hayvan)\b", t, re.I)
+
+
+def desi(t):
+    """Urdu / Hindi / Roman Urdu title (Bangla, Tamil wagaira nahi)."""
+    if re.search(r"[\u0980-\u0dff]|\b(tamil|telugu|bangla|kannada|malayalam|movie|film)\b", t, re.I):
+        return False
+    return bool(re.search(r"[\u0600-\u06ff\u0900-\u097f]|\b(hai|kya|hota|kyun|log|duniya|aap|nahi|urdu|hindi)\b", t, re.I))
 
 
 # ---------------------------------------------------------------- AI
@@ -94,19 +110,54 @@ def _json(txt, kind="["):
         return None
 
 
+def _post(url, body, headers, timeout=90):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", **UA, **headers})
+    return json.load(urllib.request.urlopen(req, timeout=timeout))
+
+
+def _gemini(prompt):
+    keys = [os.environ.get(k, "").strip() for k in ("GEMINI_KEY", "GEMINI_KEY_2", "GEMINI_KEY_3")]
+    for attempt in range(2):
+        for k in filter(None, keys):
+            for m in ("gemini-flash-latest", "gemini-flash-lite-latest"):
+                try:
+                    r = _post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={k}",
+                              {"contents": [{"parts": [{"text": prompt}]}]}, {})
+                    return r["candidates"][0]["content"]["parts"][0]["text"]
+                except Exception as e:  # noqa: BLE001
+                    print("gemini", m, str(e)[:80])
+        time.sleep(20)
+    return ""
+
+
 def _groq(prompt):
     g = os.environ.get("GROQ_KEY", "").strip()
-    if not g:
-        return ""
-    for m in ("openai/gpt-oss-120b", "llama-3.3-70b-versatile"):
+    for m in ("openai/gpt-oss-120b", "qwen/qwen3-32b", "openai/gpt-oss-20b") if g else ():
         try:
-            req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions",
-                data=json.dumps({"model": m, "messages": [{"role": "user", "content": prompt}]}).encode(),
-                headers={"Content-Type": "application/json", "Authorization": "Bearer " + g, **UA})
-            return json.load(urllib.request.urlopen(req, timeout=60))["choices"][0]["message"]["content"]
+            r = _post("https://api.groq.com/openai/v1/chat/completions",
+                      {"model": m, "messages": [{"role": "user", "content": prompt}]}, {"Authorization": "Bearer " + g})
+            return re.sub(r"<think>.*?</think>", "", r["choices"][0]["message"]["content"], flags=re.S).strip()
         except Exception as e:  # noqa: BLE001
-            print("groq", m, e)
+            print("groq", m, str(e)[:80])
     return ""
+
+
+def _cf(prompt):
+    t, a = os.environ.get("CF_TOKEN", "").strip(), os.environ.get("CF_ACCOUNT_ID", "").strip()
+    if not (t and a):
+        return ""
+    try:
+        r = _post(f"https://api.cloudflare.com/client/v4/accounts/{a}/ai/run/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+                  {"messages": [{"role": "user", "content": prompt}], "max_tokens": 4000}, {"Authorization": "Bearer " + t})
+        return r["result"]["response"]
+    except Exception as e:  # noqa: BLE001
+        print("cf", str(e)[:80])
+        return ""
+
+
+def _ask(prompt):
+    """Gemini (sab keys) -> Groq -> Cloudflare; sab muft."""
+    return _gemini(prompt) or _groq(prompt) or _cf(prompt)
 
 
 CHECK = ("Strict fact checker. Is EVERY claim and number in this text true and well established "
@@ -115,10 +166,11 @@ CHECK = ("Strict fact checker. Is EVERY claim and number in this text true and w
 
 
 def true_fact(text):
-    """Do alag AI checkers; dono YES dein tabhi fact rakho (koi checker na mile to bhi NO)."""
-    votes = [_ask(CHECK.format(s=text)), _groq(CHECK.format(s=text))]
-    got = [v.strip().upper()[:3] for v in votes if v and v.strip()]
-    return bool(got) and all(v.startswith("YES") for v in got) and len(got) >= (2 if os.environ.get("GROQ_KEY") else 1)
+    """Do alag AI checkers (Gemini aur Groq/Cloudflare); dono YES dein tabhi fact rakho. Fail-closed."""
+    v1 = _gemini(CHECK.format(s=text)).strip().upper()
+    v2 = (_groq(CHECK.format(s=text)) or _cf(CHECK.format(s=text))).strip().upper()
+    print("   fact check:", v1[:10] or "-", "/", v2[:10] or "-")
+    return v1.startswith("YES") and v2.startswith("YES")
 
 
 ANALYZE = """You are a YouTube Shorts strategist for the channel "{name}" ({about}).
@@ -216,6 +268,7 @@ def new_english(ch, notes, path, week):
 def new_hairat(notes, path, week):
     sys.path.insert(0, os.path.join(ROOT, "hairatfacts"))
     import new_facts  # noqa: E402  (Hairat ka apna format + checks)
+    new_facts._ask = _ask
     hint = ("\nThis week these themes trend on Urdu/Hindi fact Shorts (patterns only, write your OWN original "
             "facts and words, never copy anyone's lines):\n" + notes +
             "\nPick subjects that ride these trends where they fit the categories; a light, clean, desi-funny "
@@ -235,7 +288,7 @@ def main():
     report = []
     for ch in which:
         cfg = CHANNELS[ch]
-        vids = trending(tok, cfg["searches"])
+        vids = trending(tok, cfg["searches"], desi if ch == "hairat" else english)
         print(f"\n== {ch}: {len(vids)} trending Shorts")
         for v in vids[:10]:
             print(f"  {v['views']:>10,}  {v['title'][:90]}")
