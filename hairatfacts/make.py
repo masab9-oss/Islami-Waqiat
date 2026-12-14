@@ -339,7 +339,13 @@ def quiz_audio_ass(fact, q, ass):
     a1 = _speak_fast(p1, "q1")
     sil = os.path.join(OUT, "sil.mp3")
     _silence(3, sil)
-    p2 = "جواب ہے " + LET[q["ans"]] + "، " + q["opts"][q["ans"]] + "! " + fact["script"]
+    # quiz ~35 s: jawab + sirf 2-3 jumle detail (poora script 52 s ban gaya tha)
+    sents, body = [x for x in re.split(r"(?<=[۔؟!])\s+", fact["script"]) if x and "Subscribe" not in x], []
+    for x in sents:
+        if body and len(" ".join(body + [x]).split()) > 40:
+            break
+        body.append(x)
+    p2 = "جواب ہے " + LET[q["ans"]] + "، " + q["opts"][q["ans"]] + "! " + " ".join(body) + " " + SUBSCRIBE
     a2 = _speak_fast(p2, "q2")
     audio = os.path.join(OUT, "voice_quiz.mp3")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", a1, "-i", sil, "-i", a2, "-filter_complex",
