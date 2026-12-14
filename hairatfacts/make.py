@@ -65,8 +65,8 @@ async def _tts(text, path):
 def voice(text, path):
     sys.path.insert(0, os.path.dirname(HERE))
     from gemini_tts import speak
-    style = ("Read this Urdu facts script like an excited, energetic YouTube Shorts host: fast pace, amazed and "
-             "punchy tone, smile in the voice, short pauses only, clear Pakistani Urdu accent.\n\n")
+    style = ("Say this like a real Pakistani guy casually telling a friend something amazing, NOT reading: "
+             "conversational, lively, natural rhythm, stress the surprising words, tiny natural pauses, smile in the voice, Pakistani Urdu accent.\n\n")
     if speak(text, path, style=style):
         return
     for attempt in range(4):
@@ -227,9 +227,30 @@ def shape(script):
     return " ".join(body + [SUBSCRIBE])
 
 
+def _chatty(script):
+    """Script ko 'parhne' ki jagah 'baat karne' wale andaaz mein (Masab 14 Dec: robot jaisa lagta hai). Naya fact/number nahi."""
+    try:
+        from hook import _ask
+        t = _ask("Rewrite this Urdu Shorts script so it sounds like a real Pakistani friend excitedly TALKING, not reading: "
+                 "everyday spoken Urdu, very short sentences, 1-2 natural reactions (e.g. ذرا سوچیں!، یقین نہیں آتا نا؟، ہے نا کمال؟), "
+                 "keep the first sentence as the surprising fact. Same facts and numbers ONLY, add nothing new. "
+                 "Max 60 words, keep the last line exactly as it is. Urdu script only. Reply with the script only.\n\n" + script)
+        t = " ".join((t or "").split())
+        if 25 <= len(t.split()) <= 75 and not re.search(r"[A-Za-z]{3,}", t.replace("Subscribe", "")) \
+                and set(re.findall(r"\d+", t)) <= set(re.findall(r"\d+", script)):
+            if "Subscribe" not in t:
+                t += " " + SUBSCRIBE
+            print("CHATTY:", t)
+            return t
+    except Exception as e:  # noqa: BLE001
+        print("chatty skipped", e)
+    return script
+
+
 def make_video(fact):
     os.makedirs(OUT, exist_ok=True)
     fact = dict(fact, script=shape(fact["script"]))
+    fact = dict(fact, script=_chatty(fact["script"]))
     # AI teaser line pehle nahi lagti: seedha sab se hairat wali baat pehle second mein (teaser intro ko slow bana raha tha)
     audio = os.path.join(OUT, "voice.mp3")
     voice(fact["script"], audio)

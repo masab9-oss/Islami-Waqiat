@@ -37,7 +37,7 @@ jobs:
           PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           GROQ_KEY: ${{ secrets.GROQ_KEY }}
-          GEMINI_VOICE: Fenrir
+          GEMINI_VOICE: Puck
         run: python hairatfacts/make.py ${{ inputs.n }}
 
       - name: Upload to YouTube right away (Hairat Facts)
