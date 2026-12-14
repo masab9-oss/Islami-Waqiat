@@ -6,6 +6,9 @@ on:
       n:
         description: "Fact number (optional)"
         default: ""
+      sample:
+        description: "1 = send this test video to Telegram as a voice sample"
+        default: ""
   schedule:
     - cron: "17 13 * * *"   # build early; goes PUBLIC at 15:00 UTC (Lisbon 3 PM, New York 10 AM)
     - cron: "47 21 * * *"   # build early; goes PUBLIC at 23:30 UTC
@@ -60,6 +63,7 @@ jobs:
           CF_TOKEN: ${{ secrets.CF_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           GEMINI_VOICE: Puck
+          VOICE_V2: ${{ inputs.sample }}
         run: python animalfacts/make.py ${{ inputs.n }}
 
       - name: Upload to YouTube right away (Animal Facts)
@@ -142,7 +146,7 @@ jobs:
           git push
 
       - name: Send the video to Telegram
-        if: steps.gate.outputs.skip != '1' && (inputs.n == '')
+        if: steps.gate.outputs.skip != '1' && (inputs.n == '' || inputs.sample == '1')
         continue-on-error: true   # Telegram ka masla video ko fail na dikhaye (video ban chuki/upload ho chuki)
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -150,7 +154,7 @@ jobs:
         run: |
           [ -n "$TELEGRAM_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
           TITLE=$(python3 -c "import json;m=json.load(open('animalfacts/out/meta.json'));print(m['title'])")
-          CAP=$(printf '🐾 Animal Facts (English): nai Short tayyar\n%s' "$TITLE")
+          CAP=$(printf '🐾 Animal Facts (English): nai Short tayyar\n%s' "$TITLE"); [ "${{ inputs.sample }}" = "1" ] && CAP=$(printf '🎙 SAMPLE (naya bolne ka andaz), upload nahi hui\n%s' "$TITLE")
           VID="${{ steps.yt.outputs.video_id }}"
           [ -n "$VID" ] && CAP=$(printf '%s\n✅ YouTube par: https://youtu.be/%s' "$CAP" "$VID")
           curl -s -o /dev/null --retry 3 --retry-all-errors --retry-delay 10 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \

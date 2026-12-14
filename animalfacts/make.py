@@ -23,6 +23,11 @@ EDGE_VOICE = "en-US-GuyNeural"
 STYLE = ("Read this like a funny, upbeat YouTube Shorts narrator with great comedic timing: energetic, "
          "playful, a little sarcastic, quick pace, tiny dramatic pauses before punchlines, clear American "
          "English. Read the last line with a smile.\n\n")
+STYLE2 = ("You are a real American YouTuber recording a Short in one take, talking to a friend, not reading. "
+         "Sound 100% human, never like a narrator or an AI voice: relaxed, conversational, natural American accent, "
+         "a smile in your voice, small natural breaths. Speed up on the easy parts, slow down and lean on the surprising "
+         "words, take a tiny pause right before each punchline, and let the funny lines sound amused, like you can't "
+         "believe it yourself. Questions should sound like real questions. Keep it lively but not shouty.\n\n")
 
 
 def pick(force):
@@ -45,7 +50,7 @@ async def _edge(text, path):
 def voice(text, path):
     sys.path.insert(0, os.path.dirname(HERE))
     from gemini_tts import speak
-    if os.environ.get("GEMINI_VOICE") and speak(text, path, style=STYLE):
+    if os.environ.get("GEMINI_VOICE") and speak(text, path, voice=CH.get("voice"), style=STYLE2 if (CH.get("voice_v2") or os.environ.get("VOICE_V2") == "1") else STYLE):
         return
     for attempt in range(4):
         try:
