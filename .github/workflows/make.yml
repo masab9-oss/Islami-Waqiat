@@ -3,7 +3,7 @@ name: Make Video
 on:
   workflow_dispatch:
   schedule:
-    - cron: "47 13 * * *"   # roz 6:47 PM Pakistan time (13:47 UTC)
+    - cron: "15 8 * * *"    # 14 Dec: quota 08:00 UTC par wapas aate hi pehle Islami Short upload ho (publish phir bhi 8:43 PM PKT slot par)
 
 permissions:
   contents: write
