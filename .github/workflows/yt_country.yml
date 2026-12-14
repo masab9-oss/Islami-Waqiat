@@ -1,0 +1,31 @@
+name: Set channel country/language (own key)
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        type: choice
+        options: [islami, hairat, animal, space]
+      country:
+        default: PK
+      lang:
+        default: ur
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
+          YT_REFRESH_HAIRAT: ${{ secrets.YT_REFRESH_HAIRAT }}
+          YT_REFRESH_ANIMAL: ${{ secrets.YT_REFRESH_ANIMAL }}
+          YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
+          CH: ${{ inputs.channel }}
+          CO: ${{ inputs.country }}
+          LG: ${{ inputs.lang }}
+        run: |
+          pip install --quiet requests
+          python3 yt_country.py "$CH" "$CO" "$LG"
