@@ -10,10 +10,11 @@ Run: python make.py [n]
 import asyncio, json, os, random, re, subprocess, sys, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "out")
-USED = os.path.join(HERE, "used.json")
-FACTS = json.load(open(os.path.join(HERE, "facts.json"), encoding="utf-8"))
-CH = json.load(open(os.path.join(HERE, "channel.json"), encoding="utf-8"))
+DIR = os.path.abspath(os.environ.get("FACTS_DIR") or HERE)   # same engine for other channels (spacefacts/)
+OUT = os.path.join(DIR, "out")
+USED = os.path.join(DIR, "used.json")
+FACTS = json.load(open(os.path.join(DIR, "facts.json"), encoding="utf-8"))
+CH = json.load(open(os.path.join(DIR, "channel.json"), encoding="utf-8"))
 W, H = 1080, 1920
 PACK = {}
 FONT = "Noto Sans"
@@ -138,6 +139,25 @@ def pixabay(term):
     return res
 
 
+def nasa(term):
+    """NASA video library (public domain). Only when the channel asks for it."""
+    if not CH.get("nasa"):
+        return []
+    q = urllib.parse.urlencode({"q": term, "media_type": "video"})
+    items = json.loads(_get(f"https://images-api.nasa.gov/search?{q}", timeout=40)).get("collection", {}).get("items", [])[:6]
+    res = []
+    for it in items:
+        try:
+            files = json.loads(_get(it["href"], timeout=30))
+            mp4 = [f for f in files if f.endswith("~mobile.mp4")] or [f for f in files if f.endswith("~small.mp4")]
+            thumb = next((l["href"] for l in it.get("links", []) if l.get("render") == "image"), None)
+            if mp4 and thumb:
+                res.append(("nasa", it["data"][0]["nasa_id"], mp4[0].replace("http://", "https://"), thumb))
+        except Exception:  # noqa: BLE001
+            continue
+    return res
+
+
 def pexels(term):
     key = os.environ.get("PEXELS_KEY", "").strip()
     if not key:
@@ -185,9 +205,9 @@ def shows_animal(thumb_url, animal):
         img = base64.b64encode(_get(thumb_url, timeout=30)).decode()
     except Exception:  # noqa: BLE001
         return False
-    q = (f"Is the main subject of this photo a real {animal}? Answer NO if it is any other animal "
-         f"(for example a kangaroo, bird, rodent, dog), a toy, a drawing, only a landscape, or if you are unsure. "
-         f"Answer only YES or NO.")
+    q = (CH.get("eye_q") or ("Is the main subject of this photo a real {x}? Answer NO if it is any other animal "
+         "(for example a kangaroo, bird, rodent, dog), a toy, a drawing, only a landscape, or if you are unsure. "
+         "Answer only YES or NO.")).replace("{x}", animal)
     keys = [k for k in (os.environ.get("GEMINI_KEY", ""), os.environ.get("GEMINI_KEY_2", "")) if k.strip()]
     for attempt in range(3):
         for key in keys:
@@ -268,7 +288,7 @@ def fetch(term, fact, used, k):
     """Up to k AI-checked clips (must show the animal) for one search term."""
     got = []
     try:
-        hits = pexels(term) + pixabay(term)
+        hits = nasa(term) + pexels(term) + pixabay(term)
     except Exception as e:  # noqa: BLE001
         print("search failed", term, type(e).__name__)
         return got
@@ -360,6 +380,13 @@ def make_video(fact):
         print("ytskills skipped:", e)
     # never say the same sentence twice in a row (a new hook line can repeat the script's own opening)
     script = dedupe(script)
+    for a_, b_ in CH.get("swap", {}).items():
+        if PACK.get("description"):
+            PACK["description"] = PACK["description"].replace(a_, b_)
+        if PACK.get("tags"):
+            PACK["tags"] = [t.replace(a_, b_) for t in PACK["tags"]]
+    if CH.get("extra_tags") and PACK.get("tags"):
+        PACK["tags"] = list(dict.fromkeys(PACK["tags"] + CH["extra_tags"]))
     # first second decides the swipe: keep our punchy opener unless the new one is short AND direct
     orig_first = sentences(fact["script"])[0]
     new_first = sentences(script)[0]
@@ -438,11 +465,13 @@ def meta(fact, script):
                 "description": PACK["description"][:4900], "tags": PACK["tags"]}
     a = fact["animal"]
     title = f"{fact['title']} 🤯 #shorts"
-    tags = [a, f"{a} facts", "animal facts", "funny animals", "weird animal facts", "did you know",
-            "animals", "nature", "wildlife", "facts", "shorts"]
+    tags = [a, f"{a} facts"] + CH.get("extra_tags", ["animal facts", "funny animals", "weird animal facts", "did you know",
+                                                     "animals", "nature", "wildlife", "facts", "shorts"])
     hs = "#" + re.sub(r"[^A-Za-z]", "", a.title())
     desc = (f"{script}\n\n{CH.get('name', '')}: funny, weird and 100% true animal facts every day. Subscribe!\n\n"
             f"Clips: Pexels / Pixabay (free license).\n\n{hs} #AnimalFacts #FunnyAnimals #DidYouKnow #Shorts")
+    for a_, b_ in CH.get("swap", {}).items():
+        desc = desc.replace(a_, b_)
     return {"n": fact["n"], "title": title[:100], "description": desc, "tags": tags}
 
 

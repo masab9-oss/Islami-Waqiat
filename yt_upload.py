@@ -15,9 +15,9 @@ Prints the new video id on the last line, and writes it to $GITHUB_OUTPUT as vid
 import argparse, json, os, sys, time
 import requests
 
-CHANNELS = {"islami": "UCvNQEsBcww9tXC_z4ypXRrg", "hairat": "UCGVJPhwxU-UnWlUMui3mXVQ", "animal": ""}
+CHANNELS = {"islami": "UCvNQEsBcww9tXC_z4ypXRrg", "hairat": "UCGVJPhwxU-UnWlUMui3mXVQ", "animal": "", "space": ""}
 # workbench channels: Composio account alias + YouTube category (15 = Pets & Animals)
-WB_ACCOUNTS = {"hairat": ("hairat-facts", "27"), "animal": ("animal-facts", "15")}
+WB_ACCOUNTS = {"hairat": ("hairat-facts", "27"), "animal": ("animal-facts", "15"), "space": ("cosmic-facts", "28")}
 MCP = "https://connect.composio.dev/mcp"
 YT = "https://www.googleapis.com"
 CHUNK = 16 * 1024 * 1024
@@ -146,14 +146,14 @@ u, e = upload_local_file('/home/user/hf_up/video.mp4')
 args = dict(META, categoryId=CAT, privacyStatus=PRIV,
             videoFile={'name': 'video.mp4', 'mimetype': 'video/mp4', 's3key': u['s3key']})
 y, e = None, 'skip'
-if CAT == '15':  # Wild Fact Zoo: ask for English video+audio language (tool may not support it -> retry plain)
+if CAT in ('15', '28'):  # English channels: ask for English video+audio language (tool may not support it -> retry plain)
     y, e = run_composio_tool('YOUTUBE_MULTIPART_UPLOAD_VIDEO', dict(args, defaultLanguage='en', defaultAudioLanguage='en'), account=ACC)
 if e:
     y, e = run_composio_tool('YOUTUBE_MULTIPART_UPLOAD_VIDEO', args, account=ACC)
 d = (y or {}).get('data', y) or {}
 vid = d.get('id') or (d.get('response_data') or {}).get('id') or (d.get('video') or {}).get('id')
 lang = ''
-if vid and CAT == '15':
+if vid and CAT in ('15', '28'):
     try:
         dd, ee = run_composio_tool('YOUTUBE_GET_VIDEO_DETAILS_BATCH', {'id': [vid], 'parts': ['snippet']}, account=ACC)
         sn = ((dd or {}).get('data', dd) or {}).get('items', [{}])[0].get('snippet', {})
