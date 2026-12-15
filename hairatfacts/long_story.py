@@ -99,7 +99,7 @@ def main(path):
         print("NOT READY, beats without a checked picture:", missing, flush=True); sys.exit(3)
 
     # 2) voice per part + beat timing
-    shots, subs, audio_parts, t0, k = [], [], [], 0.0, 0
+    shots, subs, audio_parts, chapters, t0, k = [], [], [], [], 0.0, 0
     for pi, p in enumerate(s["parts"]):
         texts = [b[0] for b in p["beats"]]
         raw = os.path.join(OUT, f"v{pi}.wav")
@@ -110,6 +110,7 @@ def main(path):
         ML.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af", f"apad=pad_dur={pad}", "-ar", "44100", "-ac", "1", a])
         L = ML.dur(a); times = ML.beat_times(texts, raw)
         times[-1] = (times[-1][0], L)
+        chapters.append((t0, p.get("title") or ("شروعات" if pi == 0 else "آخر میں")))
         if p.get("title"):
             subs.append((t0 + 0.2, t0 + 3.4, "Chapter", p["title"]))
         for j, (b0, b1) in enumerate(times):
@@ -137,12 +138,38 @@ def main(path):
     ML.run(["ffmpeg", "-y", "-v", "error", "-i", os.path.join(OUT, "pic.mp4"), "-i", os.path.join(OUT, "voice.wav"), *mix,
             "-vf", f"ass={ass}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.2f}", "-movflags", "+faststart", video])
-    # Telegram preview (< 50 MB)
-    kbps = int(min(1400, max(300, 44 * 8192 / total - 96)))
-    ML.run(["ffmpeg", "-y", "-v", "error", "-i", video, "-vf", "scale=1280:720", "-c:v", "libx264", "-preset", "veryfast",
+    meta_and_thumb(s, assets, chapters)
+    # Telegram copy: same 1080p video, bitrate squeezed under Telegram's 50 MB bot limit
+    kbps = int(min(4000, max(300, 46 * 8192 / total - 96)))
+    ML.run(["ffmpeg", "-y", "-v", "error", "-i", video, "-c:v", "libx264", "-preset", "medium",
             "-b:v", f"{kbps}k", "-maxrate", f"{kbps}k", "-bufsize", f"{2*kbps}k", "-c:a", "aac", "-b:a", "96k",
             "-movflags", "+faststart", os.path.join(OUT, "preview.mp4")])
     print(f"DONE {total/60:.1f} min, {k} beats", flush=True)
+
+
+def meta_and_thumb(s, assets, chapters):
+    """YouTube title/description (with chapter timestamps)/tags + 1280x720 thumbnail, exactly as uploaded."""
+    stamp = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    ch = "\n".join(f"{stamp(t if i else 0)} {name}" for i, (t, name) in enumerate(chapters))
+    desc = (s["desc_intro"] + "\n\n" + ch + "\n\nآپ کو کون سی کہانی نے سب سے زیادہ حیران کیا؟ کمنٹ میں بتائیں۔\n"
+            "حیرت فیکٹس: روز نئی حیرت انگیز باتیں اور سچی کہانیاں، اردو میں۔ سبسکرائب کریں!\n\n"
+            "#HairatFacts #سچی_کہانیاں #UrduStories #AmazingStories")
+    json.dump({"title": s["yt_title"][:100], "description": desc, "tags": s.get("tags", [])[:15], "lang": "ur"},
+              open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    import thumb as TH
+    from PIL import Image, ImageDraw
+    im = TH.pop(Image.open(os.path.join(assets, f"{s.get('thumb_beat', 0):03d}.jpg")).convert("RGB").resize((TH.W, TH.H)))
+    lines = [t.strip() for t in s["thumb_text"].split("|") if t.strip()]
+    d = ImageDraw.Draw(im); f = TH.fit(lines, TH.W - 70, int(TH.H * 0.56))
+    bbs = [d.textbbox((0, 0), t, font=f, direction="rtl") for t in lines]; gap = -int(f.size * 0.1)
+    y = TH.H - 28 - sum(b[3] - b[1] for b in bbs) - gap * (len(lines) - 1)
+    for t, bb, c in zip(lines, bbs, [TH.WHITE] + [TH.YELLOW] * 5):
+        x = (TH.W - (bb[2] - bb[0])) // 2 - bb[0]
+        d.text((x + 6, y - bb[1] + 8), t, font=f, fill=(0, 0, 0), direction="rtl", stroke_width=10, stroke_fill=(0, 0, 0))
+        d.text((x, y - bb[1]), t, font=f, fill=c, direction="rtl", stroke_width=9, stroke_fill=(0, 0, 0))
+        y += bb[3] - bb[1] + gap
+    im.save(os.path.join(OUT, "thumb.jpg"), quality=92)
+    print("meta + thumbnail ready", flush=True)
 
 
 if __name__ == "__main__":

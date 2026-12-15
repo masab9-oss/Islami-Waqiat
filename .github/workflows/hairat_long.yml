@@ -32,7 +32,7 @@ jobs:
         if: steps.s.outputs.skip != '1'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core libraqm0 libfribidi0 >/dev/null
           pip install --quiet pillow gradio_client
           mkdir -p out
       - name: Build
@@ -55,17 +55,29 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          curl -s --retry 3 --retry-all-errors --retry-delay 10 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
+          T=https://api.telegram.org/bot${TELEGRAM_TOKEN}
+          TITLE=$(python3 -c "import json;print(json.load(open('hairatfacts/out_long/meta.json'))['title'])")
+          DESC=$(python3 -c "import json;print(json.load(open('hairatfacts/out_long/meta.json'))['description'])")
+          curl -s --retry 3 --retry-all-errors --retry-delay 10 "$T/sendPhoto" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+            --form-string "caption=Hairat Facts LAMBI VIDEO (${{ steps.s.outputs.id }}), bilkul YouTube wali: thumbnail, title, description, video. YouTube par abhi NAHI gayi.
+          Title: ${TITLE}" -F "photo=@hairatfacts/out_long/thumb.jpg" | head -c 200; echo
+          curl -s --retry 3 --retry-all-errors --retry-delay 10 "$T/sendVideo" \
             --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
-            --form-string "caption=Hairat Facts LAMBI VIDEO sample (${{ steps.s.outputs.id }}): 5 hairat angez sachi kahaniyan, Charon awaz, seedhi awaz, koi mazaq nahi. YouTube par NAHI gayi. Pasand ho to reply karein: Hairat lambi theek hai" \
-            -F "video=@hairatfacts/out_long/preview.mp4" | head -c 300
+            --form-string "caption=Pasand ho to reply karein: Hairat kahani theek hai" \
+            -F "video=@hairatfacts/out_long/preview.mp4" | head -c 200; echo
+          curl -s --retry 3 --retry-all-errors --retry-delay 10 "$T/sendMessage" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+            --form-string "text=Description:
+          ${DESC}" | head -c 200; echo
           touch "hairatfacts/long/assets/${{ steps.s.outputs.id }}/SENT"
       - name: Keep full video (for upload after approval)
         if: steps.s.outputs.skip != '1' && hashFiles('hairatfacts/out_long/video.mp4') != ''
         uses: actions/upload-artifact@v4
         with:
           name: hairat-long-${{ steps.s.outputs.id }}
-          path: hairatfacts/out_long/video.mp4
+          path: |
+            hairatfacts/out_long/video.mp4
+            hairatfacts/out_long/meta.json
+            hairatfacts/out_long/thumb.jpg
           retention-days: 7
       - name: Save pictures
         if: always() && steps.s.outputs.skip != '1'
