@@ -35,15 +35,21 @@ if STAGE=="review":
 import time as _t
 START=_t.time()
 
-ASK=("You review one clip for an Urdu Islamic history YouTube channel (6th-7th century Arabia, cinematic graphic-novel style). "
-     "Look at the frames. Answer in simple Roman Urdu (Latin letters only), max 2 short lines: what it shows, and any problem: "
-     "a clearly visible human face (not allowed), modern things (not allowed), wrong era, distorted hands/bodies, glitches, text/watermark. "
-     "Start with a score like 7/10.")
+# 15 Dec (Masab): pictures can be for TWO channels. Seerah (Islami Waqiat, 6th-7th century Arabia) has adab rules
+# (no visible faces, nothing modern); Hairat Facts (true stories / facts, any era incl. 20th century) allows faces and
+# modern things but must be family-safe. The checker first decides which channel the picture is for.
+ASK=("You review one picture/clip sent by the owner for one of two YouTube channels. First decide the channel: "
+     "'seerah' if it shows 6th-7th century Arabia / Islamic history (desert, robes, ancient towns); otherwise 'hairat' "
+     "(true stories and facts from any era: ships, trains, the 20th century, animals, nature, modern things). "
+     "Seerah rules: a clearly visible human face, modern things, wrong era, text/watermark or distorted bodies are problems. "
+     "Hairat rules (Pakistani family audience): faces, modern things and any era are FINE; problems are only revealing "
+     "clothes or bare skin on women, nudity, blood/gore, text/watermark, distorted bodies or glitches. "
+     "Answer in simple Roman Urdu (Latin letters only).")
 GQ=os.environ.get("GROQ_KEY","").strip()
 GROQ_MODELS=("qwen/qwen3.8-27b",)   # llama-4-scout is 404 on Groq now
 CFA=os.environ.get("CF_ACCOUNT_ID","").strip(); CFT=os.environ.get("CF_TOKEN","").strip()
-JSON_ASK=(" Reply ONLY JSON: {\"ok\": true/false, \"note\": \"Roman Urdu, max 12 words; the problem if not ok\"}."
-          " ok=false only for: a clearly visible human face, modern things, text/watermark, broken/distorted bodies.")
+JSON_ASK=(" Reply ONLY JSON: {\"ch\": \"seerah\" or \"hairat\", \"ok\": true/false, \"note\": \"Roman Urdu, max 12 words; the problem if not ok\"}."
+          " ok=false only for a problem under THAT channel's rules.")
 
 def _groq(b):
     for m in GROQ_MODELS:
@@ -117,7 +123,8 @@ for rnd in range(4):
 bad=[(i,res[p].get("note","")) for i,p in enumerate(saved,1) if p in res and res[p].get("ok") is False]
 left=[i for i,p in enumerate(saved,1) if p not in res]
 total=len([x for x in os.listdir(D) if not x.endswith(".json")])
-msg=f"🎞 {len(saved)} tasveerein save hui (kul {total}). Check: {len(res)-len(bad)} theek"
+nh=sum(1 for p in saved if p in res and res[p].get("ch")=="hairat")
+msg=f"🎞 {len(saved)} tasveerein save hui (kul {total}). " + (f"{nh} Hairat Facts ki (family-safe check), {len(res)-nh} Seerah ki. " if nh else "") + f"Check: {len(res)-len(bad)} theek"
 msg+=(f", {len(bad)} mein masla:\n"+"\n".join(f"#{i}: {n}" for i,n in bad)) if bad else "."
 if left: msg+=f"\n{len(left)} check nahi ho sakin (AI limit): #"+", #".join(map(str,left))
 if big: msg+=f"\n{big} file 20MB se bari thi, chhoti kar ke bhejein."
