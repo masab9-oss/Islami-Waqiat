@@ -40,7 +40,8 @@ ASK=("You review one clip for an Urdu Islamic history YouTube channel (6th-7th c
      "a clearly visible human face (not allowed), modern things (not allowed), wrong era, distorted hands/bodies, glitches, text/watermark. "
      "Start with a score like 7/10.")
 GQ=os.environ.get("GROQ_KEY","").strip()
-GROQ_MODELS=("meta-llama/llama-4-scout-17b-16e-instruct","qwen/qwen3.8-27b")
+GROQ_MODELS=("qwen/qwen3.8-27b",)   # llama-4-scout is 404 on Groq now
+CFA=os.environ.get("CF_ACCOUNT_ID","").strip(); CFT=os.environ.get("CF_TOKEN","").strip()
 JSON_ASK=(" Reply ONLY JSON: {\"ok\": true/false, \"note\": \"Roman Urdu, max 12 words; the problem if not ok\"}."
           " ok=false only for: a clearly visible human face, modern things, text/watermark, broken/distorted bodies.")
 
@@ -69,6 +70,31 @@ def _gemini(b):
             print("gemini", m, str(e)[:120])
     return None
 
+def _small(b):
+    try:
+        import io
+        from PIL import Image
+        im=Image.open(io.BytesIO(b)).convert("RGB"); im.thumbnail((640,640)); o=io.BytesIO(); im.save(o,"JPEG",quality=80); return o.getvalue()
+    except Exception:
+        return b
+
+def _cf(b):
+    """Cloudflare Workers AI (own free daily quota, same checker family as gen_pics adab check)."""
+    import re as _re
+    for m in ("@cf/meta/llama-4-scout-17b-16e-instruct","@cf/mistralai/mistral-small-3.1-24b-instruct"):
+        try:
+            req=urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{CFA}/ai/run/{m}", data=json.dumps({
+                "messages":[{"role":"user","content":[{"type":"text","text":ASK+JSON_ASK+" Answer with JSON only."},
+                    {"type":"image_url","image_url":{"url":"data:image/jpeg;base64,"+base64.b64encode(_small(b)).decode()}}]}],
+                "max_tokens":200,"temperature":0}).encode(), headers={"Content-Type":"application/json","Authorization":"Bearer "+CFT})
+            r=json.load(urllib.request.urlopen(req, timeout=90)).get("result",{}).get("response")
+            if isinstance(r,dict): return r
+            mm=_re.search(r"\{.*\}", str(r), _re.S)
+            if mm: return json.loads(mm.group(0))
+        except Exception as e:
+            print("cf", m, str(e)[:120])
+    return None
+
 def review(path):
     """15 Dec: Gemini alone was always 429 on big batches -> 59/61 unchecked. Now Groq vision first, Gemini backup,
     a few quick rounds over the pictures still unchecked, and ONE short summary on Telegram."""
@@ -76,7 +102,7 @@ def review(path):
         j="/tmp/f.jpg"; subprocess.run(["ffmpeg","-v","error","-y","-ss","1","-i",path,"-frames:v","1","-vf","scale=640:-2",j]); b=open(j,"rb").read()
     else:
         b=open(path,"rb").read()
-    return (_groq(b) if GQ else None) or (_gemini(b) if G else None)
+    return (_cf(b) if CFT else None) or (_groq(b) if GQ else None) or (_gemini(b) if G else None)
 
 import time
 res={}
