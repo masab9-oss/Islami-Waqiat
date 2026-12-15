@@ -84,5 +84,5 @@ jobs:
         if: always() && steps.s.outputs.skip != '1'
         run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add hairatfacts/long/assets
+          git add 'hairatfacts/long/assets/*.jpg' 'hairatfacts/long/assets/**/*.jpg' 2>/dev/null || true
           git diff --cached --quiet || (git commit -qm "hairat long pictures ${{ steps.s.outputs.id }}" && git pull -q --rebase && git push -q)
