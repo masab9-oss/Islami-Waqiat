@@ -380,7 +380,8 @@ def new_english(ch, notes, path, week, tops):
             if nt and not same_title(nt):
                 print("   retitled:", f["title"], "->", nt)
                 f["title"] = nt
-        exact = bool(f.get("topic")) and any(f["topic"].strip()[:40].lower() == t[:40].lower() for t in tops)
+        import difflib
+        exact = bool(f.get("topic")) and max((difflib.SequenceMatcher(None, f["topic"].lower(), t.lower()).ratio() for t in tops), default=0) > 0.6
         if not strict(f"{f['title']}. {f.get('hook', '')}. {sc}\nVISUALS: {an}; " + "; ".join(map(str, f["keywords"])), ch, exact):
             print("skip (rules)", f["title"])
             continue
