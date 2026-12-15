@@ -1,0 +1,74 @@
+name: Hairat long quiz video (sample to Telegram)
+
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "Number of questions"
+        default: "16"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hairat-quiz-long
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-dejavu-core >/dev/null
+          pip install --quiet pillow edge-tts
+      - name: Build
+        id: b
+        continue-on-error: true
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GEMINI_KEY_2: ${{ secrets.GEMINI_KEY_EPISODES_2 }}
+          GROQ_KEY: ${{ secrets.GROQ_KEY }}
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: python hairatfacts/long_quiz.py ${{ inputs.n }} 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
+      - name: Telegram
+        if: hashFiles('hairatfacts/out_quiz/preview.mp4') != ''
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          T=https://api.telegram.org/bot${TELEGRAM_TOKEN}
+          TITLE=$(python3 -c "import json;print(json.load(open('hairatfacts/out_quiz/meta.json'))['title'])")
+          DESC=$(python3 -c "import json;print(json.load(open('hairatfacts/out_quiz/meta.json'))['description'][:3500])")
+          curl -s --retry 3 --retry-all-errors --retry-delay 10 "$T/sendPhoto" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+            --form-string "caption=Hairat LAMBI QUIZ video sample (YouTube par NAHI gayi). Thumbnail + title: ${TITLE}" \
+            -F "photo=@hairatfacts/out_quiz/thumb.jpg" | head -c 150; echo
+          curl -s --retry 3 --retry-all-errors --retry-delay 10 "$T/sendVideo" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+            --form-string "supports_streaming=true" --form-string "caption=Pasand ho to likhein: Hairat quiz video theek hai" \
+            -F "video=@hairatfacts/out_quiz/preview.mp4" | head -c 150; echo
+          curl -s "$T/sendMessage" --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "text=Description:
+          ${DESC}" | head -c 100
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('hairatfacts/out_quiz/video.mp4') != ''
+        with:
+          name: hairat-quiz-long
+          path: |
+            hairatfacts/out_quiz/video.mp4
+            hairatfacts/out_quiz/thumb.jpg
+            hairatfacts/out_quiz/meta.json
+            hairatfacts/out_quiz/used.json
+          retention-days: 7
+      - name: Mark questions used (shared with daily quiz Short)
+        if: hashFiles('hairatfacts/out_quiz/used.json') != ''
+        run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git pull -q --rebase
+          python3 -c "
+          import json,os
+          p='hairatfacts/quiz_used.json'; u=json.load(open(p)) if os.path.exists(p) else []
+          u+= [n for n in json.load(open('hairatfacts/out_quiz/used.json')) if n not in u]; json.dump(u,open(p,'w'))"
+          git add hairatfacts/quiz_used.json && (git diff --cached --quiet || (git commit -qm "hairat long quiz: mark used questions" && git push -q))
