@@ -358,12 +358,21 @@ def main():
         e = left[0]
         json.dump(used + [e["n"]], open(used_p, "w"))
     music = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else None
+    credit = os.environ.get("MUSIC_CREDIT", "")
+    if music and music.startswith("http"):
+        os.makedirs(OUT, exist_ok=True)
+        local = os.path.join(OUT, "track.mp3")
+        subprocess.run(["curl", "-sL", "--retry", "3", "-o", local, music], check=True)
+        music = local
     if music is None:
         tracks = sorted(glob.glob(os.path.join(MUSIC, "*.mp3")) + glob.glob(os.path.join(MUSIC, "*.wav")))
         music = random.Random(e["n"]).choice(tracks) if tracks else None
     print("music:", music)
     make(e, music)
-    json.dump(meta(e), open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    m = meta(e)
+    if credit:   # NCS: free on YouTube with this credit
+        m["description"] += "\n\nMusic: " + credit + "\nMusic provided by NoCopyrightSounds"
+    json.dump(m, open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print("made edit", e["n"], e["title"])
 
 

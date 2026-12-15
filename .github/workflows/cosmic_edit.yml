@@ -6,6 +6,15 @@ on:
       n:
         description: "Edit number from spacefacts/edits.json"
         default: "1"
+      music:
+        description: "mp3 URL (NCS) for the edit"
+        default: ""
+      credit:
+        description: "Music credit line, e.g. MXZI, DENO - FAVELA"
+        default: ""
+      previews:
+        description: "Space-separated mp3 URLs: send 15 s drop previews to Telegram instead of making an edit"
+        default: ""
 
 permissions:
   contents: write
@@ -25,9 +34,23 @@ jobs:
         with:
           path: spacefacts/edit/tex
           key: planet-tex-v1
+      - name: Music previews
+        if: inputs.previews != ''
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python spacefacts/edit/music_preview.py ${{ inputs.previews }}
+          i=0; for u in ${{ inputs.previews }}; do i=$((i+1)); NAME=$(basename "$(dirname "$u")")
+            curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendAudio" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+              --form-string "caption=🎵 Music $i: $NAME (Cosmic ke liye, 15 sec drop ke saath)" --form-string "title=Music $i $NAME" -F "audio=@spacefacts/out/prev_$i.mp3"; done
       - name: Make edit
-        run: python spacefacts/edit/edit2.py ${{ inputs.n }}
+        if: inputs.previews == ''
+        env:
+          MUSIC_CREDIT: ${{ inputs.credit }}
+        run: python spacefacts/edit/edit2.py "${{ inputs.n }}" "${{ inputs.music }}"
       - name: Send to Telegram
+        if: inputs.previews == ''
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -41,6 +64,7 @@ jobs:
             --form-string "caption=${CAP}" \
             -F "video=@spacefacts/out/video.mp4"
       - name: Preview frames
+        if: inputs.previews == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
