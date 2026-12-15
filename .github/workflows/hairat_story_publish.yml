@@ -1,0 +1,67 @@
+name: Hairat story Shorts - add Subscribe ending + schedule on YouTube (approved only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "hairat_story.yml run that made the approved videos"
+        required: true
+      plan:
+        description: "story=UTC publish time pairs, e.g. st01=2026-12-16T14:00:00Z st03=2026-12-17T14:00:00Z"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: hairat-stories
+          path: st
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-color-emoji >/dev/null
+          pip install --quiet pillow requests
+      - name: Add Subscribe ending
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GEMINI_KEY_2: ${{ secrets.GEMINI_KEY_EPISODES_2 }}
+          STORY_VOICE: Charon
+        run: |
+          IDS=""; for p in ${{ inputs.plan }}; do IDS="$IDS ${p%%=*}"; done
+          python hairatfacts/story_publish.py st $IDS
+      - name: Schedule on YouTube (Hairat Facts)
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_HAIRAT: ${{ secrets.YT_REFRESH_HAIRAT }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for p in ${{ inputs.plan }}; do
+            id=${p%%=*}; at=${p#*=}
+            B="tmp-story-$id-${{ github.run_id }}"
+            mkdir -p "b_$id" && cp "st/$id.mp4" "b_$id/video.mp4" && (cd "b_$id" && git init -q -b "$B" && git add . \
+              && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "temp video" \
+              && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" "$B")
+            python3 yt_upload.py --channel hairat --short --video "st/$id.mp4" --meta "st/$id.json" --branch "$B" --publish-at "$at" | tee -a up.log
+            git push -q "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" --delete "$B" || true
+          done
+      - name: Telegram
+        if: always()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          S=$(grep -c "scheduled for" up.log 2>/dev/null || echo 0)
+          curl -s "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+            --form-string "text=Hairat kahani Shorts: $S schedule ho gaye (Subscribe line ke saath). ${{ inputs.plan }}" | head -c 80
