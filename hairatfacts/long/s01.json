@@ -2,26 +2,29 @@
  "id": "s01",
  "yt_title": "وہ عورت جو 3 جہازوں کے حادثوں سے زندہ بچ گئی | 5 حیرت انگیز سچی کہانیاں",
  "thumb_text": "3 جہاز، 3 حادثے|پھر بھی زندہ!",
- "style": "Cinematic realistic digital painting, dramatic light, rich colours, detailed, wide 16:9 shot, true story from the early or mid 20th century. Any woman wears modest clothes with long sleeves and a long dress. No text, no letters, no watermark. Scene: ",
  "parts": [
   {
    "title": null,
    "beats": [
     [
      "ایک عورت تین بڑے جہازوں پر تھی۔ پہلا جہاز ٹکرا گیا۔ دوسرا ڈوب گیا۔ تیسرا بھی ڈوب گیا۔",
-     "a huge old ocean liner sinking at night in a cold dark sea, lifeboats in the water"
+     "a huge old ocean liner sinking at night in a cold dark sea, lifeboats in the water",
+     "photo:Untergang der Titanic Stöwer|clip:stormy sea night"
     ],
     [
      "اور ان میں سے ایک جہاز تھا، ٹائٹینک۔",
-     "the Titanic ocean liner at night, tilted, lights glowing over the dark sea"
+     "the Titanic ocean liner at night, tilted, lights glowing over the dark sea",
+     "photo:RMS Titanic 3|photo:RMS Titanic"
     ],
     [
      "تینوں حادثوں کے بعد بھی وہ زندہ رہی۔ آخر یہ کیسے ہوا؟",
-     "a woman in a long dark coat and long dress standing on a ship deck looking at a stormy sea"
+     "a woman in a long dark coat and long dress standing on a ship deck looking at a stormy sea",
+     "photo:Violet Jessop|clip:old ship deck sea"
     ],
     [
      "آج آپ سنیں گے پانچ ایسی سچی کہانیاں، جن پر یقین کرنا مشکل ہے۔ مگر یہ سب واقعی ہوا۔",
-     "an old black and white photo album open on a wooden table, warm lamp light"
+     "an old black and white photo album open on a wooden table, warm lamp light",
+     "clip:old photographs"
     ]
    ]
   },
@@ -30,51 +33,63 @@
    "beats": [
     [
      "اس عورت کا نام تھا وائلٹ جیسپ۔ وہ بڑے مسافر جہازوں پر خدمت کا کام کرتی تھی۔",
-     "a young woman in a long modest stewardess uniform with long sleeves standing in a grand old ship corridor"
+     "a young woman in a long modest stewardess uniform with long sleeves standing in a grand old ship corridor",
+     "photo:Violet Jessop|photo:Titanic stewardess"
     ],
     [
      "انیس سو گیارہ میں وہ اولمپک نام کے بڑے جہاز پر تھی۔ سمندر میں یہ جہاز ایک جنگی جہاز سے ٹکرا گیا۔",
-     "a large old ocean liner colliding side by side with a grey warship at sea, water splashing"
+     "a large old ocean liner colliding side by side with a grey warship at sea, water splashing",
+     "photo:Hawke Olympic collision"
     ],
     [
      "جہاز کو بہت نقصان ہوا، مگر وہ کسی طرح بندرگاہ تک پہنچ گیا۔ وائلٹ بچ گئی۔",
-     "a damaged old ocean liner slowly entering a harbour on a grey day"
+     "a damaged old ocean liner slowly entering a harbour on a grey day",
+     "photo:Olympic arrives for repairs Belfast 1911|photo:RMS Olympic"
     ],
     [
      "اگلے سال وہ ایک نئے جہاز پر کام کرنے لگی۔ اس جہاز کا نام تھا، ٹائٹینک۔",
-     "the Titanic ocean liner in a harbour on a sunny day, smoke from its funnels, crowd on the dock"
+     "the Titanic ocean liner in a harbour on a sunny day, smoke from its funnels, crowd on the dock",
+     "photo:Titanic Southampton 1912|photo:RMS Titanic"
     ],
     [
      "اپریل انیس سو بارہ کی رات، ٹائٹینک ایک برفانی تودے سے ٹکرا گیا۔",
-     "the Titanic ocean liner hitting a huge iceberg at night"
+     "the Titanic ocean liner hitting a huge iceberg at night",
+     "photo:Titanic iceberg 1912|clip:iceberg"
     ],
     [
      "وائلٹ کو ایک لائف بوٹ میں بٹھایا گیا۔ اسی وقت کسی نے ایک چھوٹا سا بچہ اس کی گود میں دے دیا۔",
-     "a woman in a long coat sitting in a crowded wooden lifeboat at night holding a small baby wrapped in a blanket"
+     "a woman in a long coat sitting in a crowded wooden lifeboat at night holding a small baby wrapped in a blanket",
+     "photo:Titanic lifeboat Carpathia|clip:lifeboat sea"
     ],
     [
      "وہ ساری رات ٹھنڈے سمندر میں اس بچے کو سینے سے لگائے بیٹھی رہی۔ صبح ایک جہاز نے انہیں بچا لیا۔",
-     "a rescue ship approaching wooden lifeboats on a calm icy sea at dawn"
+     "a rescue ship approaching wooden lifeboats on a calm icy sea at dawn",
+     "photo:RMS Carpathia|clip:ship at sea"
     ],
     [
      "پھر انیس سو سولہ میں وہ برٹانک نام کے جہاز پر نرس تھی۔ یہ جہاز بھی ایک دھماکے سے ڈوبنے لگا۔",
-     "a large white hospital ship with a green stripe on its side sinking at sea in daylight, smoke rising"
+     "a large white hospital ship with a green stripe on its side sinking at sea in daylight, smoke rising",
+     "photo:HMHS Britannic"
     ],
     [
      "جس لائف بوٹ میں وہ تھی، وہ جہاز کے گھومتے ہوئے پنکھوں کی طرف کھنچنے لگی۔ وائلٹ نے پانی میں چھلانگ لگا دی۔",
-     "a wooden lifeboat being pulled toward the huge spinning propellers of a sinking ship, people jumping into the sea"
+     "a wooden lifeboat being pulled toward the huge spinning propellers of a sinking ship, people jumping into the sea",
+     "clip:ship propeller"
     ],
     [
      "اس کا سر جہاز کے نچلے حصے سے ٹکرایا۔ سر پر شدید چوٹ آئی، مگر اسے پانی سے نکال لیا گیا۔",
-     "a rescue boat pulling a person out of the sea next to a sinking ship"
+     "a rescue boat pulling a person out of the sea next to a sinking ship",
+     "clip:stormy sea waves"
     ],
     [
      "تین جہاز، تین حادثے، اور وائلٹ پھر بھی زندہ رہی۔ وہ تراسی سال کی عمر تک جیتی رہی۔",
-     "an old woman with grey hair in a modest long-sleeved dress sitting in a cottage garden, peaceful"
+     "an old woman with grey hair in a modest long-sleeved dress sitting in a cottage garden, peaceful",
+     "clip:cottage garden"
     ],
     [
      "لوگ اسے کہتے تھے: وہ عورت جو ڈوبتی ہی نہیں۔",
-     "a calm sea at sunset with an old ocean liner far on the horizon"
+     "a calm sea at sunset with an old ocean liner far on the horizon",
+     "clip:calm sea sunset"
     ]
    ]
   },
@@ -83,27 +98,33 @@
    "beats": [
     [
      "امریکہ کے ایک جنگل میں روئے سلیوان نام کا ایک رینجر کام کرتا تھا۔ اس کا کام تھا جنگل کی حفاظت۔",
-     "a park ranger in a ranger hat and uniform standing in a green mountain forest in America"
+     "a park ranger in a ranger hat and uniform standing in a green mountain forest in America",
+     "clip:mountain forest aerial"
     ],
     [
      "انیس سو بیالیس میں اس پر آسمانی بجلی گری۔ وہ بچ گیا۔",
-     "a lightning bolt striking near a forest lookout tower in a storm"
+     "a lightning bolt striking near a forest lookout tower in a storm",
+     "clip:lightning storm"
     ],
     [
      "پھر دوبارہ گری۔ پھر تیسری بار۔ کبھی اس کی بھنویں جل گئیں، کبھی بال، کبھی کندھا۔",
-     "a man in a ranger uniform walking on a forest road under dark storm clouds with lightning"
+     "a man in a ranger uniform walking on a forest road under dark storm clouds with lightning",
+     "clip:thunderstorm lightning night"
     ],
     [
      "ایک بار تو بجلی گری اور اس کے بالوں میں آگ لگ گئی۔ اس نے گاڑی سے پانی نکال کر سر پر ڈالا۔",
-     "a ranger hat lying on a wet road next to an old green pickup truck in the rain"
+     "a ranger hat lying on a wet road next to an old green pickup truck in the rain",
+     "clip:rain road storm"
     ],
     [
      "پینتیس سال میں، اس پر سات بار بجلی گری۔ اور ساتوں بار وہ زندہ بچ گیا۔",
-     "seven bright lightning bolts over a dark mountain forest at night"
+     "seven bright lightning bolts over a dark mountain forest at night",
+     "clip:lightning strikes"
     ],
     [
      "گنیز بک آف ورلڈ ریکارڈز میں اس کا نام لکھا گیا: وہ انسان جس پر سب سے زیادہ بار بجلی گری، اور وہ بچ گیا۔",
-     "an old thick record book open on a desk with a ranger hat beside it"
+     "an old thick record book open on a desk with a ranger hat beside it",
+     "clip:old book pages"
     ]
    ]
   },
@@ -112,35 +133,43 @@
    "beats": [
     [
      "انیس سو چورانوے۔ اٹلی کا ایک پولیس افسر، ماورو پروسپیری، صحرائے اعظم میں ایک دوڑ میں حصہ لے رہا تھا۔",
-     "a male runner with a backpack running in the Sahara desert among sand dunes with other runners far behind"
+     "a male runner with a backpack running in the Sahara desert among sand dunes with other runners far behind",
+     "clip:sahara desert dunes"
     ],
     [
      "یہ دوڑ ڈھائی سو کلومیٹر لمبی تھی، تپتی ہوئی ریت پر۔",
-     "endless golden sand dunes under a burning sun"
+     "endless golden sand dunes under a burning sun",
+     "clip:desert sun heat"
     ],
     [
      "اچانک ریت کا ایک خوفناک طوفان آیا۔ کچھ بھی نظر نہیں آ رہا تھا۔",
-     "a huge sandstorm wall moving over the desert, a lone runner covering his face"
+     "a huge sandstorm wall moving over the desert, a lone runner covering his face",
+     "clip:sandstorm"
     ],
     [
      "طوفان ختم ہوا تو ماورو راستہ کھو چکا تھا۔ چاروں طرف بس ریت ہی ریت۔",
-     "a lone man standing on a sand dune looking around at empty desert"
+     "a lone man standing on a sand dune looking around at empty desert",
+     "clip:man walking desert"
     ],
     [
      "پانی ختم ہو گیا۔ زندہ رہنے کے لیے اسے ایک پرانے مزار میں چھپی چمگادڑیں تک کھانی پڑیں۔",
-     "a small old abandoned stone hut in the desert, a few bats hanging from its ceiling inside"
+     "a small old abandoned stone hut in the desert, a few bats hanging from its ceiling inside",
+     "clip:bats cave"
     ],
     [
      "وہ دن میں سوتا اور رات کو ٹھنڈک میں چلتا۔ ایک دن، دو دن، پانچ دن، نو دن۔",
-     "a lone man walking through desert dunes at night under a sky full of stars"
+     "a lone man walking through desert dunes at night under a sky full of stars",
+     "clip:desert night stars"
     ],
     [
      "آخر کار اسے چند خانہ بدوش ملے۔ پتا چلا وہ اپنے راستے سے تقریباً تین سو کلومیٹر دور، دوسرے ملک الجزائر پہنچ چکا تھا۔",
-     "desert nomads in long robes and turbans with camels helping a weak exhausted man"
+     "desert nomads in long robes and turbans with camels helping a weak exhausted man",
+     "clip:camel caravan desert"
     ],
     [
      "نو دنوں میں اس کا وزن پندرہ کلو سے زیادہ کم ہو گیا تھا۔ مگر وہ زندہ تھا۔",
-     "a thin tired man resting in a tent, being given water by a man in a turban"
+     "a thin tired man resting in a tent, being given water by a man in a turban",
+     "clip:desert tent"
     ]
    ]
   },
@@ -149,31 +178,38 @@
    "beats": [
     [
      "انیس سو بیالیس۔ چین کا ایک نوجوان، پون لم، ایک جہاز پر کام کرتا تھا۔",
-     "a young Chinese sailor in work clothes on the deck of an old cargo ship"
+     "a young Chinese sailor in work clothes on the deck of an old cargo ship",
+     "photo:Poon Lim|clip:cargo ship sea"
     ],
     [
      "اٹلانٹک سمندر کے بیچ وہ جہاز ڈوب گیا۔ پون لم پانی میں تنہا رہ گیا۔",
-     "an old cargo ship sinking in the middle of a vast ocean, a man in the water"
+     "an old cargo ship sinking in the middle of a vast ocean, a man in the water",
+     "clip:ocean waves aerial"
     ],
     [
      "دو گھنٹے بعد اسے ایک چھوٹا سا لکڑی کا تختہ ملا، جس پر تھوڑا سا کھانا اور پانی رکھا تھا۔",
-     "a small square wooden life raft floating on the open ocean"
+     "a small square wooden life raft floating on the open ocean",
+     "clip:raft ocean|clip:ocean waves"
     ],
     [
      "کھانا ختم ہوا تو اس نے ٹارچ کے تار سے کانٹا بنایا، اور مچھلیاں پکڑنے لگا۔",
-     "a man on a small wooden raft fishing with a line, close up of his hands and a small hook"
+     "a man on a small wooden raft fishing with a line, close up of his hands and a small hook",
+     "clip:fishing line sea|clip:fishing"
     ],
     [
      "بارش کا پانی وہ کپڑے میں جمع کرتا۔ دن گزرتے گئے، ہفتے، پھر مہینے۔",
-     "a man on a wooden raft collecting rain water in a canvas cloth under a grey sky"
+     "a man on a wooden raft collecting rain water in a canvas cloth under a grey sky",
+     "clip:rain sea"
     ],
     [
      "ایک سو تینتیس دن بعد، برازیل کے کچھ مچھیروں نے اسے دیکھا اور بچا لیا۔",
-     "Brazilian fishermen in a small wooden fishing boat reaching a man on a raft near a green coast"
+     "Brazilian fishermen in a small wooden fishing boat reaching a man on a raft near a green coast",
+     "clip:fishing boat"
     ],
     [
      "آج تک یہ ریکارڈ ہے: سمندر میں اکیلے ایک تختے پر سب سے زیادہ دن زندہ رہنا۔ پون لم نے کہا تھا: میں دعا کرتا ہوں کوئی یہ ریکارڈ کبھی نہ توڑے۔",
-     "a lone small raft on a calm ocean at sunset"
+     "a lone small raft on a calm ocean at sunset",
+     "clip:ocean sunset"
     ]
    ]
   },
@@ -182,31 +218,38 @@
    "beats": [
     [
      "جاپان کے شہر ٹوکیو میں ایک پروفیسر کا ایک کتا تھا۔ اس کا نام تھا ہاچیکو۔",
-     "a cream white Akita dog sitting next to a Japanese professor in a 1920s suit and hat"
+     "a cream white Akita dog sitting next to a Japanese professor in a 1920s suit and hat",
+     "photo:Hachiko"
     ],
     [
      "ہر شام ہاچیکو ریلوے اسٹیشن جاتا، اور اپنے مالک کا انتظار کرتا۔ مالک ٹرین سے اترتا، اور دونوں ساتھ گھر جاتے۔",
-     "a cream white Akita dog waiting at an old Japanese railway station in the evening as a train arrives"
+     "a cream white Akita dog waiting at an old Japanese railway station in the evening as a train arrives",
+     "photo:Hachiko Shibuya station|clip:train station"
     ],
     [
      "پھر انیس سو پچیس میں ایک دن، پروفیسر کام پر ہی اچانک فوت ہو گئے۔ وہ کبھی واپس نہیں آئے۔",
-     "an empty old railway platform in the evening, a man's hat lying on a bench"
+     "an empty old railway platform in the evening, a man's hat lying on a bench",
+     "clip:empty train station"
     ],
     [
      "مگر ہاچیکو کو یہ کون سمجھاتا؟ اگلی شام وہ پھر اسٹیشن پہنچ گیا۔",
-     "a cream white Akita dog sitting alone at an old railway station watching passengers"
+     "a cream white Akita dog sitting alone at an old railway station watching passengers",
+     "photo:Hachiko|clip:dog waiting"
     ],
     [
      "اور اس سے اگلی شام بھی۔ گرمی ہو یا برف، وہ روز اسی وقت آتا، اور انتظار کرتا۔",
-     "a cream white Akita dog sitting alone in falling snow outside an old Japanese railway station"
+     "a cream white Akita dog sitting alone in falling snow outside an old Japanese railway station",
+     "clip:snow falling"
     ],
     [
      "یہ انتظار تقریباً دس سال چلا۔ لوگ اسے دیکھ کر رو پڑتے، اور اسے کھانا دیتے۔",
-     "Japanese people in 1930s clothes giving food to an old Akita dog at a railway station"
+     "Japanese people in 1930s clothes giving food to an old Akita dog at a railway station",
+     "photo:Hachiko|clip:dog"
     ],
     [
      "انیس سو پینتیس میں ہاچیکو اسی انتظار میں دنیا سے چلا گیا۔ آج بھی ٹوکیو کے اس اسٹیشن پر لوگ اس کی وفاداری کو یاد کرتے ہیں۔",
-     "an old Akita dog lying peacefully at a railway station at sunset, cherry blossom petals falling"
+     "an old Akita dog lying peacefully at a railway station at sunset, cherry blossom petals falling",
+     "clip:cherry blossom"
     ]
    ]
   },
@@ -215,11 +258,13 @@
    "beats": [
     [
      "ان پانچ کہانیوں میں سے کس نے آپ کو سب سے زیادہ حیران کیا؟ کمنٹ میں ضرور بتائیں۔",
-     "an old black and white photo album closing on a wooden table, warm lamp light"
+     "an old black and white photo album closing on a wooden table, warm lamp light",
+     "clip:old photographs"
     ],
     [
      "ایسی ہی حیرت انگیز سچی کہانیوں کے لیے، حیرت فیکٹس کو سبسکرائب کر لیں۔",
-     "a glowing old oil lamp in the dark, warm light"
+     "a glowing old oil lamp in the dark, warm light",
+     "clip:candle flame dark"
     ]
    ]
   }

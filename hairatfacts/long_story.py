@@ -4,8 +4,8 @@
     python hairatfacts/long_story.py hairatfacts/long/s01.json
 
 Script: hairatfacts/long/<id>.json -> parts (optional chapter title) -> beats [urdu text, picture prompt].
-Every beat gets its own AI picture (Cloudflare FLUX, Hugging Face backup) made from its prompt. A picture
-is used only if the vision checkers (Gemini AND Groq, whichever answer; at least one must answer) say it
+Every beat gets a real visual: a public-domain archival photo (Wikimedia Commons) or a Pixabay clip,
+per the beat's source list. A visual is used only if the vision checkers (Gemini AND Groq, whichever answer; at least one must answer) say it
 shows the beat and nothing forbidden (no women/girls, no skin, no blood, no text, nothing modern, no
 deformed people). Pictures are saved in hairatfacts/long/assets/<id>/ so free daily limits carry over:
 if any beat still has no checked picture, the script exits 3 and builds nothing.
@@ -47,35 +47,113 @@ def checked(jpg, need):  # all answering checkers must agree; none answering = r
     return answered > 0
 
 
-STORY_STYLE = None
-ML.LIMITS.setdefault("poll", False)
+USED = set()
+UA = {"User-Agent": "HairatFactsBot/1.0 (GitHub Actions video maker)"}
+QA = ("This is an OLD ARCHIVAL photo or old painting for a family documentary watched by Pakistani families "
+      "(black-and-white is fine, a small printed caption is fine). It should be related to: {need}. "
+      "Forbidden: nudity, bare chest, any woman in revealing clothes, blood or gore, dead bodies, big watermarks or logos. "
+      'Answer JSON only: {{"shows": true/false, "forbidden": true/false, "seen": "<5-10 words>"}}')
+QC = ("You check a stock video frame for a family documentary watched by Pakistani families. It should show: {need}. "
+      "Forbidden: any woman or girl in revealing clothes or with bare arms, legs, shoulders or chest, nudity, kissing, "
+      "alcohol, blood, text, logos or watermarks. "
+      'Answer JSON only: {{"shows": true/false, "forbidden": true/false, "seen": "<5-10 words>"}}')
 
 
-def poll_image(prompt):
-    import random, urllib.parse, urllib.request
-    url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:1500]) + "?" +
-           urllib.parse.urlencode({"width": 1280, "height": 720, "seed": random.randint(1, 10**6), "model": "flux", "nologo": "true"}))
-    data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=180).read()
-    if len(data) < 20000:
-        raise RuntimeError("pollinations: empty picture")
-    print("  made by pollinations", flush=True)
-    return data
-
-
-def picture(prompt, path, tries=3):
-    for _ in range(tries):
-        for name, fn in (("cf", ML.cf_image), ("hf", ML.hf_image), ("poll", poll_image)):
-            if ML.LIMITS[name]:
-                continue
-            try:
-                jpg = fn((STORY_STYLE or STYLE) + prompt)
-            except Exception as e:  # noqa: BLE001
-                print("  ", name, "stopped:", str(e)[:150], flush=True); ML.LIMITS[name] = True; continue
-            if checked(jpg, prompt):
-                open(path, "wb").write(jpg); return True
-            break
-        if all(ML.LIMITS.values()):
+def _ok(jpg, q):
+    from PIL import Image
+    import io
+    im = Image.open(io.BytesIO(jpg)).convert("RGB"); im.thumbnail((768, 768))
+    b = io.BytesIO(); im.save(b, "JPEG", quality=85); small = b.getvalue(); answered = 0
+    for name, f in (("gemini", ML._gemini_vision), ("groq", ML._groq_vision)):
+        r = f(small, q)
+        if r is None:
+            continue
+        answered += 1; ok = bool(r.get("shows")) and not bool(r.get("forbidden"))
+        print(f"  {name}: {'OK' if ok else 'REJECT'} ({r.get('seen')})", flush=True)
+        if not ok:
             return False
+    return answered > 0
+
+
+def _get(url, params=None):
+    import urllib.parse, urllib.request
+    if params:
+        url += urllib.parse.urlencode(params)
+    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
+
+
+def commons_photo(q, path):
+    """Public-domain archival photo from Wikimedia Commons, placed on a blurred 16:9 background."""
+    import io
+    from PIL import Image, ImageFilter
+    try:
+        r = json.loads(_get("https://commons.wikimedia.org/w/api.php?", {
+            "action": "query", "generator": "search", "gsrsearch": q, "gsrnamespace": 6, "gsrlimit": 10,
+            "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 1920, "format": "json"}))
+    except Exception as e:  # noqa: BLE001
+        print("  commons", e); return False
+    for pg in sorted(r.get("query", {}).get("pages", {}).values(), key=lambda x: x.get("index", 99)):
+        ii = (pg.get("imageinfo") or [{}])[0]; lic = ii.get("extmetadata", {}).get("LicenseShortName", {}).get("value", "").lower()
+        if pg["title"] in USED or ii.get("mime") not in ("image/jpeg", "image/png") or ii.get("width", 0) < 600 \
+                or not ("public domain" in lic or lic.startswith("pd") or "cc0" in lic):
+            continue
+        try:
+            raw = _get(ii["thumburl"])
+        except Exception:  # noqa: BLE001
+            continue
+        if not _ok(raw, QA.format(need=q)):
+            continue
+        im = Image.open(io.BytesIO(raw)).convert("RGB")
+        bg = im.resize((W, H)).filter(ImageFilter.GaussianBlur(30)).point(lambda v: int(v * 0.45))
+        fg = im.copy(); fg.thumbnail((W, H)); bg.paste(fg, ((W - fg.width) // 2, (H - fg.height) // 2))
+        bg.save(path, quality=92); USED.add(pg["title"])
+        CREDITS.append(f"{pg['title'][5:]} (Wikimedia Commons, public domain)")
+        print(f"  photo OK {pg['title']} [{lic}]", flush=True); return True
+    return False
+
+
+def pixabay_clip(q, path):
+    key = os.environ.get("PIXABAY_KEY", "").strip()
+    if not key:
+        return False
+    try:
+        hits = json.loads(_get("https://pixabay.com/api/videos/?", {"key": key, "q": q, "safesearch": "true", "per_page": 30})).get("hits", [])
+    except Exception as e:  # noqa: BLE001
+        print("  pixabay", e); return False
+    for h in hits[:8]:
+        if h["id"] in USED or h.get("duration", 0) < 5:
+            continue
+        v = h.get("videos", {}); src = (v.get("large") or {}).get("url") or (v.get("medium") or {}).get("url")
+        if not src:
+            continue
+        tmp = path + ".tmp.mp4"
+        try:
+            open(tmp, "wb").write(_get(src))
+        except Exception:  # noqa: BLE001
+            continue
+        d = ML.dur(tmp)
+        if all(_ok(ML.frame_of(tmp, d * f), QC.format(need=q)) for f in (0.2, 0.5, 0.8)):
+            ML.run(["ffmpeg", "-y", "-v", "error", "-i", tmp, "-t", "14", "-an", "-vf",
+                    f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", path])
+            os.remove(tmp); USED.add(h["id"]); print(f"  clip OK pixabay {h['id']} ({q})", flush=True); return True
+        os.remove(tmp)
+    return False
+
+
+CREDITS = []
+TMPS = []
+
+
+def visual(spec, base):
+    """spec 'photo:query|clip:query|...' -> base.jpg (photo) or base.mp4 (clip); first that passes the checks."""
+    for part in spec.split("|"):
+        kind, q = part.split(":", 1)
+        print(f"  try {kind}: {q}", flush=True)
+        if kind == "photo" and commons_photo(q, base + ".jpg"):
+            return True
+        if kind == "clip" and pixabay_clip(q, base + ".mp4"):
+            return True
     return False
 
 
@@ -100,21 +178,13 @@ def main(path):
 
     # 1) pictures (saved, resumable)
     missing = []
-    for k, (_, (text, prompt)) in enumerate(beats):
-        img = os.path.join(assets, f"{k:03d}.jpg")
-        if os.path.exists(img):
+    for k, (_, b) in enumerate(beats):
+        base = os.path.join(assets, f"{k:03d}")
+        if os.path.exists(base + ".jpg") or os.path.exists(base + ".mp4"):
             continue
-        print(f"beat {k}: {prompt}", flush=True)
-        if not picture(prompt, img):
+        print(f"beat {k}: {b[2]}", flush=True)
+        if not visual(b[2], base):
             missing.append(k)
-    if missing and os.environ.get("KAGGLE_API_TOKEN"):
-        print("free picture limits used up -> Kaggle GPU for", len(missing), "beats", flush=True)
-        ML.STYLE, ML.RULES = (STORY_STYLE or STYLE), ""
-        got = ML.kaggle_batch([(f"{k:03d}", beats[k][1][1]) for k in missing], OUT)
-        for k in list(missing):
-            for jpg in got.get(f"{k:03d}", []):
-                if checked(jpg, beats[k][1][1]):
-                    open(os.path.join(assets, f"{k:03d}.jpg"), "wb").write(jpg); missing.remove(k); break
     if missing:
         print("NOT READY, beats without a checked picture:", missing, flush=True); sys.exit(3)
 
@@ -135,7 +205,11 @@ def main(path):
             subs.append((t0 + 0.2, t0 + 3.4, "Chapter", p["title"]))
         for j, (b0, b1) in enumerate(times):
             shot = os.path.join(OUT, f"shot{k:03d}.mp4")
-            ML.shot_from_image(os.path.join(assets, f"{k:03d}.jpg"), b1 - b0, shot, k)
+            base = os.path.join(assets, f"{k:03d}")
+            if os.path.exists(base + ".mp4"):
+                ML.shot_from_clip(base + ".mp4", b1 - b0, shot)
+            else:
+                ML.shot_from_image(base + ".jpg", b1 - b0, shot, k)
             shots.append(shot); subs += ML.sub_lines(texts[j], t0 + b0, t0 + min(b1, ML.dur(raw)))
             k += 1
         audio_parts.append(a); t0 += L
@@ -173,12 +247,16 @@ def meta_and_thumb(s, assets, chapters):
     ch = "\n".join(f"{stamp(t if i else 0)} {name}" for i, (t, name) in enumerate(chapters))
     desc = (s["desc_intro"] + "\n\n" + ch + "\n\nآپ کو کون سی کہانی نے سب سے زیادہ حیران کیا؟ کمنٹ میں بتائیں۔\n"
             "حیرت فیکٹس: روز نئی حیرت انگیز باتیں اور سچی کہانیاں، اردو میں۔ سبسکرائب کریں!\n\n"
+            "Archival photos: Wikimedia Commons (public domain). Video clips: Pixabay.\n\n"
             "#HairatFacts #سچی_کہانیاں #UrduStories #AmazingStories")
     json.dump({"title": s["yt_title"][:100], "description": desc, "tags": s.get("tags", [])[:15], "lang": "ur"},
               open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     import thumb as TH
     from PIL import Image, ImageDraw
-    im = TH.pop(Image.open(os.path.join(assets, f"{s.get('thumb_beat', 0):03d}.jpg")).convert("RGB").resize((TH.W, TH.H)))
+    tb = os.path.join(assets, f"{s.get('thumb_beat', 0):03d}")
+    if not os.path.exists(tb + ".jpg"):
+        open(tb + ".jpg", "wb").write(ML.frame_of(tb + ".mp4", 2.0)); TMPS.append(tb + ".jpg")
+    im = TH.pop(Image.open(tb + ".jpg").convert("RGB").resize((TH.W, TH.H)))
     lines = [t.strip() for t in s["thumb_text"].split("|") if t.strip()]
     d = ImageDraw.Draw(im); f = TH.fit(lines, TH.W - 70, int(TH.H * 0.56))
     bbs = [d.textbbox((0, 0), t, font=f, direction="rtl") for t in lines]; gap = -int(f.size * 0.1)
@@ -189,6 +267,8 @@ def meta_and_thumb(s, assets, chapters):
         d.text((x, y - bb[1]), t, font=f, fill=c, direction="rtl", stroke_width=9, stroke_fill=(0, 0, 0))
         y += bb[3] - bb[1] + gap
     im.save(os.path.join(OUT, "thumb.jpg"), quality=92)
+    for t in TMPS:
+        os.remove(t)
     print("meta + thumbnail ready", flush=True)
 
 
