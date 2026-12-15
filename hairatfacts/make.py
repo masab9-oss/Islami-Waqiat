@@ -615,6 +615,20 @@ def _tags(fact):
         return base
 
 
+MULTI = []
+
+
+def multi_meta(ns):
+    first = MULTI[0]
+    title = (first.get("title") or "Urdu GK Quiz").split("#")[0].strip()[:55] + " | 5 Sawal #urduquiz #quiz #shorts"
+    desc = ("Kitne sawalon ke sahi jawab de sake? Comment mein apna score likhein!\n\n"
+            + "\n".join(f"{i + 1}. {q['q']}" for i, q in enumerate(MULTI))
+            + "\n\nHairat Facts — roz naya Urdu quiz. Subscribe karein!\n#urduquiz #generalknowledge #gkquiz #HairatFacts")
+    tags = ["urdu quiz", "general knowledge", "gk quiz urdu", "quiz", "urdu gk", "hairat facts", "paheliyan",
+            "general knowledge quiz", "interesting facts about earth", "Hairat Facts"]
+    return {"n": ns[0], "title": title[:100], "description": desc, "tags": tags}
+
+
 def multi_quiz(ns):
     """Lambi quiz video (Masab ki misaal jaisi): kai sawal ek ke baad ek, Subscribe sirf aakhir mein."""
     os.makedirs(OUT, exist_ok=True)
@@ -623,6 +637,7 @@ def multi_quiz(ns):
         f = dict(pick(n))
         f["script"] = shape(f["script"])
         q = f.get("quiz") or _quiz(f)
+        MULTI.append(q)
         print("QUIZ", k, json.dumps(q, ensure_ascii=False))
         parts.append(quiz_card(f, q, k, last=(k == len(ns))))
         facts.append(f)
@@ -636,6 +651,13 @@ def multi_quiz(ns):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 1 and os.environ.get("HAIRAT_QUIZ") == "5":   # Masab 15 Dec: roz ek 5-sawal quiz video
+        ns = [pick(None)["n"] for _ in range(5)]
+        v = multi_quiz(ns)
+        with open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8") as fh:
+            json.dump(multi_meta(ns), fh, ensure_ascii=False, indent=2)
+        print("Video ready:", v, f"{duration(v):.1f}s")
+        sys.exit(0)
     if len(sys.argv) > 1 and "," in sys.argv[1]:
         v = multi_quiz([int(x) for x in sys.argv[1].split(",")])
         print("Video ready:", v, f"{duration(v):.1f}s")

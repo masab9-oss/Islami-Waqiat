@@ -7,8 +7,7 @@ on:
         description: "Fact number (optional)"
         default: ""
   schedule:
-    - cron: "13 5 * * *"    # roz 2 videos (10:13 AM aur 5:13 PM Pakistan time)
-    - cron: "13 12 * * *"
+    - cron: "13 5 * * *"    # roz 1 quiz video, 5 sawal (10:13 AM PKT); 14:00 UTC kahani wali video (doosra thread)
 
 permissions:
   contents: write
@@ -20,7 +19,7 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,7 +37,7 @@ jobs:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           GROQ_KEY: ${{ secrets.GROQ_KEY }}
           GEMINI_KEY_2: ${{ secrets.GEMINI_KEY_EPISODES_2 }}
-          HAIRAT_QUIZ: "1"
+          HAIRAT_QUIZ: "5"
           GEMINI_VOICE: Charon
         run: python hairatfacts/make.py ${{ inputs.n }}
 
