@@ -34,5 +34,6 @@
  "voice_v2": true,
  "voice_style": "You are a real American space YouTuber recording a Short in one take, talking to a friend, not reading. Sound 100% human, never like a narrator or an AI voice: relaxed, natural American accent, genuine wonder in your voice, like this fact still blows your mind. Slow down and lean on the huge numbers and surprising words, tiny pause before the big reveal, and say the one funny line at the end with a light smile. Calm and awe-filled, never silly or shouty.\n\n",
  "quiz": "alt",
- "pixabay_first": true
+ "pixabay_first": true,
+ "edit_slot": true
 }
