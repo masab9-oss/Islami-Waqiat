@@ -38,6 +38,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           SHORTS_DONE: long/fb_reels_done.json
+          FB_REEL: "1"
         run: |
           python long/ep_short.py || { echo "Sab purani qisten Reel ban chuki"; echo "SKIP=1" >> $GITHUB_ENV; }
       - name: Post Reel (10:00 UTC)

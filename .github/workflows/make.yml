@@ -135,8 +135,17 @@ jobs:
         run: |
           pip install --quiet requests
           python3 fb_caption.py out/meta.json fb_caption.txt
+          # 15 Dec: Facebook ke liye Seerah Short alag cut (bari tasveer + upar sawal, 9:16 jaisa)
+          V=out/video.mp4
+          EP=$(python3 -c "import json;print(json.load(open('out/meta.json')).get('episode',''))")
+          if [ -n "$EP" ]; then
+            cp -r out /tmp/yt_out
+            python3 -c "import json;json.dump(['%02d'%i for i in range(1,100) if '%02d'%i!='$EP'],open('/tmp/fbdone.json','w'))"
+            if SHORTS_DONE=/tmp/fbdone.json FB_REEL=1 python3 long/ep_short.py; then cp out/video.mp4 /tmp/fb_reel.mp4 && V=/tmp/fb_reel.mp4; fi
+            rm -rf out && cp -r /tmp/yt_out out
+          fi
           # Reel usi waqt public ho jab YouTube Short (AT), warna abhi
-          FB_AT="${AT:-}" bash fb_send.sh out/video.mp4 fb_caption.txt
+          FB_AT="${AT:-}" bash fb_send.sh "$V" fb_caption.txt
 
       - name: Tell Telegram if something broke
         if: failure()

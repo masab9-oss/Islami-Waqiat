@@ -38,6 +38,36 @@ def main():
     src = f"out/ep{ep}.mp4"
     font = sh("fc-match", "-f", "%{file}", "Noto Sans:bold").strip()
     t0 = LEN - END_TXT
+    epj0 = os.path.join(HERE, f"ep{ep}.json")
+    hook0 = json.load(open(epj0, encoding="utf-8")).get("short_title") if os.path.exists(epj0) else None
+    if os.environ.get("FB_REEL"):
+        # 15 Dec: Facebook Reel = poori 9:16 jaisi: tasveer bari (zoom), upar bara sawal, pehla kala second chhor do
+        st = START if START > 0 else 1.2
+        hk = (hook0 or f"Seerat un Nabi Qist {int(ep)}").replace("'", "").replace(":", " ").replace("%", "")
+        words, lines, cur = hk.split(), [], ""
+        for w_ in words:
+            if len(cur) + len(w_) + 1 > 26 and cur:
+                lines.append(cur); cur = w_
+            else:
+                cur = (cur + " " + w_).strip()
+        lines.append(cur)
+        txt = "".join(
+            f"drawtext=fontfile='{font}':text='{l}':fontsize=76:fontcolor=yellow:x=(w-text_w)/2:y={250 + i * 96}:borderw=6:bordercolor=black,"
+            for i, l in enumerate(lines[:3]))
+        vf = (
+            "[0:v]split[a][b];"
+            "[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:2,eq=brightness=-0.2[bg];"
+            "[b]scale=1600:-2,crop=1080:ih[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2+60,"
+            + txt +
+            f"drawtext=fontfile='{font}':text='Seerat un Nabi  -  Qist {int(ep)}':fontsize=46:fontcolor=white:"
+            "x=(w-text_w)/2:y=150:borderw=4:bordercolor=black,"
+            f"drawtext=fontfile='{font}':text='Poori video YouTube par':fontsize=64:fontcolor=yellow:"
+            f"x=(w-text_w)/2:y=1560:borderw=5:bordercolor=black:enable='gte(t,{t0})'"
+        )
+        sh("ffmpeg", "-y", "-v", "error", "-ss", str(st), "-t", str(LEN), "-i", src,
+           "-filter_complex", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+           "-c:a", "aac", "-b:a", "128k", "-af", f"afade=t=out:st={LEN - 1.5}:d=1.5",
+           "-movflags", "+faststart", "out/video.mp4")
     vf = (
         "[0:v]split[a][b];"
         "[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:2,eq=brightness=-0.15[bg];"
@@ -47,7 +77,8 @@ def main():
         f"drawtext=fontfile='{font}':text='Poori video channel par dekhein':fontsize=64:fontcolor=yellow:"
         f"x=(w-text_w)/2:y=1500:borderw=5:bordercolor=black:enable='gte(t,{t0})'"
     )
-    sh("ffmpeg", "-y", "-v", "error", "-ss", str(START), "-t", str(LEN), "-i", src,
+    if not os.environ.get("FB_REEL"):
+      sh("ffmpeg", "-y", "-v", "error", "-ss", str(START), "-t", str(LEN), "-i", src,
        "-filter_complex", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
        "-c:a", "aac", "-b:a", "128k", "-af", f"afade=t=out:st={LEN - 1.5}:d=1.5",
        "-movflags", "+faststart", "out/video.mp4")
