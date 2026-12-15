@@ -13,7 +13,7 @@ Output hairatfacts/out_quiz/: video.mp4, preview.mp4 (Telegram), thumb.jpg, meta
 import json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "long"))
+sys.path.insert(0, os.path.join(ROOT, "long")); sys.path.insert(0, ROOT); sys.path.insert(0, HERE)  # HERE first: hairatfacts/make.py, not root make.py
 import make as M  # noqa: E402   (Hairat Shorts helpers: _quiz, shape, pixabay_picture, QUIZ_STYLE, QCOL)
 import make_long as ML  # noqa: E402
 from gemini_tts import speak  # noqa: E402
