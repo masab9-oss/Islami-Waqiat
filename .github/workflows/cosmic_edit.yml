@@ -8,7 +8,7 @@ on:
         default: "1"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   make:
@@ -46,9 +46,5 @@ jobs:
         run: |
           mkdir pv && for s in 1 4 7 10; do ffmpeg -v error -y -ss $s -i spacefacts/out/video.mp4 -frames:v 1 -vf scale=360:640 pv/f$s.png; done
           cd pv && ffmpeg -v error -y -i f1.png -i f4.png -i f7.png -i f10.png -filter_complex hstack=4 grid.jpg && rm f*.png
-          echo "grid made"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: edit-preview
-          path: pv/grid.jpg
-          retention-days: 1
+          git init -q -b tmp-cosmic-edit && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm preview \
+            && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" tmp-cosmic-edit
