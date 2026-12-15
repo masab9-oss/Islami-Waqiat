@@ -6,8 +6,6 @@ on:
       story:
         description: "Script id in hairatfacts/long/ (e.g. s01)"
         default: "s01"
-  schedule:
-    - cron: "25 0 * * *"   # after Cloudflare free limit resets: finish pictures of an unsent story
 
 permissions:
   contents: write

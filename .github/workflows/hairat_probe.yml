@@ -1,0 +1,15 @@
+name: Hairat archival photo probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python hairatfacts/tools/commons_probe.py hairatfacts/long/probe "Violet Jessop" "RMS Titanic departing Southampton" "Hachiko" "RMS Olympic Hawke collision" "HMHS Britannic"
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add hairatfacts/long/probe && git commit -qm "hairat archival photo probe" && git pull -q --rebase && git push -q
