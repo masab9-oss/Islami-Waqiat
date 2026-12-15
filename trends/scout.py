@@ -233,13 +233,34 @@ def novel(text, need_both=True):
     return not (v1.startswith("KNOWN") and v2.startswith("KNOWN"))   # purani queue: dono kahein "pata hai" tabhi hatao
 
 
-def strict(text, ch):
+def same_title(title):
+    import difflib
+    for t in SEEN:
+        clean = re.sub(r"#\S+|[^\w\s]", " ", t).lower().split()
+        if difflib.SequenceMatcher(None, " ".join(clean), " ".join(re.findall(r"\w+", title.lower()))).ratio() > 0.85:
+            return t
+    return None
+
+
+def top_topics(ch, k=8):
+    """Sab se zyada dekhe gaye trending videos ke topic (title), mana alfaaz wale nikaal kar."""
+    bad = BAD_HAIRAT if ch == "hairat" else BAD_ALL
+    rel = r"राम|भगवान|मंदिर|देव|पूजा|मोदी|इस्लाम|قرآن|اسلام|Bhagwan|islamic|ramayan"
+    out = []
+    for t in SEEN:
+        t2 = re.sub(r"#\S+", "", t).strip(" |-")
+        if not re.search(bad, t2, re.I) and not re.search(rel, t2, re.I):
+            out.append(t2[:110])
+    return out[:k]
+
+
+def strict(text, ch, exact=False):
     """Sab qawaid: blocklist -> copy check -> 2 safety checkers -> 2 fact checkers. Koi bhi NO = fact phenk do."""
     bad = re.search(BAD_HAIRAT if ch == "hairat" else BAD_ALL, text, re.I)
     if bad:
         print("   blocked word:", bad.group(0))
         return False
-    c = copied(text)
+    c = same_title(text.split(". ")[0]) if exact else copied(text)   # exact: topic wahi, alfaaz apne
     if c:
         print("   too close to a trending video:", c[:60])
         return False
@@ -250,7 +271,7 @@ def strict(text, ch):
     print("   safety:", v1[:8] or "-", "/", v2[:8] or "-")
     if not (v1.startswith("SAFE") and v2.startswith("SAFE")):
         return False
-    if not novel(text.split("\nVISUALS:")[0]):
+    if not exact and not novel(text.split("\nVISUALS:")[0]):   # trend topic ki demand views se sabit hai
         return False
     return true_fact(text.split("\nVISUALS:")[0])
 
@@ -271,21 +292,23 @@ violent or fake-scary theme completely."""
 
 # ---------------------------------------------------------------- naye facts (har channel ka apna format)
 EN_FORMAT = """Write {k} NEW short-video scripts for the English YouTube Shorts channel "{name}" ({about}), US/Europe audience.
-Ride what is trending right now. This week's trend notes (patterns only):
-{notes}
-Use those topics, angles, hook styles and humor TYPES, but write 100% ORIGINAL text: never reuse a title, line
-or joke from any other channel.
+Make videos on EXACTLY the topics that are trending right now. These are the most viewed Shorts in our niche
+this week (most viewed first):
+{tops}
+For EACH of these, if it is a real fact topic that fits our channel, write one script on the SAME topic / SAME
+question (e.g. "How fast does Jupiter spin?" -> a video answering how fast Jupiter spins). Skip ones that are just
+clips/compilations, not a fact. Use your OWN title (worded differently from theirs) and your own words: never reuse their title wording, lines or jokes.
+Style notes from the trend analysis: {notes}
 Rules: only facts that are 100% true and well established (encyclopedia, NASA, scientific consensus); no myths, no
 "studies suggest", no exaggerated numbers (round carefully, say "about"); numbers written as words.
-Only facts that genuinely SURPRISE adults who watch lots of fact videos: no school-textbook basics, no kids'
-facts, no famous trivia everyone has heard (NOT octopus three hearts, Venus day, crows remember faces, honey never
-spoils, flamingos pink from food). Go for lesser-known but solid facts about familiar animals/objects.
+Inside each topic, give the most surprising true details (not kids' basics).
 Drama and jokes only in the TONE, never in the facts: every factual sentence must be literally true as written
 (no "secretly", no "killing us", no "you are dead", no fake danger). Prefer one solid fact explained well over many.
 {visual}
 Do NOT repeat these subjects: {old}
 Return ONLY a JSON array, each item:
-{{"animal": "<{subj_word}, 1-3 words, exactly what must be on screen>",
+{{"topic": "<the trending title this answers, copied exactly from the list>",
+ "animal": "<{subj_word}, 1-3 words, exactly what must be on screen>",
  "title": "<max 55 chars: a How / Why / What-happens-if QUESTION the video answers (viral fact Shorts use this most), no spoiler>",
  "hook": "<4-8 word scroll-stopping opener that poses the same question or its most shocking part>",
  "keywords": ["<4 English stock-video search terms, each containing the {subj_word}>"],
@@ -324,19 +347,19 @@ def _append(path, new):
     open(path, "w", encoding="utf-8").write(raw)
 
 
-def new_english(ch, notes, path, week):
+def new_english(ch, notes, path, week, tops):
     facts = json.load(open(path, encoding="utf-8"))
     old = "; ".join(f"{f['animal']}: {f['title']}" for f in facts)
     s = EN_SUBJ[ch]
     got = []
-    for _ in range(3):   # most fail the strict 2-checker test, so ask for plenty
-        got += _json(_ask(EN_FORMAT.format(k=CHANNELS[ch]["n_new"] * 4, notes=notes, old=old, **s))) or []
-        if len(got) >= CHANNELS[ch]["n_new"] * 6:
+    for _ in range(2):
+        got += _json(_ask(EN_FORMAT.format(k=len(tops), tops="\n".join(f"{i+1}. {t}" for i, t in enumerate(tops)), notes=notes, old=old, **s))) or []
+        if len(got) >= len(tops):
             break
     print(len(got), "candidates")
     n, added = max(f["n"] for f in facts), 0
     for f in got:
-        if added >= CHANNELS[ch]["n_new"]:
+        if added >= CHANNELS[ch]["n_new"] + 2:
             break
         sc, an = (f.get("script") or "").strip(), (f.get("animal") or "").strip()
         if not an or not f.get("title") or len(f.get("keywords", [])) < 3 or not 230 < len(sc) < 900:
@@ -348,12 +371,20 @@ def new_english(ch, notes, path, week):
         if ch == "animal" and not pixabay_ok(an):
             print("skip (few clips)", an)
             continue
-        if not strict(f"{f['title']}. {f.get('hook', '')}. {sc}\nVISUALS: {an}; " + "; ".join(map(str, f["keywords"])), ch):
+        if same_title(f["title"]):   # topic wahi, lekin title apne alfaaz mein
+            nt = _ask("Rewrite this YouTube Shorts title with the SAME question/meaning but clearly different words, "
+                      "max 55 chars, reply with the title only: " + f["title"]).strip().strip('"').split("\n")[0]
+            if nt and not same_title(nt):
+                print("   retitled:", f["title"], "->", nt)
+                f["title"] = nt
+        exact = bool(f.get("topic")) and any(f["topic"].strip()[:40].lower() == t[:40].lower() for t in tops)
+        if not strict(f"{f['title']}. {f.get('hook', '')}. {sc}\nVISUALS: {an}; " + "; ".join(map(str, f["keywords"])), ch, exact):
             print("skip (rules)", f["title"])
             continue
         n += 1
         facts.append({"n": n, "animal": an, "title": f["title"][:60], "hook": (f.get("hook") or f["title"])[:60],
                       "keywords": f["keywords"][:4], "script": sc, "trend": week,
+                      **({"exact": True, "trend_topic": f["topic"][:110]} if exact else {}),
                       "tags": [str(t).lower()[:60] for t in f.get("tags", []) if isinstance(t, str)
                                and not re.search(BAD_ALL, t, re.I)][:6]})
         added += 1
@@ -363,11 +394,14 @@ def new_english(ch, notes, path, week):
     return added
 
 
-def new_hairat(notes, path, week):
+def new_hairat(notes, path, week, tops):
     sys.path.insert(0, os.path.join(ROOT, "hairatfacts"))
     import new_facts  # noqa: E402  (Hairat ka apna format + checks)
     new_facts._ask = _ask
-    hint = ("\nThis week these themes trend on Urdu/Hindi fact Shorts (patterns only, write your OWN original "
+    hint = ("\nMOST IMPORTANT: make facts on EXACTLY these trending topics (most viewed Urdu/Hindi fact Shorts now), "
+            "same topic / same question, your own words, skipping any that is religious, political or not a fact:\n"
+            + "\n".join("- " + t for t in tops) +
+            "\nThis week these themes trend on Urdu/Hindi fact Shorts (patterns only, write your OWN original "
             "facts and words, never copy anyone's lines):\n" + notes +
             "\nPick subjects that ride these trends where they fit the categories; a light, clean, desi-funny "
             "remark is welcome. Only facts that genuinely surprise ADULTS (no school-book or kids' basics, nothing most "
@@ -375,7 +409,15 @@ def new_hairat(notes, path, week):
             "(e.g. 'X kaise hota hai?', 'Y kyun hota hai?'), answered in the video. IGNORE any religious, political, sectarian, romantic or scary theme in these notes. "
             "Keywords must show only objects, nature, animals, food, machines or space: never women, beaches, "
             "parties or people in revealing clothes.")
-    return new_facts.add(path, k=CHANNELS["hairat"]["n_new"] * 3, hint=hint, tag=week, check=lambda t: strict(t, "hairat"))
+    before = {f["n"] for f in json.load(open(path, encoding="utf-8"))}
+    added = new_facts.add(path, k=CHANNELS["hairat"]["n_new"] * 3, hint=hint, tag=week, check=lambda t: strict(t, "hairat", exact=True))
+    if added:   # bilkul trending topic wale: pick() inhen sab se pehle uthaye
+        facts = json.load(open(path, encoding="utf-8"))
+        for f in facts:
+            if f["n"] not in before:
+                f["exact"] = True
+        json.dump(facts, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    return added
 
 
 def notes_text(a):
@@ -442,9 +484,9 @@ def main():
         path = os.path.join(ROOT, cfg["dir"], "facts.json")
         # roz chalta hai: trend wale facts kam hon tabhi naye likho (har video trend wali rahe, dher na lage)
         used = set(json.load(open(os.path.join(ROOT, cfg["dir"], "used.json"))))
-        waiting = [f for f in json.load(open(path, encoding="utf-8")) if f.get("trend") and f["n"] not in used]
-        if len(waiting) >= cfg["n_new"] + 1 and not force:
-            print(f"{ch}: {len(waiting)} trend facts already waiting, skip")
+        waiting = [f for f in json.load(open(path, encoding="utf-8")) if f.get("exact") and f["n"] not in used]   # Masab: har Short bilkul trending topic par
+        if len(waiting) >= cfg["n_new"] + 1 and not (force or os.environ.get("GEN") == "1"):
+            print(f"{ch}: {len(waiting)} exact-trend facts already waiting, skip")
             continue
         # YouTube search (100 units) sirf har 3 din; beech ke din pichla analysis
         cache = os.path.join(HERE, ch + ".json")
@@ -472,7 +514,9 @@ def main():
         notes = notes_text(old["analysis"])
         print(notes)
         before = {f["n"] for f in json.load(open(path, encoding="utf-8"))}
-        added = new_hairat(notes, path, week) if ch == "hairat" else new_english(ch, notes, path, week)
+        tops = top_topics(ch)
+        print("exact topics:", tops)
+        added = new_hairat(notes, path, week, tops) if ch == "hairat" else new_english(ch, notes, path, week, tops)
         ADDED[cfg["dir"]] = [f for f in json.load(open(path, encoding="utf-8")) if f["n"] not in before]
         report.append(f"{ch}: {added} naye trend facts")
     print("\n" + "\n".join(report))

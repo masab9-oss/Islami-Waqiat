@@ -8,6 +8,9 @@ on:
       channels:
         description: "animal space hairat (khali = teeno)"
         default: ""
+      gen:
+        description: "1 = abhi naye trend facts likho (line bhari ho tab bhi)"
+        default: "0"
       save:
         description: "1 = facts.json mein save, 0 = sirf test (tmp-trends branch par)"
         default: "1"
@@ -44,6 +47,7 @@ jobs:
           CF_TOKEN: ${{ secrets.CF_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          GEN: ${{ inputs.gen }}
         run: python3 trends/scout.py ${{ inputs.channels }}
 
       - name: Save

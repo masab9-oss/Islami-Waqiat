@@ -37,7 +37,7 @@ def pick(force):
     left = [f for f in FACTS if f["n"] not in used]
     if not left:
         sys.exit("All animal facts used: add new ones to facts.json")
-    f = next((x for x in left if x.get("trend")), left[0])   # trending-topic facts (trends/scout.py) first
+    f = next((x for x in left if x.get("exact")), None) or next((x for x in left if x.get("trend")), left[0])   # exact trending topic first, then other trend facts
     json.dump(used + [f["n"]], open(USED, "w"))
     return f
 

@@ -49,7 +49,7 @@ def pick(force):
         print("All facts used: add new ones to facts.json")
         sys.exit(1)
     # category badalti rahe: pichli 3 videos wali category dobara na aaye (har umar ke liye variety)
-    left.sort(key=lambda x: not x.get("trend"))  # trend wale facts (trends/scout.py) pehle
+    left.sort(key=lambda x: (not x.get("exact"), not x.get("trend")))  # bilkul trending topic pehle, phir trend wale
     byn = {x["n"]: x.get("cat") for x in FACTS}
     last = [byn.get(u) for u in used[-3:]]
     f = next((x for x in left if x.get("cat") and x.get("cat") not in last), left[0])
