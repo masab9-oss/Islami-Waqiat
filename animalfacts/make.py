@@ -293,7 +293,8 @@ def fetch(term, fact, used, k):
     """Up to k AI-checked clips (must show the animal) for one search term."""
     got = []
     try:
-        hits = nasa(term) + pexels(term) + pixabay(term)
+        # moving cinematic footage first when the channel asks (NASA reels often start on graphics/talking heads)
+        hits = (pixabay(term) + pexels(term) + nasa(term)) if CH.get("pixabay_first") else (nasa(term) + pexels(term) + pixabay(term))
     except Exception as e:  # noqa: BLE001
         print("search failed", term, type(e).__name__)
         return got
