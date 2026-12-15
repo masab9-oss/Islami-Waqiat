@@ -139,6 +139,8 @@ jobs:
           V=out/video.mp4
           EP=$(python3 -c "import json;print(json.load(open('out/meta.json')).get('episode',''))")
           if [ -n "$EP" ]; then
+            # 15 Dec Masab: Seerah qist ka Short FB par sirf qist ki poori video ke BAAD (fb_reels.yml karta hai)
+            echo "Seerah Short: FB par fb_reels.yml qist ke baad daalega"; exit 0
             cp -r out /tmp/yt_out
             python3 -c "import json;json.dump(['%02d'%i for i in range(1,100) if '%02d'%i!='$EP'],open('/tmp/fbdone.json','w'))"
             if SHORTS_DONE=/tmp/fbdone.json FB_REEL=1 python3 long/ep_short.py; then cp out/video.mp4 /tmp/fb_reel.mp4 && V=/tmp/fb_reel.mp4; fi
