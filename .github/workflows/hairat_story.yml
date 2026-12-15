@@ -38,6 +38,7 @@ jobs:
           F=""; for s in ${{ inputs.stories }}; do F="$F hairatfacts/stories/$s.json"; done
           python hairatfacts/story_short.py $F 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
       - name: Telegram
+        continue-on-error: true
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -54,6 +55,7 @@ jobs:
           [ "$n" -gt 0 ] && curl -s "$T/sendMessage" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
             --form-string "text=Ye $n kahani wale Shorts ke samples hain (asli purani photos + asli clips, Charon awaz). Pasand hon to likhein: Hairat kahaniyan theek hain" | head -c 100
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: hairat-stories
           path: |
