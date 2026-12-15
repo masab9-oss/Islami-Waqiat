@@ -234,7 +234,7 @@ def analyse(path):
 def plan(edit, period):
     """List of (start, dur, kind, args)."""
     chat = edit["chat"]
-    cl = edit.get("chat_len", 2.1)   # Masab 15 Dec: a bit slower, so viewers can read
+    cl = edit.get("chat_len", 2.5)   # Masab 15 Dec: a bit slower, so viewers can read
     seq, t = [], 0.0
     for body, who, line in chat:
         seq.append((t, cl, "chat", (body, who, line)))
@@ -243,7 +243,7 @@ def plan(edit, period):
     seq.append((t, 0.9, "pov", tuple(edit["pov"])))
     t = drop
     cut = period
-    while cut < 0.5:          # ~0.5-0.7 s per shot (Masab: first sample, just a little slower)
+    while cut < 0.65:         # ~0.5-0.7 s per shot (Masab: first sample, just a little slower)
         cut *= 2
     main = edit.get("main") or [chat[0][0]]
     others = edit.get("also", ["earth", "jupiter", "saturn", "mars", "neptune", "venus", "uranus", "moon", "mercury"])
