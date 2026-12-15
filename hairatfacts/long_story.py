@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hairat Facts LONG video (8-10 min, 16:9): old stories with a lesson, calm storyteller voice, no jokes.
+"""Hairat Facts LONG video (8-10 min, 16:9): true amazing stories, calm storyteller voice, no jokes.
 
     python hairatfacts/long_story.py hairatfacts/long/s01.json
 
@@ -24,13 +24,13 @@ VOICE_STYLE = ("Read this Urdu story like a calm, warm, serious Pakistani storyt
                "clear pauses between sentences, a little suspense in tense moments, gentle at the lesson lines. "
                "No jokes, no laughing, no over-acting. Pakistani Urdu accent.\n\n")
 Q = ("You check pictures for a family story video watched by Pakistani families. The picture MUST clearly show: {need}. "
-     "Forbidden: any woman or girl, nudity or bare chest, revealing clothes, blood or gore, any text, letters or watermark, "
+     "Forbidden: nudity, bare chest, any woman or girl in revealing clothes or with bare arms, legs, shoulders or chest, blood or gore, any text, letters or watermark, "
      "modern things (cars, phones, electric poles, modern buildings), badly deformed people (extra limbs, melted faces, "
      "broken hands), crosses, idols or statues. "
      'Answer JSON only: {{"shows": true/false, "forbidden": true/false, "seen": "<5-10 words>"}}')
 
 
-def checked(jpg, need):
+def checked(jpg, need):  # all answering checkers must agree; none answering = reject
     from PIL import Image
     import io
     im = Image.open(io.BytesIO(jpg)).convert("RGB"); im.thumbnail((768, 768))
@@ -47,13 +47,16 @@ def checked(jpg, need):
     return answered > 0
 
 
+STORY_STYLE = None
+
+
 def picture(prompt, path, tries=3):
     for _ in range(tries):
         for name, fn in (("cf", ML.cf_image), ("hf", ML.hf_image)):
             if ML.LIMITS[name]:
                 continue
             try:
-                jpg = fn(STYLE + prompt)
+                jpg = fn((STORY_STYLE or STYLE) + prompt)
             except Exception as e:  # noqa: BLE001
                 print("  ", name, "stopped:", str(e)[:150], flush=True); ML.LIMITS[name] = True; continue
             if checked(jpg, prompt):
@@ -79,6 +82,7 @@ def voice(text, path):
 def main(path):
     os.makedirs(OUT, exist_ok=True)
     s = json.load(open(path, encoding="utf-8"))
+    global STORY_STYLE; STORY_STYLE = s.get("style")
     assets = os.path.join(HERE, "long", "assets", s["id"]); os.makedirs(assets, exist_ok=True)
     beats = [(pi, b) for pi, p in enumerate(s["parts"]) for b in p["beats"]]
 

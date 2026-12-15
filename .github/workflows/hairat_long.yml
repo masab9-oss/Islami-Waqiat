@@ -57,7 +57,7 @@ jobs:
         run: |
           curl -s --retry 3 --retry-all-errors --retry-delay 10 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
             --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
-            --form-string "caption=Hairat Facts LAMBI VIDEO sample (${{ steps.s.outputs.id }}): 5 sabaq-amoz purani kahaniyan, seedhi awaz, koi mazaq nahi. YouTube par NAHI gayi. Pasand ho to reply karein: Hairat lambi theek hai" \
+            --form-string "caption=Hairat Facts LAMBI VIDEO sample (${{ steps.s.outputs.id }}): 5 hairat angez sachi kahaniyan, Charon awaz, seedhi awaz, koi mazaq nahi. YouTube par NAHI gayi. Pasand ho to reply karein: Hairat lambi theek hai" \
             -F "video=@hairatfacts/out_long/preview.mp4" | head -c 300
           touch "hairatfacts/long/assets/${{ steps.s.outputs.id }}/SENT"
       - name: Keep full video (for upload after approval)
