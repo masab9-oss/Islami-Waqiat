@@ -48,11 +48,23 @@ def checked(jpg, need):  # all answering checkers must agree; none answering = r
 
 
 STORY_STYLE = None
+ML.LIMITS.setdefault("poll", False)
+
+
+def poll_image(prompt):
+    import random, urllib.parse, urllib.request
+    url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:1500]) + "?" +
+           urllib.parse.urlencode({"width": 1280, "height": 720, "seed": random.randint(1, 10**6), "model": "flux", "nologo": "true"}))
+    data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=180).read()
+    if len(data) < 20000:
+        raise RuntimeError("pollinations: empty picture")
+    print("  made by pollinations", flush=True)
+    return data
 
 
 def picture(prompt, path, tries=3):
     for _ in range(tries):
-        for name, fn in (("cf", ML.cf_image), ("hf", ML.hf_image)):
+        for name, fn in (("cf", ML.cf_image), ("hf", ML.hf_image), ("poll", poll_image)):
             if ML.LIMITS[name]:
                 continue
             try:
