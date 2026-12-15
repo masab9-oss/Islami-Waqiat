@@ -87,7 +87,7 @@ jobs:
           curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=⚠️ ${{ inputs.episode }} nahi bani. ${WHY}"
       - name: Start the next complete episode (Masab 13 Dec - all received episodes, one after another)
-        if: always() && inputs.voice_only != '1'
+        if: success() && inputs.voice_only != '1'   # only after a good build; failed ones made a 12-13-12 loop (15 Dec)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
