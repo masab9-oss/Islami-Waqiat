@@ -11,9 +11,10 @@ Short vertical video (<=90s) -> Reel. Longer -> normal page video.
 Without FB_URL the file is put on release "fbtmp" (public repo) so Facebook can fetch it;
 assets older than 2 days there are deleted on every run.
 """
-import datetime as dt, json, os, subprocess, sys, time
+import datetime as dt, json, os, re, subprocess, sys, time
 import requests
 import yt_upload as Y   # Composio MCP helper (tool())
+import fb_gate
 
 PAGE = os.environ.get("FB_PAGE_ID", "1560061957181011")
 REPO = os.environ.get("GH_REPO", "masab9-oss/Islami-Waqiat")
@@ -74,6 +75,24 @@ def run(slug, args):
     return resp.get("data") or {}
 
 
+def short_caption(c):
+    """Pehli line + YouTube links + chhota CTA + 4 hashtags, 400 se kam."""
+    ls = [l.strip() for l in c.splitlines() if l.strip()]
+    first = ls[0] if ls else TITLE
+    links, seen = [], set()
+    for l in ls[1:]:
+        u = re.search(r"https?://\S*youtu\S*", l)
+        if u and u.group(0) not in seen:
+            seen.add(u.group(0)); links.append(l)
+    links = links[:2]
+    tags = " ".join([t for t in re.findall(r"#\w+", c)][:4])
+    out = "\n\n".join([first] + (["\n".join(links)] if links else []) + ["Follow karein, roz naya waqia 🌙", tags])
+    while len(out) > 400 and links:
+        links = links[:-1]
+        out = "\n\n".join([first] + (["\n".join(links)] if links else []) + ["Follow karein, roz naya waqia 🌙", tags])
+    return out[:400]
+
+
 def ig_queue(url, ts):
     """15 Dec: Instagram ke liye apni file ka URL (FB ka 'source' URL Instagram par ERROR deta hai)."""
     try:
@@ -92,7 +111,7 @@ def ig_queue(url, ts):
 def main():
     if not Y.KEY:
         tg("⚠️ Facebook: COMPOSIO_API_KEY nahi mila, post nahi hui."); sys.exit(0)
-    dur, w, h = probe() if os.path.exists(V) else (999.0, 16, 9)   # FB_URL wali lambi qist
+    dur, w, h = probe()
     at = os.environ.get("FB_AT", "").strip()
     ts = None
     if at:
@@ -100,6 +119,12 @@ def main():
         ts = int(t.timestamp())
         if ts < time.time() + 15 * 60:   # Facebook: kam az kam 10 min aage
             ts = None
+    # 15 Dec: chhota caption (<400) + PAKKI JAANCH; fail = post nahi
+    global CAP
+    CAP = short_caption(CAP)
+    bad = fb_gate.check(V, CAP) if os.path.exists(V) else ["video file nahi"]
+    if bad:
+        raise SystemExit("jaanch fail, post NAHI ki: " + "; ".join(bad))
     url = host()
     print(f"duration {dur:.0f}s {w}x{h}, url {url}, at {ts}")
     if dur <= 90 and h > w:

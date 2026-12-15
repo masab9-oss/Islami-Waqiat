@@ -56,6 +56,14 @@ def main():
         v["source"] = requests.head(v["url"], allow_redirects=True, timeout=30).url or v["url"]
     except Exception:
         pass
+    # PAKKI JAANCH (15 Dec): file utaar kar check, fail = post nahi
+    import fb_gate
+    tmp = "/tmp/ig_check.mp4"
+    open(tmp, "wb").write(requests.get(v["source"], timeout=300).content)
+    bad = fb_gate.check(tmp, cap)
+    if bad:
+        done.append(v["id"]); json.dump(done, open(DONE, "w"))
+        raise SystemExit("jaanch fail, Instagram par NAHI dali: " + "; ".join(bad))
     c = run("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": "me", "video_url": v["source"], "media_type": "REELS",
             "caption": cap[:2100], "share_to_feed": True, "thumb_offset": 1500})
     cid = c.get("id") or (c.get("data") or {}).get("id")
