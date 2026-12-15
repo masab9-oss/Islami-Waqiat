@@ -202,7 +202,7 @@ def _eye(img):
     import base64
     b = base64.b64encode(img).decode()
     keys = [k.strip() for k in (os.environ.get("GEMINI_KEY", ""), os.environ.get("GEMINI_KEY_2", "")) if k.strip()]
-    for key in keys:
+    for key in keys * 2:   # dusra chakkar = 429 ke baad dobara koshish
         for m in ("gemini-flash-latest", "gemini-flash-lite-latest"):
             wait = 4.5 - (time.time() - _LAST[0])
             if wait > 0:
@@ -306,6 +306,16 @@ LET = ["A", "B", "C", "D"]
 
 
 def _quiz(fact):
+    for k in range(3):   # Gemini 429 par khali jawab aata hai -> dobara
+        try:
+            return _quiz1(fact)
+        except Exception as e:  # noqa: BLE001
+            print("quiz retry", k, str(e)[:60])
+            time.sleep(20)
+    return _quiz1(fact)
+
+
+def _quiz1(fact):
     """Quiz Short (Masab 14 Dec): sawal + A/B/C/D, 3 second countdown, phir jawab. Sahi jawab script se hi."""
     from hook import _ask
     t = _ask("From this checked Urdu fact script make ONE quiz for a Pakistani family YouTube Short. JSON only: "
