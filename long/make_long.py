@@ -335,6 +335,92 @@ def _shot_move(img, d, out, k):
          f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase,crop={W*2}:{H*2},zoompan={moves[k % 4]}:d={f+1}:s={W}x{H}:fps={FPS}"], out)
 
 
+def shot_from_clip(clip, d, out):
+    L = dur(clip); start = max(0.0, min(1.0, L - d - 0.1))
+    vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},eq=brightness=-0.05:saturation=0.9"
+    if L - start < d:
+        vf += f",setpts={(L - start) / d:.3f}*PTS" if (L - start) / d > 0.6 else ",loop=-1:size=32767"
+        vf = vf.replace(f",setpts={(L - start) / d:.3f}*PTS", f",setpts={d / (L - start):.3f}*PTS")
+    enc(["-ss", f"{start:.2f}", "-i", clip, "-t", f"{d:.2f}", "-vf", vf], out)
+
+
+def shot_light(d, out):
+    from PIL import Image, ImageDraw, ImageFilter
+    img = Image.new("RGB", (W, H), (6, 10, 22)); glow = Image.new("L", (W, H), 0); dr = ImageDraw.Draw(glow)
+    for r in range(520, 0, -8):
+        dr.ellipse([W/2-r, H/2-r, W/2+r, H/2+r], fill=int(255 * (1 - r/520) ** 2.2))
+    img = Image.composite(Image.new("RGB", (W, H), (255, 250, 235)), img, glow.filter(ImageFilter.GaussianBlur(40)))
+    p = os.path.join(OUT, "light.png"); img.save(p)
+    enc(["-loop", "1", "-i", p, "-t", f"{d:.2f}", "-vf", f"fps={FPS},eq=brightness='0.03*sin(2*PI*t/5)':eval=frame"], out)
+
+
+def shot_card(d, out):
+    from PIL import Image
+    p = os.path.join(OUT, "card.png"); Image.new("RGB", (W, H), (8, 12, 20)).save(p)
+    enc(["-loop", "1", "-i", p, "-t", f"{d:.2f}", "-vf", f"fps={FPS}"], out)
+
+
+EXTENT = (33.0, 57.0, 11.0, 33.0)
+
+
+def shot_map(d, out, places, route):
+    from PIL import Image, ImageDraw
+    p = os.path.join(OUT, "map.png")
+    if not os.path.exists(p):
+        try:
+            import matplotlib; matplotlib.use("Agg")
+            import matplotlib.pyplot as plt, cartopy.crs as ccrs, cartopy.feature as cf
+            fig = plt.figure(figsize=(W/100, H/100), dpi=100); ax = fig.add_axes([0, 0, 1, 1], projection=ccrs.PlateCarree())
+            ax.set_extent(EXTENT, crs=ccrs.PlateCarree())
+            ax.add_feature(cf.OCEAN.with_scale("50m"), facecolor="#1d3b4f"); ax.add_feature(cf.LAND.with_scale("50m"), facecolor="#c9a86a")
+            ax.add_feature(cf.COASTLINE.with_scale("50m"), edgecolor="#6b4f2a", linewidth=1.2); ax.axis("off")
+            fig.savefig(p, dpi=100); plt.close(fig)
+        except Exception as e:  # noqa: BLE001
+            print("map base failed", e); Image.new("RGB", (W, H), (201, 168, 106)).save(p)
+    base = Image.open(p).convert("RGB").resize((W, H))
+    xy = lambda la, lo: ((lo - EXTENT[0]) / (EXTENT[1] - EXTENT[0]) * W, (EXTENT[3] - la) / (EXTENT[3] - EXTENT[2]) * H)
+    pos = {n: xy(la, lo) for n, la, lo in places}; pts = [pos[n] for n in route]
+    seg = [math.dist(pts[i], pts[i+1]) for i in range(len(pts)-1)]; total = sum(seg) or 1
+    n = max(2, int(d * 10)); fd = out + "_f"; os.makedirs(fd, exist_ok=True)
+    for f in range(n):
+        im = base.copy(); dr = ImageDraw.Draw(im)
+        for x, y in pos.values():
+            dr.ellipse([x-12, y-12, x+12, y+12], fill=(120, 20, 20), outline=(255, 240, 200), width=3)
+        want, acc, path = total * min(1, f / (n * 0.8)), 0, [pts[0]]
+        for i, s in enumerate(seg):
+            if acc + s <= want:
+                path.append(pts[i+1]); acc += s
+            else:
+                r = (want - acc) / s if s else 0
+                path.append((pts[i][0] + (pts[i+1][0]-pts[i][0]) * r, pts[i][1] + (pts[i+1][1]-pts[i][1]) * r)); break
+        dr.line(path, fill=(150, 20, 20), width=9); x, y = path[-1]; dr.ellipse([x-16, y-16, x+16, y+16], fill=(230, 60, 40))
+        im.save(os.path.join(fd, f"{f:04d}.png"))
+    enc(["-framerate", f"{n/d:.4f}", "-i", os.path.join(fd, "%04d.png"), "-vf", f"fps={FPS}", "-t", f"{d:.2f}"], out)
+    return pos
+
+
+# ------------------------------------------------------------------ subtitles
+def ts(t):
+    return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
+
+
+def sub_lines(text, a, b):
+    lines = []
+    for p in [p for p in re.split(r"(?<=[۔؟!،])\s+", text) if p.strip()]:
+        cur = ""
+        for w in p.split():
+            if len(cur) + len(w) > 46 and cur:
+                lines.append(cur); cur = w
+            else:
+                cur = (cur + " " + w).strip()
+        if cur:
+            lines.append(cur)
+    tot = sum(len(x) for x in lines) or 1; out, t = [], a
+    for x in lines:
+        e = t + (b - a) * len(x) / tot; out.append((t, e, "Sub", x)); t = e
+    return out
+
+
 def write_ass(entries, path):
     head = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 0\n\n[V4+ Styles]\n"
             "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"

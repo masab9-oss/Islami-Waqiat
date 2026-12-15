@@ -27,7 +27,11 @@ STAGE=os.environ.get("STAGE","")
 if STAGE=="save":
     json.dump([saved,big],open("/tmp/saved.json","w")); print("saved",len(saved)); raise SystemExit(0)
 if STAGE=="review":
-    saved,big=json.load(open("/tmp/saved.json"))
+    if os.environ.get("RECHECK"):      # e.g. 20261214 -> check every saved picture of that day again
+        import glob
+        saved,big=sorted(x for x in glob.glob(f"{D}/{os.environ['RECHECK']}_*") if not x.endswith(".json")),0
+    else:
+        saved,big=json.load(open("/tmp/saved.json"))
 import time as _t
 START=_t.time()
 
@@ -35,38 +39,60 @@ ASK=("You review one clip for an Urdu Islamic history YouTube channel (6th-7th c
      "Look at the frames. Answer in simple Roman Urdu (Latin letters only), max 2 short lines: what it shows, and any problem: "
      "a clearly visible human face (not allowed), modern things (not allowed), wrong era, distorted hands/bodies, glitches, text/watermark. "
      "Start with a score like 7/10.")
-def review(path):
-    if not G: return "(Gemini key nahi)"
-    if _t.time()-START > 480: return "(waqt khatam, check nahi kiya; tasveer save hai)"
-    frames=[]
-    if path.endswith(".mp4"):
-        for t in ("0.5","3","6"):
-            j=f"/tmp/f{t}.jpg"
-            subprocess.run(["ffmpeg","-v","error","-y","-ss",t,"-i",path,"-frames:v","1","-vf","scale=640:-2",j])
-            if os.path.exists(j): frames.append(open(j,"rb").read()); os.remove(j)
-    else:
-        frames=[open(path,"rb").read()]
-    parts=[{"text":ASK}]+[{"inline_data":{"mime_type":"image/jpeg","data":base64.b64encode(b).decode()}} for b in frames]
-    import time
-    # 13 Dec: 35 pictures at once hit Gemini's per-minute limit (429) -> "check nahi ho saka". Wait and retry.
-    for m in ("gemini-flash-latest","gemini-flash-lite-latest")*4:
-        time.sleep(7)
+GQ=os.environ.get("GROQ_KEY","").strip()
+GROQ_MODELS=("meta-llama/llama-4-scout-17b-16e-instruct","qwen/qwen3.8-27b")
+JSON_ASK=(" Reply ONLY JSON: {\"ok\": true/false, \"note\": \"Roman Urdu, max 12 words; the problem if not ok\"}."
+          " ok=false only for: a clearly visible human face, modern things, text/watermark, broken/distorted bodies.")
+
+def _groq(b):
+    for m in GROQ_MODELS:
+        try:
+            req=urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", data=json.dumps({
+                "model":m,"temperature":0,"max_tokens":200,"response_format":{"type":"json_object"},
+                "messages":[{"role":"user","content":[{"type":"text","text":ASK+JSON_ASK},
+                    {"type":"image_url","image_url":{"url":"data:image/jpeg;base64,"+base64.b64encode(b).decode()}}]}]}).encode(),
+                headers={"Content-Type":"application/json","Authorization":"Bearer "+GQ,"User-Agent":"islami-bot"})
+            return json.loads(json.load(urllib.request.urlopen(req, timeout=60))["choices"][0]["message"]["content"])
+        except Exception as e:
+            print("groq", m, str(e)[:120])
+    return None
+
+def _gemini(b):
+    for m in ("gemini-flash-lite-latest","gemini-flash-latest"):
         try:
             req=urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={G}",
-                data=json.dumps({"contents":[{"parts":parts}]}).encode(), headers={"Content-Type":"application/json"})
-            r=json.load(urllib.request.urlopen(req, timeout=90))
-            return "".join(p.get("text","") for p in r["candidates"][0]["content"]["parts"]).strip()
+                data=json.dumps({"contents":[{"parts":[{"text":ASK+JSON_ASK},{"inline_data":{"mime_type":"image/jpeg","data":base64.b64encode(b).decode()}}]}],
+                                 "generationConfig":{"responseMimeType":"application/json"}}).encode(), headers={"Content-Type":"application/json"})
+            r=json.load(urllib.request.urlopen(req, timeout=60))
+            return json.loads("".join(p.get("text","") for p in r["candidates"][0]["content"]["parts"]))
         except Exception as e:
-            print("gemini", m, e)
-            if "429" in str(e): time.sleep(25)
-    return "(check nahi ho saka)"
+            print("gemini", m, str(e)[:120])
+    return None
 
-lines=[]
-for i,p in enumerate(saved,1):
-    cap=""
-    try: cap=json.load(open(p+".json"))["caption"][:40]
-    except Exception: pass
-    lines.append(f"{i}. {cap}\n{review(p)}")
+def review(path):
+    """15 Dec: Gemini alone was always 429 on big batches -> 59/61 unchecked. Now Groq vision first, Gemini backup,
+    a few quick rounds over the pictures still unchecked, and ONE short summary on Telegram."""
+    if path.endswith(".mp4"):
+        j="/tmp/f.jpg"; subprocess.run(["ffmpeg","-v","error","-y","-ss","1","-i",path,"-frames:v","1","-vf","scale=640:-2",j]); b=open(j,"rb").read()
+    else:
+        b=open(path,"rb").read()
+    return (_groq(b) if GQ else None) or (_gemini(b) if G else None)
+
+import time
+res={}
+for rnd in range(4):
+    for p in saved:
+        if p in res or _t.time()-START > 900: continue
+        r=review(p)
+        if r is not None: res[p]=r
+        time.sleep(1.5)
+    if len(res)==len(saved) or _t.time()-START > 900: break
+    time.sleep(40)
+bad=[(i,res[p].get("note","")) for i,p in enumerate(saved,1) if p in res and res[p].get("ok") is False]
+left=[i for i,p in enumerate(saved,1) if p not in res]
 total=len([x for x in os.listdir(D) if not x.endswith(".json")])
-head=f"🎞 Clip library: {len(saved)} naye save hue, kul {total}."+(f" {big} file 20MB se bari thi, unhein chhota kar ke bhejein." if big else "")
-say(head + ("\n\n" + "\n\n".join(lines) if lines else ""))
+msg=f"🎞 {len(saved)} tasveerein save hui (kul {total}). Check: {len(res)-len(bad)} theek"
+msg+=(f", {len(bad)} mein masla:\n"+"\n".join(f"#{i}: {n}" for i,n in bad)) if bad else "."
+if left: msg+=f"\n{len(left)} check nahi ho sakin (AI limit): #"+", #".join(map(str,left))
+if big: msg+=f"\n{big} file 20MB se bari thi, chhoti kar ke bhejein."
+if saved: say(msg)

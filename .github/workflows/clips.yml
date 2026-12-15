@@ -6,6 +6,9 @@ on:
       files:
         description: "clips from the Manager bot (json)"
         default: "[]"
+      recheck:
+        description: "YYYYMMDD: only re-check that day's saved pictures"
+        default: ""
 
 permissions:
   contents: write
@@ -17,7 +20,7 @@ concurrency:
 jobs:
   save:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Tools
@@ -38,10 +41,12 @@ jobs:
           git diff --cached --quiet || (git commit -m "clip library: new clips" && for i in 1 2 3 4 5; do git pull -q --rebase && git push && break; sleep 7; done)
       - name: Review on Telegram (time-boxed; pictures are already saved)
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 20
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GROQ_KEY: ${{ secrets.GROQ_KEY }}
           STAGE: review
+          RECHECK: ${{ inputs.recheck }}
         run: python library/save_clips.py
