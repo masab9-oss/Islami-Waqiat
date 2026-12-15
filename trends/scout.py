@@ -105,6 +105,8 @@ def desi(t):
 
 # ---------------------------------------------------------------- AI
 def _json(txt, kind="["):
+    if not isinstance(txt, str):
+        txt = json.dumps(txt, ensure_ascii=False)
     m = re.search(r"\[.*\]" if kind == "[" else r"\{.*\}", txt or "", re.S)
     try:
         return json.loads(m.group(0)) if m else None
@@ -151,7 +153,8 @@ def _cf(prompt):
     try:
         r = _post(f"https://api.cloudflare.com/client/v4/accounts/{a}/ai/run/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
                   {"messages": [{"role": "user", "content": prompt}], "max_tokens": 4000}, {"Authorization": "Bearer " + t})
-        return r["result"]["response"]
+        out = r["result"]["response"]
+        return out if isinstance(out, str) else json.dumps(out, ensure_ascii=False)   # CF kabhi JSON khud parse kar deta hai
     except Exception as e:  # noqa: BLE001
         print("cf", str(e)[:80])
         return ""
