@@ -44,7 +44,7 @@ jobs:
         run: |
           T=https://api.telegram.org/bot${TELEGRAM_TOKEN}
           n=0
-          for v in hairatfacts/out_story/st*.mp4; do
+          for v in hairatfacts/out_story/st[0-9][0-9].mp4; do
             [ -f "$v" ] || continue; n=$((n+1)); j="${v%.mp4}.json"
             TITLE=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['title'])" "$j")
             curl -s --retry 3 --retry-all-errors --retry-delay 10 "$T/sendVideo" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
@@ -56,5 +56,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: hairat-stories
-          path: hairatfacts/out_story/st*.*
+          path: |
+            hairatfacts/out_story/st[0-9][0-9].mp4
+            hairatfacts/out_story/st[0-9][0-9].json
           retention-days: 7
