@@ -43,7 +43,8 @@ def main():
     # 15 Dec: FB ka 'source' URL (dash, bina awaz) Instagram par ERROR deta tha. Ab fb_composio.py
     # har Reel ki apni file ka URL long/ig_queue.json mein rakhta hai; jis ka waqt aa gaya, us mein se ek.
     q = json.load(open("long/ig_queue.json")) if os.path.exists("long/ig_queue.json") else []
-    ready = [x for x in q if x["at"] <= time.time() + 120 and x["url"] not in done]
+    ready = [x for x in q if x["at"] <= time.time() + 120 and x["url"] not in done
+             and x.get("title", "") not in done]   # same Reel dobara nahi (title se bhi)
     if not ready:
         print("Instagram: koi nayi Reel nahi"); return
     v = sorted(ready, key=lambda x: x["at"])[0]
@@ -71,7 +72,7 @@ def main():
         raise SystemExit("Instagram container id nahi mili: " + json.dumps(c)[:300])
     p = run("INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH", {"ig_user_id": "me", "creation_id": str(cid), "max_wait_seconds": 300})
     mid = p.get("id") or (p.get("data") or {}).get("id")
-    done.append(v["id"])
+    done += [v["id"], v.get("title", "")]
     json.dump(done, open(DONE, "w"))
     print("Instagram reel", mid, "from FB", v["id"])
     tg(f"✅ Instagram (@IslamiWaqiat9) par Reel gai\n{(v.get('title') or cap.splitlines()[0])[:120]}")
