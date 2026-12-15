@@ -85,8 +85,13 @@ def add(path, k=6, hint="", tag=None, check=None, only=None):
             continue
         if f["subject"].lower() in old.lower():
             continue
-        if not (check(f"{f['subject']}. {s}\nVISUALS: " + "; ".join(map(str, f["keywords"]))) if check else _ask(CHECK.format(s=s)).strip().upper().startswith("YES")):
-            print("skip (fact check)", f["subject"])
+        if check:
+            ok, ans = check(f"{f['subject']}. {s}\nVISUALS: " + "; ".join(map(str, f["keywords"]))), ""
+        else:  # Groq/gpt-oss kabhi "**YES**" ya "Answer: YES" likhta hai
+            ans = _ask(CHECK.format(s=s))
+            ok = "YES" in re.sub(r"[^A-Z ]", " ", ans.upper()).split()[:4]
+        if not ok:
+            print("skip (fact check)", f["subject"], "|", ans.strip()[:60].replace("\n", " "))
             continue
         n += 1
         facts.append({"n": n, "cat": f["cat"], "subject": f["subject"][:60],
