@@ -43,7 +43,17 @@ def main():
     if os.environ.get("FB_REEL"):
         # 15 Dec: Facebook Reel = poori 9:16 jaisi: tasveer bari (zoom), upar bara sawal, pehla kala second chhor do
         st = START if START > 0 else 1.2
-        hk = (hook0 or f"Seerat un Nabi Qist {int(ep)}").replace("'", "").replace(":", " ").replace("%", "")
+        if START > 0:   # 2nd Reel: beech ka hissa, jumla tootne se bachne ke liye qareebi khamoshi par shuru
+            try:
+                r = subprocess.run(["ffmpeg", "-v", "info", "-ss", str(START - 15), "-t", "30", "-i", src, "-vn",
+                                    "-af", "silencedetect=n=-35dB:d=0.35", "-f", "null", "-"], capture_output=True, text=True)
+                ends = [START - 15 + float(x) for x in re.findall(r"silence_end: ([0-9.]+)", r.stderr)]
+                if ends:
+                    st = min(ends, key=lambda t: abs(t - START))
+            except Exception:
+                pass
+        hk = (hook0 or f"Seerat un Nabi Qist {int(ep)}") if START <= 0 else f"Seerat un Nabi Qist {int(ep)} - Agla Hissa"
+        hk = hk.replace("'", "").replace(":", " ").replace("%", "")
         words, lines, cur = hk.split(), [], ""
         for w_ in words:
             if len(cur) + len(w_) + 1 > 26 and cur:

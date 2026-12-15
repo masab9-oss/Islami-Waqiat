@@ -1,13 +1,14 @@
 name: Facebook extra Reel (purani Seerah qist ka Short)
 
-# 15 Dec (Masab OK): FB page par roz 2-3 Reels, kam az kam 4-5 ghante ke faasle par,
+# 15 Dec (Masab): qist 4 PM PKT, phir USI qist ki 2 Reels 8 PM aur 11 PM PKT.
 # + 1 Seerah qist (seerah_fb.yml 9:30 PM PKT). Ye wala roz 3 PM PKT (10:00 UTC) par
 # us qist ka 45s hook Reel daalta hai jis ki POORI video pichli raat page par aa chuki (Masab 15 Dec).
 # Agli qist = release epNN.mp4 jo long/fb_reels_done.json mein nahi (aur YouTube par ho).
 on:
   workflow_dispatch:
   schedule:
-    - cron: "20 9 * * *"
+    - cron: "20 14 * * *"   # Reel 1 (shuru ka hook) 15:00 UTC = 8 PM PKT
+    - cron: "20 17 * * *"   # Reel 2 (beech ka hissa) 18:00 UTC = 11 PM PKT
 
 permissions:
   contents: write
@@ -31,13 +32,17 @@ jobs:
           import json, os
           posted = sorted(e[2:] for e in json.load(open("long/fb_posted.json")) if e.startswith("ep"))
           done = json.load(open("long/fb_reels_done.json"))
-          todo = [e for e in posted if e not in done]
+          # har qist ke 2 Reels: "NN" (shuru ka hook) aur "NN-2" (beech ka hissa), qist ke baad hi
+          todo = [(e, part) for e in posted for part in (e, e + "-2") if part not in done]
           out = open(os.environ["GITHUB_ENV"], "a")
           if not todo:
-              out.write("SKIP=1\n"); print("Koi qist nahi jis ki poori video FB par ho aur Reel na bani ho")
+              out.write("SKIP=1\n"); print("Koi qist nahi jis ki poori video FB par ho aur Reel baqi ho")
           else:
-              json.dump(["%02d" % i for i in range(1, 200) if "%02d" % i != todo[0]], open("/tmp/fbdone.json", "w"))
-              out.write(f"EP={todo[0]}\n"); print("Reel for qist", todo[0])
+              e, part = todo[0]
+              json.dump(["%02d" % i for i in range(1, 200) if "%02d" % i != e], open("/tmp/fbdone.json", "w"))
+              out.write(f"EP={part}\nSTART={'150' if part.endswith('-2') else '0'}\n")
+              hh = "18" if part.endswith("-2") else "15"
+              out.write(f"AT_HOUR={hh}\n"); print("Reel", part)
           PY2
       - name: Install tools
         if: env.SKIP != '1'
@@ -52,7 +57,7 @@ jobs:
           SHORTS_DONE: /tmp/fbdone.json
           FB_REEL: "1"
         run: |
-          python long/ep_short.py || { echo "Sab purani qisten Reel ban chuki"; echo "SKIP=1" >> $GITHUB_ENV; }
+          python long/ep_short.py "$START" || { echo "Sab purani qisten Reel ban chuki"; echo "SKIP=1" >> $GITHUB_ENV; }
       - name: Post Reel (10:00 UTC)
         if: env.SKIP != '1'
         env:
@@ -72,10 +77,17 @@ jobs:
               l = c.split("\n", 1)
               c = l[0] + f"\n\n▶ Poori qist YouTube par dekhein: https://youtu.be/{m['long_video']}\n" + (l[1] if len(l) > 1 else "")
               c = c.replace("Poori qist aur saari series YouTube par:", "Saari series:")
+          import os
+          if os.environ["EP"].endswith("-2"):
+              n = int(os.environ["EP"][:2])
+              l = c.split("\n", 1)
+              c = f"Seerat un Nabi ﷺ qist {n}: is waqie ka agla hissa" + ("\n" + l[1] if len(l) > 1 else "")
+              m["title"] = f"Seerat un Nabi Qist {n} - Agla Hissa"
+              json.dump(m, open("out/meta.json", "w"), ensure_ascii=False)
           open("fb_caption.txt", "w").write(c.replace(" #Shorts", ""))
           PY
           TITLE=$(python3 -c "import json;print(json.load(open('out/meta.json'))['title'].split(' | ')[0])")
-          FB_AT="$(date -u +%Y-%m-%dT10:00:00Z)" python3 fb_composio.py out/video.mp4 fb_caption.txt "$TITLE"
+          FB_AT="$(date -u +%Y-%m-%dT${AT_HOUR}:00:00Z)" python3 fb_composio.py out/video.mp4 fb_caption.txt "$TITLE"
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
           python3 -c "import json;p='long/fb_reels_done.json';d=json.load(open(p));d.append('$EP');json.dump(d,open(p,'w'))"

@@ -5,8 +5,8 @@ name: Instagram Reel (FB page se)
 on:
   workflow_dispatch:
   schedule:
-    - cron: "12 10 * * *"
-    - cron: "55 15 * * *"
+    - cron: "12 15 * * *"
+    - cron: "12 18 * * *"
 
 permissions:
   contents: write
