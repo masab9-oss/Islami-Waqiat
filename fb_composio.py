@@ -74,6 +74,21 @@ def run(slug, args):
     return resp.get("data") or {}
 
 
+def ig_queue(url, ts):
+    """15 Dec: Instagram ke liye apni file ka URL (FB ka 'source' URL Instagram par ERROR deta hai)."""
+    try:
+        p = "long/ig_queue.json"
+        subprocess.run(["git", "pull", "-q", "--rebase"], capture_output=True)
+        q = json.load(open(p)) if os.path.exists(p) else []
+        q.append({"url": url, "at": int(ts or time.time()), "title": TITLE, "caption": CAP})
+        json.dump(q[-30:], open(p, "w"), ensure_ascii=False, indent=1)
+        for c in (["git", "add", p], ["git", "-c", "user.name=bot", "-c", "user.email=bot@users.noreply.github.com",
+                  "commit", "-qm", "IG queue"], ["git", "pull", "-q", "--rebase"], ["git", "push", "-q"]):
+            subprocess.run(c, capture_output=True)
+    except Exception as e:
+        print("ig queue fail", e)
+
+
 def main():
     if not Y.KEY:
         tg("⚠️ Facebook: COMPOSIO_API_KEY nahi mila, post nahi hui."); sys.exit(0)
@@ -103,6 +118,8 @@ def main():
     vid = d.get("id") or d.get("video_id") or (d.get("data") or {}).get("id") or ""
     if not vid:
         raise SystemExit("Facebook: video id nahi mili: " + json.dumps(d)[:300])
+    if kind == "Reel":
+        ig_queue(url, ts)
     when = dt.datetime.utcfromtimestamp(ts).strftime("%d %b %H:%M UTC") if ts else "abhi"
     print("posted", kind, vid, when)
     tg(f"✅ Facebook (Islamic Waqiat page) par {kind} {'schedule' if ts else 'post'} ho gai ({when})\n{TITLE}")

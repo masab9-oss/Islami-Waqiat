@@ -40,15 +40,18 @@ def main():
     if not Y.KEY:
         print("no COMPOSIO_API_KEY"); return
     done = json.load(open(DONE)) if os.path.exists(DONE) else []
-    d = run("FACEBOOK_GET_PAGE_VIDEOS", {"page_id": PAGE, "limit": 25,
-            "fields": "id,created_time,description,title,length,source,published"})
-    vids = [v for v in d.get("data", []) if v.get("published", True) and v.get("source")
-            and float(v.get("length") or 999) <= 90 and v["id"] not in done and v["created_time"] >= SINCE]
-    if not vids:
+    # 15 Dec: FB ka 'source' URL (dash, bina awaz) Instagram par ERROR deta tha. Ab fb_composio.py
+    # har Reel ki apni file ka URL long/ig_queue.json mein rakhta hai; jis ka waqt aa gaya, us mein se ek.
+    q = json.load(open("long/ig_queue.json")) if os.path.exists("long/ig_queue.json") else []
+    ready = [x for x in q if x["at"] <= time.time() + 120 and x["url"] not in done]
+    if not ready:
         print("Instagram: koi nayi Reel nahi"); return
-    v = sorted(vids, key=lambda x: x["created_time"])[0]
-    cap = (v.get("description") or v.get("title") or "").replace("Like, share aur page follow karein", "Like, share aur follow karein")
+    v = sorted(ready, key=lambda x: x["at"])[0]
+    cap = v.get("caption") or v.get("title") or ""
+    cap = cap.replace("Like, share aur page follow karein", "Like, share aur follow karein")
     cap = cap.replace("Poori video YouTube par:", "Poori video YouTube par (link bio mein):")
+    cap = cap.replace("Poori qist aur saari series YouTube par:", "Poori qist YouTube par (link bio mein):")
+    v["id"], v["source"] = v["url"], v["url"]
     c = run("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": "me", "video_url": v["source"], "media_type": "REELS",
             "caption": cap[:2100], "share_to_feed": True, "thumb_offset": 1500})
     cid = c.get("id") or (c.get("data") or {}).get("id")
