@@ -5,7 +5,7 @@ name: Seerah episode to Facebook
 on:
   workflow_dispatch:
   schedule:
-    - cron: "30 16 * * *"   # roz 9:30 PM Pakistan time (16:30 UTC)
+    - cron: "30 16 * * *"   # roz 9:30 PM Pakistan time (16:30 UTC); naya page (15 Dec) Composio se
 
 permissions:
   contents: write
@@ -43,7 +43,11 @@ jobs:
             -q '.artifacts[]|select(.expired|not)|select(.created_at > "2026-12-02T16:00:00Z")|"\(.id) \(.created_at)"' > arts.txt || true
           fi
           python3 - <<'PY'
-          import json, os, re
+          import json, os, re, datetime
+          # roz sirf EK qist (15 Dec: naya page, Ep1 khud schedule ki gai)
+          last = open("long/fb_last.txt").read().strip() if os.path.exists("long/fb_last.txt") else ""
+          if last == datetime.datetime.utcnow().strftime("%Y-%m-%d") and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+              open(os.environ["GITHUB_OUTPUT"], "a").write("ep=\nart=\n"); raise SystemExit(0)
           done = json.load(open("long/fb_posted.json")) if os.path.exists("long/fb_posted.json") else []
           eps = sorted(m.group(1) for a in open("assets.txt").read().split() if (m := re.match(r"ep(\d+)\.mp4$", a)))
           nxt = next((e for e in eps if "ep" + e not in done), "")
@@ -67,8 +71,11 @@ jobs:
                   "title": f"سیرت النبی ﷺ قسط {int(nxt)} | Islami Waqiat",
                   "description": f"Seerah un-Nabi ﷺ series, episode {int(nxt)}.\n\n#Seerah #IslamicHistory #IslamiWaqiat"}
               open("title.txt", "w", encoding="utf-8").write(j["title"])
-              open("caption.txt", "w", encoding="utf-8").write(j["title"] + "\n\n" + j["description"]
-                  + "\n\nLike, share aur page follow karein taake agli qist aap tak pahunche.")
+              yt = (json.load(open("long/youtube.json")).get("episodes") or {}).get(nxt, "") if os.path.exists("long/youtube.json") else ""
+              link = (f"YouTube par dekhein: https://youtu.be/{yt}\n" if yt else "") + "Poori Seerah series: https://www.youtube.com/playlist?list=PLU5OqG9bXwYs\nYouTube channel: https://www.youtube.com/@islamiwaqiat-w3l"
+              desc = re.sub(r"\n*Background nasheed:.*?(?=\n\n#|$)", "", j["description"], flags=re.S)
+              open("caption.txt", "w", encoding="utf-8").write(j["title"] + "\n\n" + desc
+                  + "\n\n" + link + "\n\nLike, share aur page follow karein taake agli qist aap tak pahunche.")
           PY
       - name: No new episode
         if: steps.pick.outputs.ep == ''
@@ -85,26 +92,26 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-          PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
-          PAGE_ID: ${{ secrets.PAGE_ID }}
-          NEWSPULSE_DEPLOY_KEY: ${{ secrets.NEWSPULSE_DEPLOY_KEY }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          [ -n "$PAGE_TOKEN$NEWSPULSE_DEPLOY_KEY" ] || { python3 fb_post.py /dev/null caption.txt; exit 0; }
+          pip install --quiet requests
+          [ -n "$COMPOSIO_API_KEY" ] || { echo "no COMPOSIO_API_KEY"; exit 0; }
           EP=${{ steps.pick.outputs.ep }}
           ART=${{ steps.pick.outputs.art }}
           if [ -n "$ART" ]; then
             gh api "repos/${GH_REPO}/actions/artifacts/${ART}/zip" > art.zip && unzip -q art.zip -d art
             mv "$(find art -name '*.mp4' | head -1)" ep.mp4
           else
-            gh release download seerah -p "ep${EP}.mp4" -O ep.mp4
+            export FB_URL="https://github.com/${GH_REPO}/releases/download/seerah/ep${EP}.mp4"
           fi
           bash fb_send.sh ep.mp4 caption.txt "$(cat title.txt)"
+          date -u +%Y-%m-%d > long/fb_last.txt
           python3 -c "import json,os;p='long/fb_posted.json';d=json.load(open(p)) if os.path.exists(p) else [];d+=['ep$EP']+['art:'+a for a in open('mark.txt').read().split()];json.dump(d,open(p,'w'))"
           git config user.name "islami-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add long/fb_posted.json
+          git add long/fb_posted.json long/fb_last.txt
           git commit -m "Seerah ep$EP posted to Facebook"
           git pull --rebase && git push
       - name: Tell Telegram if something broke

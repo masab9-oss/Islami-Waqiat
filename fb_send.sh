@@ -7,6 +7,10 @@
 set -euo pipefail
 V="$1"; CAP="$2"; TITLE="${3:-}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
+# 15 Dec 2026: naya page "Islamic Waqiat" Composio ke zariye (purana page block, newspulse token purane page ka)
+if [ -n "${COMPOSIO_API_KEY:-}" ]; then
+  exec python3 "$HERE/fb_composio.py" "$V" "$CAP" "$TITLE"
+fi
 if [ -n "${PAGE_TOKEN:-}" ] && [ -n "${PAGE_ID:-}" ] || [ -z "${NEWSPULSE_DEPLOY_KEY:-}" ]; then
   exec python3 "$HERE/fb_post.py" "$V" "$CAP" "$TITLE"
 fi

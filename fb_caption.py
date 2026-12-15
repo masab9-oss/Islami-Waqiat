@@ -4,5 +4,6 @@ m = json.load(open(sys.argv[1], encoding="utf-8"))
 cap = m["title"] + "\n\n"
 if m.get("source"):
     cap += "Hawala: " + m["source"] + "\n\n"
-cap += "Like, share aur page follow karein taake aur waqiat aap tak pahunchein.\n\n#Islam #IslamicStories #IslamiWaqiat #Quran #Urdu #Reels"
+cap += "Poori qist aur saari series YouTube par: https://www.youtube.com/@islamiwaqiat-w3l\n\n"
+cap += "Like, share aur page follow karein taake aur waqiat aap tak pahunchein.\n\n#Islam #IslamicStories #IslamicWaqiat #Seerah #Quran #Urdu #Reels"
 open(sys.argv[2], "w", encoding="utf-8").write(cap)

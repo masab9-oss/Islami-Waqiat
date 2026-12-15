@@ -127,15 +127,16 @@ jobs:
         if: env.SKIP != '1'
         continue-on-error: true
         env:
-          PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
-          PAGE_ID: ${{ secrets.PAGE_ID }}
-          NEWSPULSE_DEPLOY_KEY: ${{ secrets.NEWSPULSE_DEPLOY_KEY }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           pip install --quiet requests
           python3 fb_caption.py out/meta.json fb_caption.txt
-          bash fb_send.sh out/video.mp4 fb_caption.txt
+          # Reel usi waqt public ho jab YouTube Short (AT), warna abhi
+          FB_AT="${AT:-}" bash fb_send.sh out/video.mp4 fb_caption.txt
 
       - name: Tell Telegram if something broke
         if: failure()
