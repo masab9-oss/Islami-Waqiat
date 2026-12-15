@@ -652,7 +652,20 @@ def multi_quiz(ns):
 
 if __name__ == "__main__":
     if len(sys.argv) == 1 and os.environ.get("HAIRAT_QUIZ") == "5":   # Masab 15 Dec: roz ek 5-sawal quiz video
-        ns = [pick(None)["n"] for _ in range(5)]
+        # naye facts pehle; kam hon to purane facts (jo quiz mein nahi aaye) bhi quiz ban sakte hain
+        QU = os.path.join(HERE, "quiz_used.json")
+        qused = json.load(open(QU)) if os.path.exists(QU) else []
+        used = json.load(open(USED)) if os.path.exists(USED) else []
+        ns = []
+        for _ in range(5):
+            if len([f for f in FACTS if f["n"] not in used]) < 3:
+                break
+            ns.append(pick(None)["n"])
+            used = json.load(open(USED))
+        old = [f["n"] for f in FACTS if f["n"] in used and f["n"] not in qused and f["n"] not in ns]
+        random.shuffle(old)
+        ns += old[:5 - len(ns)]
+        json.dump(qused + ns, open(QU, "w"))
         v = multi_quiz(ns)
         with open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8") as fh:
             json.dump(multi_meta(ns), fh, ensure_ascii=False, indent=2)
