@@ -234,7 +234,7 @@ def analyse(path):
 def plan(edit, period):
     """List of (start, dur, kind, args)."""
     chat = edit["chat"]
-    cl = edit.get("chat_len", 2.3)   # Masab 15 Dec: a bit slower, so viewers can read
+    cl = edit.get("chat_len", 2.1)   # Masab 15 Dec: a bit slower, so viewers can read
     seq, t = [], 0.0
     for body, who, line in chat:
         seq.append((t, cl, "chat", (body, who, line)))
@@ -243,7 +243,7 @@ def plan(edit, period):
     seq.append((t, 0.9, "pov", tuple(edit["pov"])))
     t = drop
     cut = period
-    while cut < 0.7:          # cut on every 2nd/4th beat: ~0.7-1.0 s per shot (Masab: slower)
+    while cut < 0.5:          # ~0.5-0.7 s per shot (Masab: first sample, just a little slower)
         cut *= 2
     main = edit.get("main") or [chat[0][0]]
     others = edit.get("also", ["earth", "jupiter", "saturn", "mars", "neptune", "venus", "uranus", "moon", "mercury"])
@@ -368,7 +368,7 @@ def main():
         music = local
     if music is None and os.path.exists(os.path.join(HERE, "music.json")):
         ms = json.load(open(os.path.join(HERE, "music.json")))
-        pick = ms[(e["n"] - 1) % len(ms)]
+        pick = ms[0]   # Masab liked COM BOTA (first sample)
         music, credit = pick["url"], credit or pick["credit"]
         os.makedirs(OUT, exist_ok=True)
         local = os.path.join(OUT, "track.mp3")
