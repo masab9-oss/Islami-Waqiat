@@ -130,14 +130,14 @@ WrapStyle: 0
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Sub,{URDU_FONT},80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,5,2,2,70,70,330,1
 Style: Title,{TITLE_FONT},64,&H0000CCFF,&H0000CCFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,4,2,8,70,70,230,1
-Style: Hook,{TITLE_FONT},104,&H0000E5FF,&H0000E5FF,&H00000000,&HC8000000,1,0,0,0,100,100,0,0,1,7,3,5,60,60,0,1
+Style: Hook,{TITLE_FONT},100,&H0000E5FF,&H0000E5FF,&H00000000,&HC8000000,1,0,0,0,100,100,0,0,1,8,3,8,60,60,260,1
 Style: Brand,{TITLE_FONT},40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,2,0,1,3,1,8,70,70,150,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,{ts(0)},{ts(total)},Brand,,0,0,0,,? HAIRAT FACTS
-Dialogue: 2,{ts(0)},{ts(2.6)},Hook,,0,0,0,,{{\\fad(0,250)\\t(0,350,\\fscx112\\fscy112)}}{title}
-Dialogue: 0,{ts(2.6)},{ts(total)},Title,,0,0,0,,{{\\fad(250,0)}}{title}
+Dialogue: 0,{ts(0)},{ts(total)},Brand,,0,0,0,,HAIRAT FACTS
+Dialogue: 2,{ts(0)},{ts(3.0)},Hook,,0,0,0,,{{\\fad(0,250)\\t(0,300,\\fscx110\\fscy110)}}{title.upper()}
+Dialogue: 0,{ts(3.0)},{ts(total)},Title,,0,0,0,,{{\\fad(250,0)}}{title}
 """
     t, rows = 0.2, []
     for line, w in zip(lines, weights):
@@ -236,10 +236,12 @@ def family_safe(clip):
 
 def segment(src, per, out, n=0):
     z = "min(1+0.0012*on,1.12)" if n % 2 == 0 else "max(1.12-0.0012*on,1)"   # slow zoom in / out
+    if n == 0:   # frame 0 par hi harkat: tez punch-in zoom (78% log pehle 1-2 s mein swipe kar rahe the)
+        z = "max(1.25-0.006*on,1.04)"
     fade_in = "" if n == 0 else "fade=t=in:st=0:d=0.2,"   # first frame must be a strong picture, not black
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,setsar=1,"
           f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps=30,"
-          f"eq=brightness=-0.06:contrast=1.08:saturation=1.15,{fade_in}fade=t=out:st={per - 0.2:.2f}:d=0.2")
+          f"eq=brightness={0.02 if n == 0 else -0.06}:contrast=1.1:saturation={1.3 if n == 0 else 1.15},{fade_in}fade=t=out:st={per - 0.2:.2f}:d=0.2")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", src, "-t", f"{per:.2f}",
                     "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                     "-pix_fmt", "yuv420p", out], check=True)
@@ -370,7 +372,7 @@ def quiz_audio_ass(fact, q, ass):
                         "Style: Cnt,{d},300,&H0000E5FF,&H0000E5FF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,10,4,5,0,0,0,1\n"
                         "Style: Brand,".format(u=URDU_FONT, d=TITLE_FONT))
     ev = ["Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
-          f"Dialogue: 0,{ts(0)},{ts(total)},Brand,,0,0,0,,? HAIRAT FACTS",
+          f"Dialogue: 0,{ts(0)},{ts(total)},Brand,,0,0,0,,HAIRAT FACTS",
           f"Dialogue: 2,{ts(0)},{ts(t2 + 2.5)},Q,,0,0,0,,{{\\fad(0,200)}}{q['q']}"]
     for i, o in enumerate(q["opts"]):
         y = 720 + i * 190
