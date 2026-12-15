@@ -45,8 +45,8 @@ jobs:
             TS=$(date -u -d "$T" +%s); [ "$TS" -gt $(( $(date +%s) + 300 )) ] && echo "publish_at=$TS" >> "$GITHUB_OUTPUT" && echo "will publish at $T UTC"
           fi
           # never two uploads within 4 h (a manual run + a late cron run)
-          if [ -z "${{ inputs.n }}" ] && [ -f spacefacts/last_upload.txt ] && [ $(( $(date +%s) - $(cat spacefacts/last_upload.txt) )) -lt 14400 ]; then
-            echo "skip=1" >> "$GITHUB_OUTPUT"; echo "uploaded less than 4h ago: skipping"
+          if [ -z "${{ inputs.n }}" ] && [ -f spacefacts/last_upload.txt ] && [ $(( $(date +%s) - $(cat spacefacts/last_upload.txt) )) -lt 18000 ]; then
+            echo "skip=1" >> "$GITHUB_OUTPUT"; echo "uploaded less than 5h ago: skipping"
           fi
 
       - name: Make video
