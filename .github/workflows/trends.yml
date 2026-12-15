@@ -41,6 +41,8 @@ jobs:
           YT_REFRESH_ANIMAL: ${{ secrets.YT_REFRESH_ANIMAL }}
           YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GEMINI_KEY_2: ${{ secrets.GEMINI_KEY_EPISODES_2 }}
+          GEMINI_KEY_3: ${{ secrets.GEMINI_KEY_EPISODES }}
           GROQ_KEY: ${{ secrets.GROQ_KEY }}
           CF_TOKEN: ${{ secrets.CF_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}

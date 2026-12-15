@@ -44,6 +44,7 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GEMINI_KEY_2: ${{ secrets.GEMINI_KEY_EPISODES_2 }}
           GROQ_KEY: ${{ secrets.GROQ_KEY }}
           STORY_VOICE: Charon
           PYTHONUNBUFFERED: "1"
