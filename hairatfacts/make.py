@@ -419,10 +419,12 @@ def pixabay_picture(fact):
 QCOL = ["&H002828E0&", "&H00207A1E&", "&H00C0501E&", "&H007A1EC8&"]   # laal, hara, neela, gulabi (ASS = BGR)
 
 
-def quiz_card(fact, q):
+def quiz_card(fact, q, idx=0, last=True):
     """Masab ki misaal (saanp wala quiz, lakhon views): safed card, peeli patti mein rang-birangi Urdu sawal,
     beech mein saaf tasveer, neeche A/B/C/D. Seedhi saaf awaz, koi mazaq nahi."""
-    p1 = q["q"] + " " + "، ".join(f"{LET[i]}، {o}" for i, o in enumerate(q["opts"])) + "۔"
+    END = SUBSCRIBE if last else ""
+    p1 = (f"سوال نمبر {['', 'ایک', 'دو', 'تین', 'چار', 'پانچ'][idx]}۔ " if 0 < idx <= 5 else "") \
+        + q["q"] + " " + "، ".join(f"{LET[i]}، {o}" for i, o in enumerate(q["opts"])) + "۔"
     a1 = _speak_fast(p1, "q1", QUIZ_STYLE, "1.05")
     sil = os.path.join(OUT, "sil.mp3")
     _silence(3, sil)
@@ -431,7 +433,7 @@ def quiz_card(fact, q):
         if body and len(" ".join(body + [x]).split()) > 45:
             break
         body.append(x)
-    p2 = "صحیح جواب ہے " + LET[q["ans"]] + "، " + q["opts"][q["ans"]] + "۔ " + " ".join(body) + " " + SUBSCRIBE
+    p2 = "صحیح جواب ہے " + LET[q["ans"]] + "، " + q["opts"][q["ans"]] + "۔ " + " ".join(body) + " " + END
     a2 = _speak_fast(p2, "q2", QUIZ_STYLE, "1.05")
     audio = os.path.join(OUT, "voice_quiz.mp3")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", a1, "-i", sil, "-i", a2, "-filter_complex",
@@ -450,13 +452,13 @@ def quiz_card(fact, q):
             ev.append(f"Dialogue: 3,{ts(t2)},{ts(t2 + 2.5)},OptOk,,0,0,0,,{{\\pos(540,{oy[i]})}}{LET[i]})  {o}  ✓")
     for k in range(3):
         ev.append(f"Dialogue: 4,{ts(t1 + k)},{ts(t1 + k + 1)},Cnt,,0,0,0,,{{\\pos(540,940)\\fad(0,150)}}{3 - k}")
-    lines = chunks(" ".join(body) + " " + SUBSCRIBE)
+    lines = chunks(" ".join(body) + " " + END)
     w = [len(x.replace(" ", "")) + 6 for x in lines]
     t, sc = t2 + 2.5, (total - t2 - 2.7) / sum(w)
     for line, x in zip(lines, w):
         ev.append(f"Dialogue: 1,{ts(t)},{ts(t + x * sc)},Ans,,0,0,0,,{{\\fad(100,60)}}{line}")
         t += x * sc
-    ass = os.path.join(OUT, "card.ass")
+    ass = os.path.join(OUT, f"card{idx}.ass")
     with open(ass, "w", encoding="utf-8") as f:
         f.write(f"""[Script Info]
 ScriptType: v4.00+
@@ -487,7 +489,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     sys.path.insert(0, os.path.dirname(HERE))
     from logo import make_logo
     logo = make_logo("hairat", os.path.join(OUT, "logo.png"))
-    video = os.path.join(OUT, "video.mp4")
+    video = os.path.join(OUT, f"card{idx}.mp4" if idx else "video.mp4")
     filt = (f"[0:v]drawbox=x=0:y=0:w=iw:h=ih:color=0x8A3A1E:t=16,"
             f"drawbox=x=16:y=200:w=1048:h=370:color=0xB0F7FF:t=fill,"
             f"drawbox=x=36:y=596:w=1008:h=708:color=0x8A3A1E:t=4[b];{pv};[b][p]overlay=40:600[c];"
@@ -603,7 +605,31 @@ def _tags(fact):
         return base
 
 
+def multi_quiz(ns):
+    """Lambi quiz video (Masab ki misaal jaisi): kai sawal ek ke baad ek, Subscribe sirf aakhir mein."""
+    os.makedirs(OUT, exist_ok=True)
+    parts, facts = [], []
+    for k, n in enumerate(ns, 1):
+        f = dict(pick(n))
+        f["script"] = shape(f["script"])
+        q = f.get("quiz") or _quiz(f)
+        print("QUIZ", k, json.dumps(q, ensure_ascii=False))
+        parts.append(quiz_card(f, q, k, last=(k == len(ns))))
+        facts.append(f)
+    lst = os.path.join(OUT, "parts.txt")
+    open(lst, "w").write("".join(f"file '{os.path.abspath(x)}'\n" for x in parts))
+    video = os.path.join(OUT, "video.mp4")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c:v", "libx264",
+                    "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
+                    video], check=True)
+    return video
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and "," in sys.argv[1]:
+        v = multi_quiz([int(x) for x in sys.argv[1].split(",")])
+        print("Video ready:", v, f"{duration(v):.1f}s")
+        sys.exit(0)
     force = int(sys.argv[1]) if len(sys.argv) > 1 else None
     f = pick(force)
     print(f"Fact {f['n']}: {f['subject']}")
