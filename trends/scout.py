@@ -30,9 +30,11 @@ UA = {"User-Agent": "TrendScout/1.0"}
 CHANNELS = {
     "animal": {"dir": "animalfacts", "n_new": 4, "searches": [
         {"q": "funny animal facts", "regionCode": "US", "relevanceLanguage": "en"},
-        {"q": "weird animal facts", "regionCode": "GB", "relevanceLanguage": "en"}]},
+        {"q": "weird animal facts", "regionCode": "GB", "relevanceLanguage": "en"},
+        {"q": "animal facts you didn't know", "regionCode": "AU", "relevanceLanguage": "en"}]},
     "space": {"dir": "spacefacts", "n_new": 3, "searches": [
-        {"q": "space facts #shorts", "regionCode": "US", "relevanceLanguage": "en"}]},
+        {"q": "space facts #shorts", "regionCode": "US", "relevanceLanguage": "en"},
+        {"q": "mind blowing space facts", "regionCode": "GB", "relevanceLanguage": "en"}]},
     "hairat": {"dir": "hairatfacts", "n_new": 4, "searches": [
         {"q": "حیرت انگیز حقائق", "regionCode": "PK", "relevanceLanguage": "ur"},
         {"q": "amazing facts urdu", "regionCode": "PK"},
@@ -110,7 +112,7 @@ def _json(txt, kind="["):
         return None
 
 
-def _post(url, body, headers, timeout=90):
+def _post(url, body, headers, timeout=45):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", **UA, **headers})
     return json.load(urllib.request.urlopen(req, timeout=timeout))
 
@@ -156,8 +158,8 @@ def _cf(prompt):
 
 
 def _ask(prompt):
-    """Gemini (sab keys) -> Groq -> Cloudflare; sab muft."""
-    return _gemini(prompt) or _groq(prompt) or _cf(prompt)
+    """Likhne ke liye: Groq (tez) -> Gemini (sab keys) -> Cloudflare; sab muft. Checkers alag (Gemini + Groq/CF)."""
+    return _groq(prompt) or _gemini(prompt) or _cf(prompt)
 
 
 CHECK = ("Strict fact checker. Is EVERY claim and number in this text true and well established "
@@ -288,7 +290,7 @@ Return ONLY a JSON array, each item:
  "hook": "<4-8 word scroll-stopping opener that poses the same question or its most shocking part>",
  "keywords": ["<4 English stock-video search terms, each containing the {subj_word}>"],
  "tags": ["<3-5 of this week's search_phrases that truly fit this fact, plus 1-2 specific phrases like '<subject> facts'>"],
- "script": "<85-110 words, spoken, punchy short sentences: line 1 = the question + the surprising claim (no intro, no 'did you know'), then why/how with 2-3
+ "script": "<60-90 words, spoken, punchy short sentences: line 1 = the question + the surprising claim (no intro, no 'did you know'), then why/how with 2-3
  details, light funny remarks, ends with a one-line funny punchline. No 'subscribe' line.>"}}"""
 
 EN_SUBJ = {
@@ -337,7 +339,7 @@ def new_english(ch, notes, path, week):
         if added >= CHANNELS[ch]["n_new"]:
             break
         sc, an = (f.get("script") or "").strip(), (f.get("animal") or "").strip()
-        if not an or not f.get("title") or len(f.get("keywords", [])) < 3 or not 350 < len(sc) < 900:
+        if not an or not f.get("title") or len(f.get("keywords", [])) < 3 or not 230 < len(sc) < 900:
             print("skip (format)", f.get("title"))
             continue
         if any(an.lower() == x["animal"].lower() and f["title"].lower()[:25] == x["title"].lower()[:25] for x in facts) \
@@ -448,7 +450,7 @@ def main():
         cache = os.path.join(HERE, ch + ".json")
         old = json.load(open(cache, encoding="utf-8")) if os.path.exists(cache) else {}
         fresh_needed = force or not old.get("analysis") or \
-            (dt.date.today() - dt.date.fromisoformat(old.get("date", "2000-01-01"))).days >= 3
+            (dt.date.today() - dt.date.fromisoformat(old.get("date", "2000-01-01"))).days >= 2
         if fresh_needed:
             vids = trending(tok(), cfg["searches"], desi if ch == "hairat" else english)
             print(f"\n== {ch}: {len(vids)} trending Shorts")
