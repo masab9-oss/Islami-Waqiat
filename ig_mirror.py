@@ -52,6 +52,10 @@ def main():
     cap = cap.replace("Poori video YouTube par:", "Poori video YouTube par (link bio mein):")
     cap = cap.replace("Poori qist aur saari series YouTube par:", "Poori qist YouTube par (link bio mein):")
     v["id"], v["source"] = v["url"], v["url"]
+    try:   # github release link redirect karta hai: Instagram ko seedha (signed) file URL do
+        v["source"] = requests.head(v["url"], allow_redirects=True, timeout=30).url or v["url"]
+    except Exception:
+        pass
     c = run("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": "me", "video_url": v["source"], "media_type": "REELS",
             "caption": cap[:2100], "share_to_feed": True, "thumb_offset": 1500})
     cid = c.get("id") or (c.get("data") or {}).get("id")
