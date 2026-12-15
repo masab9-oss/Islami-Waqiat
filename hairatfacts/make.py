@@ -63,10 +63,10 @@ async def _tts(text, path):
     await edge_tts.Communicate(text, VOICE).save(path)
 
 
-def voice(text, path):
+def voice(text, path, style=None):
     sys.path.insert(0, os.path.dirname(HERE))
     from gemini_tts import speak
-    style = ("Say this like a real Pakistani guy casually telling a friend something amazing, NOT reading: "
+    style = style or ("Say this like a real Pakistani guy casually telling a friend something amazing, NOT reading: "
              "conversational, lively, natural rhythm, stress the surprising words, tiny natural pauses, smile in the voice, Pakistani Urdu accent.\n\n")
     if speak(text, path, style=style):
         return
@@ -326,11 +326,16 @@ def _silence(sec, path):
                     "-b:a", "128k", path], check=True)
 
 
-def _speak_fast(text, name):
+QUIZ_STYLE = ("Read this Urdu general-knowledge quiz like a clear, confident Pakistani TV quiz host: natural human voice, "
+              "medium pace, serious and respectful, curious tone on the question, clear on the options, "
+              "no jokes, no shouting, Pakistani Urdu accent.\n\n")
+
+
+def _speak_fast(text, name, style=None, tempo="1.1"):
     raw, fast = os.path.join(OUT, name + ".mp3"), os.path.join(OUT, name + "_f.mp3")
-    voice(text, raw)
+    voice(text, raw, style)
     if subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af",
-                       "silenceremove=start_periods=1:start_threshold=-45dB,atempo=1.1", fast]).returncode == 0:
+                       f"silenceremove=start_periods=1:start_threshold=-45dB,atempo={tempo}", fast]).returncode == 0:
         return fast
     return raw
 
@@ -387,21 +392,130 @@ def quiz_audio_ass(fact, q, ass):
     return audio, total
 
 
+def pixabay_picture(fact):
+    """Sawal ke liye ek saaf tasveer (Pixabay photo/illustration), family-safe check ke saath."""
+    key = os.environ.get("PIXABAY_KEY", "").strip()
+    for term in fact["keywords"][:4]:
+        try:
+            q = urllib.parse.urlencode({"key": key, "q": term, "safesearch": "true", "per_page": 10,
+                                        "orientation": "horizontal"})
+            hits = json.loads(urllib.request.urlopen(urllib.request.Request(
+                f"https://pixabay.com/api/?{q}", headers=UA), timeout=30).read()).get("hits", [])
+            for h in hits[:4]:
+                url = h.get("largeImageURL") or h.get("webformatURL")
+                data = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
+                fn = os.path.join(OUT, "pic.jpg")
+                open(fn, "wb").write(data)
+                small = os.path.join(OUT, "pic_s.jpg")
+                subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", fn, "-vf", "scale=512:-2", small])
+                if _eye(open(small, "rb").read()):
+                    print("picture:", term, h.get("id"))
+                    return fn
+        except Exception as e:  # noqa: BLE001
+            print("picture failed", term, str(e)[:60])
+    return None
+
+
+QCOL = ["&H002828E0&", "&H00207A1E&", "&H00C0501E&", "&H007A1EC8&"]   # laal, hara, neela, gulabi (ASS = BGR)
+
+
+def quiz_card(fact, q):
+    """Masab ki misaal (saanp wala quiz, lakhon views): safed card, peeli patti mein rang-birangi Urdu sawal,
+    beech mein saaf tasveer, neeche A/B/C/D. Seedhi saaf awaz, koi mazaq nahi."""
+    p1 = q["q"] + " " + "، ".join(f"{LET[i]}، {o}" for i, o in enumerate(q["opts"])) + "۔"
+    a1 = _speak_fast(p1, "q1", QUIZ_STYLE, "1.05")
+    sil = os.path.join(OUT, "sil.mp3")
+    _silence(3, sil)
+    sents, body = [x for x in re.split(r"(?<=[۔؟!])\s+", fact["script"]) if x and "Subscribe" not in x and "سبسکرائب" not in x], []
+    for x in sents:
+        if body and len(" ".join(body + [x]).split()) > 45:
+            break
+        body.append(x)
+    p2 = "صحیح جواب ہے " + LET[q["ans"]] + "، " + q["opts"][q["ans"]] + "۔ " + " ".join(body) + " " + SUBSCRIBE
+    a2 = _speak_fast(p2, "q2", QUIZ_STYLE, "1.05")
+    audio = os.path.join(OUT, "voice_quiz.mp3")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", a1, "-i", sil, "-i", a2, "-filter_complex",
+                    "[0:a]aresample=24000,aformat=channel_layouts=mono[x];[1:a]aresample=24000[y];"
+                    "[2:a]aresample=24000,aformat=channel_layouts=mono[z];[x][y][z]concat=n=3:v=0:a=1[a]",
+                    "-map", "[a]", "-b:a", "160k", audio], check=True)
+    t1 = duration(a1)
+    t2 = t1 + 3
+    total = duration(audio) + 0.8
+    qtext = " ".join("{\\c" + QCOL[i % 4] + "}" + w for i, w in enumerate(q["q"].split()))
+    ev = [f"Dialogue: 2,{ts(0)},{ts(total)},Q,,0,0,0,,{qtext}"]
+    oy = [1390, 1510, 1630, 1750]
+    for i, o in enumerate(q["opts"]):
+        ev.append(f"Dialogue: 2,{ts(0)},{ts(t2 + 2.5)},Opt,,0,0,0,,{{\\pos(540,{oy[i]})\\c{QCOL[i]}}}{LET[i]})  {o}")
+        if i == q["ans"]:
+            ev.append(f"Dialogue: 3,{ts(t2)},{ts(t2 + 2.5)},OptOk,,0,0,0,,{{\\pos(540,{oy[i]})}}{LET[i]})  {o}  ✓")
+    for k in range(3):
+        ev.append(f"Dialogue: 4,{ts(t1 + k)},{ts(t1 + k + 1)},Cnt,,0,0,0,,{{\\pos(540,940)\\fad(0,150)}}{3 - k}")
+    lines = chunks(" ".join(body) + " " + SUBSCRIBE)
+    w = [len(x.replace(" ", "")) + 6 for x in lines]
+    t, sc = t2 + 2.5, (total - t2 - 2.7) / sum(w)
+    for line, x in zip(lines, w):
+        ev.append(f"Dialogue: 1,{ts(t)},{ts(t + x * sc)},Ans,,0,0,0,,{{\\fad(100,60)}}{line}")
+        t += x * sc
+    ass = os.path.join(OUT, "card.ass")
+    with open(ass, "w", encoding="utf-8") as f:
+        f.write(f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Q,{URDU_FONT},92,&H002828E0,&H002828E0,&H00FFFFFF,&H00000000,1,0,0,0,100,100,0,0,1,0,0,5,60,60,0,1
+Style: Opt,{URDU_FONT},84,&H00402010,&H00402010,&H00FFFFFF,&H00000000,1,0,0,0,100,100,0,0,1,0,0,5,60,60,0,1
+Style: OptOk,{URDU_FONT},84,&H00FFFFFF,&H00FFFFFF,&H0030A030,&H0030A030,1,0,0,0,100,100,0,0,3,18,0,5,60,60,0,1
+Style: Cnt,{TITLE_FONT},300,&H002828E0,&H002828E0,&H00FFFFFF,&H64000000,1,0,0,0,100,100,0,0,1,12,4,5,0,0,0,1
+Style: Ans,{URDU_FONT},76,&H00301810,&H00301810,&H00FFFFFF,&H00000000,1,0,0,0,100,100,0,0,1,0,0,2,80,80,190,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+""".replace("Style: Q,", "Style: Q,") + "\n".join(ev).replace("Q,,0,0,0,,", "Q,,0,0,0,,{\\pos(540,385)}", 1) + "\n")
+    pic = pixabay_picture(fact)
+    fr = int(total * 30) + 30
+    if pic:
+        src = ["-loop", "1", "-i", pic]
+        pv = (f"[1:v]scale=1000:700:force_original_aspect_ratio=increase,crop=1000:700,"
+              f"zoompan=z='min(1+0.0006*on,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={fr}:s=1000x700:fps=30[p]")
+    else:
+        src = ["-f", "lavfi", "-i", f"color=c=0xE8EEF8:s=1000x700:d={total:.2f}:r=30"]
+        pv = "[1:v]null[p]"
+    sys.path.insert(0, os.path.dirname(HERE))
+    from logo import make_logo
+    logo = make_logo("hairat", os.path.join(OUT, "logo.png"))
+    video = os.path.join(OUT, "video.mp4")
+    filt = (f"[0:v]drawbox=x=0:y=0:w=iw:h=ih:color=0x8A3A1E:t=16,"
+            f"drawbox=x=16:y=200:w=1048:h=370:color=0xB0F7FF:t=fill,"
+            f"drawbox=x=36:y=596:w=1008:h=708:color=0x8A3A1E:t=4[b];{pv};[b][p]overlay=40:600[c];"
+            f"[c]ass={ass}[s];[3:v]format=rgba,scale=150:-1[lg];[s][lg]overlay=30:30[v]")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=c=white:s={W}x{H}:d={total:.2f}:r=30"]
+                   + src + ["-i", audio, "-i", logo, "-filter_complex", filt, "-map", "[v]", "-map", "2:a",
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                            "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.2f}", "-movflags", "+faststart", video],
+                   check=True)
+    fact["script"] = p1 + " " + p2
+    return video
+
+
 def make_video(fact):
     os.makedirs(OUT, exist_ok=True)
     fact = dict(fact, script=shape(fact["script"]))
+    mode = os.environ.get("HAIRAT_QUIZ", "")
+    if mode == "1" or (mode == "alt" and fact["n"] % 2 == 0):
+        try:   # 15 Dec Masab: saanp wale quiz jaisi video; koi chatty/mazaq nahi
+            QUIZ.update(fact.get("quiz") or _quiz(fact))
+            print("QUIZ:", json.dumps(QUIZ, ensure_ascii=False))
+            return quiz_card(fact, QUIZ)
+        except Exception as e:  # noqa: BLE001
+            print("quiz card failed", e)
+            QUIZ.clear()
     fact = dict(fact, script=_chatty(fact["script"]))
     # AI teaser line pehle nahi lagti: seedha sab se hairat wali baat pehle second mein (teaser intro ko slow bana raha tha)
     ass = os.path.join(OUT, "subs.ass")
-    mode = os.environ.get("HAIRAT_QUIZ", "")
-    if mode == "1" or (mode == "alt" and fact["n"] % 2 == 0):
-        try:
-            QUIZ.update(_quiz(fact))
-            audio, total = quiz_audio_ass(fact, QUIZ, ass)
-            print("QUIZ:", json.dumps(QUIZ, ensure_ascii=False))
-        except Exception as e:  # noqa: BLE001
-            print("quiz skipped", e)
-            QUIZ.clear()
     if not QUIZ:
         audio = _speak_fast(fact["script"], "voice")   # thori tez awaz = zyada energy, kam second
         total = duration(audio) + 0.8
