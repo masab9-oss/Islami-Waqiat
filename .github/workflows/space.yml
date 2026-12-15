@@ -29,7 +29,7 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core fonts-dejavu-core
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-dejavu-core fonts-noto-color-emoji fonts-liberation
           pip install edge-tts
 
       - name: Channel ready? (scheduled runs wait until channel.json upload is true)
@@ -60,7 +60,16 @@ jobs:
           CF_TOKEN: ${{ secrets.CF_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           GEMINI_VOICE: Puck
-        run: FACTS_DIR=spacefacts python animalfacts/make.py ${{ inputs.n }}
+        run: |
+          # night slot (01:30 UTC) = meme "visual edit" Short, day slot (19:00) = regular fact Short (Masab 15 Dec)
+          H=$(date -u +%H)
+          EDIT=$(python3 -c "import json;print(1 if json.load(open('spacefacts/channel.json')).get('edit_slot') else 0)")
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$EDIT" = "1" ] && { [ "$H" -ge 21 ] || [ "$H" -lt 4 ]; }; then
+            pip install -q numpy pillow
+            python spacefacts/edit/edit2.py
+          else
+            FACTS_DIR=spacefacts python animalfacts/make.py ${{ inputs.n }}
+          fi
 
       - name: Upload to YouTube right away (Animal Facts)
         if: steps.gate.outputs.skip != '1'
@@ -136,7 +145,7 @@ jobs:
             git add uploaded.json
           fi
           # fact counts as used only after it is on YouTube (failed upload = same fact next time)
-          if [ -n "${{ steps.yt.outputs.video_id }}" ]; then git add spacefacts/used.json; date +%s > spacefacts/last_upload.txt; git add spacefacts/last_upload.txt; fi
+          if [ -n "${{ steps.yt.outputs.video_id }}" ]; then git add spacefacts/used.json; git add spacefacts/edits_used.json 2>/dev/null || true; date +%s > spacefacts/last_upload.txt; git add spacefacts/last_upload.txt; fi
           N=$(python3 -c "import json;print(json.load(open('spacefacts/used.json'))[-1])")
           git commit -m "used topic" || true
           # another workflow may have changed used.json meanwhile: never fail after a good upload, merge instead
