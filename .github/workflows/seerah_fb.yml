@@ -47,7 +47,7 @@ jobs:
           # roz sirf EK qist (15 Dec: naya page, Ep1 khud schedule ki gai)
           last = open("long/fb_last.txt").read().strip() if os.path.exists("long/fb_last.txt") else ""
           if last == datetime.datetime.utcnow().strftime("%Y-%m-%d") and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
-              open(os.environ["GITHUB_OUTPUT"], "a").write("ep=\nart=\n"); raise SystemExit(0)
+              open(os.environ["GITHUB_OUTPUT"], "a").write("ep=\nart=\ntoday=1\n"); raise SystemExit(0)
           done = json.load(open("long/fb_posted.json")) if os.path.exists("long/fb_posted.json") else []
           eps = sorted(m.group(1) for a in open("assets.txt").read().split() if (m := re.match(r"ep(\d+)\.mp4$", a)))
           nxt = next((e for e in eps if "ep" + e not in done), "")
@@ -78,7 +78,7 @@ jobs:
                   + "\n\n" + link + "\n\nLike, share aur page follow karein taake agli qist aap tak pahunche.")
           PY
       - name: No new episode
-        if: steps.pick.outputs.ep == ''
+        if: steps.pick.outputs.ep == '' && steps.pick.outputs.today != '1'
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
