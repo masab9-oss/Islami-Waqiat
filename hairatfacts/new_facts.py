@@ -42,11 +42,20 @@ Answer with one word: YES or NO."""
 
 
 def _json(txt):
-    m = re.search(r"\[.*\]", txt or "", re.S)
-    try:
-        return json.loads(m.group(0)) if m else []
-    except Exception:  # noqa: BLE001
+    # 15 Dec: Gemini 503 -> Groq ka jawab ```json ... ``` / Urdu mein khali newline ke saath aata tha -> parse fail
+    txt = re.sub(r"```(?:json)?", "", txt or "")
+    m = re.search(r"\[.*\]", txt, re.S)
+    if not m:
+        print("facts: AI jawab mein list nahi:", txt[:200].replace("\n", " "))
         return []
+    s = m.group(0)
+    for t in (s, re.sub(r",\s*([\]}])", r"\1", s)):
+        try:
+            return json.loads(t, strict=False)
+        except Exception as e:  # noqa: BLE001
+            err = e
+    print("facts: JSON parse fail:", err, s[:200].replace("\n", " "))
+    return []
 
 
 def add(path, k=6, hint="", tag=None, check=None, only=None):
@@ -60,7 +69,11 @@ def add(path, k=6, hint="", tag=None, check=None, only=None):
         order = [only] * k
     cats = "\n".join(f"- {c}: {CATS[c]}" for c in order)
     old = "; ".join(f["subject"] for f in facts)
-    got = _json(_ask(PROMPT.format(k=k, cats=cats, old=old) + hint))
+    got = []
+    for _ in range(3):  # AI kabhi khali/toota jawab deta hai: dobara poocho
+        got = _json(_ask(PROMPT.format(k=k, cats=cats, old=old) + hint))
+        if got:
+            break
     n = max(f["n"] for f in facts)
     added = 0
     for f in got:
