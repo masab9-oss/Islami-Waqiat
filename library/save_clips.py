@@ -35,20 +35,29 @@ if STAGE=="review":
 import time as _t
 START=_t.time()
 
-# 15 Dec (Masab): pictures can be for TWO channels. Seerah (Islami Waqiat, 6th-7th century Arabia) has adab rules
-# (no visible faces, nothing modern); Hairat Facts (true stories / facts, any era incl. 20th century) allows faces and
-# modern things but must be family-safe. The checker first decides which channel the picture is for.
-ASK=("You review one picture/clip sent by the owner for one of two YouTube channels. First decide the channel: "
-     "'seerah' if it shows 6th-7th century Arabia / Islamic history (desert, robes, ancient towns); otherwise 'hairat' "
-     "(true stories and facts from any era: ships, trains, the 20th century, animals, nature, modern things). "
-     "Seerah rules: a clearly visible human face, modern things, wrong era, text/watermark or distorted bodies are problems. "
-     "Hairat rules (Pakistani family audience): faces, modern things and any era are FINE; problems are only revealing "
-     "clothes or bare skin on women, nudity, blood/gore, text/watermark, distorted bodies or glitches. "
-     "Answer in simple Roman Urdu (Latin letters only).")
+# 15 Dec (Masab): Seerah pictures are made by automation now, so a picture Masab sends is for HAIRAT FACTS unless
+# its caption says Seerah / EpN. (Guessing by AI put 8 of his Hairat pictures under Seerah rules -> wrong.)
+ASK_H=("You review one picture/clip the owner made for 'Hairat Facts', an Urdu true-stories/facts YouTube channel for "
+       "Pakistani families (any era: ships, trains, the 20th century, animals, nature). Faces, modern things and any era are "
+       "FINE. Problems are only: revealing clothes or bare skin on women, nudity, blood/gore, text/watermark, distorted "
+       "bodies or glitches. Answer in simple Roman Urdu (Latin letters only).")
+ASK_S=("You review one clip for an Urdu Islamic history YouTube channel (6th-7th century Arabia, cinematic graphic-novel style). "
+       "Problems: a clearly visible human face, modern things, wrong era, text/watermark, distorted hands/bodies, glitches. "
+       "Answer in simple Roman Urdu (Latin letters only).")
+ASK=ASK_H
+
+
+def channel_of(path):
+    import re as _r
+    cap = ""
+    if os.path.exists(path + ".json"):
+        try: cap = json.load(open(path + ".json")).get("caption", "")
+        except Exception: pass
+    return "seerah" if _r.search(r"seerah|sirat|سیرت|سیرہ|\bep\s*\d", cap, _r.I) else "hairat"
 GQ=os.environ.get("GROQ_KEY","").strip()
 GROQ_MODELS=("qwen/qwen3.8-27b",)   # llama-4-scout is 404 on Groq now
 CFA=os.environ.get("CF_ACCOUNT_ID","").strip(); CFT=os.environ.get("CF_TOKEN","").strip()
-JSON_ASK=(" Reply ONLY JSON: {\"ch\": \"seerah\" or \"hairat\", \"ok\": true/false, \"note\": \"Roman Urdu, max 12 words; the problem if not ok\"}."
+JSON_ASK=(" Reply ONLY JSON: {\"ok\": true/false, \"note\": \"Roman Urdu, max 12 words; the problem if not ok\"}."
           " ok=false only for a problem under THAT channel's rules.")
 
 def _groq(b):
@@ -102,13 +111,17 @@ def _cf(b):
     return None
 
 def review(path):
+    global ASK
+    ch = channel_of(path); ASK = ASK_S if ch == "seerah" else ASK_H
     """15 Dec: Gemini alone was always 429 on big batches -> 59/61 unchecked. Now Groq vision first, Gemini backup,
     a few quick rounds over the pictures still unchecked, and ONE short summary on Telegram."""
     if path.endswith(".mp4"):
         j="/tmp/f.jpg"; subprocess.run(["ffmpeg","-v","error","-y","-ss","1","-i",path,"-frames:v","1","-vf","scale=640:-2",j]); b=open(j,"rb").read()
     else:
         b=open(path,"rb").read()
-    return (_cf(b) if CFT else None) or (_groq(b) if GQ else None) or (_gemini(b) if G else None)
+    r = (_cf(b) if CFT else None) or (_groq(b) if GQ else None) or (_gemini(b) if G else None)
+    if r is not None: r["ch"] = ch
+    return r
 
 import time
 res={}
