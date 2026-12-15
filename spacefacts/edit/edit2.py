@@ -252,16 +252,17 @@ def plan(edit, period):
         mont += [("zoom", (m,)), ("pair", (m, "earth" if m != "earth" else "moon")), ("spin", (m,))]
     mont += [("warp", ()), ("grid", (main + others,))]
     mont += [("pair", (main[0], o)) for o in others[:3] if o != main[0]]
-    mont += [("info", (main[0], edit["info"]))] * 3
     end = t + edit.get("montage_len", 9.0)
+    info_d = max(2.2, 3 * cut)          # the final comparison/info shot always gets its full time (never cut off)
     k = 0
-    while t < end - 0.01:
-        kind, args = mont[min(k, len(mont) - 1)]
-        d = cut * (2 if kind == "info" else 1)
-        d = min(d, end - t)
+    while t + cut <= end - info_d + 0.05 and k < len(mont):
+        kind, args = mont[k]
+        d = cut
         seq.append((t, d, kind, args))
         t += d
         k += 1
+    seq.append((t, end - t, "info", (main[0], edit["info"])))
+    t = end
     return seq, drop, t
 
 
