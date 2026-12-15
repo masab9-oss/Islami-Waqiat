@@ -1,0 +1,72 @@
+[
+ {"n": 1, "title": "Earth thinks it's big... 🌍💀 #space #planets #shorts", "tags": ["size comparison", "sun vs earth"],
+  "desc": "Sun is about 109 Earths wide. Jupiter is about 11 Earths wide.",
+  "shots": [
+   {"type": "spin", "bodies": ["earth"], "dur": 3.0, "text": [[0, "Earth: I'm pretty big 😎"]]},
+   {"type": "lineup", "bodies": ["earth", "jupiter"], "dur": 4.0, "text": [[0.2, "Jupiter: 11 Earths wide 🤨"]]},
+   {"type": "lineup", "bodies": ["earth", "jupiter", "sun"], "dur": 5.5, "text": [[0.3, "Sun: 109 Earths wide 💀"], [3.2, "Size is relative 🤏"]]}
+  ]},
+ {"n": 2, "title": "How fast does Jupiter really spin? 🪐 #space #facts #shorts", "tags": ["jupiter", "jupiter rotation"],
+  "desc": "Jupiter turns once in about 9 hours 56 minutes; its equator moves at about 45,000 km/h (28,000 mph).",
+  "shots": [
+   {"type": "spin", "bodies": ["earth"], "dur": 3.5, "spin": 0.5, "text": [[0, "Earth: 1,670 km/h 😎"]]},
+   {"type": "spin", "bodies": ["jupiter"], "dur": 5.0, "spin": 2.6, "zoom": [0.4, 0.47], "text": [[0, "Jupiter: 45,000 km/h 💀"], [2.5, "1 day = under 10 hours 🤯"]]},
+   {"type": "versus", "bodies": ["earth", "jupiter"], "dur": 4.0, "spin": 1.2, "text": [[0.2, "And it's 11x wider 🥶"]]}
+  ]},
+ {"n": 3, "title": "Why Venus is the weirdest planet 🪐🔄 #space #shorts", "tags": ["venus", "venus facts"],
+  "desc": "Venus spins backwards and takes about 243 Earth days to turn once, longer than its 225-day year.",
+  "shots": [
+   {"type": "spin", "bodies": ["venus"], "dur": 4.0, "spin": -0.35, "text": [[0, "Venus spins backwards 🔄"]]},
+   {"type": "spin", "bodies": ["venus"], "dur": 4.5, "spin": -0.15, "zoom": [0.42, 0.5], "text": [[0, "1 day = 243 Earth days 🐌"], [2.2, "1 year = 225 days 🤨"]]},
+   {"type": "versus", "bodies": ["venus", "earth"], "dur": 3.5, "text": [[0.2, "Day longer than a year 💀"]]}
+  ]},
+ {"n": 4, "title": "This planet rolls on its side 🛞🪐 #space #uranus #shorts", "tags": ["uranus", "uranus facts"],
+  "desc": "Uranus is tilted about 98 degrees, so it rolls around the Sun on its side.",
+  "shots": [
+   {"type": "spin", "bodies": ["earth"], "dur": 3.0, "text": [[0, "Earth: tilted 23° 😎"]]},
+   {"type": "spin", "bodies": ["uranus"], "dur": 5.0, "spin": 1.4, "text": [[0, "Uranus: tilted 98° 🤨"], [2.5, "It rolls around the Sun 🛞"]]},
+   {"type": "versus", "bodies": ["earth", "uranus"], "dur": 4.0, "text": [[0.2, "Bro is lying down 💀"]]}
+  ]},
+ {"n": 5, "title": "How many Earths fit inside the Sun? ☀️🌍 #space #shorts", "tags": ["sun", "sun vs earth", "how many earths fit in the sun"],
+  "desc": "About 1,300 Earths would fit inside Jupiter and about 1.3 million inside the Sun (by volume).",
+  "shots": [
+   {"type": "versus", "bodies": ["earth", "jupiter"], "dur": 4.5, "text": [[0.2, "Jupiter: 1,300 Earths fit inside 😳"]]},
+   {"type": "lineup", "bodies": ["earth", "jupiter", "sun"], "dur": 5.0, "text": [[0.3, "Sun: 1.3 MILLION 💀"]]},
+   {"type": "spin", "bodies": ["sun"], "dur": 3.0, "spin": 0.25, "zoom": [0.4, 0.5], "text": [[0, "And it's a small star 🤏"]]}
+  ]},
+ {"n": 6, "title": "Why Mars is bigger than you think 🔴🤯 #space #mars #shorts", "tags": ["mars", "mars vs earth"],
+  "desc": "Mars is about half as wide as Earth, but its surface area is about the same as all of Earth's dry land.",
+  "shots": [
+   {"type": "versus", "bodies": ["mars", "earth"], "dur": 4.5, "text": [[0.2, "Mars: half of Earth's width 😐"]]},
+   {"type": "spin", "bodies": ["mars"], "dur": 5.0, "spin": 0.7, "text": [[0, "But its land area... 🤨"], [2.3, "= ALL land on Earth 🤯"]]},
+   {"type": "spin", "bodies": ["earth"], "dur": 3.0, "text": [[0, "Earth: oceans 70% 🌊"]]}
+  ]},
+ {"n": 7, "title": "Is Mercury even a real planet? 🤨🌑 #space #shorts", "tags": ["mercury", "mercury vs moon"],
+  "desc": "Mercury is about 4,880 km wide; our Moon is about 3,475 km wide.",
+  "shots": [
+   {"type": "spin", "bodies": ["mercury"], "dur": 3.5, "text": [[0, "Mercury: I'm a planet 😎"]]},
+   {"type": "versus", "bodies": ["moon", "mercury"], "dur": 5.0, "text": [[0.2, "Moon: we're almost the same 🤨"], [2.8, "Only 1.4x wider 💀"]]},
+   {"type": "versus", "bodies": ["mercury", "earth"], "dur": 3.5, "text": [[0.2, "Earth: cute 🤏"]]}
+  ]},
+ {"n": 8, "title": "Why Saturn could float in a bathtub 🛁🪐 #space #shorts", "tags": ["saturn", "saturn facts"],
+  "desc": "Saturn's average density is lower than water's, so in theory it would float.",
+  "shots": [
+   {"type": "spin", "bodies": ["saturn"], "dur": 4.0, "spin": 1.6, "text": [[0, "Saturn: 95 Earths heavy 🏋️"]]},
+   {"type": "versus", "bodies": ["earth", "saturn"], "dur": 4.5, "text": [[0.2, "But lighter than water 🤯"]]},
+   {"type": "spin", "bodies": ["saturn"], "dur": 3.5, "spin": 0.8, "zoom": [0.45, 0.5], "text": [[0, "It would FLOAT 🛁"]]}
+  ]},
+ {"n": 9, "title": "The windiest planet will scare you 🌬️💀 #space #neptune #shorts", "tags": ["neptune", "neptune winds"],
+  "desc": "Neptune has the fastest winds measured in the solar system, about 2,000 km/h.",
+  "shots": [
+   {"type": "spin", "bodies": ["earth"], "dur": 3.0, "text": [[0, "Earth: hurricane 250+ km/h 🌀"]]},
+   {"type": "spin", "bodies": ["neptune"], "dur": 5.5, "spin": 1.8, "text": [[0, "Neptune: 2,000 km/h 💀"], [2.8, "Faster than sound on Earth 🥶"]]},
+   {"type": "versus", "bodies": ["earth", "neptune"], "dur": 3.5, "text": [[0.2, "Stay home bro 🏠"]]}
+  ]},
+ {"n": 10, "title": "The Moon is slowly leaving us 🌕👋 #space #moon #shorts", "tags": ["moon", "moon facts"],
+  "desc": "The Moon moves about 3.8 cm farther from Earth every year.",
+  "shots": [
+   {"type": "orbit", "bodies": ["earth", "moon"], "dur": 5.0, "orbit": 1.0, "text": [[0, "Moon: 3.8 cm away every year 👋"]]},
+   {"type": "spin", "bodies": ["moon"], "dur": 4.0, "spin": 0.4, "text": [[0, "Same as your nails grow 💅"]]},
+   {"type": "spin", "bodies": ["earth"], "dur": 3.5, "text": [[0, "Earth: don't go 🥺"]]}
+  ]}
+]

@@ -1,0 +1,54 @@
+name: Cosmic edit sample (Telegram only, never uploads)
+
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "Edit number from spacefacts/edits.json"
+        default: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-color-emoji
+          pip install numpy pillow
+      - uses: actions/cache@v4
+        with:
+          path: spacefacts/edit/tex
+          key: planet-tex-v1
+      - name: Make edit
+        run: python spacefacts/edit/edit.py ${{ inputs.n }}
+      - name: Send to Telegram
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -n "$TELEGRAM_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
+          TITLE=$(python3 -c "import json;m=json.load(open('spacefacts/out/meta.json'));print(m['title'])")
+          CAP=$(printf '🎬 SAMPLE Cosmic naya style (upload nahi hui)\n%s' "$TITLE")
+          curl -s -o /dev/null --retry 3 --retry-all-errors --retry-delay 10 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
+            --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+            --form-string "supports_streaming=true" \
+            --form-string "caption=${CAP}" \
+            -F "video=@spacefacts/out/video.mp4"
+      - name: Preview frames
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir pv && for s in 1 4 7 10; do ffmpeg -v error -y -ss $s -i spacefacts/out/video.mp4 -frames:v 1 -vf scale=360:640 pv/f$s.png; done
+          cd pv && ffmpeg -v error -y -i f1.png -i f4.png -i f7.png -i f10.png -filter_complex hstack=4 grid.jpg && rm f*.png
+          echo "grid made"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: edit-preview
+          path: pv/grid.jpg
+          retention-days: 1
