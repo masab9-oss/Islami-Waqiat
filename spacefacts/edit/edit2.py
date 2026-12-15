@@ -234,7 +234,7 @@ def analyse(path):
 def plan(edit, period):
     """List of (start, dur, kind, args)."""
     chat = edit["chat"]
-    cl = edit.get("chat_len", 1.9)
+    cl = edit.get("chat_len", 2.3)   # Masab 15 Dec: a bit slower, so viewers can read
     seq, t = [], 0.0
     for body, who, line in chat:
         seq.append((t, cl, "chat", (body, who, line)))
@@ -242,7 +242,9 @@ def plan(edit, period):
     drop = t + 0.9
     seq.append((t, 0.9, "pov", tuple(edit["pov"])))
     t = drop
-    cut = period if period >= 0.33 else period * 2
+    cut = period
+    while cut < 0.7:          # cut on every 2nd/4th beat: ~0.7-1.0 s per shot (Masab: slower)
+        cut *= 2
     main = edit.get("main") or [chat[0][0]]
     others = edit.get("also", ["earth", "jupiter", "saturn", "mars", "neptune", "venus", "uranus", "moon", "mercury"])
     mont = []
@@ -251,11 +253,11 @@ def plan(edit, period):
     mont += [("warp", ()), ("grid", (main + others,))]
     mont += [("pair", (main[0], o)) for o in others[:3] if o != main[0]]
     mont += [("info", (main[0], edit["info"]))] * 3
-    end = t + edit.get("montage_len", 8.5)
+    end = t + edit.get("montage_len", 9.0)
     k = 0
     while t < end - 0.01:
         kind, args = mont[min(k, len(mont) - 1)]
-        d = cut * (3 if kind == "info" else 1)
+        d = cut * (2 if kind == "info" else 1)
         d = min(d, end - t)
         seq.append((t, d, kind, args))
         t += d
@@ -360,6 +362,14 @@ def main():
     music = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else None
     credit = os.environ.get("MUSIC_CREDIT", "")
     if music and music.startswith("http"):
+        os.makedirs(OUT, exist_ok=True)
+        local = os.path.join(OUT, "track.mp3")
+        subprocess.run(["curl", "-sL", "--retry", "3", "-o", local, music], check=True)
+        music = local
+    if music is None and os.path.exists(os.path.join(HERE, "music.json")):
+        ms = json.load(open(os.path.join(HERE, "music.json")))
+        pick = ms[(e["n"] - 1) % len(ms)]
+        music, credit = pick["url"], credit or pick["credit"]
         os.makedirs(OUT, exist_ok=True)
         local = os.path.join(OUT, "track.mp3")
         subprocess.run(["curl", "-sL", "--retry", "3", "-o", local, music], check=True)
