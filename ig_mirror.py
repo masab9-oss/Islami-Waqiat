@@ -50,7 +50,7 @@ def main():
     cap = v.get("caption") or v.get("title") or ""
     cap = cap.replace("Like, share aur page follow karein", "Like, share aur follow karein")
     cap = cap.replace("Poori video YouTube par:", "Poori video YouTube par (link bio mein):")
-    cap = cap.replace("Poori qist aur saari series YouTube par:", "Poori qist YouTube par (link bio mein):")
+    cap = cap.replace("Poori qist YouTube par dekhein:", "Poori qist YouTube par dekhein (link bio mein bhi):")
     v["id"], v["source"] = v["url"], v["url"]
     try:   # github release link redirect karta hai: Instagram ko seedha (signed) file URL do
         v["source"] = requests.head(v["url"], allow_redirects=True, timeout=30).url or v["url"]

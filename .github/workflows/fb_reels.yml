@@ -68,7 +68,10 @@ jobs:
           m = json.load(open("out/meta.json"))
           c = open("fb_caption.txt").read()
           if m.get("long_video"):
-              c = c.replace("Poori qist aur saari series YouTube par:", f"Poori qist YouTube par: https://youtu.be/{m['long_video']}\nSaari series:")
+              # 15 Dec Masab: is qist ki BARI video ka link sab se upar (views wahan chahiye)
+              l = c.split("\n", 1)
+              c = l[0] + f"\n\n▶ Poori qist YouTube par dekhein: https://youtu.be/{m['long_video']}\n" + (l[1] if len(l) > 1 else "")
+              c = c.replace("Poori qist aur saari series YouTube par:", "Saari series:")
           open("fb_caption.txt", "w").write(c.replace(" #Shorts", ""))
           PY
           TITLE=$(python3 -c "import json;print(json.load(open('out/meta.json'))['title'].split(' | ')[0])")
