@@ -107,6 +107,14 @@ def main(path):
         print(f"beat {k}: {prompt}", flush=True)
         if not picture(prompt, img):
             missing.append(k)
+    if missing and os.environ.get("KAGGLE_API_TOKEN"):
+        print("free picture limits used up -> Kaggle GPU for", len(missing), "beats", flush=True)
+        ML.STYLE, ML.RULES = (STORY_STYLE or STYLE), ""
+        got = ML.kaggle_batch([(f"{k:03d}", beats[k][1][1]) for k in missing], OUT)
+        for k in list(missing):
+            for jpg in got.get(f"{k:03d}", []):
+                if checked(jpg, beats[k][1][1]):
+                    open(os.path.join(assets, f"{k:03d}.jpg"), "wb").write(jpg); missing.remove(k); break
     if missing:
         print("NOT READY, beats without a checked picture:", missing, flush=True); sys.exit(3)
 
