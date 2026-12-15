@@ -1,0 +1,68 @@
+name: Facebook extra Reel (purani Seerah qist ka Short)
+
+# 15 Dec (Masab OK): FB page par roz 2-3 Reels, kam az kam 4-5 ghante ke faasle par,
+# + 1 Seerah qist (seerah_fb.yml 9:30 PM PKT). Ye wala roz 3 PM PKT (10:00 UTC) par
+# purani qist ka 45s hook Reel ki shakal mein daalta hai (shaam 8:43 PM wala Short make.yml se).
+# Agli qist = release epNN.mp4 jo long/fb_reels_done.json mein nahi (aur YouTube par ho).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 9 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fb-reels
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Start date (16/17 Dec pehle se schedule)
+        run: |
+          if [ "$(date -u +%Y%m%d)" -lt 20261218 ] && [ "${{ github.event_name }}" = "schedule" ]; then echo "SKIP=1" >> $GITHUB_ENV; fi
+      - name: Install tools
+        if: env.SKIP != '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
+          pip install --quiet requests
+      - name: Cut Short
+        if: env.SKIP != '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          SHORTS_DONE: long/fb_reels_done.json
+        run: |
+          python long/ep_short.py || { echo "Sab purani qisten Reel ban chuki"; echo "SKIP=1" >> $GITHUB_ENV; }
+      - name: Post Reel (10:00 UTC)
+        if: env.SKIP != '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 fb_caption.py out/meta.json fb_caption.txt
+          python3 - <<'PY'
+          import json
+          m = json.load(open("out/meta.json"))
+          c = open("fb_caption.txt").read()
+          if m.get("long_video"):
+              c = c.replace("Poori qist aur saari series YouTube par:", f"Poori qist YouTube par: https://youtu.be/{m['long_video']}\nSaari series:")
+          open("fb_caption.txt", "w").write(c.replace(" #Shorts", ""))
+          PY
+          TITLE=$(python3 -c "import json;print(json.load(open('out/meta.json'))['title'].split(' | ')[0])")
+          FB_AT="$(date -u +%Y-%m-%dT10:00:00Z)" python3 fb_composio.py out/video.mp4 fb_caption.txt "$TITLE"
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add long/fb_reels_done.json
+          git commit -m "FB reel from old Seerah qist" || true
+          git pull --rebase || true
+          git push

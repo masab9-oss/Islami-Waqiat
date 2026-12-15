@@ -8,7 +8,7 @@ Usage: python long/ep_short.py [start_sec] [length_sec]
 import json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DONE = os.path.join(HERE, "shorts_cut.json")
+DONE = os.environ.get("SHORTS_DONE") or os.path.join(HERE, "shorts_cut.json")  # fb_reels.yml apni list deta hai
 YT = os.path.join(HERE, "youtube.json")
 START = float(sys.argv[1]) if len(sys.argv) > 1 else 0.0
 LEN = float(sys.argv[2]) if len(sys.argv) > 2 else 45.0
