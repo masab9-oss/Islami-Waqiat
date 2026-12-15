@@ -1,0 +1,75 @@
+name: Hairat long story video (sample to Telegram)
+
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: "Script id in hairatfacts/long/ (e.g. s01)"
+        default: "s01"
+  schedule:
+    - cron: "25 0 * * *"   # after Cloudflare free limit resets: finish pictures of an unsent story
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hairat-long
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which story
+        id: s
+        run: |
+          S="${{ inputs.story }}"; S="${S:-s01}"
+          echo "id=$S" >> "$GITHUB_OUTPUT"
+          if [ -f "hairatfacts/long/assets/$S/SENT" ] && [ "${{ github.event_name }}" = "schedule" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Install tools
+        if: steps.s.outputs.skip != '1'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
+          pip install --quiet pillow gradio_client
+          mkdir -p out
+      - name: Build
+        id: b
+        if: steps.s.outputs.skip != '1'
+        continue-on-error: true
+        env:
+          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GEMINI_KEY_2: ${{ secrets.GEMINI_KEY_EPISODES_2 }}
+          GROQ_KEY: ${{ secrets.GROQ_KEY }}
+          STORY_VOICE: Charon
+          PYTHONUNBUFFERED: "1"
+        run: python hairatfacts/long_story.py "hairatfacts/long/${{ steps.s.outputs.id }}.json" 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
+      - name: Telegram
+        if: steps.s.outputs.skip != '1' && hashFiles('hairatfacts/out_long/preview.mp4') != ''
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          curl -s --retry 3 --retry-all-errors --retry-delay 10 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
+            --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
+            --form-string "caption=Hairat Facts LAMBI VIDEO sample (${{ steps.s.outputs.id }}): 5 sabaq-amoz purani kahaniyan, seedhi awaz, koi mazaq nahi. YouTube par NAHI gayi. Pasand ho to reply karein: Hairat lambi theek hai" \
+            -F "video=@hairatfacts/out_long/preview.mp4" | head -c 300
+          touch "hairatfacts/long/assets/${{ steps.s.outputs.id }}/SENT"
+      - name: Keep full video (for upload after approval)
+        if: steps.s.outputs.skip != '1' && hashFiles('hairatfacts/out_long/video.mp4') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: hairat-long-${{ steps.s.outputs.id }}
+          path: hairatfacts/out_long/video.mp4
+          retention-days: 7
+      - name: Save pictures
+        if: always() && steps.s.outputs.skip != '1'
+        run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add hairatfacts/long/assets
+          git diff --cached --quiet || (git commit -qm "hairat long pictures ${{ steps.s.outputs.id }}" && git pull -q --rebase && git push -q)
