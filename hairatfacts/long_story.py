@@ -82,6 +82,20 @@ def _get(url, params=None):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
 
 
+def place(raw, path):
+    """Whole picture on a blurred copy of itself, sized to the video frame (works for 16:9 and vertical)."""
+    import io
+    from PIL import Image, ImageFilter
+    im = Image.open(io.BytesIO(raw)).convert("RGB")
+    bg = im.copy(); r = max(W / bg.width, H / bg.height); bg = bg.resize((int(bg.width * r) + 1, int(bg.height * r) + 1))
+    bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H))
+    bg = bg.filter(ImageFilter.GaussianBlur(30)).point(lambda v: int(v * 0.45))
+    fg = im.copy(); fg.thumbnail((W, H)) if W >= H else fg.thumbnail((W, int(H * 0.62)))
+    if W < H and fg.width < W:
+        fg = fg.resize((W, int(fg.height * W / fg.width)))
+    bg.paste(fg, ((W - fg.width) // 2, (H - fg.height) // 2 - (120 if W < H else 0))); bg.save(path, quality=92)
+
+
 def commons_photo(q, path):
     """Public-domain archival photo from Wikimedia Commons, placed on a blurred 16:9 background."""
     import io
@@ -103,10 +117,7 @@ def commons_photo(q, path):
             continue
         if not _ok(raw, QA.format(need=q)):
             continue
-        im = Image.open(io.BytesIO(raw)).convert("RGB")
-        bg = im.resize((W, H)).filter(ImageFilter.GaussianBlur(30)).point(lambda v: int(v * 0.45))
-        fg = im.copy(); fg.thumbnail((W, H)); bg.paste(fg, ((W - fg.width) // 2, (H - fg.height) // 2))
-        bg.save(path, quality=92); USED.add(pg["title"])
+        place(raw, path); USED.add(pg["title"])
         CREDITS.append(f"{pg['title'][5:]} (Wikimedia Commons, public domain)")
         print(f"  photo OK {pg['title']} [{lic}]", flush=True); return True
     return False
@@ -150,6 +161,8 @@ def visual(spec, base):
     for part in spec.split("|"):
         kind, q = part.split(":", 1)
         print(f"  try {kind}: {q}", flush=True)
+        if kind == "lib" and os.path.exists(os.path.join(ROOT, q)):   # Masab's own picture (Flow), already chosen by eye
+            place(open(os.path.join(ROOT, q), "rb").read(), base + ".jpg"); return True
         if kind == "photo" and commons_photo(q, base + ".jpg"):
             return True
         if kind == "clip" and pixabay_clip(q, base + ".mp4"):
