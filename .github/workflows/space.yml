@@ -61,10 +61,10 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           GEMINI_VOICE: Puck
         run: |
-          # night slot (01:30 UTC) = meme "visual edit" Short, day slot (19:00) = regular fact Short (Masab 15 Dec)
+          # every scheduled Cosmic Short = meme "visual edit" (Masab 16 Dec: the Sun edit did best)
           H=$(date -u +%H)
           EDIT=$(python3 -c "import json;print(1 if json.load(open('spacefacts/channel.json')).get('edit_slot') else 0)")
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$EDIT" = "1" ] && { [ "$H" -ge 21 ] || [ "$H" -lt 4 ]; }; then
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$EDIT" = "1" ]; then   # Masab 16 Dec: both slots = Sun-edit style
             pip install -q numpy pillow
             python spacefacts/edit/edit2.py
           else

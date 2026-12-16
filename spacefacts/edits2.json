@@ -1,30 +1,900 @@
 [
- {"n": 1, "title": "Earth thought it was big.. 💀🪐 #space #planets #shorts", "tags": ["sun vs earth", "size comparison"],
+ {
+  "n": 1,
+  "title": "Earth thought it was big.. 💀🪐 #space #planets #shorts",
+  "tags": [
+   "sun vs earth",
+   "size comparison"
+  ],
   "desc": "About 1.3 million Earths could fit inside the Sun (by volume).",
-  "chat": [["earth", "Earth:", "I'm a pretty big planet.. 😎"], ["jupiter", "Jupiter:", "cute.. I'm 11 of you 😏"], ["sun", "Sun:", "y'all sure about that.. 🤨"]],
-  "pov": ["POV:", "The {Sun}..", "sun"], "main": ["sun", "jupiter"], "info": ["{THE SUN}", "1.3 MILLION EARTHS", "COULD FIT [INSIDE]"]},
- {"n": 2, "title": "How fast does Jupiter spin? 💀🪐 #space #facts #shorts", "tags": ["jupiter", "jupiter rotation"],
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "I'm a pretty big planet.. 😎"
+   ],
+   [
+    "jupiter",
+    "Jupiter:",
+    "cute.. I'm 11 of you 😏"
+   ],
+   [
+    "sun",
+    "Sun:",
+    "y'all sure about that.. 🤨"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "The {Sun}..",
+   "sun"
+  ],
+  "main": [
+   "sun",
+   "jupiter"
+  ],
+  "info": [
+   "{THE SUN}",
+   "1.3 MILLION EARTHS",
+   "COULD FIT [INSIDE]"
+  ]
+ },
+ {
+  "n": 2,
+  "title": "How fast does Jupiter spin? 💀🪐 #space #facts #shorts",
+  "tags": [
+   "jupiter",
+   "jupiter rotation"
+  ],
   "desc": "Jupiter turns once in under 10 hours; its equator moves at about 45,000 km/h.",
-  "chat": [["earth", "Earth:", "I spin at 1,670 km/h.. 😎"], ["mars", "Mars:", "about the same here.. 😏"], ["jupiter", "Jupiter:", "y'all sure about that.. 🤨"]],
-  "pov": ["POV:", "{Jupiter} spinning..", "jupiter"], "main": ["jupiter"], "info": ["{JUPITER}", "SPINS AT 45,000 KM/H", "1 DAY = [UNDER 10 HOURS]"]},
- {"n": 3, "title": "Why Venus is the weirdest planet 🐌🪐 #space #shorts", "tags": ["venus", "venus facts"],
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "I spin at 1,670 km/h.. 😎"
+   ],
+   [
+    "mars",
+    "Mars:",
+    "about the same here.. 😏"
+   ],
+   [
+    "jupiter",
+    "Jupiter:",
+    "y'all sure about that.. 🤨"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "{Jupiter} spinning..",
+   "jupiter"
+  ],
+  "main": [
+   "jupiter"
+  ],
+  "info": [
+   "{JUPITER}",
+   "SPINS AT 45,000 KM/H",
+   "1 DAY = [UNDER 10 HOURS]"
+  ]
+ },
+ {
+  "n": 3,
+  "title": "Why Venus is the weirdest planet 🐌🪐 #space #shorts",
+  "tags": [
+   "venus",
+   "venus facts"
+  ],
   "desc": "Venus takes about 243 Earth days to spin once but only 225 days to orbit the Sun.",
-  "chat": [["earth", "Earth:", "my day is 24 hours.. 😎"], ["mars", "Mars:", "mine is 24.6 hours.. 😏"], ["venus", "Venus:", "y'all are fast.. 🤨"]],
-  "pov": ["POV:", "This {planet}..", "venus"], "main": ["venus"], "info": ["{VENUS}", "1 DAY = 243 EARTH DAYS", "1 YEAR = [225 DAYS]"]},
- {"n": 4, "title": "The Moon is slowly leaving us 🌕💀 #space #moon #shorts", "tags": ["moon", "moon facts"],
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "my day is 24 hours.. 😎"
+   ],
+   [
+    "mars",
+    "Mars:",
+    "mine is 24.6 hours.. 😏"
+   ],
+   [
+    "venus",
+    "Venus:",
+    "y'all are fast.. 🤨"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "This {planet}..",
+   "venus"
+  ],
+  "main": [
+   "venus"
+  ],
+  "info": [
+   "{VENUS}",
+   "1 DAY = 243 EARTH DAYS",
+   "1 YEAR = [225 DAYS]"
+  ]
+ },
+ {
+  "n": 4,
+  "title": "The Moon is slowly leaving us 🌕💀 #space #moon #shorts",
+  "tags": [
+   "moon",
+   "moon facts"
+  ],
   "desc": "The Moon moves about 3.8 cm farther from Earth every year.",
-  "chat": [["earth", "Earth:", "the Moon will always stay.. 🥰"], ["moon", "Moon:", "about that.. 😬"], ["earth", "Earth:", "wait what.. 😳"]],
-  "pov": ["POV:", "The {Moon} rn..", "moon"], "main": ["moon"], "info": ["{THE MOON}", "MOVES 3.8 CM AWAY", "[EVERY YEAR]"]},
- {"n": 5, "title": "This planet rolls on its side 🛞🪐 #space #uranus #shorts", "tags": ["uranus", "uranus facts"],
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "the Moon will always stay.. 🥰"
+   ],
+   [
+    "moon",
+    "Moon:",
+    "about that.. 😬"
+   ],
+   [
+    "earth",
+    "Earth:",
+    "wait what.. 😳"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "The {Moon} rn..",
+   "moon"
+  ],
+  "main": [
+   "moon"
+  ],
+  "info": [
+   "{THE MOON}",
+   "MOVES 3.8 CM AWAY",
+   "[EVERY YEAR]"
+  ]
+ },
+ {
+  "n": 5,
+  "title": "This planet rolls on its side 🛞🪐 #space #uranus #shorts",
+  "tags": [
+   "uranus",
+   "uranus facts"
+  ],
   "desc": "Uranus is tilted about 98 degrees, so it rolls around the Sun on its side.",
-  "chat": [["earth", "Earth:", "I'm tilted 23°.. 😎"], ["saturn", "Saturn:", "27° here.. 😏"], ["uranus", "Uranus:", "y'all sure about that.. 🤨"]],
-  "pov": ["POV:", "This {planet}..", "uranus"], "main": ["uranus"], "info": ["{URANUS}", "TILTED 98°", "[ROLLS ON ITS SIDE]"]},
- {"n": 6, "title": "Saturn could float in water?! 🛁🪐 #space #saturn #shorts", "tags": ["saturn", "saturn facts"],
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "I'm tilted 23°.. 😎"
+   ],
+   [
+    "saturn",
+    "Saturn:",
+    "27° here.. 😏"
+   ],
+   [
+    "uranus",
+    "Uranus:",
+    "y'all sure about that.. 🤨"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "This {planet}..",
+   "uranus"
+  ],
+  "main": [
+   "uranus"
+  ],
+  "info": [
+   "{URANUS}",
+   "TILTED 98°",
+   "[ROLLS ON ITS SIDE]"
+  ]
+ },
+ {
+  "n": 6,
+  "title": "Saturn could float in water?! 🛁🪐 #space #saturn #shorts",
+  "tags": [
+   "saturn",
+   "saturn facts"
+  ],
   "desc": "Saturn's average density is lower than water's.",
-  "chat": [["earth", "Earth:", "I'm the densest planet.. 😎"], ["jupiter", "Jupiter:", "I'm the biggest.. 😏"], ["saturn", "Saturn:", "I could float.. 🤨"]],
-  "pov": ["POV:", "{Saturn} in a bathtub..", "saturn"], "main": ["saturn"], "info": ["{SATURN}", "LESS DENSE THAN", "[WATER]"]},
- {"n": 7, "title": "The windiest planet will scare you 🌬️💀 #space #neptune #shorts", "tags": ["neptune", "neptune winds"],
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "I'm the densest planet.. 😎"
+   ],
+   [
+    "jupiter",
+    "Jupiter:",
+    "I'm the biggest.. 😏"
+   ],
+   [
+    "saturn",
+    "Saturn:",
+    "I could float.. 🤨"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "{Saturn} in a bathtub..",
+   "saturn"
+  ],
+  "main": [
+   "saturn"
+  ],
+  "info": [
+   "{SATURN}",
+   "LESS DENSE THAN",
+   "[WATER]"
+  ]
+ },
+ {
+  "n": 7,
+  "title": "The windiest planet will scare you 🌬️💀 #space #neptune #shorts",
+  "tags": [
+   "neptune",
+   "neptune winds"
+  ],
   "desc": "Neptune has the fastest winds measured in the solar system, up to about 2,000 km/h.",
-  "chat": [["earth", "Earth:", "my hurricanes hit 250 km/h.. 😎"], ["jupiter", "Jupiter:", "my storm is bigger than you.. 😏"], ["neptune", "Neptune:", "y'all sure about that.. 🤨"]],
-  "pov": ["POV:", "{Neptune} weather..", "neptune"], "main": ["neptune"], "info": ["{NEPTUNE}", "WINDS UP TO", "[2,000 KM/H]"]}
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "my hurricanes hit 250 km/h.. 😎"
+   ],
+   [
+    "jupiter",
+    "Jupiter:",
+    "my storm is bigger than you.. 😏"
+   ],
+   [
+    "neptune",
+    "Neptune:",
+    "y'all sure about that.. 🤨"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "{Neptune} weather..",
+   "neptune"
+  ],
+  "main": [
+   "neptune"
+  ],
+  "info": [
+   "{NEPTUNE}",
+   "WINDS UP TO",
+   "[2,000 KM/H]"
+  ]
+ },
+ {
+  "n": 8,
+  "title": "Mars sunsets will blow your mind.. 🔵🪐 #space #mars #shorts",
+  "tags": [
+   "mars",
+   "mars sunset"
+  ],
+  "desc": "On Mars, the sky around the setting Sun glows blue because of the fine dust.",
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "my sunsets are orange.. 😎"
+   ],
+   [
+    "mars",
+    "Mars:",
+    "mine are blue.. 😏"
+   ],
+   [
+    "earth",
+    "Earth:",
+    "no way.. 😳"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "Sunset on {Mars}..",
+   "mars"
+  ],
+  "main": [
+   "mars"
+  ],
+  "info": [
+   "{MARS}",
+   "SUNSETS ARE",
+   "[BLUE]"
+  ]
+ },
+ {
+  "n": 9,
+  "title": "Everest is tiny compared to this.. 🏔️💀 #space #mars #shorts",
+  "tags": [
+   "olympus mons",
+   "mars volcano"
+  ],
+  "desc": "Olympus Mons on Mars rises about 22 km, about 2.5 times the height of Mount Everest.",
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "Everest is 8.8 km tall.. 😎"
+   ],
+   [
+    "mars",
+    "Mars:",
+    "cute.. 😏"
+   ],
+   [
+    "earth",
+    "Earth:",
+    "what do you have? 🤨"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "{Olympus Mons}..",
+   "mars"
+  ],
+  "main": [
+   "mars"
+  ],
+  "info": [
+   "{MARS}",
+   "HAS A VOLCANO",
+   "[2.5x EVEREST]"
+  ]
+ },
+ {
+  "n": 10,
+  "title": "The hottest planet is NOT the closest one 🔥🪐 #space #shorts",
+  "tags": [
+   "venus",
+   "hottest planet"
+  ],
+  "desc": "Venus is about 465°C on the surface, hotter than Mercury, because its thick CO2 air traps heat.",
+  "chat": [
+   [
+    "mercury",
+    "Mercury:",
+    "I'm closest, I'm the hottest.. 😎"
+   ],
+   [
+    "earth",
+    "Earth:",
+    "makes sense.. 🤷"
+   ],
+   [
+    "venus",
+    "Venus:",
+    "y'all sure about that.. 🤨"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "{Venus} at 465°C..",
+   "venus"
+  ],
+  "main": [
+   "venus"
+  ],
+  "info": [
+   "{VENUS}",
+   "465°C",
+   "[HOTTER THAN MERCURY]"
+  ]
+ },
+ {
+  "n": 11,
+  "title": "Jupiter's storm could swallow Earth 🌪️💀 #space #jupiter #shorts",
+  "tags": [
+   "great red spot",
+   "jupiter storm"
+  ],
+  "desc": "Jupiter's Great Red Spot is a storm wider than Earth.",
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "I'm a big planet.. 😎"
+   ],
+   [
+    "jupiter",
+    "Jupiter:",
+    "my storm is bigger than you.. 😏"
+   ],
+   [
+    "earth",
+    "Earth:",
+    "wait what.. 😳"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "The {Great Red Spot}..",
+   "jupiter"
+  ],
+  "main": [
+   "jupiter"
+  ],
+  "info": [
+   "{JUPITER}",
+   "ITS STORM IS",
+   "[BIGGER THAN EARTH]"
+  ]
+ },
+ {
+  "n": 12,
+  "title": "Which planet has the most moons? 🌙🪐 #space #saturn #shorts",
+  "tags": [
+   "saturn moons",
+   "most moons"
+  ],
+  "desc": "Saturn has the most known moons of any planet in the solar system.",
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "I have the best Moon.. 🥰"
+   ],
+   [
+    "jupiter",
+    "Jupiter:",
+    "I have tons of moons.. 😎"
+   ],
+   [
+    "saturn",
+    "Saturn:",
+    "y'all sure about that.. 🤨"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "{Saturn}'s moon count..",
+   "saturn"
+  ],
+  "main": [
+   "saturn"
+  ],
+  "info": [
+   "{SATURN}",
+   "HAS THE MOST",
+   "[MOONS]"
+  ]
+ },
+ {
+  "n": 13,
+  "title": "You've never seen the Sun as it is now.. ☀️🤯 #space #sun #shorts",
+  "tags": [
+   "sunlight",
+   "speed of light"
+  ],
+  "desc": "Sunlight takes about 8 minutes 20 seconds to reach Earth.",
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "I see the Sun right now.. 😎"
+   ],
+   [
+    "sun",
+    "Sun:",
+    "that's me 8 minutes ago.. 😏"
+   ],
+   [
+    "earth",
+    "Earth:",
+    "bro what.. 😳"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "{Sunlight} rn..",
+   "sun"
+  ],
+  "main": [
+   "sun"
+  ],
+  "info": [
+   "{SUNLIGHT}",
+   "TAKES 8 MINUTES",
+   "[TO REACH EARTH]"
+  ]
+ },
+ {
+  "n": 14,
+  "title": "A year here is only 88 days 🤯🪐 #space #mercury #shorts",
+  "tags": [
+   "mercury",
+   "mercury year"
+  ],
+  "desc": "Mercury orbits the Sun in about 88 Earth days.",
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "my year is 365 days.. 😎"
+   ],
+   [
+    "mars",
+    "Mars:",
+    "mine is 687.. 😏"
+   ],
+   [
+    "mercury",
+    "Mercury:",
+    "y'all are slow.. 🤨"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "Birthdays on {Mercury}..",
+   "mercury"
+  ],
+  "main": [
+   "mercury"
+  ],
+  "info": [
+   "{MERCURY}",
+   "1 YEAR =",
+   "[88 EARTH DAYS]"
+  ]
+ },
+ {
+  "n": 15,
+  "title": "This planet has done ONE lap since 1846 💀🪐 #space #neptune #shorts",
+  "tags": [
+   "neptune",
+   "neptune year"
+  ],
+  "desc": "Neptune takes about 165 Earth years to orbit the Sun; it finished its first orbit since its 1846 discovery in 2011.",
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "I lap the Sun every year.. 😎"
+   ],
+   [
+    "jupiter",
+    "Jupiter:",
+    "12 years for me.. 😏"
+   ],
+   [
+    "neptune",
+    "Neptune:",
+    "y'all sure about that.. 🤨"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "{Neptune} 1 year..",
+   "neptune"
+  ],
+  "main": [
+   "neptune"
+  ],
+  "info": [
+   "{NEPTUNE}",
+   "1 YEAR =",
+   "[165 EARTH YEARS]"
+  ]
+ },
+ {
+  "n": 16,
+  "title": "Footprints on the Moon never disappear 👣🌕 #space #moon #shorts",
+  "tags": [
+   "moon footprints",
+   "apollo"
+  ],
+  "desc": "With no wind or rain, footprints on the Moon can last for millions of years.",
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "footprints vanish fast.. 😎"
+   ],
+   [
+    "moon",
+    "Moon:",
+    "mine stay forever.. 😏"
+   ],
+   [
+    "earth",
+    "Earth:",
+    "how?? 😳"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "Footprints on the {Moon}..",
+   "moon"
+  ],
+  "main": [
+   "moon"
+  ],
+  "info": [
+   "{THE MOON}",
+   "FOOTPRINTS LAST",
+   "[MILLIONS OF YEARS]"
+  ]
+ },
+ {
+  "n": 17,
+  "title": "The Sun is basically the whole solar system ☀️💀 #space #sun #shorts",
+  "tags": [
+   "sun mass",
+   "solar system"
+  ],
+  "desc": "The Sun holds about 99.8% of all the mass in the solar system.",
+  "chat": [
+   [
+    "jupiter",
+    "Jupiter:",
+    "I'm the heaviest here.. 😎"
+   ],
+   [
+    "saturn",
+    "Saturn:",
+    "I'm close behind.. 😏"
+   ],
+   [
+    "sun",
+    "Sun:",
+    "y'all sure about that.. 🤨"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "The {Sun}'s weight..",
+   "sun"
+  ],
+  "main": [
+   "sun"
+  ],
+  "info": [
+   "{THE SUN}",
+   "HOLDS 99.8%",
+   "[OF ALL THE MASS]"
+  ]
+ },
+ {
+  "n": 18,
+  "title": "The coldest planet is NOT the farthest 🥶🪐 #space #uranus #shorts",
+  "tags": [
+   "uranus",
+   "coldest planet"
+  ],
+  "desc": "Uranus has the coldest measured atmosphere of any planet, about -224°C.",
+  "chat": [
+   [
+    "neptune",
+    "Neptune:",
+    "I'm farthest, I'm the coldest.. 😎"
+   ],
+   [
+    "earth",
+    "Earth:",
+    "makes sense.. 🤷"
+   ],
+   [
+    "uranus",
+    "Uranus:",
+    "y'all sure about that.. 🤨"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "{Uranus} at -224°C..",
+   "uranus"
+  ],
+  "main": [
+   "uranus"
+  ],
+  "info": [
+   "{URANUS}",
+   "-224°C",
+   "[COLDEST PLANET]"
+  ]
+ },
+ {
+  "n": 19,
+  "title": "You have never seen the other side of the Moon 🌕🤨 #space #moon #shorts",
+  "tags": [
+   "moon far side",
+   "tidal locking"
+  ],
+  "desc": "The Moon always shows the same face to Earth because it is tidally locked.",
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "I've seen all your sides.. 😎"
+   ],
+   [
+    "moon",
+    "Moon:",
+    "no you haven't.. 😏"
+   ],
+   [
+    "earth",
+    "Earth:",
+    "wait what.. 😳"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "The {Moon}'s secret..",
+   "moon"
+  ],
+  "main": [
+   "moon"
+  ],
+  "info": [
+   "{THE MOON}",
+   "ALWAYS SHOWS",
+   "[THE SAME FACE]"
+  ]
+ },
+ {
+  "n": 20,
+  "title": "Your weight on Mars will shock you ⚖️🔴 #space #mars #shorts",
+  "tags": [
+   "mars gravity",
+   "weight on mars"
+  ],
+  "desc": "Gravity on Mars is about 38% of Earth's, so 70 kg on Earth feels like about 27 kg on Mars.",
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "you weigh 70 kg here.. 😎"
+   ],
+   [
+    "mars",
+    "Mars:",
+    "27 kg here.. 😏"
+   ],
+   [
+    "earth",
+    "Earth:",
+    "diet who? 😳"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "You on {Mars}..",
+   "mars"
+  ],
+  "main": [
+   "mars"
+  ],
+  "info": [
+   "{MARS}",
+   "GRAVITY IS",
+   "[38% OF EARTH]"
+  ]
+ },
+ {
+  "n": 21,
+  "title": "How many Earths fit inside Jupiter? 🪐😳 #space #jupiter #shorts",
+  "tags": [
+   "jupiter size",
+   "jupiter vs earth"
+  ],
+  "desc": "About 1,300 Earths could fit inside Jupiter (by volume).",
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "I'm a big planet.. 😎"
+   ],
+   [
+    "mars",
+    "Mars:",
+    "bigger than me.. 😏"
+   ],
+   [
+    "jupiter",
+    "Jupiter:",
+    "y'all sure about that.. 🤨"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "{Jupiter} vs Earth..",
+   "jupiter"
+  ],
+  "main": [
+   "jupiter"
+  ],
+  "info": [
+   "{JUPITER}",
+   "1,300 EARTHS",
+   "[FIT INSIDE]"
+  ]
+ },
+ {
+  "n": 22,
+  "title": "The hottest place near Earth 🔥☀️ #space #sun #shorts",
+  "tags": [
+   "sun core",
+   "sun temperature"
+  ],
+  "desc": "Earth's inner core is about 5,200°C; the Sun's core is about 15 million °C.",
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "my core is 5,000°C.. 😎"
+   ],
+   [
+    "venus",
+    "Venus:",
+    "I'm 465°C outside.. 😏"
+   ],
+   [
+    "sun",
+    "Sun:",
+    "y'all sure about that.. 🤨"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "The {Sun}'s core..",
+   "sun"
+  ],
+  "main": [
+   "sun"
+  ],
+  "info": [
+   "{THE SUN}",
+   "CORE TEMPERATURE",
+   "[15,000,000°C]"
+  ]
+ },
+ {
+  "n": 23,
+  "title": "A day here is only 10 hours 🤯🪐 #space #saturn #shorts",
+  "tags": [
+   "saturn day",
+   "saturn rotation"
+  ],
+  "desc": "Saturn spins once in about 10.7 hours.",
+  "chat": [
+   [
+    "earth",
+    "Earth:",
+    "24-hour days.. 😎"
+   ],
+   [
+    "mars",
+    "Mars:",
+    "24.6 hours here.. 😏"
+   ],
+   [
+    "saturn",
+    "Saturn:",
+    "y'all sure about that.. 🤨"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "A day on {Saturn}..",
+   "saturn"
+  ],
+  "main": [
+   "saturn"
+  ],
+  "info": [
+   "{SATURN}",
+   "1 DAY =",
+   "[10.7 HOURS]"
+  ]
+ }
 ]
