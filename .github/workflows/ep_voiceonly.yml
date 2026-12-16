@@ -53,32 +53,12 @@ jobs:
             D2=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out_long/video.mp4)
             OK=$(python3 -c "print(1 if abs($D1-$D2) < 0.4 else 0)")
             if [ "$OK" != "1" ]; then
-              # 16 Dec: kuch qiston (ep_trim) mein lambe gap chhote kiye gaye the. Wahi cuts dobara nikalo:
-              # nasheed wali build par trim_gaps (sirf cuts), phir wahi cuts bina-nasheed awaz par.
-              mv out_long/video.mp4 clean_full.mp4
-              for TRY in 1 2 3; do
-                rm -rf out_long
-                NASHEED=1 GEMINI_KEY= python long/build_from_library.py "long/ep${EP}.json" > bed_${EP}.log 2>&1 || break
-                CUTS_ONLY=1 python long/trim_gaps.py out_long/video.mp4 bed.mp4
-                python3 - <<'PY'
-          import json
-          cuts = json.load(open("bed.mp4.cuts.json"))
-          keep, t = [], 0.0
-          for s, e in cuts:
-              keep.append((t, s)); t = e
-          keep.append((t, 1e6))
-          expr = "+".join(f"between(t,{s:.3f},{e:.3f})" for s, e in keep)
-          open("afilter.txt", "w").write(f"[0:a]aselect='{expr}',asetpts=N/SR/TB[a]")
-          PY
-                ffmpeg -y -v error -i clean_full.mp4 -filter_complex_script afilter.txt -map "[a]" -c:a aac -b:a 160k clean_a.m4a
-                D2=$(ffprobe -v error -show_entries format=duration -of csv=p=0 clean_a.m4a)
-                OK=$(python3 -c "print(1 if abs($D1-$D2) < 0.4 else 0)")
-                echo "try $TRY: old $D1 new $D2 ok $OK"
-                [ "$OK" = "1" ] && break
-              done
-              if [ "$OK" != "1" ]; then
-                tg "❌ Qist ${EP}: nayi awaz ki lambai ($D2 s) purani video ($D1 s) se nahi milti. Kuch nahi badla."; continue
+              # Har awaz ka tukda purani video ki awaz mein dhoond kar usi waqt par rakha jata hai
+              # (long/align_voice.py), is liye video bilkul wahi rehti hai.
+              if ! python long/align_voice.py out_long/video.mp4 old.mp4 clean.wav; then
+                tg "❌ Qist ${EP}: nayi awaz purani video ke saath theek se nahi milai ja saki. Kuch nahi badla."; continue
               fi
+              ffmpeg -y -v error -i clean.wav -c:a aac -b:a 160k clean_a.m4a
               ffmpeg -y -v error -i old.mp4 -i clean_a.m4a -map 0:v -map 1:a -c:v copy -c:a copy -shortest -movflags +faststart new.mp4
             fi
             cp old.mp4 "ep${EP}_nasheed.mp4"
