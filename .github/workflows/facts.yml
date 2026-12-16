@@ -82,10 +82,28 @@ jobs:
             python3 -c "import json;p='uploaded.json';l=json.load(open(p));l.append(${{ github.run_id }});json.dump(sorted(l),open(p,'w'))"
             git add uploaded.json
           fi
-          git add hairatfacts/used.json hairatfacts/facts.json hairatfacts/quiz_used.json
-          git commit -m "used topic" || true
-          git pull --rebase || true
-          git push
+          # 16 Dec: uploaded.json conflict ne used.json save hone nahi diya -> lists ko merge karke push (3 koshishen)
+          mkdir -p /tmp/keep && cp uploaded.json hairatfacts/used.json hairatfacts/quiz_used.json hairatfacts/facts.json /tmp/keep/
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 - <<'PY'
+          import json
+          def lst(a, b):
+              x = json.load(open(a)); y = json.load(open(b))
+              return x + [v for v in y if v not in x]
+          for f in ["uploaded.json", "hairatfacts/used.json", "hairatfacts/quiz_used.json"]:
+              json.dump(lst(f, "/tmp/keep/" + f.split("/")[-1]), open(f, "w"))
+          cur = json.load(open("hairatfacts/facts.json", encoding="utf-8")); have = {f["n"] for f in cur}
+          mine = json.load(open("/tmp/keep/facts.json", encoding="utf-8"))
+          cur += [f for f in mine if f["n"] not in have]
+          json.dump(cur, open("hairatfacts/facts.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+          PY
+            git add uploaded.json hairatfacts/used.json hairatfacts/facts.json hairatfacts/quiz_used.json
+            git commit -qm "used topic" || exit 0
+            git push -q && exit 0
+            sleep 10
+          done
+          exit 1
 
       - name: Send the video to Telegram
         continue-on-error: true   # Telegram ka masla video ko fail na dikhaye (video ban chuki/upload ho chuki)
