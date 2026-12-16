@@ -77,10 +77,10 @@ jobs:
               j = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {
                   "title": f"سیرت النبی ﷺ قسط {int(nxt)} | Islami Waqiat",
                   "description": f"Seerah un-Nabi ﷺ series, episode {int(nxt)}.\n\n#Seerah #IslamicHistory #IslamiWaqiat"}
-              open("title.txt", "w", encoding="utf-8").write(j["title"])
+              open("title.txt", "w", encoding="utf-8").write(j.get("title") or j.get("yt_title") or "")
               yt = (json.load(open("long/youtube.json")).get("episodes") or {}).get(nxt, "") if os.path.exists("long/youtube.json") else ""
               link = (f"YouTube par dekhein: https://youtu.be/{yt}\n" if yt else "") + "Poori Seerah series: https://www.youtube.com/playlist?list=PLU5OqG9bXwYs\nYouTube channel: https://www.youtube.com/@islamiwaqiat-w3l"
-              desc = re.sub(r"\n*Background nasheed:.*?(?=\n\n#|$)", "", j["description"], flags=re.S)
+              desc = re.sub(r"\n*Background nasheed:.*?(?=\n\n#|$)", "", j.get("description") or j.get("yt_description") or "", flags=re.S)
               top = f"▶ YouTube par poori qist dekhein: https://youtu.be/{yt}\n\n" if yt else ""
               open("caption.txt", "w", encoding="utf-8").write(j["title"] + "\n\n" + top + desc
                   + "\n\n" + link + "\n\nLike, share aur page follow karein taake agli qist aap tak pahunche.")
