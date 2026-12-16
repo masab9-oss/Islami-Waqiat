@@ -14,8 +14,8 @@ on:
         description: "1 = send this test video to Telegram as a voice sample"
         default: ""
   schedule:
-    - cron: "17 13 * * *"   # build early; goes PUBLIC at 15:00 UTC (Lisbon 3 PM, New York 10 AM)
-    - cron: "47 21 * * *"   # build early; goes PUBLIC at 23:30 UTC
+    - cron: "17 12 * * *"   # build early; goes PUBLIC at 15:00 UTC (Lisbon 3 PM, New York 10 AM)
+    - cron: "47 20 * * *"   # build early; goes PUBLIC at 23:30 UTC
 
 permissions:
   contents: write
@@ -27,7 +27,7 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 200   # may wait (private) until the publish slot
+    timeout-minutes: 280   # may wait (private) until the publish slot
     steps:
       - uses: actions/checkout@v4
         with:

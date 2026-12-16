@@ -7,8 +7,8 @@ on:
         description: "Fact number (optional)"
         default: ""
   schedule:
-    - cron: "47 11 * * *"   # build early; goes PUBLIC at 13:30 UTC (Lisbon 1:30 PM, New York 8:30 AM) = 12 h after the night edit
-    - cron: "47 23 * * *"   # build early; goes PUBLIC at 01:30 UTC (New York 8:30 PM, US prime time)
+    - cron: "47 10 * * *"   # build early; goes PUBLIC at 13:30 UTC (Lisbon 1:30 PM, New York 8:30 AM) = 12 h after the night edit
+    - cron: "47 22 * * *"   # build early; goes PUBLIC at 01:30 UTC (New York 8:30 PM, US prime time)
 
 permissions:
   contents: write
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 200   # may wait (private) until the publish slot
+    timeout-minutes: 280   # may wait (private) until the publish slot
     steps:
       - uses: actions/checkout@v4
         with:
