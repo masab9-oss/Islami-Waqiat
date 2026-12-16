@@ -30,6 +30,8 @@ jobs:
           # 15 Dec Masab: pehle bari (poori) qist page par, phir agle din us ka Short. Kabhi ulta nahi.
           python3 - <<'PY2'
           import json, os
+          if os.path.exists("long/fb_pause.txt"):
+              open(os.environ["GITHUB_ENV"], "a").write("SKIP=1\n"); raise SystemExit(0)
           posted = sorted(e[2:] for e in json.load(open("long/fb_posted.json")) if e.startswith("ep"))
           done = json.load(open("long/fb_reels_done.json"))
           # har qist ke 2 Reels: "NN" (shuru ka hook) aur "NN-2" (beech ka hissa), qist ke baad hi
