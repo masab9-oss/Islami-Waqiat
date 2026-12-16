@@ -1,0 +1,61 @@
+name: Episode voice-only (nasheed hatao, video wahi)
+
+# 16 Dec (Masab): bani hui qist ki video bilkul wahi rahe, sirf peeche ka nasheed (Meta copyright
+# claim) hatao. Wahi qist cache wali Charon awaz se dobara banti hai (nasheed ab khamosh), phir
+# us ki AWAZ purani video par lagti hai (video stream copy). Purani file epNN_nasheed.mp4 naam se
+# release mein rehti hai (kuch delete nahi). Chalane ke liye long/voiceonly_queue.txt mein "12 13" likh kar push.
+on:
+  push:
+    branches: [main]
+    paths: [long/voiceonly_queue.txt]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: long-video
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
+          pip install --quiet edge-tts pillow matplotlib cartopy faster-whisper requests
+      - name: Rebuild voice + swap audio
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          GEMINI_VOICE: Charon
+          PYTHONUNBUFFERED: "1"
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          tg() { [ -n "$TELEGRAM_TOKEN" ] && curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=$1"; true; }
+          for EP in $(cat long/voiceonly_queue.txt); do
+            EP=$(printf '%02d' "$((10#$EP))")
+            rm -rf out_long
+            # GEMINI_KEY khali: sirf cache wali awaz (nayi awaz bani to video se match nahi karegi)
+            if ! GEMINI_KEY= python long/build_from_library.py "long/ep${EP}.json" > make_${EP}.log 2>&1; then
+              tg "❌ Qist ${EP}: bina nasheed awaz nahi bani (cache mein awaz poori nahi?). Purani video wahi hai."; tail -30 make_${EP}.log; continue
+            fi
+            gh release download seerah -p "ep${EP}.mp4" -O old.mp4 --clobber
+            ffmpeg -y -v error -i old.mp4 -i out_long/video.mp4 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -movflags +faststart new.mp4
+            D1=$(ffprobe -v error -show_entries format=duration -of csv=p=0 old.mp4)
+            D2=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out_long/video.mp4)
+            OK=$(python3 -c "print(1 if abs($D1-$D2) < 0.4 else 0)")
+            if [ "$OK" != "1" ]; then
+              tg "❌ Qist ${EP}: nayi awaz ki lambai ($D2 s) purani video ($D1 s) se nahi milti. Kuch nahi badla."; continue
+            fi
+            cp old.mp4 "ep${EP}_nasheed.mp4"
+            gh release upload seerah "ep${EP}_nasheed.mp4" --clobber
+            cp new.mp4 "ep${EP}.mp4"
+            gh release upload seerah "ep${EP}.mp4" --clobber
+            tg "✅ Qist ${EP}: video wahi, peeche ka nasheed hata diya (sirf awaz). Facebook/Instagram par yehi jayegi. Purani copy ep${EP}_nasheed.mp4 mehfooz hai."
+          done
