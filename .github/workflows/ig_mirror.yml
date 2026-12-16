@@ -5,6 +5,7 @@ name: Instagram Reel (FB page se)
 on:
   workflow_dispatch:
   schedule:
+    - cron: "12 8 * * *"    # catch-up slot (pichli reh gayi Reel)
     - cron: "12 15 * * *"
     - cron: "12 18 * * *"
 
@@ -29,6 +30,7 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install --quiet requests
           python3 ig_mirror.py
           git config user.name "bot"
