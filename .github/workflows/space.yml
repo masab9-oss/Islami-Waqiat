@@ -7,7 +7,7 @@ on:
         description: "Fact number (optional)"
         default: ""
   schedule:
-    - cron: "17 17 * * *"   # build early; goes PUBLIC at 19:00 UTC (Lisbon 7 PM, New York 2 PM)
+    - cron: "47 11 * * *"   # build early; goes PUBLIC at 13:30 UTC (Lisbon 1:30 PM, New York 8:30 AM) = 12 h after the night edit
     - cron: "47 23 * * *"   # build early; goes PUBLIC at 01:30 UTC (New York 8:30 PM, US prime time)
 
 permissions:
@@ -41,7 +41,7 @@ jobs:
           # publish slot: scheduled runs upload PRIVATE, then go public exactly at 15:00 / 23:30 UTC
           if [ "${{ github.event_name }}" = "schedule" ]; then
             H=$(date -u +%H); D=$(date -u +%F)
-            if [ "$H" -ge 21 ]; then T="$(date -u -d tomorrow +%F) 01:30"; elif [ "$H" -lt 4 ]; then T="$D 01:30"; else T="$D 19:00"; fi
+            if [ "$H" -ge 21 ]; then T="$(date -u -d tomorrow +%F) 01:30"; elif [ "$H" -lt 4 ]; then T="$D 01:30"; else T="$D 13:30"; fi
             TS=$(date -u -d "$T" +%s); [ "$TS" -gt $(( $(date +%s) + 300 )) ] && echo "publish_at=$TS" >> "$GITHUB_OUTPUT" && echo "will publish at $T UTC"
           fi
           # never two uploads within 4 h (a manual run + a late cron run)
