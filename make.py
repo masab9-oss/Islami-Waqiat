@@ -579,7 +579,7 @@ def meta(story: dict) -> dict:
     title = f"{h} | {story['title']}" if h and len(h) + len(story["title"]) < 88 else f"{story['title']} | {story['en']}"
     desc = (f"{story['title']}\n\n{story['script']}\n\n"
             f"{story['en']}\nSource: {story['source']}\n\n"
-            "Background nasheed: \"Alhamdulillah (Vocal Only)\" by Jawad Syed (CC BY 3.0)\n\n#IslamiWaqiat #IslamicStories #Urdu #Shorts")
+            "#IslamiWaqiat #IslamicStories #Urdu #Shorts")
     tags = ["Islamic stories", "Islami waqiat", "Urdu", "Quran stories", "Hadith", "Shorts", "اسلامی واقعات"]
     return {"title": title[:95], "description": desc, "tags": tags, "source": story["source"]}
 
