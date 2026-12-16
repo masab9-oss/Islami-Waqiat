@@ -39,6 +39,8 @@ def run(slug, args):
 def main():
     if not Y.KEY:
         print("no COMPOSIO_API_KEY"); return
+    if os.path.exists("long/fb_pause.txt"):
+        print("paused (nasheed copyright)"); return
     done = json.load(open(DONE)) if os.path.exists(DONE) else []
     # 15 Dec: FB ka 'source' URL (dash, bina awaz) Instagram par ERROR deta tha. Ab fb_composio.py
     # har Reel ki apni file ka URL long/ig_queue.json mein rakhta hai; jis ka waqt aa gaya, us mein se ek.
