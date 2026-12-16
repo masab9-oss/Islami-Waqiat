@@ -534,7 +534,9 @@ def make_video(fact):
         # the other half: How/Why question first (Masab 14 Dec: 50% quiz, 50% How/Why, compare after a week)
         try:
             qq = _llm("Write ONE short curiosity question (max 9 words) that starts with How or Why, answered by this "
-                      "fact script, for a YouTube Short title and first spoken line. No numbers, no new facts. "
+                      "fact script, for a YouTube Short title and first spoken line. It must be perfect, natural English "
+                      "grammar (e.g. 'How does a mantis shrimp punch boil water?', not 'Why can mantis shrimp punches boil "
+                      "water?'). Normal sentence case. No numbers, no new facts. "
                       "Reply with the question only.\n\n" + script).strip().strip('"').split("\n")[0]
             if re.match(r"^(How|Why)\b", qq) and qq.endswith("?") and len(qq.split()) <= 10 and not re.search(r"\d", qq) \
                     and fact["animal"].split()[-1].lower().rstrip("s") in qq.lower():
