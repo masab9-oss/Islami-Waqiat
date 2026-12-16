@@ -3,6 +3,7 @@ name: Make Video
 on:
   workflow_dispatch:
   schedule:
+    - cron: "45 8 * * *"    # 16 Dec Masab: doosri Short = Anbiya ka qissa (make.py)
     - cron: "15 8 * * *"    # 14 Dec: quota 08:00 UTC par wapas aate hi pehle Islami Short upload ho (publish phir bhi 8:43 PM PKT slot par)
 
 permissions:
@@ -38,7 +39,9 @@ jobs:
         run: |
           # Shaam wala Short: nayi lambi qist ho to usi ka hook kaat kar (Gemini nahi), warna normal.
           # 12 Dec Masab: Islami Waqiat par roz sirf 2: Seerah qist + uska Short. Doosri Shorts band.
-          if python long/ep_short.py; then
+          if [ "${{ github.event.schedule }}" = "45 8 * * *" ]; then
+            python make.py   # Anbiya qissa Short
+          elif python long/ep_short.py; then
             echo "Short lambi qist se bana"
           elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             python make.py
