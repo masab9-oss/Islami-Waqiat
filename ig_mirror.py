@@ -42,6 +42,10 @@ def main():
     if os.path.exists("long/fb_pause.txt"):
         print("paused (nasheed copyright)"); return
     done = json.load(open(DONE)) if os.path.exists(DONE) else []
+    # 16 Dec: do Reels ke beech kam az kam 3 ghante (burst nahi)
+    last = float(open("long/ig_last.txt").read().strip() or 0) if os.path.exists("long/ig_last.txt") else 0
+    if time.time() - last < 3 * 3600:
+        print("Instagram: pichli Reel ko 3 ghante nahi hue"); return
     # 15 Dec: FB ka 'source' URL (dash, bina awaz) Instagram par ERROR deta tha. Ab fb_composio.py
     # har Reel ki apni file ka URL long/ig_queue.json mein rakhta hai; jis ka waqt aa gaya, us mein se ek.
     q = json.load(open("long/ig_queue.json")) if os.path.exists("long/ig_queue.json") else []
@@ -76,6 +80,7 @@ def main():
     mid = p.get("id") or (p.get("data") or {}).get("id")
     done += [v["id"], v.get("title", "")]
     json.dump(done, open(DONE, "w"))
+    open("long/ig_last.txt", "w").write(str(int(time.time())))
     print("Instagram reel", mid, "from FB", v["id"])
     tg(f"✅ Instagram (@IslamiWaqiat9) par Reel gai\n{(v.get('title') or cap.splitlines()[0])[:120]}")
 

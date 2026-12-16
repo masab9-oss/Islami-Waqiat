@@ -35,7 +35,7 @@ jobs:
           python3 ig_mirror.py
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
-          git add long/ig_done.json 2>/dev/null || true
+          git add long/ig_done.json long/ig_last.txt 2>/dev/null || true
           git commit -m "Instagram reel" || true
           git pull --rebase || true
           git push
