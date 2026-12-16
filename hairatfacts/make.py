@@ -325,7 +325,8 @@ def _quiz1(fact):
              "No new facts.\n\nScript: " + fact["script"])
     m = re.search(r"\{.*\}", t or "", re.S)
     q = json.loads(m.group(0))
-    assert len(q["opts"]) == 4 and 0 <= int(q["ans"]) <= 3 and q["q"] and len(q["title"]) <= 70
+    q["title"] = str(q.get("title") or "Urdu GK Quiz")[:70]
+    assert len(q["opts"]) == 4 and 0 <= int(q["ans"]) <= 3 and q["q"]
     assert set(re.findall(r"\d+", json.dumps(q, ensure_ascii=False))) - {str(q["ans"])} <= set(re.findall(r"\d+", fact["script"]))
     q["ans"] = int(q["ans"])
     return q
@@ -616,6 +617,7 @@ def _tags(fact):
 
 
 MULTI = []
+USED_Q = []
 
 
 def multi_meta(ns):
@@ -629,17 +631,31 @@ def multi_meta(ns):
     return {"n": ns[0], "title": title[:100], "description": desc, "tags": tags}
 
 
-def multi_quiz(ns):
-    """Lambi quiz video (Masab ki misaal jaisi): kai sawal ek ke baad ek, Subscribe sirf aakhir mein."""
+def multi_quiz(ns, spare=(), want=None):
+    """Lambi quiz video (Masab ki misaal jaisi): kai sawal ek ke baad ek, Subscribe sirf aakhir mein.
+    16 Dec: ek sawal na ban sake (AI 429) to poori video fail na ho -> spare facts se poora karo (kam az kam 3)."""
     os.makedirs(OUT, exist_ok=True)
-    parts, facts = [], []
-    for k, n in enumerate(ns, 1):
+    want = want or len(ns)
+    got = []
+    for n in list(ns) + list(spare):
+        if len(got) >= want:
+            break
         f = dict(pick(n))
         f["script"] = shape(f["script"])
-        q = f.get("quiz") or _quiz(f)
+        try:
+            q = f.get("quiz") or _quiz(f)
+        except Exception as e:  # noqa: BLE001
+            print("quiz failed for", n, str(e)[:80])
+            continue
+        got.append((f, q))
+    if len(got) < 3:
+        raise SystemExit("3 sawal bhi nahi ban sake (AI quota?)")
+    USED_Q[:] = [f["n"] for f, _ in got]
+    parts, facts = [], []
+    for k, (f, q) in enumerate(got, 1):
         MULTI.append(q)
         print("QUIZ", k, json.dumps(q, ensure_ascii=False))
-        parts.append(quiz_card(f, q, k, last=(k == len(ns))))
+        parts.append(quiz_card(f, q, k, last=(k == len(got))))
         facts.append(f)
     lst = os.path.join(OUT, "parts.txt")
     open(lst, "w").write("".join(f"file '{os.path.abspath(x)}'\n" for x in parts))
@@ -664,11 +680,12 @@ if __name__ == "__main__":
             used = json.load(open(USED))
         old = [f["n"] for f in FACTS if f["n"] in used and f["n"] not in qused and f["n"] not in ns]
         random.shuffle(old)
+        spare = old[5 - len(ns):5 - len(ns) + 8]
         ns += old[:5 - len(ns)]
-        json.dump(qused + ns, open(QU, "w"))
-        v = multi_quiz(ns)
+        v = multi_quiz(ns, spare, 5)
+        json.dump(qused + USED_Q, open(QU, "w"))
         with open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8") as fh:
-            json.dump(multi_meta(ns), fh, ensure_ascii=False, indent=2)
+            json.dump(multi_meta(USED_Q), fh, ensure_ascii=False, indent=2)
         print("Video ready:", v, f"{duration(v):.1f}s")
         sys.exit(0)
     if len(sys.argv) > 1 and "," in sys.argv[1]:
