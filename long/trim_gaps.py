@@ -35,6 +35,9 @@ while i < f:
 removed = sum(e - s for s, e in cuts)
 print(f"gaps shortened: {len(cuts)}, removed {removed:.1f}s -> new length {dur - removed:.1f}s")
 json.dump(cuts, open(dst + ".cuts.json", "w"))
+import os
+if os.environ.get("CUTS_ONLY"):
+    sys.exit()
 if not cuts:
     subprocess.run(["cp", src, dst], check=True); sys.exit()
 
