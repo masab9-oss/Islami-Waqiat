@@ -56,7 +56,10 @@ jobs:
           eps = sorted(m.group(1) for a in open("assets.txt").read().split() if (m := re.match(r"ep(\d+)\.mp4$", a)))
           nxt = next((e for e in eps if "ep" + e not in done), "")
           art = ""
-          if not nxt:
+          # 16 Dec: qist 3-13 sirf bina-nasheed copy ke baad (ep_voiceonly.yml ep{NN}_nasheed.mp4 bachata hai)
+          if nxt and 3 <= int(nxt) <= 13 and f"ep{nxt}_nasheed.mp4" not in open("assets.txt").read().split():
+              print("qist", nxt, "ka bina-nasheed version abhi nahi"); open("wait.txt", "w").write(nxt); nxt = ""
+          if not nxt and not os.path.exists("wait.txt"):
               arts = sorted((l.split() for l in open("arts.txt").read().splitlines() if l.strip()), key=lambda x: x[1])
               new = [a for a in arts if "art:" + a[0] not in done]
               if new:
@@ -82,8 +85,17 @@ jobs:
               open("caption.txt", "w", encoding="utf-8").write(j["title"] + "\n\n" + top + desc
                   + "\n\n" + link + "\n\nLike, share aur page follow karein taake agli qist aap tak pahunche.")
           PY
+      - name: Waiting for nasheed-free copy
+        if: hashFiles('wait.txt') != ''
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -n "$TELEGRAM_TOKEN" ] || exit 0
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⏳ Facebook: qist $(cat wait.txt) ka bina-nasheed version abhi tayyar nahi, is liye aaj qist nahi gai (tarteeb nahi tooti)."
       - name: No new episode
-        if: steps.pick.outputs.ep == '' && steps.pick.outputs.today != '1'
+        if: steps.pick.outputs.ep == '' && steps.pick.outputs.today != '1' && hashFiles('wait.txt') == ''
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
