@@ -34,7 +34,8 @@
   "end": [
    "good thing",
    "it's just the Moon.. 😮‍💨"
-  ]
+  ],
+  "approved": true
  },
  {
   "n": 104,
@@ -66,7 +67,8 @@
    "its storm is [bigger than Earth]",
    "fastest winds: [2,000 km/h] 💨",
    "less dense than [water] 🛁"
-  ]
+  ],
+  "approved": true
  },
  {
   "n": 103,
@@ -151,7 +153,8 @@
     ]
    }
   ],
-  "info": "[1.3 million] Earths fit inside 💀"
+  "info": "[1.3 million] Earths fit inside 💀",
+  "approved": true
  },
  {
   "n": 102,
