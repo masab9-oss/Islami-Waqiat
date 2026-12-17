@@ -254,6 +254,8 @@ def plan(edit, period):
     for m in main:
         mont += [("zoom", (m,)), ("pair", (m, "earth" if m != "earth" else "moon")), ("spin", (m,))]
     mont += [("warp", ())]
+    if edit.get("grid"):   # the 9-planet grid only where the edit is about all planets
+        mont += [("grid", (main + ["earth", "jupiter", "saturn", "mars", "neptune", "venus", "uranus", "moon", "mercury"],))]
     mont += [("pair", (main[0], o)) for o in rel if o != main[0] and o not in ("earth", "moon")]
     mont += [("close", (main[0],)), ("zoom", (main[0],)), ("spin", (main[0],)), ("close", (main[0],))]
     end = t + edit.get("montage_len", 9.0)
