@@ -1,4 +1,4 @@
-name: Cosmic edit sample (Telegram only, never uploads)
+name: Cosmic edit sample (Telegram) / approved upload (only with publish_at)
 
 on:
   workflow_dispatch:
@@ -11,6 +11,9 @@ on:
         default: ""
       credit:
         description: "Music credit line, e.g. MXZI, DENO - FAVELA"
+        default: ""
+      publish_at:
+        description: "ONLY after Masab approved this sample: upload it to Cosmic PRIVATE with this publishAt (e.g. 2026-12-17T13:30:00Z)"
         default: ""
       previews:
         description: "Space-separated mp3 URLs: send 15 s drop previews to Telegram instead of making an edit"
@@ -51,8 +54,45 @@ jobs:
         run: |
           if [ "${{ inputs.n }}" -ge 100 ] 2>/dev/null; then python spacefacts/edit/edit3.py "${{ inputs.n }}" "${{ inputs.music }}"
           else python spacefacts/edit/edit2.py "${{ inputs.n }}" "${{ inputs.music }}"; fi
+      - name: Upload approved edit (scheduled)
+        if: inputs.previews == '' && inputs.publish_at != ''
+        id: yt
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          P="${{ inputs.publish_at }}"
+          python3 -c "import json,sys;s=json.load(open('spacefacts/slots.json'));sys.exit('slot already taken: '+s['$P']) if '$P' in s else 0"
+          pip install --quiet requests
+          B="tmp-space-${{ github.run_id }}"
+          mkdir hf && cp spacefacts/out/video.mp4 hf/ && cd hf && git init -q -b "$B" && git add . \
+            && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "temp video" \
+            && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" "$B" && cd ..
+          set +e
+          python3 yt_upload.py --channel space --short --video spacefacts/out/video.mp4 --meta spacefacts/out/meta.json --branch "$B" --privacy private --publish-at "$P"
+          RC=$?
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" --delete "$B"
+          exit $RC
+      - name: Read back + take slot
+        if: inputs.previews == '' && inputs.publish_at != '' && steps.yt.outputs.video_id != ''
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: |
+          V="${{ steps.yt.outputs.video_id }}"
+          python3 yt_look.py space "$V" nCpykvZnBm4
+          git pull -q --rebase origin main || true
+          python3 next_slot.py --ch space --take "${{ inputs.publish_at }}" "$V"
+          git add spacefacts/slots.json && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "cosmic: approved edit ${{ inputs.n }} -> $V at ${{ inputs.publish_at }}" \
+            && for i in 1 2 3; do git push -q && break; git pull -q --rebase origin main; done
       - name: Send to Telegram
-        if: inputs.previews == ''
+        if: inputs.previews == '' && inputs.publish_at == ''
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
