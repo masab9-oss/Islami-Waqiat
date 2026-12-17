@@ -247,12 +247,15 @@ def plan(edit, period):
     while cut < 0.65:         # ~0.5-0.7 s per shot (Masab: first sample, just a little slower)
         cut *= 2
     main = edit.get("main") or [chat[0][0]]
-    others = edit.get("also", ["earth", "jupiter", "saturn", "mars", "neptune", "venus", "uranus", "moon", "mercury"])
+    # Masab 17 Dec: ONLY bodies this edit is about (main + the chat characters). No generic planet grid /
+    # unrelated pairs: the reference video was for editing style, not for copying its shots.
+    rel = list(dict.fromkeys(main + [c[0] for c in chat]))
     mont = []
     for m in main:
         mont += [("zoom", (m,)), ("pair", (m, "earth" if m != "earth" else "moon")), ("spin", (m,))]
-    mont += [("warp", ()), ("grid", (main + others,))]
-    mont += [("pair", (main[0], o)) for o in others[:3] if o != main[0]]
+    mont += [("warp", ())]
+    mont += [("pair", (main[0], o)) for o in rel if o != main[0] and o not in ("earth", "moon")]
+    mont += [("close", (main[0],)), ("zoom", (main[0],)), ("spin", (main[0],)), ("close", (main[0],))]
     end = t + edit.get("montage_len", 9.0)
     info_d = max(2.2, 3 * cut)          # the final comparison/info shot always gets its full time (never cut off)
     k = 0
@@ -282,6 +285,8 @@ def frame_at(sh, t):
         img, ov = sh_body(args[0], lt, dur, VS * 0.12, VS * 0.46, spin=0.9, label=NAMES[args[0]])
     elif kind == "spin":
         img, ov = sh_body(args[0], lt, dur, VS * 0.55, VS * 0.6, spin=1.6)
+    elif kind == "close":   # surface close-up of the same body, slow drift
+        img, ov = sh_body(args[0], lt, dur, VS * 1.3, VS * 1.15, spin=0.5, cy=CY + VS * 0.45)
     elif kind == "pair":
         img, ov = sh_pair(args[0], args[1], lt, dur)
     elif kind == "grid":

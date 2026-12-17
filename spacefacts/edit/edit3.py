@@ -246,13 +246,14 @@ def frame_guess(sh, t):
     ov = []
     img = E.background(t * 0.5)
     if kind == "guess":   # extreme close-up drifting, slowly pulling out; countdown 3-2-1
-        r = VS * 3.2 * (0.55 / 3.2) ** (0.35 * E.ease(lt / dur))
-        E.draw_sphere(img, b, CX + r * 0.55, CY + r * 0.35, r, 1.0 + lt * 0.25)
+        # Masab 17 Dec: the close-up was too close to guess -> whole planet, far away, slowly coming closer
+        r = VS * (0.20 + 0.06 * E.ease(lt / dur))
+        planet(img, b, CX, CY + 40, r * (0.62 if b == "saturn" else 1), 1.0 + lt * 0.4)
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         k = 3 - min(2, int(lt / (dur / 3)))
         ph = (lt % (dur / 3)) / (dur / 3)
-        sz = int(300 * (1 + 0.5 * math.exp(-ph * 12)))
-        _bigtext(lay, CX, VY0 + VS / 2 - sz / 2, str(k), sz, (255, 255, 255), 12, anchor="ma")
+        sz = int(190 * (1 + 0.5 * math.exp(-ph * 12)))
+        _bigtext(lay, CX, VY0 + VS - 60 - sz, str(k), sz, (255, 255, 255), 10, anchor="ma")   # below the planet, never over it
         _bigtext(lay, CX, VY0 + 40, f"PLANET {i + 1}/{len(ed['bodies'])}", 54, (255, 214, 0), 6, anchor="ma")
         ov.append(E2.caption_bar(*(ed["hook"] if i == 0 else ed["bar"])))
         ov.append(lay)
