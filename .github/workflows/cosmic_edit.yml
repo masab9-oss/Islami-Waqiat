@@ -48,7 +48,9 @@ jobs:
         if: inputs.previews == ''
         env:
           MUSIC_CREDIT: ${{ inputs.credit }}
-        run: python spacefacts/edit/edit2.py "${{ inputs.n }}" "${{ inputs.music }}"
+        run: |
+          if [ "${{ inputs.n }}" -ge 100 ] 2>/dev/null; then python spacefacts/edit/edit3.py "${{ inputs.n }}" "${{ inputs.music }}"
+          else python spacefacts/edit/edit2.py "${{ inputs.n }}" "${{ inputs.music }}"; fi
       - name: Send to Telegram
         if: inputs.previews == ''
         env:

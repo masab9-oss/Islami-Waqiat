@@ -117,6 +117,7 @@ def labels(items, size=40):
 
 
 WATER = None
+FLASH = True      # white hit-flash on every cut (template "chat"); other templates bring their own transitions
 
 
 def watermark():
@@ -325,7 +326,7 @@ def make(edit, music=None):
         img, ov = frame_at(sh, t)
         fr = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).convert("RGBA")
         # quick white flash on every cut after the drop (the "hit" feel)
-        if t >= drop_v and t - sh[0] < 2 / FPS:
+        if FLASH and t >= drop_v and t - sh[0] < 2 / FPS:
             box = (0, VY0, W, VY0 + VS)
             fr.paste(Image.blend(fr.crop(box), Image.new("RGBA", (W, VS), (255, 255, 255, 255)), 0.35), box)
         for o in ov:

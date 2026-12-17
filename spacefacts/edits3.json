@@ -1,0 +1,25 @@
+[
+ {"n": 101, "tpl": "whatif", "music": 0,
+  "title": "What if planets replaced our Moon? 🌕😳 #space #planets #shorts",
+  "tags": ["what if planets replaced the moon", "planets in the sky", "moon replaced"],
+  "desc": "What the night sky would look like if each planet sat where our Moon is (about 384,400 km away). Sizes to scale: Jupiter would look about 40 times wider than the Moon.",
+  "hook": ["What if planets", "replaced our {Moon}? 🌕👀"],
+  "bar": ["POV:", "you look up tonight.. 😳"],
+  "bodies": ["mercury", "mars", "venus", "neptune", "uranus", "saturn", "jupiter"],
+  "info": ["{JUPITER} WOULD LOOK", "[40x WIDER] THAN THE MOON"],
+  "end": ["good thing", "it's just the Moon.. 😮‍💨"]},
+ {"n": 102, "tpl": "rank", "music": 2,
+  "title": "The hottest planet is NOT the closest one 🔥🪐 #space #planets #shorts",
+  "tags": ["hottest planet", "planet temperatures", "venus hottest planet"],
+  "desc": "Average temperatures: Jupiter about -110°C (cloud tops), Mars about -65°C, Earth about 15°C, Mercury about 167°C, Venus about 464°C. Venus's thick CO2 atmosphere traps heat, so it is hotter than Mercury, and hot enough to melt lead (327°C).",
+  "chat": [["Mercury:", "I'm the closest to the Sun.. 😎", "mercury"], ["Mercury:", "so I'm the hottest, right? 😏", "mercury"]],
+  "bar": ["Ranking the", "{HOTTEST} planets 🔥"],
+  "title_big": ["TOP 5", "{HOTTEST} PLANETS"],
+  "items": [
+   {"rank": "#5", "body": "jupiter", "stat": "-110°C", "col": [120, 200, 255]},
+   {"rank": "#4", "body": "mars", "stat": "-65°C", "col": [150, 210, 255]},
+   {"rank": "#3", "body": "earth", "stat": "15°C", "col": [120, 255, 140]},
+   {"rank": "#2", "body": "mercury", "stat": "167°C", "col": [255, 170, 60]},
+   {"rank": "#1", "body": "venus", "stat": "464°C", "col": [255, 60, 40]}],
+  "info": "hot enough to [melt lead] 💀"}
+]
