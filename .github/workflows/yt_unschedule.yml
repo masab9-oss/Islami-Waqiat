@@ -1,0 +1,31 @@
+name: Unschedule Shorts (stay private, slot freed)
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        default: "space"
+      ids:
+        description: "space-separated video ids"
+        required: true
+permissions:
+  contents: write
+jobs:
+  un:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_HAIRAT: ${{ secrets.YT_REFRESH_HAIRAT }}
+          YT_REFRESH_ANIMAL: ${{ secrets.YT_REFRESH_ANIMAL }}
+          YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
+        run: |
+          pip install --quiet requests
+          python3 yt_unschedule.py "${{ inputs.channel }}" ${{ inputs.ids }}
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add -A spacefacts/slots.json animalfacts/slots.json hairatfacts/slots.json 2>/dev/null || true
+          git commit -m "unschedule ${{ inputs.ids }}" || true
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
