@@ -37,7 +37,7 @@ jobs:
           if [ "${{ github.event.schedule }}" = "15 8 * * *" ]; then echo "MODE=seerah" >> $GITHUB_ENV; echo "CH=islami" >> $GITHUB_ENV
           elif [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.anbiya }}" = "1" ]; then
             echo "MODE=anbiya" >> $GITHUB_ENV; echo "CH=islami_anbiya" >> $GITHUB_ENV
-            [ "$(python3 next_slot.py --ch islami_anbiya --ahead 54)" = "FULL" ] && echo "SKIP=1" >> $GITHUB_ENV && echo "Anbiya buffer full: skipping"
+            [ "$(python3 next_slot.py --ch islami_anbiya --ahead 78)" = "FULL" ] && echo "SKIP=1" >> $GITHUB_ENV && echo "Anbiya buffer full: skipping"
           else echo "MODE=manual" >> $GITHUB_ENV; echo "CH=islami" >> $GITHUB_ENV; fi
           true
 
@@ -194,7 +194,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          N=$(python3 next_slot.py --ch islami_anbiya --ahead 54)
+          N=$(python3 next_slot.py --ch islami_anbiya --ahead 78)
           echo "next free: $N"
           [ "$N" = "FULL" ] || gh api -X POST "repos/${{ github.repository }}/actions/workflows/make.yml/dispatches" -f ref=main -f "inputs[anbiya]=1"
 
