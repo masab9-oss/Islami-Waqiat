@@ -68,7 +68,9 @@ jobs:
           FB_REEL: "1"
         run: |
           # 17 Dec: pehla frame andhera/kala ho (fb_gate fail) to thoda aage se kaato (3 koshishen), chain na ruke
+          cp "$SHORTS_DONE" /tmp/fbdone.orig
           for S in $START $((START+35)) $((START+70)) $((START+105)); do
+            cp /tmp/fbdone.orig "$SHORTS_DONE"
             python long/ep_short.py "$S" || { echo "Sab purani qisten Reel ban chuki"; echo "SKIP=1" >> $GITHUB_ENV; exit 0; }
             python3 -c "import sys,fb_gate;b=fb_gate.check('out/video.mp4','Seerat un Nabi qist reel caption');print(b);sys.exit(1 if b else 0)" && exit 0
             echo "gate fail at start $S, aage se"

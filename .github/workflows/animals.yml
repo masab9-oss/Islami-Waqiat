@@ -47,7 +47,7 @@ jobs:
           fi
           # 17 Dec: every Short goes PRIVATE with publishAt = earliest free slot (next_slot.py --ch animal); YouTube publishes it itself
           if [ -z "${{ inputs.n }}" ] && [ "${{ inputs.now }}" != "1" ]; then
-            SLOT=$(python3 next_slot.py --ch animal --ahead 110)
+            SLOT=$(python3 next_slot.py --ch animal --ahead 120)
             if [ "$SLOT" = "FULL" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "buffer full (2+ days scheduled): skipping"
             else echo "slot=$SLOT" >> "$GITHUB_OUTPUT"; echo "will be scheduled for $SLOT"; fi
           fi
@@ -176,7 +176,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          N=$(python3 next_slot.py --ch animal --ahead 110)
+          N=$(python3 next_slot.py --ch animal --ahead 120)
           echo "next free: $N"
           [ "$N" = "FULL" ] || gh api -X POST "repos/${{ github.repository }}/actions/workflows/animals.yml/dispatches" -f ref=main
 
