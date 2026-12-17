@@ -43,15 +43,29 @@ def texture(body):
         except Exception:  # noqa: BLE001  (a broken/HTML download: fetch again)
             os.remove(p)
     if not os.path.exists(p):
-        try:
-            req = urllib.request.Request(TEX_URL.format(TEX_NAME[body]), headers={"User-Agent": "Mozilla/5.0"})
-            open(p, "wb").write(urllib.request.urlopen(req, timeout=60).read())
-        except Exception as e:  # noqa: BLE001  (offline test: plain coloured bands)
-            print("texture download failed", body, e)
-            rng = np.random.default_rng(len(body))
-            col = rng.integers(60, 230, 3)
-            band = (np.sin(np.linspace(0, 18, 512))[:, None, None] * 30 + col).clip(0, 255)
-            Image.fromarray(np.repeat(band, 1024, axis=1).astype(np.uint8)).save(p)
+        name = TEX_NAME[body]
+        srcs = [f"https://media.githubusercontent.com/media/Haavasma/Unity_Solar_System/master/Assets/Textures/2k_{name}.jpg",
+                TEX_URL.format(name)] + [
+            f"https://raw.githubusercontent.com/{r}/{br}/{path}2k_{name}.jpg"
+            for r, path in (("computationalcore/worldline-kinematics", "apps/web/public/textures/"),
+                            ("scottforge/whiteout-extreme", "assets/textures/"),
+                            ("ObludaNo1/solar-system", "resources/"),
+                            ("Haavasma/Unity_Solar_System", "Assets/Textures/"))
+            for br in ("main", "master")]
+        for u in srcs:
+            try:
+                req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+                data = urllib.request.urlopen(req, timeout=40).read()
+                open(p, "wb").write(data)
+                Image.open(p).verify()
+                print("texture", body, "from", u)
+                break
+            except Exception as e:  # noqa: BLE001
+                print("texture source failed", body, u[:60], type(e).__name__)
+                if os.path.exists(p):
+                    os.remove(p)
+        if not os.path.exists(p):
+            raise RuntimeError("no texture for " + body)
     a = np.asarray(Image.open(p).convert("RGB").resize((2048, 1024)), dtype=np.float32) / 255.0
     _tex[body] = a
     return a
