@@ -3,13 +3,13 @@ name: Seerah episode to Facebook
 # Roz ek Seerah qist Facebook page par (normal page video, kyun ke lambi hai).
 # Agli qist = "seerah" release mein epNN.mp4 jo long/fb_posted.json mein nahi.
 on:
-  workflow_dispatch:
+  workflow_dispatch:   # 17 Dec Masab: Monday tak sab schedule -> har run agle khali din ki qist 11:00 UTC par schedule, 4 din aage tak (khud dobara chalta hai)
   schedule:
     - cron: "10 10 * * *"   # 15 Dec Masab: qist 4 PM PKT (11:00 UTC), us ki 2 Reels 8 PM + 11 PM PKT (fb_reels.yml)
 
 permissions:
   contents: write
-  actions: read
+  actions: write
 
 concurrency:
   group: seerah-fb
@@ -50,8 +50,14 @@ jobs:
           if os.path.exists("long/fb_pause.txt"):
               open(os.environ["GITHUB_OUTPUT"], "a").write("ep=\nart=\ntoday=1\n"); raise SystemExit(0)
           last = open("long/fb_last.txt").read().strip() if os.path.exists("long/fb_last.txt") else ""
-          if last == datetime.datetime.utcnow().strftime("%Y-%m-%d") and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
-              open(os.environ["GITHUB_OUTPUT"], "a").write("ep=\nart=\ntoday=1\n"); raise SystemExit(0)
+          # 17 Dec: fb_last = aakhri din jis ki qist schedule ho chuki. Agla din = us ke baad (ya aaj); 4 din se aage nahi.
+          today = datetime.datetime.utcnow().date()
+          day = today
+          if last and datetime.date.fromisoformat(last) >= today:
+              day = datetime.date.fromisoformat(last) + datetime.timedelta(days=1)
+          if day > today + datetime.timedelta(days=4):
+              print("4 din tak ki qisten pehle se schedule hain"); open(os.environ["GITHUB_OUTPUT"], "a").write("ep=\nart=\ntoday=1\n"); raise SystemExit(0)
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"day={day}\nmore={1 if day < today + datetime.timedelta(days=4) else 0}\n")
           done = json.load(open("long/fb_posted.json")) if os.path.exists("long/fb_posted.json") else []
           eps = sorted(m.group(1) for a in open("assets.txt").read().split() if (m := re.match(r"ep(\d+)\.mp4$", a)))
           nxt = next((e for e in eps if "ep" + e not in done), "")
@@ -126,14 +132,21 @@ jobs:
           # 15 Dec: FB har video ko Reel ki tarah dikhata hai -> 9:16 version, kala pehla second nahi
           HOOK=$(python3 -c "import json,os;f='long/ep${EP}.json';print(json.load(open(f,encoding='utf-8')).get('short_title','') if os.path.exists(f) else '')")
           python3 long/fb_long.py ep.mp4 ep_fb.mp4 "$((10#$EP))" "$HOOK" && mv ep_fb.mp4 ep.mp4
-          FB_AT="$(date -u +%Y-%m-%dT11:00:00Z)" bash fb_send.sh ep.mp4 caption.txt "$(cat title.txt)"
-          date -u +%Y-%m-%d > long/fb_last.txt
+          DAY=${{ steps.pick.outputs.day }}
+          AT="${DAY}T11:00:00Z"; [ "$(date -u -d "$AT" +%s)" -lt $(( $(date +%s) + 900 )) ] && AT=""   # aaj ka waqt guzar gaya -> abhi
+          FB_AT="$AT" bash fb_send.sh ep.mp4 caption.txt "$(cat title.txt)"
+          echo "$DAY" > long/fb_last.txt
+          python3 -c "import json,os;p='long/fb_days.json';d=json.load(open(p)) if os.path.exists(p) else {};d['$EP']='$DAY';json.dump(d,open(p,'w'),indent=0)"
+          git add long/fb_days.json
           python3 -c "import json,os;p='long/fb_posted.json';d=json.load(open(p)) if os.path.exists(p) else [];d+=['ep$EP']+['art:'+a for a in open('mark.txt').read().split()];json.dump(d,open(p,'w'))"
           git config user.name "islami-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add long/fb_posted.json long/fb_last.txt
-          git commit -m "Seerah ep$EP posted to Facebook"
+          git commit -m "Seerah ep$EP scheduled on Facebook for $DAY"
           git pull --rebase && git push
+          # 4 din poore nahi -> agli qist ke liye khud dobara (reels bhi us din ke liye)
+          [ "${{ steps.pick.outputs.more }}" = "1" ] && gh api -X POST "repos/${GH_REPO}/actions/workflows/seerah_fb.yml/dispatches" -f ref=main || true
+          gh api -X POST "repos/${GH_REPO}/actions/workflows/fb_reels.yml/dispatches" -f ref=main || true
       - name: Tell Telegram if something broke
         if: failure()
         env:

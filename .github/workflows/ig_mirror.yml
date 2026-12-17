@@ -11,6 +11,7 @@ on:
   schedule:
     - cron: "12 15 * * *"
     - cron: "12 18 * * *"
+    - cron: "15 20 * * *"   # 17 Dec: 3rd Reel/day (Anbiya Short) so the queue never backs up
 
 permissions:
   contents: write

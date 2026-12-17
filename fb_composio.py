@@ -9,7 +9,7 @@ python fb_composio.py <video.mp4> <caption_file> [title]
       FB_URL = already public direct URL of the video (optional, e.g. Seerah release asset).
 Short vertical video (<=90s) -> Reel. Longer -> normal page video.
 Without FB_URL the file is put on release "fbtmp" (public repo) so Facebook can fetch it;
-assets older than 2 days there are deleted on every run.
+assets older than 7 days (IG queue posts days later) there are deleted on every run.
 """
 import datetime as dt, json, os, re, subprocess, sys, time
 import requests
@@ -52,7 +52,7 @@ def host():
     # purane (2 din+) temp files hatao
     r = gh("api", f"repos/{REPO}/releases/tags/fbtmp", "-q",
            '.assets[]|"\\(.id) \\(.created_at)"')
-    cut = (dt.datetime.utcnow() - dt.timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    cut = (dt.datetime.utcnow() - dt.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
     for line in r.stdout.split("\n"):
         if line.strip() and line.split()[1] < cut:
             gh("api", "-X", "DELETE", f"repos/{REPO}/releases/assets/{line.split()[0]}")

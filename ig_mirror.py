@@ -53,7 +53,7 @@ def main():
              and x.get("title", "") not in done]   # same Reel dobara nahi (title se bhi)
     if not ready:
         print("Instagram: koi nayi Reel nahi"); return
-    v = sorted(ready, key=lambda x: x["at"])[0]
+    v = sorted(ready, key=lambda x: x["at"])[-1]   # 17 Dec: jis ka waqt abhi aaya woh pehle (Seerah reel 2 waqt par)
     cap = v.get("caption") or v.get("title") or ""
     cap = cap.replace("Like, share aur page follow karein", "Like, share aur follow karein")
     cap = cap.replace("Poori video YouTube par:", "Poori video YouTube par (link bio mein):")

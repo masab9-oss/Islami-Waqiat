@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: fb-reels
@@ -44,7 +45,14 @@ jobs:
               json.dump(["%02d" % i for i in range(1, 200) if "%02d" % i != e], open("/tmp/fbdone.json", "w"))
               out.write(f"EP={part}\nSTART={'150' if part.endswith('-2') else '0'}\n")
               hh = "18" if part.endswith("-2") else "15"
-              out.write(f"AT_HOUR={hh}\n"); print("Reel", part)
+              # 17 Dec: Reel usi din jis din qist FB par (long/fb_days.json), pehle se schedule
+              import datetime
+              days = json.load(open("long/fb_days.json")) if os.path.exists("long/fb_days.json") else {}
+              day = days.get(e) or datetime.datetime.utcnow().strftime("%Y-%m-%d")
+              at = f"{day}T{hh}:00:00Z"
+              if datetime.datetime.fromisoformat(at.replace("Z", "+00:00")).timestamp() < datetime.datetime.now(datetime.timezone.utc).timestamp() + 900:
+                  at = ""   # waqt guzar gaya -> abhi
+              out.write(f"FB_REEL_AT={at}\nMORE={1 if len(todo) > 1 else 0}\n"); print("Reel", part, "at", at or "now")
           PY2
       - name: Install tools
         if: env.SKIP != '1'
@@ -89,7 +97,7 @@ jobs:
           open("fb_caption.txt", "w").write(c.replace(" #Shorts", ""))
           PY
           TITLE=$(python3 -c "import json;print(json.load(open('out/meta.json'))['title'].split(' | ')[0])")
-          FB_AT="$(date -u +%Y-%m-%dT${AT_HOUR}:00:00Z)" python3 fb_composio.py out/video.mp4 fb_caption.txt "$TITLE"
+          FB_AT="$FB_REEL_AT" python3 fb_composio.py out/video.mp4 fb_caption.txt "$TITLE"
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
           python3 -c "import json;p='long/fb_reels_done.json';d=json.load(open(p));d.append('$EP');json.dump(d,open(p,'w'))"
@@ -97,3 +105,4 @@ jobs:
           git commit -m "FB reel from old Seerah qist" || true
           git pull --rebase || true
           git push
+          [ "$MORE" = "1" ] && gh api -X POST "repos/${GH_REPO}/actions/workflows/fb_reels.yml/dispatches" -f ref=main || true
