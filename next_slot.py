@@ -1,44 +1,75 @@
-"""Islami Waqiat Shorts: agla khali publish waqt (roz 15:43 aur 16:13 UTC = 8:43 / 9:13 PM PKT).
+"""Shorts publish slots for every channel (17 Dec Masab: Shorts banao pehle, schedule rakho, 2 din ka buffer).
 
-python next_slot.py          -> prints next free slot (at least 40 min from now)
-python next_slot.py --take T -> records T as used in shorts_slots.json
-python next_slot.py --days   -> prints how many days ahead are already filled (buffer)
+Each channel has fixed daily UTC slots. A build run takes the EARLIEST FREE slot (at least 40 min away),
+uploads private with publishAt = that slot, then records it here. When the next free slot is more than
+--ahead hours away the buffer is full and the run skips. So a dropped/late GitHub cron never misses a slot.
+
+python next_slot.py [--ch C] [--ahead H]   -> next free slot, or FULL
+python next_slot.py [--ch C] --take T [ID] -> record slot T (video id ID) as used
+python next_slot.py [--ch C] --days        -> whole days ahead already filled
+python next_slot.py [--ch C] --hours       -> hours until the next free slot (buffer size)
+python next_slot.py [--ch C] --list H      -> scheduled slots within the next H hours (T id)
 """
 import json, os, sys
 from datetime import datetime, timedelta, timezone
 
-F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shorts_slots.json")
-TIMES = [(15, 43), (16, 13)]
-
-
-def load():
-    return json.load(open(F)) if os.path.exists(F) else []
-
-
-def slots(start):
-    d = start.date()
-    while True:
-        for h, m in TIMES:
-            yield datetime(d.year, d.month, d.day, h, m, tzinfo=timezone.utc)
-        d += timedelta(days=1)
+ROOT = os.path.dirname(os.path.abspath(__file__))
+CH = {  # channel -> (slot file, daily UTC slots)
+    "islami": ("shorts_slots.json", [(15, 43), (16, 13)]),          # 8:43 / 9:13 PM PKT, max 2/day
+    "islami_anbiya": ("shorts_slots.json", [(15, 43)]),             # Anbiya qissa fills 15:43; Seerah Short then gets 16:13
+    "animal": ("animalfacts/slots.json", [(15, 0), (23, 30)]),      # Wild Fact Zoo
+    "space": ("spacefacts/slots.json", [(1, 30), (13, 30)]),        # Cosmic Fact Zone
+    "hairat": ("hairatfacts/slots.json", [(5, 15)]),                # Hairat quiz Short 10:15 AM PKT
+}
 
 
 def fmt(t):
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def load(f):
+    if not os.path.exists(f):
+        return {}
+    d = json.load(open(f))
+    return {k: "" for k in d} if isinstance(d, list) else d
+
+
+def slots(start, times):
+    d = start.date()
+    while True:
+        for h, m in times:
+            yield datetime(d.year, d.month, d.day, h, m, tzinfo=timezone.utc)
+        d += timedelta(days=1)
+
+
 def main():
+    a = sys.argv[1:]
+    ch = "islami"
+    if "--ch" in a:
+        i = a.index("--ch"); ch = a[i + 1]; del a[i:i + 2]
+    f, times = CH[ch]
+    f = os.path.join(ROOT, f)
     now = datetime.now(timezone.utc)
-    used = set(load())
-    if len(sys.argv) > 2 and sys.argv[1] == "--take":
-        keep = sorted(u for u in used | {sys.argv[2]} if u >= fmt(now - timedelta(days=3)))
-        json.dump(keep, open(F, "w"), indent=0)
+    used = load(f)
+    if a and a[0] == "--take":
+        used[a[1]] = a[2] if len(a) > 2 else used.get(a[1], "")
+        keep = {k: used[k] for k in sorted(used) if k >= fmt(now - timedelta(days=3))}
+        json.dump(keep, open(f, "w"), indent=0)
         return
-    if len(sys.argv) > 1 and sys.argv[1] == "--days":
-        free = next(t for t in slots(now) if t > now and fmt(t) not in used)
-        print(max(0, (free.date() - now.date()).days))
+    free = next(t for t in slots(now, times) if t > now + timedelta(minutes=40) and fmt(t) not in used)
+    if a and a[0] == "--days":
+        print(max(0, (free.date() - now.date()).days)); return
+    if a and a[0] == "--hours":
+        print(int((free - now).total_seconds() // 3600)); return
+    if a and a[0] == "--list":
+        end = fmt(now + timedelta(hours=float(a[1])))
+        for k in sorted(used):
+            if fmt(now) <= k <= end:
+                print(k, used[k])
         return
-    print(fmt(next(t for t in slots(now) if t > now + timedelta(minutes=40) and fmt(t) not in used)))
+    if a and a[0] == "--ahead" and free > now + timedelta(hours=float(a[1])):
+        print("FULL"); return
+    print(fmt(free))
 
 
 if __name__ == "__main__":

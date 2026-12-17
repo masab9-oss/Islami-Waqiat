@@ -6,12 +6,18 @@ on:
       n:
         description: "Fact number (optional)"
         default: ""
-  schedule:
-    - cron: "47 10 * * *"   # build early; goes PUBLIC at 13:30 UTC (Lisbon 1:30 PM, New York 8:30 AM) = 12 h after the night edit
-    - cron: "47 22 * * *"   # build early; goes PUBLIC at 01:30 UTC (New York 8:30 PM, US prime time)
+      now:
+        description: "1 = missed slot: publish right away (no schedule)"
+        default: ""
+  schedule:   # 17 Dec Masab: Shorts pehle se bana kar schedule; har run max 1 Short, sirf jab 2 din ka buffer poora na ho
+    - cron: "47 2 * * *"
+    - cron: "47 8 * * *"
+    - cron: "47 14 * * *"
+    - cron: "47 20 * * *"
 
 permissions:
   contents: write
+  actions: write   # 17 Dec: buffer bharne ke liye agla build khud start
 
 concurrency:
   group: make-space
@@ -20,17 +26,11 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 280   # may wait (private) until the publish slot
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-
-      - name: Install tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core fonts-dejavu-core fonts-noto-color-emoji fonts-liberation
-          pip install edge-tts
 
       - name: Channel ready? (scheduled runs wait until channel.json upload is true)
         id: gate
@@ -38,21 +38,20 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ] && ! python3 -c "import json,sys;sys.exit(0 if json.load(open('spacefacts/channel.json')).get('upload') else 1)"; then
             echo "skip=1" >> "$GITHUB_OUTPUT"; echo "channel not ready: skipping"
           fi
-          # publish slot: scheduled runs upload PRIVATE, then go public exactly at 15:00 / 23:30 UTC
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            H=$(date -u +%H); D=$(date -u +%F)
-            if [ "$H" -ge 21 ]; then T="$(date -u -d tomorrow +%F) 01:30"; elif [ "$H" -lt 4 ]; then T="$D 01:30"; else T="$D 13:30"; fi
-            TS=$(date -u -d "$T" +%s); [ "$TS" -gt $(( $(date +%s) + 300 )) ] && PUB=$TS && echo "publish_at=$TS" >> "$GITHUB_OUTPUT" && echo "will publish at $T UTC"
-          fi
-          # never two uploads within 4 h (a manual run + a late cron run)
-          if [ -z "${{ inputs.n }}" ] && [ -f spacefacts/last_upload.txt ] && [ $(( ${PUB:-$(date +%s)} - $(cat spacefacts/last_upload.txt) )) -lt 18000 ]; then
-            echo "skip=1" >> "$GITHUB_OUTPUT"; echo "uploaded less than 5h ago: skipping"
+          # 17 Dec: every Short goes PRIVATE with publishAt = earliest free slot (next_slot.py --ch space); YouTube publishes it itself
+          if [ -z "${{ inputs.n }}" ] && [ "${{ inputs.now }}" != "1" ]; then
+            SLOT=$(python3 next_slot.py --ch space --ahead 54)
+            if [ "$SLOT" = "FULL" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "buffer full (2+ days scheduled): skipping"
+            else echo "slot=$SLOT" >> "$GITHUB_OUTPUT"; echo "will be scheduled for $SLOT"; fi
           fi
 
-      - uses: actions/cache@v4
-        with:
-          path: spacefacts/edit/tex
-          key: planet-tex-v1
+      - name: Install tools
+        if: steps.gate.outputs.skip != '1'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-dejavu-core fonts-noto-color-emoji fonts-liberation
+          pip install edge-tts
+
       - name: Make video
         if: steps.gate.outputs.skip != '1'
         env:
@@ -99,8 +98,7 @@ jobs:
             && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "temp video" \
             && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" "$B" && cd ..
           set +e
-          PRIV=public; [ -n "${{ steps.gate.outputs.publish_at }}" ] && PRIV=private
-          python3 yt_upload.py --channel space --short --video spacefacts/out/video.mp4 --meta spacefacts/out/meta.json --branch "$B" --privacy "$PRIV"
+          python3 yt_upload.py --channel space --short --video spacefacts/out/video.mp4 --meta spacefacts/out/meta.json --branch "$B" --privacy "$([ -n "${{ steps.gate.outputs.slot }}" ] && echo private || echo public)" --publish-at "${{ steps.gate.outputs.slot }}"
           RC=$?
           git push -q "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" --delete "$B"
           exit $RC
@@ -126,20 +124,6 @@ jobs:
           path: spacefacts/out/
           retention-days: 2
 
-      - name: Go public at the slot time
-        if: steps.gate.outputs.skip != '1' && steps.yt.outputs.video_id != '' && steps.gate.outputs.publish_at != ''
-        env:
-          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_HAIRAT: ${{ secrets.YT_REFRESH_HAIRAT }}
-          YT_REFRESH_ANIMAL: ${{ secrets.YT_REFRESH_ANIMAL }}
-          YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
-        run: |
-          W=$(( ${{ steps.gate.outputs.publish_at }} - $(date +%s) )); [ "$W" -gt 0 ] && echo "waiting ${W}s" && sleep "$W"
-          for i in 1 2 3; do python3 yt_upload.py --channel space --make-public "${{ steps.yt.outputs.video_id }}" && exit 0; sleep 60; done
-          exit 1
-
       - name: Save used topics
         if: steps.gate.outputs.skip != '1'
         run: |
@@ -150,7 +134,7 @@ jobs:
             git add uploaded.json
           fi
           # fact counts as used only after it is on YouTube (failed upload = same fact next time)
-          if [ -n "${{ steps.yt.outputs.video_id }}" ]; then git add spacefacts/used.json; git add spacefacts/edits_used.json 2>/dev/null || true; date +%s > spacefacts/last_upload.txt; git add spacefacts/last_upload.txt; fi
+          if [ -n "${{ steps.yt.outputs.video_id }}" ]; then git add spacefacts/used.json; git add spacefacts/edits_used.json 2>/dev/null || true; date +%s > spacefacts/last_upload.txt; git add spacefacts/last_upload.txt; [ -z "${{ steps.gate.outputs.slot }}" ] || python3 next_slot.py --ch space --take "${{ steps.gate.outputs.slot }}" "${{ steps.yt.outputs.video_id }}"; git add spacefacts/slots.json 2>/dev/null || true; fi
           N=$(python3 -c "import json;print(json.load(open('spacefacts/used.json'))[-1])")
           git commit -m "used topic" || true
           # another workflow may have changed used.json meanwhile: never fail after a good upload, merge instead
@@ -162,6 +146,7 @@ jobs:
               python3 -c "import json;p='spacefacts/used.json';l=json.load(open(p));l+=[] if $N in l else [$N];json.dump(l,open(p,'w'))"
               python3 -c "import json;p='uploaded.json';l=json.load(open(p));l+=[] if ${{ github.run_id }} in l else [${{ github.run_id }}];json.dump(sorted(l),open(p,'w'))"
               date +%s > spacefacts/last_upload.txt
+              [ -z "${{ steps.gate.outputs.slot }}" ] || python3 next_slot.py --ch space --take "${{ steps.gate.outputs.slot }}" "${{ steps.yt.outputs.video_id }}"; git add spacefacts/slots.json 2>/dev/null || true
               git add spacefacts/used.json spacefacts/last_upload.txt uploaded.json
               git commit -m "used topic" || true
             fi
@@ -180,12 +165,21 @@ jobs:
           TITLE=$(python3 -c "import json;m=json.load(open('spacefacts/out/meta.json'));print(m['title'])")
           CAP=$(printf '🪐 Cosmic Fact Zone: nai Short tayyar\n%s' "$TITLE")
           VID="${{ steps.yt.outputs.video_id }}"
-          [ -n "$VID" ] && CAP=$(printf '%s\n✅ YouTube par: https://youtu.be/%s' "$CAP" "$VID")
+          [ -n "$VID" ] && CAP=$(printf '%s\n✅ YouTube par: https://youtu.be/%s\n⏰ Schedule: %s UTC (khud public hogi)' "$CAP" "$VID" "${{ steps.gate.outputs.slot }}")
           curl -s -o /dev/null --retry 3 --retry-all-errors --retry-delay 10 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
             --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
             --form-string "supports_streaming=true" \
             --form-string "caption=${CAP}" \
             -F "video=@spacefacts/out/video.mp4"
+
+      - name: Buffer still short? start the next build (max 1 Short per run)
+        if: steps.gate.outputs.slot != '' && steps.yt.outputs.video_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(python3 next_slot.py --ch space --ahead 54)
+          echo "next free: $N"
+          [ "$N" = "FULL" ] || gh api -X POST "repos/${{ github.repository }}/actions/workflows/space.yml/dispatches" -f ref=main
 
       - name: Tell Telegram if something broke
         if: failure() && inputs.n == ''   # test runs never alert Masab

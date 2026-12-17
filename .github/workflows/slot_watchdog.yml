@@ -1,11 +1,12 @@
-name: "Slot watchdog (Wild + Cosmic) - missed Short, make one now"
+name: "Shorts buffer watchdog (all channels) - fill gaps, alert if buffer low"
 
+# 17 Dec Masab: har channel ke Shorts kam az kam 2 din pehle bane aur YouTube par schedule (publishAt) hon.
+# Build workflows khud buffer bharte hain (har run max 1 Short). Yeh watchdog:
+#  - kisi channel ka agla khali slot 6 ghante se kam door ho (aur us ka build chal nahi raha) -> build abhi start
+#  - roz ek baar: kisi channel ka buffer 24 ghante se kam ho -> Telegram alert (sirf tab, warna khamosh)
 on:
   schedule:
-    - cron: "50 1 * * *"    # Cosmic 01:30 slot
-    - cron: "50 13 * * *"   # Cosmic 13:30 slot
-    - cron: "20 15 * * *"   # Wild 15:00 slot
-    - cron: "50 23 * * *"   # Wild 23:30 slot
+    - cron: "30 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,23 +21,27 @@ jobs:
       - uses: actions/checkout@v4
       - env:
           GH_TOKEN: ${{ github.token }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          now=$(date +%s)
-          check() {   # $1 dir, $2 workflow, $3 slot time "YYYY-MM-DD HH:MM" (UTC)
-            last=$(cat "$1/last_upload.txt" 2>/dev/null || echo 0)
-            slot=$(date -u -d "$3" +%s)
-            busy=$(gh api "repos/${{ github.repository }}/actions/workflows/$2/runs?status=in_progress" --jq '.total_count')
-            echo "$1: slot $3 UTC, last public $(date -u -d @$last), running now: $busy"
-            if [ "$last" -lt $(( slot - 900 )) ] && [ "$busy" = "0" ]; then
-              echo "MISSED -> starting $2 now (goes public right away)"
+          LOW=""
+          check() {   # $1 next_slot channel, $2 workflow, $3 name
+            h=$(python3 next_slot.py --ch "$1" --hours)
+            busy=$(( $(gh api "repos/${{ github.repository }}/actions/workflows/$2/runs?status=in_progress" --jq '.total_count') \
+                   + $(gh api "repos/${{ github.repository }}/actions/workflows/$2/runs?status=queued" --jq '.total_count') ))
+            echo "$3: next free slot in ${h}h, building now: $busy"; python3 next_slot.py --ch "$1" --list 72
+            if [ "$h" -lt 6 ] && [ "$busy" = "0" ]; then
+              echo "  -> slot khali aur qareeb: $2 abhi start"
               gh api -X POST "repos/${{ github.repository }}/actions/workflows/$2/dispatches" -f ref=main
             fi
+            [ "$h" -lt 24 ] && LOW="$LOW\n• $3: sirf ${h} ghante ke Shorts schedule hain"
+            true
           }
-          D=$(date -u +%F); Y=$(date -u -d yesterday +%F)
-          case "$(date -u +%H)" in
-            01|02|03) check spacefacts space.yml "$D 01:30" ;;
-            13|14) check spacefacts space.yml "$D 13:30" ;;
-            15|16) check animalfacts animals.yml "$D 15:00" ;;
-            23) check animalfacts animals.yml "$D 23:30" ;;
-            00) check animalfacts animals.yml "$Y 23:30" ;;
-          esac
+          check space space.yml "Cosmic Fact Zone"
+          check animal animals.yml "Wild Fact Zoo"
+          check hairat facts.yml "Hairat Facts"
+          check islami_anbiya make.yml "Islami Waqiat (Anbiya)"
+          if [ -n "$LOW" ] && [ "$(date -u +%H)" = "09" ] && [ -n "$TELEGRAM_TOKEN" ]; then
+            curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+              --data-urlencode "text=$(printf '⚠️ Shorts buffer kam (2 din se kam):%b\nBuild khud chal rahe hain; agar kal bhi yeh message aaye to Claude ko batayein.' "$LOW")"
+          fi

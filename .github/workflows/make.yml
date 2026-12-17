@@ -2,12 +2,22 @@ name: Make Video
 
 on:
   workflow_dispatch:
+    inputs:
+      anbiya:
+        description: "1 = Anbiya qissa Short, next free 15:43 UTC slot (buffer)"
+        default: ""
   schedule:
-    - cron: "45 8 * * *"    # 16 Dec Masab: doosri Short = Anbiya ka qissa (make.py)
+    # 16 Dec Masab: doosri Short = Anbiya ka qissa (make.py). 17 Dec: Anbiya Shorts pehle se bana kar 15:43 UTC slot par
+    # schedule (2 din ka buffer); yeh runs sirf tab banate hain jab buffer poora na ho. Max 2/day (15:43 + 16:13) wahi.
+    - cron: "45 8 * * *"
+    - cron: "45 2 * * *"
+    - cron: "45 14 * * *"
+    - cron: "45 20 * * *"
     - cron: "15 8 * * *"    # 14 Dec: quota 08:00 UTC par wapas aate hi pehle Islami Short upload ho (publish phir bhi 8:43 PM PKT slot par)
 
 permissions:
   contents: write
+  actions: write   # 17 Dec: buffer bharne ke liye agla build khud start
 
 concurrency:
   group: make-video
@@ -22,13 +32,24 @@ jobs:
         with:
           ref: main
 
+      - name: Which Short / buffer full?
+        run: |
+          if [ "${{ github.event.schedule }}" = "15 8 * * *" ]; then echo "MODE=seerah" >> $GITHUB_ENV; echo "CH=islami" >> $GITHUB_ENV
+          elif [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.anbiya }}" = "1" ]; then
+            echo "MODE=anbiya" >> $GITHUB_ENV; echo "CH=islami_anbiya" >> $GITHUB_ENV
+            [ "$(python3 next_slot.py --ch islami_anbiya --ahead 54)" = "FULL" ] && echo "SKIP=1" >> $GITHUB_ENV && echo "Anbiya buffer full: skipping"
+          else echo "MODE=manual" >> $GITHUB_ENV; echo "CH=islami" >> $GITHUB_ENV; fi
+          true
+
       - name: Install tools
+        if: env.SKIP != '1'
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core
           pip install edge-tts pillow
 
       - name: Make video
+        if: env.SKIP != '1'
         env:
           PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
@@ -39,7 +60,7 @@ jobs:
         run: |
           # Shaam wala Short: nayi lambi qist ho to usi ka hook kaat kar (Gemini nahi), warna normal.
           # 12 Dec Masab: Islami Waqiat par roz sirf 2: Seerah qist + uska Short. Doosri Shorts band.
-          if [ "${{ github.event.schedule }}" = "45 8 * * *" ]; then
+          if [ "$MODE" = "anbiya" ]; then
             python make.py   # Anbiya qissa Short
           elif python long/ep_short.py; then
             echo "Short lambi qist se bana"
@@ -66,7 +87,7 @@ jobs:
           pip install --quiet requests
           # Roz 8:43 PM aur 9:13 PM PKT (15:43/16:13 UTC); agla khali waqt (pehle se schedule wali ke baad)
           git pull -q --rebase || true
-          AT=$(python3 next_slot.py)
+          AT=$(python3 next_slot.py --ch "$CH")
           python3 yt_upload.py --channel islami --short --video out/video.mp4 --meta out/meta.json --publish-at "$AT"
           echo "AT=$AT" >> $GITHUB_ENV
 
@@ -99,7 +120,7 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           if [ -n "${{ steps.yt.outputs.video_id }}" ]; then
             python3 -c "import json;p='uploaded.json';l=json.load(open(p));l.append(${{ github.run_id }});json.dump(sorted(l),open(p,'w'))"
-            python3 next_slot.py --take "$AT"
+            python3 next_slot.py --take "$AT" "${{ steps.yt.outputs.video_id }}"
             git add uploaded.json shorts_slots.json
             git add long/stories_playlist.json 2>/dev/null || true
           fi
@@ -151,6 +172,15 @@ jobs:
           fi
           # Reel usi waqt public ho jab YouTube Short (AT), warna abhi
           FB_AT="${AT:-}" bash fb_send.sh "$V" fb_caption.txt
+
+      - name: Buffer still short? start the next build (max 1 Short per run)
+        if: env.MODE == 'anbiya' && steps.yt.outputs.video_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(python3 next_slot.py --ch islami_anbiya --ahead 54)
+          echo "next free: $N"
+          [ "$N" = "FULL" ] || gh api -X POST "repos/${{ github.repository }}/actions/workflows/make.yml/dispatches" -f ref=main -f "inputs[anbiya]=1"
 
       - name: Tell Telegram if something broke
         if: failure()

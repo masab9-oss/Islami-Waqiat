@@ -7,10 +7,15 @@ on:
         description: "Fact number (optional)"
         default: ""
   schedule:
-    - cron: "13 5 * * *"    # roz 1 quiz video, 5 sawal (10:13 AM PKT); 14:00 UTC kahani wali video (doosra thread)
+    # 17 Dec Masab: Shorts pehle se bana kar schedule. Roz 1 quiz Short, public 05:15 UTC (10:15 AM PKT) via publishAt.
+    # Har run max 1 Short, sirf jab 2 din ka buffer poora na ho (next_slot.py --ch hairat). Kahani Shorts alag (hairat_story_publish).
+    - cron: "13 1 * * *"
+    - cron: "13 9 * * *"
+    - cron: "13 17 * * *"
 
 permissions:
   contents: write
+  actions: write   # 17 Dec: buffer bharne ke liye agla build khud start
 
 concurrency:
   group: make-facts
@@ -25,13 +30,24 @@ jobs:
         with:
           ref: main
 
+      - name: Buffer full? (earliest free slot)
+        id: gate
+        run: |
+          if [ -z "${{ inputs.n }}" ]; then
+            SLOT=$(python3 next_slot.py --ch hairat --ahead 54)
+            if [ "$SLOT" = "FULL" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "buffer full: skipping"
+            else echo "slot=$SLOT" >> "$GITHUB_OUTPUT"; echo "will be scheduled for $SLOT"; fi
+          fi
+
       - name: Install tools
+        if: steps.gate.outputs.skip != '1'
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-dejavu-core
           pip install edge-tts pillow
 
       - name: Make video
+        if: steps.gate.outputs.skip != '1'
         env:
           PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
@@ -43,6 +59,7 @@ jobs:
 
       - name: Upload to YouTube right away (Hairat Facts)
         id: yt
+        if: steps.gate.outputs.skip != '1'
         continue-on-error: true   # na ho saka to yt_pending.yml baad mein artifact se daal dega
         env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
@@ -60,13 +77,13 @@ jobs:
             && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "temp video" \
             && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" "$B" && cd ..
           set +e
-          python3 yt_upload.py --channel hairat --short --video hairatfacts/out/video.mp4 --meta hairatfacts/out/meta.json --branch "$B"
+          python3 yt_upload.py --channel hairat --short --video hairatfacts/out/video.mp4 --meta hairatfacts/out/meta.json --branch "$B" --publish-at "${{ steps.gate.outputs.slot }}"
           RC=$?
           git push -q "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" --delete "$B"
           exit $RC
 
       - name: Save video
-        if: steps.yt.outputs.video_id == ''
+        if: steps.gate.outputs.skip != '1' && steps.yt.outputs.video_id == ''
         continue-on-error: true   # storage full ho to bhi Telegram/FB wale steps chalein
         uses: actions/upload-artifact@v4
         with:
@@ -75,6 +92,7 @@ jobs:
           retention-days: 2
 
       - name: Save used topics
+        if: steps.gate.outputs.skip != '1'
         run: |
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
@@ -98,6 +116,9 @@ jobs:
           cur += [f for f in mine if f["n"] not in have]
           json.dump(cur, open("hairatfacts/facts.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
           PY
+            if [ -n "${{ steps.yt.outputs.video_id }}" ] && [ -n "${{ steps.gate.outputs.slot }}" ]; then
+              python3 next_slot.py --ch hairat --take "${{ steps.gate.outputs.slot }}" "${{ steps.yt.outputs.video_id }}"; git add hairatfacts/slots.json
+            fi
             git add uploaded.json hairatfacts/used.json hairatfacts/facts.json hairatfacts/quiz_used.json
             git commit -qm "used topic" || exit 0
             git push -q && exit 0
@@ -106,6 +127,7 @@ jobs:
           exit 1
 
       - name: Send the video to Telegram
+        if: steps.gate.outputs.skip != '1'
         continue-on-error: true   # Telegram ka masla video ko fail na dikhaye (video ban chuki/upload ho chuki)
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -115,12 +137,21 @@ jobs:
           TITLE=$(python3 -c "import json;m=json.load(open('hairatfacts/out/meta.json'));print(m['title'])")
           CAP=$(printf '🎬 Hairat Facts: nai video tayyar\n%s' "$TITLE")
           VID="${{ steps.yt.outputs.video_id }}"
-          [ -n "$VID" ] && CAP=$(printf '%s\n✅ YouTube par: https://youtu.be/%s' "$CAP" "$VID")
+          [ -n "$VID" ] && CAP=$(printf '%s\n✅ YouTube par: https://youtu.be/%s\n⏰ Schedule: %s UTC (khud public hogi)' "$CAP" "$VID" "${{ steps.gate.outputs.slot }}")
           curl -s -o /dev/null --retry 3 --retry-all-errors --retry-delay 10 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
             --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
             --form-string "supports_streaming=true" \
             --form-string "caption=${CAP}" \
             -F "video=@hairatfacts/out/video.mp4"
+
+      - name: Buffer still short? start the next build (max 1 Short per run)
+        if: steps.gate.outputs.slot != '' && steps.yt.outputs.video_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(python3 next_slot.py --ch hairat --ahead 54)
+          echo "next free: $N"
+          [ "$N" = "FULL" ] || gh api -X POST "repos/${{ github.repository }}/actions/workflows/facts.yml/dispatches" -f ref=main
 
       - name: Tell Telegram if something broke
         if: failure()
