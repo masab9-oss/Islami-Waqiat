@@ -118,16 +118,32 @@ jobs:
         run: |
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
-          if [ -n "${{ steps.yt.outputs.video_id }}" ]; then
-            python3 -c "import json;p='uploaded.json';l=json.load(open(p));l.append(${{ github.run_id }});json.dump(sorted(l),open(p,'w'))"
-            python3 next_slot.py --take "$AT" "${{ steps.yt.outputs.video_id }}"
-            git add uploaded.json shorts_slots.json
-            git add long/stories_playlist.json 2>/dev/null || true
-          fi
-          git add used.json long/shorts_cut.json
-          git commit -m "used topic" || true
-          git pull --rebase || true
-          git push
+          # 17 Dec: dusre workflows bhi push karte hain -> apni files rakh kar origin par merge karo (3 koshishen), rebase conflict nahi
+          mkdir -p /tmp/keep && cp used.json long/shorts_cut.json /tmp/keep/ && cp long/stories_playlist.json /tmp/keep/ 2>/dev/null || true
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 - <<'PY'
+          import json, os
+          def merge(f, keep):
+              x = json.load(open(f)) if os.path.exists(f) else []; y = json.load(open(keep))
+              json.dump(x + [v for v in y if v not in x], open(f, "w"))
+          merge("used.json", "/tmp/keep/used.json")
+          merge("long/shorts_cut.json", "/tmp/keep/shorts_cut.json")
+          if os.path.exists("/tmp/keep/stories_playlist.json"):
+              mine = json.load(open("/tmp/keep/stories_playlist.json")); cur = json.load(open("long/stories_playlist.json"))
+              cur["added"] += [v for v in mine.get("added", []) if v not in cur["added"]]
+              json.dump(cur, open("long/stories_playlist.json", "w"), indent=1)
+          PY
+            if [ -n "${{ steps.yt.outputs.video_id }}" ]; then
+              python3 -c "import json;p='uploaded.json';l=json.load(open(p));l+=[] if ${{ github.run_id }} in l else [${{ github.run_id }}];json.dump(sorted(l),open(p,'w'))"
+              python3 next_slot.py --take "$AT" "${{ steps.yt.outputs.video_id }}"
+            fi
+            git add used.json long/shorts_cut.json long/stories_playlist.json uploaded.json shorts_slots.json
+            git commit -qm "used topic" || exit 0
+            git push -q && exit 0
+            sleep $((i*7))
+          done
+          exit 1
 
       - name: Send the video to Telegram
         if: env.SKIP != '1'
