@@ -48,14 +48,14 @@
   "desc": "Earth averages about 15°C. Hotter: Mercury's day side about 430°C, Venus about 464°C (its thick CO2 atmosphere traps heat, so it beats Mercury), the Sun's surface about 5,500°C, Jupiter's core an estimated ~24,000°C, and the Sun's core about 15 million °C.",
   "chat": [
    [
-    "Mercury:",
-    "I'm the closest to the Sun.. 😎",
-    "mercury"
+    "Earth:",
+    "I'm 15°C.. so comfy 😎",
+    "earth"
    ],
    [
-    "Mercury:",
-    "so I'm the hottest, right? 😏",
-    "mercury"
+    "Earth:",
+    "who's hotter than me? 🤨",
+    "earth"
    ]
   ],
   "bar": [
@@ -123,17 +123,6 @@
    }
   ],
   "info": "that's [the Sun's core] 💀",
-  "ref": {
-   "body": "earth",
-   "name": "EARTH",
-   "sub": "our home",
-   "stat": "15°C",
-   "col": [
-    120,
-    255,
-    140
-   ]
-  },
   "music": 2
  }
 ]
