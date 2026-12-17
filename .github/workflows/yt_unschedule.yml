@@ -24,7 +24,7 @@ jobs:
           YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
         run: |
           pip install --quiet requests
-          case "${{ inputs.ids }}" in *=*) python3 yt_reslot.py "${{ inputs.channel }}" ${{ inputs.ids }} ;; *) python3 yt_unschedule.py "${{ inputs.channel }}" ${{ inputs.ids }} ;; esac
+          case "${{ inputs.ids }}" in look*) python3 yt_look.py "${{ inputs.channel }}" $(echo "${{ inputs.ids }}" | cut -d' ' -f2-) ;; *=*) python3 yt_reslot.py "${{ inputs.channel }}" ${{ inputs.ids }} ;; *) python3 yt_unschedule.py "${{ inputs.channel }}" ${{ inputs.ids }} ;; esac
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git add -A spacefacts/slots.json animalfacts/slots.json hairatfacts/slots.json 2>/dev/null || true
           git commit -m "unschedule ${{ inputs.ids }}" || true
