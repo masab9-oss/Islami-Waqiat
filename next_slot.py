@@ -15,8 +15,8 @@ from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CH = {  # channel -> (slot file, daily UTC slots)
-    "islami": ("shorts_slots.json", [(15, 43), (16, 13)]),          # 8:43 / 9:13 PM PKT, max 2/day
-    "islami_anbiya": ("shorts_slots.json", [(15, 43)]),             # Anbiya qissa fills 15:43; Seerah Short then gets 16:13
+    "islami": ("shorts_slots.json", [(15, 43), (18, 43)]),          # 8:43 PM + 11:43 PM PKT (17 Dec Masab: 30 min gap too close), max 2/day
+    "islami_anbiya": ("shorts_slots.json", [(15, 43)]),             # Anbiya qissa fills 15:43; Seerah Short then gets 18:43
     "animal": ("animalfacts/slots.json", [(15, 0), (23, 30)]),      # Wild Fact Zoo
     "space": ("spacefacts/slots.json", [(1, 30), (13, 30)]),        # Cosmic Fact Zone
     "hairat": ("hairatfacts/slots.json", [(5, 15)]),                # Hairat quiz Short 10:15 AM PKT

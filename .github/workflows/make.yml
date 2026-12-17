@@ -70,7 +70,7 @@ jobs:
             echo "Aaj Seerah Short nahi (nayi qist nahi): kuch upload nahi"; echo "SKIP=1" >> $GITHUB_ENV
           fi
 
-      - name: Schedule on YouTube (Urdu; next free daily slot 8:43 PM / 9:13 PM PKT)
+      - name: Schedule on YouTube (Urdu; next free daily slot 8:43 PM / 11:43 PM PKT)
         if: env.SKIP != '1'
         id: yt
         continue-on-error: true   # na ho saka to yt_pending.yml baad mein artifact se daal dega
