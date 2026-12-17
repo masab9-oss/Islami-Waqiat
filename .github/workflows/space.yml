@@ -49,6 +49,10 @@ jobs:
             echo "skip=1" >> "$GITHUB_OUTPUT"; echo "uploaded less than 5h ago: skipping"
           fi
 
+      - uses: actions/cache@v4
+        with:
+          path: spacefacts/edit/tex
+          key: planet-tex-v1
       - name: Make video
         if: steps.gate.outputs.skip != '1'
         env:
@@ -66,7 +70,8 @@ jobs:
           EDIT=$(python3 -c "import json;print(1 if json.load(open('spacefacts/channel.json')).get('edit_slot') else 0)")
           if [ -z "${{ inputs.n }}" ] && [ "$EDIT" = "1" ]; then   # Masab 16 Dec: both slots = Sun-edit style
             pip install -q numpy pillow
-            python spacefacts/edit/edit2.py
+            # never miss a slot: if the edit fails, make the regular fact Short instead
+            python spacefacts/edit/edit2.py || FACTS_DIR=spacefacts python animalfacts/make.py
           else
             FACTS_DIR=spacefacts python animalfacts/make.py ${{ inputs.n }}
           fi

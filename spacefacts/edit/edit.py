@@ -37,6 +37,11 @@ def texture(body):
         return _tex[body]
     os.makedirs(TEX, exist_ok=True)
     p = os.path.join(TEX, body + ".jpg")
+    if os.path.exists(p):
+        try:
+            Image.open(p).verify()
+        except Exception:  # noqa: BLE001  (a broken/HTML download: fetch again)
+            os.remove(p)
     if not os.path.exists(p):
         try:
             req = urllib.request.Request(TEX_URL.format(TEX_NAME[body]), headers={"User-Agent": "Mozilla/5.0"})
