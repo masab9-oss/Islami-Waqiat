@@ -71,7 +71,8 @@ jobs:
             pip install -q numpy pillow
             # never miss a slot: if the edit fails, make the regular fact Short instead
             # Masab 17 Dec: Cosmic = edit style ONLY (a regular fallback put an AI octopus on Cosmic). Retry once, else fail loudly.
-            python spacefacts/edit/edit2.py || python spacefacts/edit/edit2.py
+            # Masab 17 Dec: every edit must look different -> edits3 queue rotates templates (whatif/guess/rank); old edit2 only when it is empty
+            python spacefacts/edit/edit3.py || python spacefacts/edit/edit3.py || python spacefacts/edit/edit2.py
           else
             FACTS_DIR=spacefacts python animalfacts/make.py ${{ inputs.n }}
           fi
@@ -135,7 +136,7 @@ jobs:
             git add uploaded.json
           fi
           # fact counts as used only after it is on YouTube (failed upload = same fact next time)
-          if [ -n "${{ steps.yt.outputs.video_id }}" ]; then git add spacefacts/used.json; git add spacefacts/edits_used.json 2>/dev/null || true; date +%s > spacefacts/last_upload.txt; git add spacefacts/last_upload.txt; [ -z "${{ steps.gate.outputs.slot }}" ] || python3 next_slot.py --ch space --take "${{ steps.gate.outputs.slot }}" "${{ steps.yt.outputs.video_id }}"; git add spacefacts/slots.json 2>/dev/null || true; fi
+          if [ -n "${{ steps.yt.outputs.video_id }}" ]; then git add spacefacts/used.json; git add spacefacts/edits_used.json spacefacts/edits3_used.json 2>/dev/null || true; date +%s > spacefacts/last_upload.txt; git add spacefacts/last_upload.txt; [ -z "${{ steps.gate.outputs.slot }}" ] || python3 next_slot.py --ch space --take "${{ steps.gate.outputs.slot }}" "${{ steps.yt.outputs.video_id }}"; git add spacefacts/slots.json 2>/dev/null || true; fi
           N=$(python3 -c "import json;print(json.load(open('spacefacts/used.json'))[-1])")
           git commit -m "used topic" || true
           # another workflow may have changed used.json meanwhile: never fail after a good upload, merge instead
@@ -148,7 +149,7 @@ jobs:
               python3 -c "import json;p='uploaded.json';l=json.load(open(p));l+=[] if ${{ github.run_id }} in l else [${{ github.run_id }}];json.dump(sorted(l),open(p,'w'))"
               date +%s > spacefacts/last_upload.txt
               [ -z "${{ steps.gate.outputs.slot }}" ] || python3 next_slot.py --ch space --take "${{ steps.gate.outputs.slot }}" "${{ steps.yt.outputs.video_id }}"; git add spacefacts/slots.json 2>/dev/null || true
-              git add spacefacts/used.json spacefacts/last_upload.txt uploaded.json
+              git add spacefacts/used.json spacefacts/last_upload.txt uploaded.json; git add spacefacts/edits_used.json spacefacts/edits3_used.json 2>/dev/null || true
               git commit -m "used topic" || true
             fi
             sleep $((i*5))

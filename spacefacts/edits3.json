@@ -37,6 +37,123 @@
   ]
  },
  {
+  "n": 104,
+  "tpl": "guess",
+  "music": 0,
+  "title": "Guess the planet in 3 seconds 👀🪐 #space #quiz #shorts",
+  "tags": [
+   "guess the planet",
+   "space quiz",
+   "planet quiz"
+  ],
+  "desc": "Space quiz: can you guess each planet from a close-up? Mars is red from iron oxide (rust), Jupiter's Great Red Spot is a storm wider than Earth, Neptune has the fastest winds in the solar system, and Saturn is the only planet less dense than water.",
+  "hook": [
+   "Guess the planet",
+   "in {3 seconds} 👀"
+  ],
+  "bar": [
+   "Guess the planet",
+   "comment your score 👇"
+  ],
+  "bodies": [
+   "mars",
+   "jupiter",
+   "neptune",
+   "saturn"
+  ],
+  "facts": [
+   "red because of [rust] 🔴",
+   "its storm is [bigger than Earth]",
+   "fastest winds: [2,000 km/h] 💨",
+   "less dense than [water] 🛁"
+  ]
+ },
+ {
+  "n": 103,
+  "tpl": "rank",
+  "music": 2,
+  "title": "Earth thinks it's big.. 😳🪐 #space #planets #shorts",
+  "tags": [
+   "biggest planets",
+   "planet size comparison",
+   "biggest things in solar system"
+  ],
+  "desc": "Width compared to Earth: Neptune about 3.9x, Uranus about 4x, Saturn about 9.1x, Jupiter about 11x, and the Sun about 109x.",
+  "chat": [
+   [
+    "Earth:",
+    "I'm a pretty big planet.. 😎",
+    "earth"
+   ],
+   [
+    "Earth:",
+    "who's bigger than me? 🤨",
+    "earth"
+   ]
+  ],
+  "bar": [
+   "Ranking the {BIGGEST}",
+   "in our solar system 🪐"
+  ],
+  "title_big": [
+   "TOP 5",
+   "{BIGGEST} 🪐"
+  ],
+  "items": [
+   {
+    "rank": "#5",
+    "body": "neptune",
+    "stat": "3.9x EARTH",
+    "col": [
+     120,
+     180,
+     255
+    ]
+   },
+   {
+    "rank": "#4",
+    "body": "uranus",
+    "stat": "4x EARTH",
+    "col": [
+     140,
+     230,
+     230
+    ]
+   },
+   {
+    "rank": "#3",
+    "body": "saturn",
+    "stat": "9.1x EARTH",
+    "col": [
+     255,
+     214,
+     120
+    ]
+   },
+   {
+    "rank": "#2",
+    "body": "jupiter",
+    "stat": "11x EARTH",
+    "col": [
+     255,
+     170,
+     80
+    ]
+   },
+   {
+    "rank": "#1",
+    "body": "sun",
+    "stat": "109x EARTH",
+    "col": [
+     255,
+     80,
+     40
+    ]
+   }
+  ],
+  "info": "[1.3 million] Earths fit inside 💀"
+ },
+ {
   "n": 102,
   "tpl": "rank",
   "title": "Earth is 15°C.. these places are WAY hotter 🔥🪐 #space #planets #shorts",
@@ -123,6 +240,7 @@
    }
   ],
   "info": "that's [the Sun's core] 💀",
-  "music": 2
+  "music": 2,
+  "approved": true
  }
 ]

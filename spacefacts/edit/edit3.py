@@ -224,13 +224,70 @@ def frame_rank(sh, t):
     return img, ov
 
 
-TEMPLATES = {"whatif": (plan_whatif, frame_whatif), "rank": (plan_rank, frame_rank)}
+# ---------------- template: guess (quiz) ----------------
+def plan_guess(ed, period):
+    cut = beat_cut(period)
+    seq, t = [], 0.0
+    look = ed.get("look_len", 2.7)
+    rev = max(1.3, 2 * cut)
+    drop = look
+    for i, b in enumerate(ed["bodies"]):
+        seq.append((t, look, "guess", (b, i, ed)))
+        t += look
+        seq.append((t, rev, "reveal", (b, i, ed)))
+        t += rev
+    return seq, drop, t
+
+
+def frame_guess(sh, t):
+    start, dur, kind, args = sh
+    lt = t - start
+    b, i, ed = args
+    ov = []
+    img = E.background(t * 0.5)
+    if kind == "guess":   # extreme close-up drifting, slowly pulling out; countdown 3-2-1
+        r = VS * 3.2 * (0.55 / 3.2) ** (0.35 * E.ease(lt / dur))
+        E.draw_sphere(img, b, CX + r * 0.55, CY + r * 0.35, r, 1.0 + lt * 0.25)
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        k = 3 - min(2, int(lt / (dur / 3)))
+        ph = (lt % (dur / 3)) / (dur / 3)
+        sz = int(300 * (1 + 0.5 * math.exp(-ph * 12)))
+        _bigtext(lay, CX, VY0 + VS / 2 - sz / 2, str(k), sz, (255, 255, 255), 12, anchor="ma")
+        _bigtext(lay, CX, VY0 + 40, f"PLANET {i + 1}/{len(ed['bodies'])}", 54, (255, 214, 0), 6, anchor="ma")
+        ov.append(E2.caption_bar(*(ed["hook"] if i == 0 else ed["bar"])))
+        ov.append(lay)
+    else:
+        k = math.exp(-lt * 9)
+        planet(img, b, CX, CY + 40, VS * 0.34 * (0.62 if b == "saturn" else 1) * (1 + 0.12 * k), 1.0 + lt * 0.5)
+        if lt < 2 / E2.FPS:
+            img[VY0:VY0 + VS] = img[VY0:VY0 + VS] * 0.6 + 0.4
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        _bigtext(lay, CX, VY0 + 50, NAMES[b] + "!", 96, (60, 235, 80), 9, anchor="ma")
+        if ed.get("facts"):
+            E2.rich_line(lay, VY0 + VS - 170, ed["facts"][i], E2.LAB_FONT(46), 46, fill=(255, 255, 255), stroke=6)
+        ov.append(E2.caption_bar(*ed["bar"]))
+        ov.append(lay)
+    img[:VY0] = 0
+    img[VY0 + VS:] = 0
+    return img, ov
+
+
+TEMPLATES = {"guess": (plan_guess, frame_guess), "whatif": (plan_whatif, frame_whatif), "rank": (plan_rank, frame_rank)}
 
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     eds = json.load(open(os.path.join(os.path.dirname(here), "edits3.json")))
-    n = int(sys.argv[1])
+    used_p = os.path.join(os.path.dirname(here), "edits3_used.json")
+    used = json.load(open(used_p)) if os.path.exists(used_p) else []
+    if len(sys.argv) > 1 and sys.argv[1]:
+        n = int(sys.argv[1])
+    else:   # scheduled run: next unused edit in queue order (the order rotates templates)
+        # only edits Masab approved on Telegram ("approved": true) ever go out on their own
+        left = [x["n"] for x in eds if x["n"] not in used and x.get("approved")]
+        if not left:
+            sys.exit("edits3 queue empty")
+        n = left[0]
     ed = next(x for x in eds if x["n"] == n)
     pl, fr = TEMPLATES[ed["tpl"]]
     E2.plan, E2.frame_at, E2.FLASH = pl, fr, False
@@ -246,6 +303,8 @@ def main():
     m = E2.meta(ed)
     m["description"] += "\n\nMusic: " + credit + "\nMusic provided by NoCopyrightSounds"
     json.dump(m, open(os.path.join(E2.OUT, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    if not (len(sys.argv) > 1 and sys.argv[1]):
+        json.dump(used + [n], open(used_p, "w"))
     print("made edit3", n, ed["tpl"], ed["title"])
 
 
