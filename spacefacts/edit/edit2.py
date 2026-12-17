@@ -82,7 +82,7 @@ def rich_line(draw_img, y, text, font, size, fill=(0, 0, 0), stroke=0, stroke_fi
             if EMO:
                 em = emoji_img(s, int(size * 0.95))
                 if em:
-                    draw_img.alpha_composite(em, (x + 2, y + int(size * 0.08)))
+                    draw_img.alpha_composite(em, (int(x + 2), int(y + size * 0.08)))
         else:
             d.text((x, y), s, font=font, fill=col, stroke_width=stroke, stroke_fill=stroke_fill)
         x += wd

@@ -157,6 +157,9 @@ def plan_rank(ed, period):
     drop = t
     seq.append((t, cut * 2, "rank_title", (ed,)))
     t += cut * 2
+    if ed.get("ref"):   # Masab 17 Dec: show Earth first as the reference, then the countdown
+        seq.append((t, cut * 3, "rank", (dict(ed["ref"], rank=""), False, ed)))
+        t += cut * 3
     items = ed["items"]
     for i, it in enumerate(items):
         d = cut * 2 if i < len(items) - 1 else max(3.2, cut * 4)
@@ -202,8 +205,14 @@ def frame_rank(sh, t):
             img[VY0:VY0 + VS] = acc / 6
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         s = 1 + 0.9 * math.exp(-lt * 14)
-        _bigtext(lay, 70, VY0 + 70, it["rank"], int(200 * s), (255, 214, 0), 10)
-        _bigtext(lay, 70, VY0 + 70 + int(220 * s), NAMES[it["body"]], 58, (255, 255, 255), 6)
+        nm = it.get("name", NAMES[it["body"]])
+        if it["rank"]:
+            _bigtext(lay, 70, VY0 + 70, it["rank"], int(200 * s), (255, 214, 0), 10)
+            _bigtext(lay, 70, VY0 + 70 + int(220 * s), nm, 58, (255, 255, 255), 6)
+        else:
+            _bigtext(lay, 70, VY0 + 90, nm, 70, (255, 255, 255), 7)
+            if it.get("sub"):
+                _bigtext(lay, 70, VY0 + 180, it["sub"], 44, (255, 214, 0), 5)
         col = tuple(it.get("col", (255, 255, 255)))
         _bigtext(lay, CX, VY0 + VS - 230, it["stat"], 96 if last else 86, col, 9, anchor="ma")
         if last and lt > 1.0:

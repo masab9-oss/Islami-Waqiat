@@ -39,14 +39,13 @@
  {
   "n": 102,
   "tpl": "rank",
-  "music": 2,
-  "title": "The hottest planet is NOT the closest one 🔥🪐 #space #planets #shorts",
+  "title": "Earth is 15°C.. these places are WAY hotter 🔥🪐 #space #planets #shorts",
   "tags": [
+   "hottest places in the solar system",
    "hottest planet",
-   "planet temperatures",
    "venus hottest planet"
   ],
-  "desc": "Average temperatures: Neptune about -200°C, Mars about -65°C, Earth about 15°C, Mercury about 167°C, Venus about 464°C. Venus is hotter than Mercury even though it is farther from the Sun, because its thick CO2 atmosphere traps heat. That is hot enough to melt lead (327°C).",
+  "desc": "Earth averages about 15°C. Hotter: Mercury's day side about 430°C, Venus about 464°C (its thick CO2 atmosphere traps heat, so it beats Mercury), the Sun's surface about 5,500°C, Jupiter's core an estimated ~24,000°C, and the Sun's core about 15 million °C.",
   "chat": [
    [
     "Mercury:",
@@ -60,65 +59,81 @@
    ]
   ],
   "bar": [
-   "From {coldest}",
-   "to {HOTTEST} planet 🔥"
+   "Ranking the {HOTTEST}",
+   "places in space 🔥"
   ],
   "title_big": [
-   "COLDEST",
-   "TO {HOTTEST} 🌡️"
+   "TOP 5 HOTTEST",
+   "places in {space} 🔥"
   ],
   "items": [
    {
-    "rank": "#1",
-    "body": "neptune",
-    "stat": "-200°C",
+    "rank": "#5",
+    "body": "mercury",
+    "name": "MERCURY (day)",
+    "stat": "430°C",
     "col": [
-     90,
-     170,
-     255
-    ]
-   },
-   {
-    "rank": "#2",
-    "body": "mars",
-    "stat": "-65°C",
-    "col": [
-     150,
-     210,
-     255
-    ]
-   },
-   {
-    "rank": "#3",
-    "body": "earth",
-    "stat": "15°C",
-    "col": [
-     120,
      255,
-     140
+     190,
+     80
     ]
    },
    {
     "rank": "#4",
-    "body": "mercury",
-    "stat": "167°C",
-    "col": [
-     255,
-     170,
-     60
-    ]
-   },
-   {
-    "rank": "#5",
     "body": "venus",
     "stat": "464°C",
     "col": [
      255,
-     60,
+     150,
+     50
+    ]
+   },
+   {
+    "rank": "#3",
+    "body": "sun",
+    "name": "SUN SURFACE",
+    "stat": "5,500°C",
+    "col": [
+     255,
+     110,
      40
+    ]
+   },
+   {
+    "rank": "#2",
+    "body": "jupiter",
+    "name": "JUPITER CORE",
+    "stat": "~24,000°C",
+    "col": [
+     255,
+     80,
+     40
+    ]
+   },
+   {
+    "rank": "#1",
+    "body": "sun",
+    "name": "SUN CORE",
+    "stat": "15,000,000°C",
+    "col": [
+     255,
+     40,
+     30
     ]
    }
   ],
-  "info": "HOTTEST! hot enough to [melt lead] 💀"
+  "info": "that's [the Sun's core] 💀",
+  "ref": {
+   "body": "earth",
+   "name": "EARTH",
+   "sub": "our home",
+   "stat": "15°C",
+   "col": [
+    120,
+    255,
+    140
+   ]
+  },
+  "music": 2
  }
 ]
