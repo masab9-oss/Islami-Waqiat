@@ -8,7 +8,7 @@ ch, ids = sys.argv[1], sys.argv[2:]
 yt_upload.CUR[0] = ch
 SLOTS = {"space": "spacefacts/slots.json", "animal": "animalfacts/slots.json", "hairat": "hairatfacts/slots.json"}[ch]
 for vid in ids:
-    body = {"id": vid, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}}
+    body = {"id": vid, "status": {"privacyStatus": "private", "publishAt": None, "selfDeclaredMadeForKids": False}}
     r = proxy("PUT", "/youtube/v3/videos?part=status", body=body)
     st = (r.get("data") or {}).get("status") or {}
     print(vid, r.get("status"), st.get("privacyStatus"), st.get("publishAt"))
