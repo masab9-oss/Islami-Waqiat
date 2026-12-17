@@ -16,6 +16,6 @@ jobs:
           import sys; sys.path.insert(0,'spacefacts/edit'); import edit as E
           for b in E.TEX_NAME: E.texture(b)
           "
-          find spacefacts/edit/tex -size -40k -delete; ls -la spacefacts/edit/tex
+          find spacefacts/edit/tex -type f -size -40k -delete; ls -la spacefacts/edit/tex
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git add -A spacefacts/edit/tex && git commit -m "planet textures (Solar System Scope, CC BY 4.0)" && git pull --rebase && git push
