@@ -1,0 +1,39 @@
+name: "Slot watchdog (Wild + Cosmic) - missed Short, make one now"
+
+on:
+  schedule:
+    - cron: "50 1 * * *"    # Cosmic 01:30 slot
+    - cron: "50 13 * * *"   # Cosmic 13:30 slot
+    - cron: "20 15 * * *"   # Wild 15:00 slot
+    - cron: "50 23 * * *"   # Wild 23:30 slot
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(date +%s)
+          check() {   # $1 dir, $2 workflow, $3 hours of slack
+            last=$(cat "$1/last_upload.txt" 2>/dev/null || echo 0)
+            age=$(( (now - last) / 60 ))
+            busy=$(gh api "repos/${{ github.repository }}/actions/workflows/$2/runs?status=in_progress" --jq '.total_count')
+            echo "$1: last public ${age} min ago, running now: $busy"
+            if [ "$age" -gt $(( $3 * 60 )) ] && [ "$busy" = "0" ]; then
+              echo "MISSED -> starting $2 now (goes public right away)"
+              gh api -X POST "repos/${{ github.repository }}/actions/workflows/$2/dispatches" -f ref=main
+            fi
+          }
+          H=$(date -u +%H)
+          case "$H" in
+            01|02|03|13|14) check spacefacts space.yml 2 ;;
+            15|16|23|00) check animalfacts animals.yml 2 ;;
+          esac
