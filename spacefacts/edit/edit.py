@@ -40,22 +40,27 @@ def texture(body):
     if os.path.exists(p):
         try:
             Image.open(p).verify()
+            assert os.path.getsize(p) > 100000
         except Exception:  # noqa: BLE001  (a broken/HTML download: fetch again)
             os.remove(p)
     if not os.path.exists(p):
         name = TEX_NAME[body]
-        srcs = [f"https://media.githubusercontent.com/media/Haavasma/Unity_Solar_System/master/Assets/Textures/2k_{name}.jpg",
-                TEX_URL.format(name)] + [
-            f"https://raw.githubusercontent.com/{r}/{br}/{path}2k_{name}.jpg"
-            for r, path in (("computationalcore/worldline-kinematics", "apps/web/public/textures/"),
-                            ("scottforge/whiteout-extreme", "assets/textures/"),
-                            ("ObludaNo1/solar-system", "resources/"),
-                            ("Haavasma/Unity_Solar_System", "Assets/Textures/"))
-            for br in ("main", "master")]
+        repos = (("Haavasma/Unity_Solar_System", "master", "Assets/Textures/"),
+                 ("computationalcore/worldline-kinematics", "main", "apps/web/public/textures/"),
+                 ("scottforge/whiteout-extreme", "main", "assets/textures/"),
+                 ("ObludaNo1/solar-system", "master", "resources/"),
+                 ("HexPerson/HexEngine", "main", "Content/EngineData/Textures/"))
+        srcs = []
+        for r, br, path in repos:
+            srcs += [f"https://media.githubusercontent.com/media/{r}/{br}/{path}2k_{name}.jpg",
+                     f"https://raw.githubusercontent.com/{r}/{br}/{path}2k_{name}.jpg"]
+        srcs.append(TEX_URL.format(name))
         for u in srcs:
             try:
                 req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
                 data = urllib.request.urlopen(req, timeout=40).read()
+                if len(data) < 100000:      # hotlink placeholder / LFS pointer, not a real 2k map
+                    raise ValueError(f"only {len(data)} bytes")
                 open(p, "wb").write(data)
                 Image.open(p).verify()
                 print("texture", body, "from", u)
