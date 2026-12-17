@@ -40,7 +40,7 @@ def texture(body):
     if os.path.exists(p):
         try:
             Image.open(p).verify()
-            assert os.path.getsize(p) > 100000
+            assert os.path.getsize(p) > 40000
         except Exception:  # noqa: BLE001  (a broken/HTML download: fetch again)
             os.remove(p)
     if not os.path.exists(p):
@@ -59,7 +59,7 @@ def texture(body):
             try:
                 req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
                 data = urllib.request.urlopen(req, timeout=40).read()
-                if len(data) < 100000:      # hotlink placeholder / LFS pointer, not a real 2k map
+                if len(data) < 40000:       # hotlink placeholder / LFS pointer, not a real 2k map
                     raise ValueError(f"only {len(data)} bytes")
                 open(p, "wb").write(data)
                 Image.open(p).verify()
