@@ -138,9 +138,14 @@ def _groq(prompt):
     g = os.environ.get("GROQ_KEY", "").strip()
     for m in ("openai/gpt-oss-120b", "qwen/qwen3-32b", "openai/gpt-oss-20b") if g else ():
         try:
-            r = _post("https://api.groq.com/openai/v1/chat/completions",
-                      {"model": m, "messages": [{"role": "user", "content": prompt}]}, {"Authorization": "Bearer " + g})
-            return re.sub(r"<think>.*?</think>", "", r["choices"][0]["message"]["content"], flags=re.S).strip()
+            body = {"model": m, "messages": [{"role": "user", "content": prompt}], "max_completion_tokens": 8000}
+            if m.startswith("openai/gpt-oss"):
+                body["reasoning_effort"] = "low"   # warna saare tokens soch mein, jawab khali
+            r = _post("https://api.groq.com/openai/v1/chat/completions", body, {"Authorization": "Bearer " + g}, timeout=90)
+            out = re.sub(r"<think>.*?</think>", "", r["choices"][0]["message"].get("content") or "", flags=re.S).strip()
+            if out:
+                return out
+            print("groq", m, "khali jawab", r["choices"][0].get("finish_reason"))
         except Exception as e:  # noqa: BLE001
             print("groq", m, str(e)[:80])
     return ""
@@ -163,6 +168,17 @@ def _cf(prompt):
 def _ask(prompt):
     """Likhne ke liye: Groq (tez) -> Gemini (sab keys) -> Cloudflare; sab muft. Checkers alag (Gemini + Groq/CF)."""
     return _groq(prompt) or _gemini(prompt) or _cf(prompt)
+
+
+def _ask_json(prompt):
+    """Jis AI ka jawab sahi JSON list ho wohi lo (ek ka khali/toota jawab baqi ko na roke)."""
+    for name, fn in (("groq", _groq), ("cf", _cf), ("gemini", _gemini)):
+        out = fn(prompt)
+        j = _json(out)
+        if j:
+            return j
+        print(f"   {name}: JSON nahi mila ({len(out or '')} chars) {str(out)[:120]!r}")
+    return None
 
 
 CHECK = ("Strict fact checker. Is EVERY claim and number in this text true and well established "
@@ -356,7 +372,7 @@ def new_english(ch, notes, path, week, tops):
     s = EN_SUBJ[ch]
     got = []
     for _ in range(2):
-        got += _json(_ask(EN_FORMAT.format(k=len(tops), tops="\n".join(f"{i+1}. {t}" for i, t in enumerate(tops)), notes=notes, old=old, **s))) or []
+        got += _ask_json(EN_FORMAT.format(k=len(tops), tops="\n".join(f"{i+1}. {t}" for i, t in enumerate(tops)), notes=notes, old=old, **s)) or []
         if len(got) >= len(tops):
             break
     print(len(got), "candidates")

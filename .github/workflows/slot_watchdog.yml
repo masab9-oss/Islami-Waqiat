@@ -41,7 +41,19 @@ jobs:
           check animal animals.yml "Wild Fact Zoo"
           check hairat facts.yml "Hairat Facts"
           check islami_anbiya make.yml "Islami Waqiat (Anbiya)"
+          # 19 Dec: facts khatam = Shorts rukte hain. Kam hon to trend scout khud chalao, bahut kam hon to alert.
+          H=$(date -u +%H)
+          for c in "animal animalfacts Wild_Fact_Zoo" "space spacefacts Cosmic_Fact_Zone" "hairat hairatfacts Hairat_Facts"; do
+            set -- $c
+            left=$(python3 -c "import json,os;d='$2';F=json.load(open(d+'/facts.json'));u=set(json.load(open(d+'/used.json')));s=set(json.load(open(d+'/skip.json'))) if os.path.exists(d+'/skip.json') else set();print(sum(1 for f in F if f.get('n') not in u|s))")
+            echo "${3//_/ }: $left facts baqi"
+            if [ "$left" -lt 8 ] && { [ "$H" = "03" ] || [ "$H" = "15" ]; }; then
+              echo "  -> facts kam: trend scout ($1) abhi start"
+              gh api -X POST "repos/${{ github.repository }}/actions/workflows/trends.yml/dispatches" -f ref=main -f "inputs[channels]=$1" -f "inputs[gen]=1" -f "inputs[save]=1" || true
+            fi
+            [ "$left" -lt 5 ] && LOW="$LOW\n• ${3//_/ }: sirf $left naye facts baqi (trend scout khud chal raha hai)"
+          done
           if [ -n "$LOW" ] && [ "$(date -u +%H)" = "09" ] && [ -n "$TELEGRAM_TOKEN" ]; then
             curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-              --data-urlencode "text=$(printf '⚠️ Shorts buffer kam (2 din se kam):%b\nBuild khud chal rahe hain; agar kal bhi yeh message aaye to Claude ko batayein.' "$LOW")"
+              --data-urlencode "text=$(printf '⚠️ Shorts buffer / facts kam:%b\nBuild khud chal rahe hain; agar kal bhi yeh message aaye to Claude ko batayein.' "$LOW")"
           fi
