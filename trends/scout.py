@@ -136,7 +136,7 @@ def _gemini(prompt):
 
 def _groq(prompt):
     g = os.environ.get("GROQ_KEY", "").strip()
-    for m in ("openai/gpt-oss-120b", "qwen/qwen3-32b", "openai/gpt-oss-20b") if g else ():
+    for m in ("openai/gpt-oss-120b", "llama-3.3-70b-versatile", "openai/gpt-oss-20b") if g else ():
         try:
             body = {"model": m, "messages": [{"role": "user", "content": prompt}], "max_completion_tokens": 8000}
             if m.startswith("openai/gpt-oss"):
@@ -288,7 +288,12 @@ def strict(text, ch, exact=False):
                     extra=HAIRAT_EXTRA if ch == "hairat" else "", t=text)
     v1, v2 = (_gemini(q) or _cf(q)).strip().upper(), (_groq(q) or _cf(q)).strip().upper()   # Gemini 429 = Cloudflare
     print("   safety:", v1[:8] or "-", "/", v2[:8] or "-")
-    if not (v1.startswith("SAFE") and v2.startswith("SAFE")):
+    votes = [v1.startswith("SAFE"), v2.startswith("SAFE")]
+    if votes[0] != votes[1] and ch != "hairat":   # ikhtilaf: teesra AI (3 mein se 2); Hairat: dono SAFE lazmi
+        v3 = _cf(q).strip().upper()
+        print("   safety tie-break:", v3[:8] or "-")
+        votes.append(v3.startswith("SAFE"))
+    if sum(votes) < 2:
         return False
     if not exact and not novel(text.split("\nVISUALS:")[0]):   # trend topic ki demand views se sabit hai
         return False
@@ -398,9 +403,18 @@ def new_english(ch, notes, path, week, tops):
                 f["title"] = nt
         import difflib
         exact = bool(f.get("topic")) and max((difflib.SequenceMatcher(None, f["topic"].lower(), t.lower()).ratio() for t in tops), default=0) > 0.6
-        if not strict(f"{f['title']}. {f.get('hook', '')}. {sc}\nVISUALS: {an}; " + "; ".join(map(str, f["keywords"])), ch, exact):
-            print("skip (rules)", f["title"])
-            continue
+        txt = lambda sc: f"{f['title']}. {f.get('hook', '')}. {sc}\nVISUALS: {an}; " + "; ".join(map(str, f["keywords"]))  # noqa: E731
+        if not strict(txt(sc), ch, exact):
+            # ek mauqa: sirf pakki, mashhoor baatein rakh kar script dobara likhwao, phir wahi sakht check
+            sc2 = _ask("Rewrite this YouTube Shorts script so that EVERY factual claim and number is well established "
+                       "(encyclopedia level). Remove or soften anything exaggerated, disputed or uncertain; keep the same "
+                       "topic, the question opener, the light humor and roughly the same length. Reply with the script only.\n\n" + sc).strip().strip('"')
+            if 230 < len(sc2) < 900 and strict(txt(sc2), ch, exact):
+                print("   repaired script passed")
+                sc = sc2
+            else:
+                print("skip (rules)", f["title"])
+                continue
         n += 1
         facts.append({"n": n, "animal": an, "title": f["title"][:60], "hook": (f.get("hook") or f["title"])[:60],
                       "keywords": f["keywords"][:4], "script": sc, "trend": week,
