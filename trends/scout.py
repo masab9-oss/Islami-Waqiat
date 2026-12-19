@@ -188,11 +188,15 @@ CHECK = ("Strict fact checker. Is EVERY claim and number in this text true and w
          "Answer YES or NO as the first word; if NO, then name the wrong claim in max 15 words.")
 
 
+LAST_FC = [""]   # aakhri fact check ki galti (script repair ke liye)
+
+
 def true_fact(text):
     """Do alag AI checkers (Gemini aur Groq/Cloudflare); dono YES dein tabhi fact rakho. Fail-closed."""
     v1 = (_gemini(CHECK.format(s=text)) or _cf(CHECK.format(s=text))).strip().upper()   # Gemini 429 = Cloudflare
     v2 = (_groq(CHECK.format(s=text)) or _cf(CHECK.format(s=text))).strip().upper()
     print("   fact check:", v1[:90].replace("\n", " ") or "-", "/", v2[:90].replace("\n", " ") or "-")
+    LAST_FC[0] = f"{v1[:150]} | {v2[:150]}"
     ok = lambda v: re.sub(r"^[^A-Z]*", "", v).startswith("YES")  # noqa: E731  (**YES** bhi chale)
     return ok(v1) and ok(v2)
 
@@ -406,11 +410,14 @@ def new_english(ch, notes, path, week, tops):
         import difflib
         exact = bool(f.get("topic")) and max((difflib.SequenceMatcher(None, f["topic"].lower(), t.lower()).ratio() for t in tops), default=0) > 0.6
         txt = lambda sc: f"{f['title']}. {f.get('hook', '')}. {sc}\nVISUALS: {an}; " + "; ".join(map(str, f["keywords"]))  # noqa: E731
+        LAST_FC[0] = ""
         if not strict(txt(sc), ch, exact):
             # ek mauqa: sirf pakki, mashhoor baatein rakh kar script dobara likhwao, phir wahi sakht check
             sc2 = _ask("Rewrite this YouTube Shorts script so that EVERY factual claim and number is well established "
                        "(encyclopedia level). Remove or soften anything exaggerated, disputed or uncertain; keep the same "
-                       "topic, the question opener, the light humor and roughly the same length. Reply with the script only.\n\n" + sc).strip().strip('"')
+                       "topic, the question opener and the light humor. Fact checkers said: " + LAST_FC[0] + ". Fix exactly those points "
+                       "(use the correct numbers or drop the claim). Keep it 50-90 words, under 550 characters. "
+                       "Reply with the script only.\n\n" + sc).strip().strip('"')
             if 230 < len(sc2) < 900 and strict(txt(sc2), ch, exact):
                 print("   repaired script passed")
                 sc = sc2
