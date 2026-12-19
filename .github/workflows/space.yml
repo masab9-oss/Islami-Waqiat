@@ -138,6 +138,7 @@ jobs:
           # fact counts as used only after it is on YouTube (failed upload = same fact next time)
           if [ -n "${{ steps.yt.outputs.video_id }}" ]; then git add spacefacts/used.json; git add spacefacts/edits_used.json spacefacts/edits3_used.json 2>/dev/null || true; date +%s > spacefacts/last_upload.txt; git add spacefacts/last_upload.txt; [ -z "${{ steps.gate.outputs.slot }}" ] || python3 next_slot.py --ch space --take "${{ steps.gate.outputs.slot }}" "${{ steps.yt.outputs.video_id }}"; git add spacefacts/slots.json 2>/dev/null || true; fi
           N=$(python3 -c "import json;print(json.load(open('spacefacts/used.json'))[-1])")
+          mkdir -p /tmp/keep && cp spacefacts/edits_used.json spacefacts/edits3_used.json /tmp/keep/ 2>/dev/null || true
           git commit -m "used topic" || true
           # another workflow may have changed used.json meanwhile: never fail after a good upload, merge instead
           for i in 1 2 3 4; do
@@ -149,6 +150,8 @@ jobs:
               python3 -c "import json;p='uploaded.json';l=json.load(open(p));l+=[] if ${{ github.run_id }} in l else [${{ github.run_id }}];json.dump(sorted(l),open(p,'w'))"
               date +%s > spacefacts/last_upload.txt
               [ -z "${{ steps.gate.outputs.slot }}" ] || python3 next_slot.py --ch space --take "${{ steps.gate.outputs.slot }}" "${{ steps.yt.outputs.video_id }}"; git add spacefacts/slots.json 2>/dev/null || true
+              # 19 Dec: reset ne edits3_used.json se apna edit mita diya tha -> same edit (103) do baar bana. Ab merge.
+              for f in edits_used.json edits3_used.json; do [ -f /tmp/keep/$f ] && python3 -c "import json,sys,os;p='spacefacts/'+sys.argv[1];x=json.load(open(p)) if os.path.exists(p) else [];y=json.load(open('/tmp/keep/'+sys.argv[1]));json.dump(x+[v for v in y if v not in x],open(p,'w'))" $f; done
               git add spacefacts/used.json spacefacts/last_upload.txt uploaded.json; git add spacefacts/edits_used.json spacefacts/edits3_used.json 2>/dev/null || true
               git commit -m "used topic" || true
             fi

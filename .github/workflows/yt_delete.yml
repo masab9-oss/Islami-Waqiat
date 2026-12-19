@@ -1,0 +1,51 @@
+name: Delete one YouTube video (only with Masab's yes) + free its Shorts slot
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Video id (Masab ne is ke liye haan kaha ho)"
+        required: true
+      channel:
+        description: "islami | hairat | animal | space"
+        required: true
+      slots:
+        description: "Slot file to free, e.g. spacefacts/slots.json (empty = none)"
+        default: ""
+      refill:
+        description: "Workflow to start after, e.g. space.yml (empty = none)"
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  del:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Delete
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
+          YT_REFRESH_HAIRAT: ${{ secrets.YT_REFRESH_HAIRAT }}
+          YT_REFRESH_ANIMAL: ${{ secrets.YT_REFRESH_ANIMAL }}
+          YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: |
+          pip install --quiet requests
+          python3 yt_upload.py --channel "${{ inputs.channel }}" --delete "${{ inputs.id }}"
+      - name: Free slot + refill
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F="${{ inputs.slots }}"
+          if [ -n "$F" ]; then
+            python3 -c "import json,sys;f,v=sys.argv[1],sys.argv[2];d=json.load(open(f));d={k:x for k,x in d.items() if x!=v};json.dump(d,open(f,'w'),indent=0)" "$F" "${{ inputs.id }}"
+            git config user.name bot; git config user.email bot@users.noreply.github.com
+            git add "$F"; git commit -qm "freed slot of deleted ${{ inputs.id }}" && git pull -q --rebase && git push -q
+          fi
+          [ -z "${{ inputs.refill }}" ] || gh api -X POST "repos/${{ github.repository }}/actions/workflows/${{ inputs.refill }}/dispatches" -f ref=main

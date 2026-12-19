@@ -256,8 +256,15 @@ def main():
     ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", ""))
     ap.add_argument("--artifact", default="facts-video")
     ap.add_argument("--branch", default="", help="Hairat: video.mp4 is on this temp branch")
+    ap.add_argument("--delete", default="", help="own token: delete this video id (only with Masab's yes)")
     ap.add_argument("--make-public", default="", help="workbench channels: set this video id public")
     a = ap.parse_args()
+    if a.delete and direct(a.channel):
+        CUR[0] = a.channel
+        r = proxy("DELETE", "/youtube/v3/videos", params=[("id", a.delete, "query")])
+        if r.get("status") not in (200, 204):
+            raise SystemExit(f"delete failed: {r.get('status')} {str(r.get('data'))[:300]}")
+        print("deleted:", a.delete); return
     if a.make_public and direct(a.channel):   # apna token: sirf status badlo (title/language ko haath nahi)
         CUR[0] = a.channel
         r = proxy("PUT", "/youtube/v3/videos", params=[("part", "status", "query")],
