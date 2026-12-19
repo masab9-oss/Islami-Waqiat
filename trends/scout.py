@@ -184,15 +184,17 @@ def _ask_json(prompt):
 CHECK = ("Strict fact checker. Is EVERY claim and number in this text true and well established "
          "(encyclopedia / NASA / scientific consensus level)? Answer NO if any claim is disputed among scientists, a popular "
          "myth, an exaggeration, or only 'some studies suggest'. Jokes and opinions are fine, but any factual claim "
-         "inside a joke must also be true. Text: {s}\nAnswer with one word: YES or NO.")
+         "inside a joke must also be true. Obvious jokes, puns and playful comparisons are NOT claims. Text: {s}\n"
+         "Answer YES or NO as the first word; if NO, then name the wrong claim in max 15 words.")
 
 
 def true_fact(text):
     """Do alag AI checkers (Gemini aur Groq/Cloudflare); dono YES dein tabhi fact rakho. Fail-closed."""
     v1 = (_gemini(CHECK.format(s=text)) or _cf(CHECK.format(s=text))).strip().upper()   # Gemini 429 = Cloudflare
     v2 = (_groq(CHECK.format(s=text)) or _cf(CHECK.format(s=text))).strip().upper()
-    print("   fact check:", v1[:10] or "-", "/", v2[:10] or "-")
-    return v1.startswith("YES") and v2.startswith("YES")
+    print("   fact check:", v1[:90].replace("\n", " ") or "-", "/", v2[:90].replace("\n", " ") or "-")
+    ok = lambda v: re.sub(r"^[^A-Z]*", "", v).startswith("YES")  # noqa: E731  (**YES** bhi chale)
+    return ok(v1) and ok(v2)
 
 
 # ---------------------------------------------------------------- sakht qawaid (fail-closed)
@@ -413,6 +415,7 @@ def new_english(ch, notes, path, week, tops):
                 print("   repaired script passed")
                 sc = sc2
             else:
+                print(f"   repair failed ({len(sc2)} chars)")
                 print("skip (rules)", f["title"])
                 continue
         n += 1
