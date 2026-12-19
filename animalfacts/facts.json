@@ -389,7 +389,207 @@
   ],
   "script": "When rabbits are really happy, they do something called a binky. They jump into the air, twist their body and kick their legs out mid jump. It looks like a glitch in a video game, but it means pure joy. Rabbits also can't vomit, so they're very careful about what they eat. And their teeth never stop growing, which is why they chew constantly to wear them down. So if you ever see a bunny randomly launch itself sideways, don't worry. Nothing is wrong. It's just having the best day of its life."
  },
-{"n":31,"animal":"rabbit","title":"Why do rabbits bounce randomly across the lawn?","hook":"Why do pet rabbits leap into the air?","keywords":["cute rabbit hopping grass","bunny jumping in yard","happy rabbit running green","fluffy bunny moving fast"],"script":"Why do happy rabbits suddenly twist their bodies mid-air for no clear reason? Because this frantic mid-air dance move is their unique way of celebrating a good mood. Ethologists call this burst of pure chaotic energy a binky. They sprint, leap sideways, and shake their heads in pure clumsy disbelief. It looks like a software glitch in a cartoon physics engine. They are simply living their absolute best life in the backyard.","trend":"2026-W51","tags":["interesting facts about animals","funny animal moments","unbelievable animal encounters","crazy secrets about pets","rabbit facts"]},
-{"n":32,"animal":"goat","title":"Why do goats faint when they get scared?","hook":"Why do these goats faint instantly?","keywords":["fainting goat falling over","funny farm goat","goat freezing in fear","funny goat reactions"],"script":"Why do specific farm goats freeze and dramatically tip over when startled? Their muscles briefly lock up due to a harmless genetic quirk called myotonia congenita. They remain fully conscious while lying completely rigid on the grass like a furry lawn statue. It is the ultimate zero chill reaction to a mild surprise. Nature essentially gave them a built-in panic mode that requires a total system reboot.","trend":"2026-W51","tags":["weird animal facts shorts","funny animal moments","unbelievable animal encounters","animal science facts","goat facts"]},
-{"n":33,"animal":"tripod fish","title":"How does this weird deep-sea fish stand on stilts?","hook":"Did you know this bizarre creature stands on stilts?","keywords":["deep sea fish","ocean floor fish","rare marine life","deep sea creature"],"script":"Did you know this bizarre creature stands on stilts? The tripod fish uses three extremely long, stiff fin rays to prop itself up on the pitch-black ocean floor like a camera tripod. It faces directly into the ocean current and waits for tiny swimming snacks to drift straight into its mouth. It is basically the deep sea's ultimate lazy fisherman. Why swim when you can just stand there?","trend":"2026-W51","exact":true,"trend_topic":"Why Do Tripod Fish Stand on Three Legs?","tags":["tripod fish explanation","weird animal facts","odd animal adaptations","deep sea facts"]}
+ {
+  "n": 31,
+  "animal": "rabbit",
+  "title": "Why do rabbits bounce randomly across the lawn?",
+  "hook": "Why do pet rabbits leap into the air?",
+  "keywords": [
+   "cute rabbit hopping grass",
+   "bunny jumping in yard",
+   "happy rabbit running green",
+   "fluffy bunny moving fast"
+  ],
+  "script": "Why do happy rabbits suddenly twist their bodies mid-air for no clear reason? Because this frantic mid-air dance move is their unique way of celebrating a good mood. Ethologists call this burst of pure chaotic energy a binky. They sprint, leap sideways, and shake their heads in pure clumsy disbelief. It looks like a software glitch in a cartoon physics engine. They are simply living their absolute best life in the backyard.",
+  "trend": "2026-W51",
+  "tags": [
+   "interesting facts about animals",
+   "funny animal moments",
+   "unbelievable animal encounters",
+   "crazy secrets about pets",
+   "rabbit facts"
+  ]
+ },
+ {
+  "n": 32,
+  "animal": "goat",
+  "title": "Why do goats faint when they get scared?",
+  "hook": "Why do these goats faint instantly?",
+  "keywords": [
+   "fainting goat falling over",
+   "funny farm goat",
+   "goat freezing in fear",
+   "funny goat reactions"
+  ],
+  "script": "Why do specific farm goats freeze and dramatically tip over when startled? Their muscles briefly lock up due to a harmless genetic quirk called myotonia congenita. They remain fully conscious while lying completely rigid on the grass like a furry lawn statue. It is the ultimate zero chill reaction to a mild surprise. Nature essentially gave them a built-in panic mode that requires a total system reboot.",
+  "trend": "2026-W51",
+  "tags": [
+   "weird animal facts shorts",
+   "funny animal moments",
+   "unbelievable animal encounters",
+   "animal science facts",
+   "goat facts"
+  ]
+ },
+ {
+  "n": 33,
+  "animal": "tripod fish",
+  "title": "How does this weird deep-sea fish stand on stilts?",
+  "hook": "Did you know this bizarre creature stands on stilts?",
+  "keywords": [
+   "deep sea fish",
+   "ocean floor fish",
+   "rare marine life",
+   "deep sea creature"
+  ],
+  "script": "Did you know this bizarre creature stands on stilts? The tripod fish uses three extremely long, stiff fin rays to prop itself up on the pitch-black ocean floor like a camera tripod. It faces directly into the ocean current and waits for tiny swimming snacks to drift straight into its mouth. It is basically the deep sea's ultimate lazy fisherman. Why swim when you can just stand there?",
+  "trend": "2026-W51",
+  "exact": true,
+  "trend_topic": "Why Do Tripod Fish Stand on Three Legs?",
+  "tags": [
+   "tripod fish explanation",
+   "weird animal facts",
+   "odd animal adaptations",
+   "deep sea facts"
+  ]
+ },
+ {
+  "n": 34,
+  "animal": "crocodile",
+  "title": "Which animal has the strongest bite on Earth?",
+  "hook": "Which animal bites harder than any other?",
+  "keywords": [
+   "crocodile jaws",
+   "saltwater crocodile",
+   "crocodile in river",
+   "crocodile open mouth"
+  ],
+  "script": "Which animal has the strongest bite ever measured? Not the shark, not the lion. It is the saltwater crocodile. Scientists measured a bite of about 3,700 pounds per square inch, the strongest bite of any living animal ever tested. That is like a small car parked on your hand. But here is the funny part: the muscles that OPEN its jaws are so weak that a strong rubber band can hold its mouth shut. Super strong bite, zero opening power.",
+  "trend": "2026-W51",
+  "tags": [
+   "strongest animal bite",
+   "strongest bite in the world",
+   "crocodile facts"
+  ],
+  "exact": true,
+  "trend_topic": "Who has the strongest bite ?"
+ },
+ {
+  "n": 35,
+  "animal": "chicken",
+  "title": "Which animal has the biggest population on Earth?",
+  "hook": "There are more of these than people. Way more.",
+  "keywords": [
+   "chickens on farm",
+   "chicken walking",
+   "flock of chickens",
+   "funny chicken"
+  ],
+  "script": "Which bird has the biggest population on the planet? Not pigeons, not sparrows. It is the chicken. There are more than twenty billion chickens on Earth right now, roughly three chickens for every single human. So if the chickens ever organize, we are outnumbered three to one. And all of them came from wild jungle birds in Asia called red junglefowl. From jungle bird to world champion of numbers.",
+  "trend": "2026-W51",
+  "tags": [
+   "largest animal population",
+   "most common bird",
+   "chicken facts"
+  ],
+  "exact": true,
+  "trend_topic": "Which Animal Has the Largest Population in the World?"
+ },
+ {
+  "n": 36,
+  "animal": "fox",
+  "title": "Why does this animal scream like a human at night?",
+  "hook": "That scream at night? It's not a person.",
+  "keywords": [
+   "red fox",
+   "fox at night",
+   "fox in snow",
+   "wild fox"
+  ],
+  "script": "Heard a terrifying scream outside at night that sounded like a person? It might have been a fox. Red foxes make a loud, high pitched scream, especially in winter, their mating season. Scientists think foxes use it to say I am here, and to find a partner. So the horror movie sound in your backyard is often just a fox looking for a date. Romantic for the fox, scary for everyone else.",
+  "trend": "2026-W51",
+  "tags": [
+   "scariest animal sounds",
+   "fox scream",
+   "creepy animal noises"
+  ],
+  "exact": true,
+  "trend_topic": "SCARIEST ANIMAL VOICES"
+ },
+ {
+  "n": 37,
+  "animal": "lion",
+  "title": "How far away can you hear a lion roar?",
+  "hook": "This roar travels miles.",
+  "keywords": [
+   "lion roaring",
+   "male lion",
+   "lion in savanna",
+   "lion pride"
+  ],
+  "script": "How far away can you hear a lion roar? Up to about five miles, which is eight kilometers. A lion's roar can reach around 114 decibels, close to the noise of a rock concert. Lions roar to tell other lions, this land is mine, stay away. And they often roar together as a pride, like a very loud family group chat. Imagine your neighbor's alarm clock, but it can eat you.",
+  "trend": "2026-W51",
+  "tags": [
+   "loudest animal sounds",
+   "lion roar",
+   "lion facts"
+  ]
+ },
+ {
+  "n": 38,
+  "animal": "hippo",
+  "title": "How wide can a hippo open its mouth?",
+  "hook": "This animal's yawn is a warning.",
+  "keywords": [
+   "hippo open mouth",
+   "hippopotamus in water",
+   "hippo yawning",
+   "hippos in river"
+  ],
+  "script": "How wide can a hippo open its mouth? About 150 degrees, almost a straight line. And that is not a sleepy yawn, it is a warning: back off. Hippos have a bite of around 1,800 pounds per square inch, with tusk like teeth that keep growing all their lives. They look slow and chubby, but on land they can sprint faster than most humans. The cutest looking face in Africa is one of the most dangerous.",
+  "trend": "2026-W51",
+  "tags": [
+   "strongest animal bite",
+   "hippo facts",
+   "dangerous animals"
+  ]
+ },
+ {
+  "n": 39,
+  "animal": "ostrich",
+  "title": "How fast can an ostrich run?",
+  "hook": "This bird cannot fly. It does not need to.",
+  "keywords": [
+   "ostrich running",
+   "ostrich in savanna",
+   "ostrich close up",
+   "ostrich herd"
+  ],
+  "script": "How fast can an ostrich run? Up to about 70 kilometers per hour, around 43 miles per hour. That makes it the fastest animal on two legs. One single stride can be up to five meters long, so it covers a whole room in one step. It cannot fly at all, so it just decided to become the fastest runner instead. No wings needed when your legs are this good.",
+  "trend": "2026-W51",
+  "tags": [
+   "fastest animals",
+   "ostrich facts",
+   "animals that run fast"
+  ]
+ },
+ {
+  "n": 40,
+  "animal": "giraffe",
+  "title": "How many neck bones does a giraffe have?",
+  "hook": "Its neck is 2 meters long. Guess the bones.",
+  "keywords": [
+   "giraffe neck",
+   "giraffe eating leaves",
+   "giraffe walking",
+   "giraffes in savanna"
+  ],
+  "script": "How many bones are in a giraffe's neck? Hundreds? Nope. Just seven. Exactly the same number as in your neck. The difference is that each giraffe neck bone can be about 25 centimeters long, as long as a ruler. So a giraffe and a human have the same neck plan, the giraffe just ordered the extra large size.",
+  "trend": "2026-W51",
+  "tags": [
+   "giraffe facts",
+   "weird animal facts",
+   "animal body facts"
+  ]
+ }
 ]
