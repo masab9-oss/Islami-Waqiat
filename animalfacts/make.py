@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = os.path.abspath(os.environ.get("FACTS_DIR") or HERE)   # same engine for other channels (spacefacts/)
 OUT = os.path.join(DIR, "out")
 USED = os.path.join(DIR, "used.json")
+SKIP = os.path.join(DIR, "skip.json")   # facts with no real clips: never picked again (saved even when the run fails)
 FACTS = json.load(open(os.path.join(DIR, "facts.json"), encoding="utf-8"))
 CH = json.load(open(os.path.join(DIR, "channel.json"), encoding="utf-8"))
 W, H = 1080, 1920
@@ -34,7 +35,8 @@ def pick(force):
     if force is not None:
         return next(f for f in FACTS if f["n"] == force)
     used = json.load(open(USED)) if os.path.exists(USED) else []
-    left = [f for f in FACTS if f["n"] not in used]
+    skip = json.load(open(SKIP)) if os.path.exists(SKIP) else []
+    left = [f for f in FACTS if f["n"] not in used and f["n"] not in skip]
     if not left:
         sys.exit("All animal facts used: add new ones to facts.json")
     f = next((x for x in left if x.get("exact")), None) or next((x for x in left if x.get("trend")), left[0])   # exact trending topic first, then other trend facts
@@ -650,6 +652,8 @@ if __name__ == "__main__":
             break
         except FewClips as e:      # this animal has too few real stock clips: skip it (stays marked used)
             print("SKIP:", e)
+            sk = json.load(open(SKIP)) if os.path.exists(SKIP) else []
+            json.dump(sorted(set(sk) | {f["n"]}), open(SKIP, "w"))   # never atak on the same fact again
             for x in os.listdir(OUT):
                 if x.startswith(("clip", "seg")):
                     os.remove(os.path.join(OUT, x))

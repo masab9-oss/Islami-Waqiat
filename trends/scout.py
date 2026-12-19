@@ -173,7 +173,7 @@ CHECK = ("Strict fact checker. Is EVERY claim and number in this text true and w
 
 def true_fact(text):
     """Do alag AI checkers (Gemini aur Groq/Cloudflare); dono YES dein tabhi fact rakho. Fail-closed."""
-    v1 = _gemini(CHECK.format(s=text)).strip().upper()
+    v1 = (_gemini(CHECK.format(s=text)) or _cf(CHECK.format(s=text))).strip().upper()   # Gemini 429 = Cloudflare
     v2 = (_groq(CHECK.format(s=text)) or _cf(CHECK.format(s=text))).strip().upper()
     print("   fact check:", v1[:10] or "-", "/", v2[:10] or "-")
     return v1.startswith("YES") and v2.startswith("YES")
@@ -224,7 +224,7 @@ One word: KNOWN or SURPRISING."""
 def novel(text, need_both=True):
     """Bachon wali / sab ko pata baat = phenk do. need_both=False: sirf pakka KNOWN ho to phenko (purani queue)."""
     q = NOVEL.format(t=text[:1500])
-    v1, v2 = _gemini(q).strip().upper(), (_groq(q) or _cf(q)).strip().upper()
+    v1, v2 = (_gemini(q) or _cf(q)).strip().upper(), (_groq(q) or _cf(q)).strip().upper()   # Gemini 429 = Cloudflare
     print("   surprise:", v1[:10] or "-", "/", v2[:10] or "-")
     if need_both:
         votes = [v1.startswith("SURPRISING"), v2.startswith("SURPRISING")]
@@ -270,7 +270,7 @@ def strict(text, ch, exact=False):
     q = SAFE.format(who=("Urdu facts channel for conservative Pakistani families of all ages" if ch == "hairat"
                          else "English facts channel for all ages"),
                     extra=HAIRAT_EXTRA if ch == "hairat" else "", t=text)
-    v1, v2 = _gemini(q).strip().upper(), (_groq(q) or _cf(q)).strip().upper()
+    v1, v2 = (_gemini(q) or _cf(q)).strip().upper(), (_groq(q) or _cf(q)).strip().upper()   # Gemini 429 = Cloudflare
     print("   safety:", v1[:8] or "-", "/", v2[:8] or "-")
     if not (v1.startswith("SAFE") and v2.startswith("SAFE")):
         return False

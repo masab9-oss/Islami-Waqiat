@@ -123,6 +123,21 @@ jobs:
           path: animalfacts/out/
           retention-days: 2
 
+      - name: Save skipped facts (no real clips) even if the run failed
+        if: failure() && steps.gate.outputs.skip != '1' && hashFiles('animalfacts/skip.json') != ''
+        continue-on-error: true
+        run: |
+          cp animalfacts/skip.json /tmp/skip.json
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          for i in 1 2 3; do
+            git stash -q --include-untracked 2>/dev/null || true
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 -c "import json,os;p='animalfacts/skip.json';a=json.load(open(p)) if os.path.exists(p) else [];json.dump(sorted(set(a)|set(json.load(open('/tmp/skip.json')))),open(p,'w'))"
+            git add animalfacts/skip.json; git diff --cached --quiet && exit 0
+            git commit -qm "skip facts without clips" && git push -q origin HEAD:main && exit 0
+            sleep $((i*5))
+          done
+
       - name: Save used topics
         if: steps.gate.outputs.skip != '1'
         run: |
@@ -134,6 +149,7 @@ jobs:
           fi
           # fact counts as used only after it is on YouTube (failed upload = same fact next time)
           if [ -n "${{ steps.yt.outputs.video_id }}" ]; then git add animalfacts/used.json; date +%s > animalfacts/last_upload.txt; git add animalfacts/last_upload.txt; [ -z "${{ steps.gate.outputs.slot }}" ] || python3 next_slot.py --ch animal --take "${{ steps.gate.outputs.slot }}" "${{ steps.yt.outputs.video_id }}"; git add animalfacts/slots.json 2>/dev/null || true; fi
+          git add animalfacts/skip.json 2>/dev/null || true   # facts with no real clips: never again
           N=$(python3 -c "import json;print(json.load(open('animalfacts/used.json'))[-1])")
           git commit -m "used topic" || true
           # another workflow may have changed used.json meanwhile: never fail after a good upload, merge instead
