@@ -1,0 +1,24 @@
+name: "YouTube comments: list unanswered / reply (own token)"
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        default: "space"
+      replies:
+        description: 'Empty = list. Else JSON {"commentId": "reply text"}'
+        default: ""
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
+          YT_REFRESH_ANIMAL: ${{ secrets.YT_REFRESH_ANIMAL }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          REPLIES: ${{ inputs.replies }}
+        run: |
+          pip install --quiet requests
+          if [ -n "$REPLIES" ]; then printf '%s' "$REPLIES" > r.json; python3 yt_comments.py "${{ inputs.channel }}" r.json; else python3 yt_comments.py "${{ inputs.channel }}"; fi
