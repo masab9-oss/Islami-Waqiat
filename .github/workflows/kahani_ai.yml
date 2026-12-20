@@ -1,6 +1,8 @@
 name: Kahani AI story test (build only, no upload)
 
 on:
+  schedule:
+    - cron: "10 8 21 12 *"   # one retry 21 Dec 08:10 UTC, after the Gemini free limit resets
   workflow_dispatch:
     inputs:
       story:
@@ -11,6 +13,8 @@ jobs:
   k:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -23,8 +27,25 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_TOKEN: ${{ secrets.CF_TOKEN }}
           PYTHONUNBUFFERED: "1"
-        run: python kahani/ai_story.py "${{ inputs.story }}" kahani_ai.mp4
+        run: python kahani/ai_story.py "${{ inputs.story || 'kahani/kawwa.json' }}" kahani_ai.mp4
+      - name: Save pictures (so a retry does not make them again)
+        if: always()
+        run: |
+          git config user.name "kahani-bot"; git config user.email "actions@github.com"
+          git add kahani/pics || true
+          git diff --cached --quiet || (git commit -qm "kahani: save pictures" && (git push -q || (git pull -q --rebase && git push -q)))
+      - name: Telegram (only after all checks passed)
+        if: success()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          curl -s --retry 3 --retry-all-errors --retry-delay 10 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
+            --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
+            --form-string "caption=TEST: Pyaasa Kawwa, ansuni kahani (poori automatic, free). Kahin upload NAHI hui." \
+            -F "video=@kahani_ai.mp4" | head -c 150; echo
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: kahani_ai
           path: kahani_ai.mp4

@@ -56,6 +56,12 @@ def make_pictures(story, work, fake):
     pics, makers = [], []
     for i, sh in enumerate(story["shots"]):
         path = os.path.join(work, f"p{i:02d}.jpg")
+        cache = os.path.join(HERE, "pics", os.path.splitext(os.path.basename(sys.argv[1]))[0], f"p{i:02d}.jpg")
+        if not fake and os.path.exists(cache):
+            Image.open(cache).save(path, quality=93)
+            pics.append(path)
+            makers.append("saved")
+            continue
         prompt = sh["prompt"].replace("{crow}", story.get("crow", "")) + ", " + story["look"]
         if fake:
             g = Image.new("RGB", (PW, PH), (90 + 9 * i, 110, 140 - 5 * i))
@@ -84,6 +90,8 @@ def make_pictures(story, work, fake):
         if im is None:
             raise SystemExit(f"picture {i} could not be made")
         im.resize((PW, PH)).save(path, quality=93)
+        os.makedirs(os.path.dirname(cache), exist_ok=True)
+        im.resize((PW, PH)).save(cache, quality=90)
         log(f"shot {i}: picture by {who}")
         pics.append(path)
         makers.append(who)
@@ -110,20 +118,47 @@ def pcm(path):
 
 
 def make_voice(story, work, fake):
-    texts = [sh["text"] for sh in story["shots"]]
-    if fake:
-        n = int(SR * 0.075 * sum(len(t) for t in texts))
-        tt = np.arange(n) / SR
-        v = (0.25 * np.sin(tt * 800) * (np.sin(tt * 2.1) > -0.3)).astype(np.float32)
-    else:
-        from gemini_tts import speak
-        p = os.path.join(work, "voice.mp3")
-        if not speak("\n\n".join(texts), p, voice="Charon", style=story["voice_style"] + "\n\n"):
-            raise SystemExit("TTS failed")
-        v = pcm(p)
-        nz = np.where(np.abs(v) > 0.01)[0]
-        v = v[max(0, nz[0] - 1200): nz[-1] + 2400]
-    return v
+    """Voice in a few chunks (Gemini cuts long text short), each checked for full length."""
+    shots = story["shots"]
+    groups, cur, n = [], [], 0
+    for i, sh in enumerate(shots):
+        if cur and n + len(sh["text"]) > 330:
+            groups.append(cur)
+            cur, n = [], 0
+        cur.append(i)
+        n += len(sh["text"])
+    groups.append(cur)
+    parts, segs, t = [], [], 0.0
+    for g, idx in enumerate(groups):
+        texts = [shots[i]["text"] for i in idx]
+        if fake:
+            m = int(SR * 0.075 * sum(len(x) for x in texts))
+            tt = np.arange(m) / SR
+            v = (0.25 * np.sin(tt * 800) * (np.sin(tt * 2.1) > -0.3)).astype(np.float32)
+        else:
+            from gemini_tts import speak
+            need = 0.045 * sum(len(x) for x in texts)      # seconds, very low bound for slow Urdu
+            v = None
+            for attempt in range(3):
+                p = os.path.join(work, f"voice{g}.mp3")
+                if not speak("\n\n".join(texts), p, voice="Charon", style=story["voice_style"] + "\n\n"):
+                    raise SystemExit("TTS failed (free limit)")
+                cand = pcm(p)
+                nz = np.where(np.abs(cand) > 0.01)[0]
+                cand = cand[max(0, nz[0] - 1200): nz[-1] + 2400]
+                log(f"voice part {g}: {len(cand) / SR:.1f}s (need >= {need:.1f}s)")
+                if len(cand) / SR >= need:
+                    v = cand
+                    break
+            if v is None:
+                raise SystemExit(f"voice part {g} came back too short")
+        for (a, b) in shot_times(v, texts, t):
+            segs.append((a, b))
+        parts.append(v)
+        gap = np.zeros(int(SR * 0.5), np.float32)
+        parts.append(gap)
+        t += len(v) / SR + 0.5
+    return np.concatenate(parts[:-1]), segs
 
 
 def shot_times(voice, texts, lead):
@@ -171,8 +206,8 @@ def main():
     pics, makers = make_pictures(story, work, fake)
     sheet(pics)
     lead, tail = 0.6, 2.0
-    voice = make_voice(story, work, fake)
-    segs = shot_times(voice, [s["text"] for s in story["shots"]], lead)
+    voice, segs = make_voice(story, work, fake)
+    segs = [(a + lead, b + lead) for (a, b) in segs]
     full = np.concatenate([np.zeros(int(SR * lead), np.float32), voice, np.zeros(int(SR * tail), np.float32)])
     total = len(full) / SR
     fx = sfx.mix(len(full), segs, story["shots"], story.get("ambient"))
@@ -240,6 +275,13 @@ def main():
         ff.stdin.write(arr.tobytes())
     ff.stdin.close()
     ff.wait()
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out],
+                               capture_output=True, text=True).stdout.strip() or 0)
+    checks = {"pictures": len(pics) == len(story["shots"]), "length 55-130s": 55 <= dur <= 130,
+              "voice length": len(voice) / SR >= 0.045 * sum(len(s["text"]) for s in story["shots"])}
+    log("checks:", checks)
+    if not all(checks.values()):
+        raise SystemExit("final check failed")
     log("done", out, round(total, 1), "s", "pictures:", ",".join(makers))
 
 
