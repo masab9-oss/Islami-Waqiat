@@ -18,8 +18,8 @@ CH = {  # channel -> (slot file, daily UTC slots)
     "islami": ("shorts_slots.json", [(15, 43), (18, 43)]),          # 8:43 PM + 11:43 PM PKT (17 Dec Masab: 30 min gap too close), max 2/day
     "islami_anbiya": ("shorts_slots.json", [(15, 43)]),             # Anbiya qissa fills 15:43; Seerah Short then gets 18:43
     "animal": ("animalfacts/slots.json", [(15, 0), (23, 30)]),      # Wild Fact Zoo
-    "space": ("spacefacts/slots.json", [(1, 30), (13, 30)]),        # Cosmic Fact Zone
-    "hairat": ("hairatfacts/slots.json", [(5, 15)]),                # Hairat quiz Short 10:15 AM PKT
+    "space": ("spacefacts/slots.json", [(1, 30), (13, 30), (19, 0)]),  # Cosmic Fact Zone (20 Dec Masab: 3/day)
+    "hairat": ("hairatfacts/slots.json", [(5, 15), (13, 0)]),       # Hairat single-fact Shorts 10:15 AM + 6 PM PKT (20 Dec Masab)
 }
 
 

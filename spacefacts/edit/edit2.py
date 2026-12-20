@@ -298,6 +298,7 @@ def frame_at(sh, t):
     elif kind == "info":
         img, _ = sh_body(args[0], lt, dur, VS * 0.30, VS * 0.33, spin=0.4, cy=CY - 60)
         ov.append(overlay_text(args[1], VY0 + VS - 300, 50))
+        ov.append(caption_bar("Follow for a new", "planet edit every day 🪐"))   # Masab 20 Dec: subs CTA
     else:
         img = E.background(t)
     # keep only the visual square; everything else black (like the reference layout)

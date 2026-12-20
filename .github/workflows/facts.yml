@@ -53,7 +53,7 @@ jobs:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           GROQ_KEY: ${{ secrets.GROQ_KEY }}
           GEMINI_KEY_2: ${{ secrets.GEMINI_KEY_EPISODES_2 }}
-          HAIRAT_QUIZ: "5"
+          HAIRAT_QUIZ: ""   # 20 Dec Masab: 5-sawal quiz band, single fact ~25-35 s
           GEMINI_VOICE: Charon
         run: python hairatfacts/make.py ${{ inputs.n }}
 

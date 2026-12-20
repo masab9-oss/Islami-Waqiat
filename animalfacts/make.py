@@ -519,12 +519,12 @@ def make_video(fact):
     if PACK.get("description"):
         PACK["description"] = "\n".join(dedupe(line) for line in PACK["description"].split("\n"))
     qmode = os.environ.get("ANIMAL_QUIZ") or str(CH.get("quiz", ""))
-    quiz_on = qmode == "1" or (qmode == "alt" and fact["n"] % 2 == 0)
+    quiz_on = qmode == "1" or (qmode == "alt" and fact["n"] % 2 == 0) or (qmode == "quarter" and fact["n"] % 4 == 0)
     script = tighten(script, 48 if quiz_on else int(CH.get("max_words", 62)))   # quiz adds ~10 s up front
     ass = os.path.join(OUT, "subs.ass")
     QUIZ.clear()
     mode = os.environ.get("ANIMAL_QUIZ") or str(CH.get("quiz", ""))
-    if mode == "1" or (mode == "alt" and fact["n"] % 2 == 0):
+    if mode == "1" or (mode == "alt" and fact["n"] % 2 == 0) or (mode == "quarter" and fact["n"] % 4 == 0):
         try:
             QUIZ.update(_quiz(fact, script))
             audio, total, _ = quiz_audio_ass(fact, script, QUIZ, ass)
@@ -532,7 +532,7 @@ def make_video(fact):
         except Exception as e:  # noqa: BLE001
             print("quiz skipped:", e)
             QUIZ.clear()
-    if not QUIZ and str(CH.get("quiz", "")) == "alt" and os.environ.get("ANIMAL_QUIZ") != "0":
+    if not QUIZ and str(CH.get("quiz", "")) in ("alt", "quarter") and os.environ.get("ANIMAL_QUIZ") != "0":
         # the other half: How/Why question first (Masab 14 Dec: 50% quiz, 50% How/Why, compare after a week)
         try:
             qq = _llm("Write ONE short curiosity question (max 9 words) that starts with How or Why, answered by this "
