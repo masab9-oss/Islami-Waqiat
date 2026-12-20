@@ -1,0 +1,120 @@
+"""Self-made sound effects (numpy synth, no copyright): wind, run, walk, snore, birds, win, whoosh.
+Rule (Masab 20 Dec): every action on screen must have its matching sound."""
+import numpy as np
+
+SR = 24000
+rng = np.random.default_rng(3)
+
+
+def _bp(x, lo, hi):
+    X = np.fft.rfft(x)
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    X[(f < lo) | (f > hi)] = 0
+    return np.fft.irfft(X, len(x)).astype(np.float32)
+
+
+def _n(x):
+    return (x / (np.abs(x).max() + 1e-9)).astype(np.float32)
+
+
+def wind(n):
+    t = np.arange(n) / SR
+    a = _n(_bp(rng.normal(0, 1, n), 200, 1300))
+    b = _n(_bp(rng.normal(0, 1, n), 1200, 4000))
+    gust = 0.55 + 0.45 * np.sin(2 * np.pi * 0.37 * t + 1) * np.sin(2 * np.pi * 0.11 * t + 0.5)
+    return _n(a * gust + 0.45 * b * gust ** 3)
+
+
+def _thump(dur, f0, noise):
+    t = np.arange(int(SR * dur)) / SR
+    return (np.sin(2 * np.pi * f0 * t * (1 - t * 2.5)) * np.exp(-t * 40)
+            + noise * rng.normal(0, 1, len(t)) * np.exp(-t * 70)).astype(np.float32)
+
+
+def _steps(n, rate, f0, noise):
+    out = np.zeros(n, np.float32)
+    k = _thump(0.14, f0, noise)
+    step = int(SR / rate)
+    for i in range(0, max(0, n - len(k)), step):
+        out[i:i + len(k)] += k * (0.75 + 0.5 * rng.random())
+    return _n(out)
+
+
+def run(n):      # fast light paw patter + rushing air
+    return _n(_steps(n, 7.5, 150, 0.6) + 0.35 * wind(n))
+
+
+def walk(n):     # slow heavy soft steps
+    return _steps(n, 1.6, 75, 0.25)
+
+
+def snore(n):
+    t = np.arange(n) / SR
+    cyc = (t % 2.8) / 2.8
+    env = np.where(cyc < 0.45, np.sin(np.pi * cyc / 0.45), 0) ** 2
+    buzz = np.sign(np.sin(2 * np.pi * 62 * t)) * 0.5 + _bp(rng.normal(0, 1, n), 100, 700) * 4
+    exhale = np.where((cyc > 0.55) & (cyc < 0.9), np.sin(np.pi * (cyc - 0.55) / 0.35), 0) ** 2
+    return _n(_bp(buzz, 50, 900) * env + 0.5 * _n(_bp(rng.normal(0, 1, n), 300, 2000)) * exhale)
+
+
+def birds(n):
+    out = np.zeros(n, np.float32)
+    i = int(SR * 0.3)
+    while i < n - SR:
+        f0 = rng.uniform(2600, 4200)
+        for c in range(rng.integers(2, 5)):
+            d = int(SR * rng.uniform(0.05, 0.11))
+            t = np.arange(d) / SR
+            sweep = f0 * (1 + 0.35 * np.sin(np.pi * t / t[-1]))
+            out[i:i + d] += np.sin(2 * np.pi * np.cumsum(sweep) / SR) * np.sin(np.pi * t / t[-1])
+            i += d + int(SR * 0.04)
+        i += int(SR * rng.uniform(0.8, 2.5))
+    return _n(out)
+
+
+def win(n):      # bell + small happy arpeggio at the start
+    out = np.zeros(n, np.float32)
+    for j, f in enumerate((523.3, 659.3, 784.0, 1046.5)):
+        s = int(SR * 0.13 * j)
+        t = np.arange(min(n - s, SR * 2)) / SR
+        out[s:s + len(t)] += (np.sin(2 * np.pi * f * t) + 0.4 * np.sin(4 * np.pi * f * t)) * np.exp(-t * 3)
+    return _n(out)
+
+
+def whoosh(n):
+    t = np.arange(n) / SR
+    env = np.exp(-((t - 0.35) / 0.18) ** 2)
+    return _n(_bp(rng.normal(0, 1, n), 400, 3000) * env)
+
+
+FX = {"wind": wind, "run": run, "walk": walk, "snore": snore, "birds": birds, "win": win, "whoosh": whoosh}
+
+
+def mix(n, segs, segments, ambient=None):
+    """Return an sfx track of length n. Each segment may have "sfx": [[name, volume], ...];
+    a segment with "wind": 1 always gets wind. ambient = [[name, volume]] for the whole video."""
+    out = np.zeros(n, np.float32)
+    for (a, b), sg in zip(segs, segments):
+        items = list(sg.get("sfx", []))
+        if sg.get("wind") and not any(x[0] == "wind" for x in items):
+            items.append(["wind", 0.4])
+        for it in items:
+            name, vol = it[0], it[1]
+            s = max(0, int((a - 0.35) * SR))
+            e = min(n, int((b + 0.45) * SR)) if name != "win" else min(n, s + SR * 3)
+            if len(it) > 2:                       # only the first part of the line (fraction)
+                e = s + int((e - s) * it[2])
+            if name == "whoosh":
+                e = min(n, s + SR)
+            L = e - s
+            if L <= 0:
+                continue
+            x = FX[name](L) * vol
+            f = min(L // 3, int(SR * 0.3))
+            if name not in ("win", "whoosh") and f > 0:
+                x[:f] *= np.linspace(0, 1, f)
+                x[-f:] *= np.linspace(1, 0, f)
+            out[s:e] += x
+    for name, vol in (ambient or []):
+        out += FX[name](n) * vol
+    return out

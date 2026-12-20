@@ -6,6 +6,12 @@ on:
       story:
         description: story json
         default: kahani/diya.json
+      script:
+        description: renderer
+        default: kahani/make_kahani.py
+      caption:
+        description: Telegram caption
+        default: "TEST cartoon kahani (free). Kahin upload NAHI hui."
 
 jobs:
   k:
@@ -20,17 +26,18 @@ jobs:
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           PYTHONUNBUFFERED: "1"
-        run: python kahani/make_kahani.py "${{ inputs.story }}" kahani_test.mp4
+        run: python "${{ inputs.script }}" "${{ inputs.story }}" kahani_test.mp4
       - name: Telegram
         if: always()
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CAPTION: ${{ inputs.caption }}
         run: |
           T="https://api.telegram.org/bot${TELEGRAM_TOKEN}"
           if [ -f kahani_test.mp4 ]; then
             curl -s --retry 3 --retry-all-errors --retry-delay 10 "$T/sendVideo" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
-              --form-string "supports_streaming=true" --form-string "caption=TEST: sabaq-amoz cartoon kahani 'Ghamandi Diya' (free, code se bani). Kahin upload NAHI hui." \
+              --form-string "supports_streaming=true" --form-string "caption=${CAPTION}" \
               -F "video=@kahani_test.mp4" | head -c 150; echo
           else
             curl -s -o /dev/null "$T/sendMessage" --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \

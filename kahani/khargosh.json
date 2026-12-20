@@ -1,0 +1,26 @@
+{
+  "title": "Khargosh aur Kachhua",
+  "ambient": [["birds", 0.07]],
+  "segments": [
+    {"who": "narrator", "wind": 0, "style": "Read in Urdu as a warm, gentle storyteller telling a children's tale, soft and lively:",
+     "text": "ایک جنگل میں ایک تیز خرگوش اور ایک سست کچھوا رہتے تھے۔"},
+    {"who": "rabbit", "wind": 0, "style": "Speak in Urdu as a cocky, fast, laughing young rabbit, teasing his friend:",
+     "text": "ہا ہا ہا! کچھوے بھائی، تم تو بہت سست ہو۔ مجھ سے دوڑ لگاؤ گے؟"},
+    {"who": "tortoise", "wind": 0, "style": "Speak in Urdu as a slow, calm, polite and kind old tortoise:",
+     "text": "ٹھیک ہے خرگوش بھائی، دوڑ لگا لیتے ہیں۔"},
+    {"who": "narrator", "wind": 0, "sfx": [["whoosh", 0.5], ["run", 0.45], ["walk", 0.4]],
+     "style": "Read in Urdu as a storyteller, excited and fast, like a race has started:",
+     "text": "دوڑ شروع ہوئی۔ خرگوش ہوا کی طرح بھاگا، اور بہت آگے نکل گیا۔"},
+    {"who": "rabbit", "wind": 0, "style": "Speak in Urdu as a lazy, overconfident rabbit, yawning, sleepy:",
+     "text": "کچھوا تو بہت پیچھے ہے۔ میں تھوڑی دیر سو جاتا ہوں۔"},
+    {"who": "narrator", "wind": 0, "sfx": [["snore", 0.45], ["walk", 0.45]],
+     "style": "Read in Urdu as a storyteller, slow and steady, a little suspenseful:",
+     "text": "خرگوش سو گیا۔ مگر کچھوا بغیر رکے، آہستہ آہستہ چلتا رہا۔"},
+    {"who": "narrator", "wind": 0, "sfx": [["walk", 0.4, 0.6], ["win", 0.5]],
+     "style": "Read in Urdu as a storyteller, with surprise and joy:",
+     "text": "جب خرگوش کی آنکھ کھلی، تو کچھوا دوڑ جیت چکا تھا!"},
+    {"who": "narrator", "wind": 0, "sfx": [["run", 0.4, 0.4]],
+     "style": "Read in Urdu as a warm storyteller, slow and clear, giving the lesson of the story:",
+     "text": "سبق: لگن سے محنت کرنے والا ہی جیتتا ہے۔ اور غرور اور سستی، ہرا دیتی ہے۔"}
+  ]
+}

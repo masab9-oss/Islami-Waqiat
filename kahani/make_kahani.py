@@ -11,6 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 W, H = 1620, 2880          # world canvas
 OW, OH = 1080, 1920        # output
@@ -238,18 +239,11 @@ def build_audio(story, workdir, fake):
     chunks.append(np.zeros(int(SR * 1.6), np.float32))
     voice = np.concatenate(chunks)
     total = len(voice) / SR
-    # soft wind noise only where the story has wind
-    wind = np.zeros_like(voice)
-    noise = np.cumsum(np.random.default_rng(1).normal(0, 1, len(voice))).astype(np.float32)
-    noise -= np.convolve(noise, np.ones(4000) / 4000, mode="same")
-    noise /= (np.abs(noise).max() + 1e-6)
-    env = np.zeros_like(voice)
-    for (a, b), sg in zip(segs, story["segments"]):
-        if sg["wind"]:
-            env[int(a * SR) - SR // 2: int(b * SR) + SR // 3] = 1
-    env = np.convolve(env, np.ones(SR // 2) / (SR // 2), mode="same")
-    wind = noise * env * 0.22 * (0.7 + 0.3 * np.sin(np.arange(len(voice)) / SR * 2.3))
-    mix = np.clip(voice + wind, -1, 1)
+    import sfx
+    fx = sfx.mix(len(voice), segs, story["segments"], story.get("ambient"))
+    talking = np.convolve((np.abs(voice) > 0.02).astype(np.float32), np.ones(SR // 5) / (SR // 5), mode="same")
+    fx *= 1 - 0.35 * np.clip(talking * 3, 0, 1)   # duck effects a little under the voice
+    mix = np.clip(voice + fx, -1, 1)
     wav = os.path.join(workdir, "mix.wav")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", wav],
                    input=mix.astype(np.float32).tobytes(), check=True)
