@@ -6,8 +6,73 @@
  "channel_id": "UC0fvTtwj2KAQI5dQEuZODMw",
  "voice_v2": true,
  "quiz": "howwhy",
- "rare_only": true,
  "min_clips": 8,
  "min_sec": 22,
- "max_sec": 32
+ "max_sec": 32,
+ "overused": [
+  [
+   "axolotl",
+   "regrow|regenerat"
+  ],
+  [
+   "penguin",
+   "pebble|propos"
+  ],
+  [
+   "giraffe",
+   "tongue"
+  ],
+  [
+   "sloth",
+   "slow|breath"
+  ],
+  [
+   "octopus",
+   "heart"
+  ],
+  [
+   "starfish",
+   "regrow|arm"
+  ],
+  [
+   "sea star",
+   "regrow|arm"
+  ],
+  [
+   "flamingo",
+   "pink"
+  ],
+  [
+   "goldfish",
+   "memory"
+  ],
+  [
+   "elephant",
+   "forget|memory"
+  ],
+  [
+   "otter",
+   "hand|sleep"
+  ],
+  [
+   "goat",
+   "faint|freez"
+  ],
+  [
+   "shrimp",
+   "heart.*head"
+  ],
+  [
+   "koala",
+   "sleep"
+  ],
+  [
+   "cow",
+   "best friend"
+  ],
+  [
+   "butterfl",
+   "taste.*feet|feet.*taste"
+  ]
+ ]
 }

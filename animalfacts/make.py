@@ -374,21 +374,15 @@ class FewClips(Exception):
 
 
 def too_common(fact):
-    """Masab 20 Dec (Wild): flops were facts everyone already knows (axolotl regrow, penguin pebbles, giraffe tongue).
-    channel.json "rare_only": true -> AI must say RARE, else the fact is skipped. AI down = allowed (channel never stops)."""
-    if not CH.get("rare_only"):
-        return False
-    try:
-        a = _llm("Animal fact for a YouTube Short:\n" + fact.get("title", "") + "\n" + fact["script"][:600] +
-                 "\n\nAnswer COMMON if most adults already know it, or it is one of the most repeated animal facts "
-                 "online (examples of COMMON: axolotls regrow limbs, penguins give pebbles, giraffe tongues are dark, "
-                 "sloths are slow, octopuses have three hearts, starfish regrow arms, flamingos are pink from food). "
-                 "Answer RARE only if a typical adult would say 'wait, what?'. Reply with one word: COMMON or RARE.")
-        print("rare check:", (a or "").strip()[:20])
-        return "COMMON" in (a or "").upper()
-    except Exception as e:  # noqa: BLE001
-        print("rare check skipped:", e)
-        return False
+    """Masab 20 Dec (Wild): flops were overused topics (axolotl regrow, penguin pebbles, giraffe tongue, sloth).
+    channel.json "overused": [[animal word, topic regex], ...] -> fact skipped when both are in title+script.
+    (An AI "is this well known?" check was tried 20 Dec: it called almost every fact COMMON, even the hits.)"""
+    txt = (fact.get("title", "") + " " + fact.get("animal", "") + " " + fact["script"]).lower()
+    for animal, topic in CH.get("overused", []):
+        if animal in txt and re.search(topic, txt):
+            print(f"overused topic: {animal} / {topic}")
+            return True
+    return False
 
 
 def tighten(script, maxw=62):
