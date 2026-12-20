@@ -1,0 +1,44 @@
+name: Kahani cartoon test (Telegram only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: story json
+        default: kahani/diya.json
+
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet pillow numpy
+      - name: Build
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: python kahani/make_kahani.py "${{ inputs.story }}" kahani_test.mp4
+      - name: Telegram
+        if: always()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          T="https://api.telegram.org/bot${TELEGRAM_TOKEN}"
+          if [ -f kahani_test.mp4 ]; then
+            curl -s --retry 3 --retry-all-errors --retry-delay 10 "$T/sendVideo" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+              --form-string "supports_streaming=true" --form-string "caption=TEST: sabaq-amoz cartoon kahani 'Ghamandi Diya' (free, code se bani). Kahin upload NAHI hui." \
+              -F "video=@kahani_test.mp4" | head -c 150; echo
+          else
+            curl -s -o /dev/null "$T/sendMessage" --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+              --data-urlencode "text=Cartoon kahani test abhi nahi ban saka (awaaz ki free had). Claude dobara chalaega."
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kahani_test
+          path: kahani_test.mp4
+          retention-days: 2

@@ -1,0 +1,26 @@
+{
+  "title": "Ghamandi Diya",
+  "segments": [
+    {"who": "narrator", "shot": "wide", "diya": "calm", "moon": "calm", "flame": 1.0, "wind": 0,
+     "style": "Read in Urdu as a warm, gentle storyteller for children, soft and calm:",
+     "text": "ایک گاؤں میں، ایک کھڑکی پر، ایک چھوٹا سا دیا رکھا تھا۔"},
+    {"who": "diya", "shot": "diya", "diya": "proud", "moon": "calm", "flame": 1.45, "wind": 0,
+     "style": "Speak in Urdu as a small, proud, boastful little lamp, playful and showing off:",
+     "text": "دیکھو! میرے جیسی روشنی کسی کے پاس نہیں۔ یہ چاند بھی مجھ سے کم چمکتا ہے!"},
+    {"who": "narrator", "shot": "moon", "diya": "proud", "moon": "smile", "flame": 1.3, "wind": 0,
+     "style": "Read in Urdu as a warm storyteller, quiet and gentle:",
+     "text": "چاند مسکرایا، اور خاموش رہا۔"},
+    {"who": "narrator", "shot": "wide", "diya": "scared", "moon": "calm", "flame": 0.45, "wind": 1,
+     "style": "Read in Urdu as a storyteller, suddenly tense and dramatic:",
+     "text": "پھر اچانک تیز ہوا چلی۔ دیے کی لو کانپنے لگی۔"},
+    {"who": "diya", "shot": "diya", "diya": "scared", "moon": "calm", "flame": 0.3, "wind": 1,
+     "style": "Speak in Urdu, frightened and panicked, crying out for help:",
+     "text": "بچاؤ! میری روشنی بجھ رہی ہے!"},
+    {"who": "moon", "shot": "moon", "diya": "sad", "moon": "kind", "flame": 0.6, "wind": 0,
+     "style": "Speak in Urdu as a wise, very kind, soft and loving elder:",
+     "text": "میرے بچے، روشنی غرور سے نہیں، عاجزی سے قائم رہتی ہے۔"},
+    {"who": "narrator", "shot": "wide", "diya": "happy", "moon": "kind", "flame": 0.9, "wind": 0,
+     "style": "Read in Urdu as a warm storyteller, slow, with a gentle lesson at the end:",
+     "text": "اس دن دیے نے سیکھ لیا، غرور کی روشنی زیادہ دیر نہیں رہتی۔"}
+  ]
+}
