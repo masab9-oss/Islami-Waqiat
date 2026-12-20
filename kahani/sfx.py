@@ -118,3 +118,73 @@ def mix(n, segs, segments, ambient=None):
     for name, vol in (ambient or []):
         out += FX[name](n) * vol
     return out
+
+
+# ---- more effects for AI-picture kahaniyan ----
+def caw(n):
+    out = np.zeros(n, np.float32)
+    for st in (0.15, 0.75):
+        s = int(SR * st)
+        d = int(SR * 0.38)
+        if s + d > n:
+            break
+        t = np.arange(d) / SR
+        f = 560 * (1 - 0.25 * t / t[-1]) * (1 + 0.03 * np.sin(2 * np.pi * 28 * t))
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        x = sum(np.sin(k * ph) / k for k in range(1, 14)) + 0.4 * rng.normal(0, 1, d)
+        x = _bp(x.astype(np.float32), 700, 3200)
+        env = np.minimum(1, t / 0.02) * np.exp(-t * 4)
+        out[s:s + d] += _n(x) * env
+    return _n(out)
+
+
+def plop(n):
+    out = np.zeros(n, np.float32)
+    i = int(SR * 0.2)
+    while i < n - SR // 3:
+        d = int(SR * 0.09)
+        t = np.arange(d) / SR
+        drop = np.sin(2 * np.pi * np.cumsum(1100 - 7000 * t) / SR) * np.exp(-t * 35)
+        out[i:i + d] += drop
+        d2 = int(SR * 0.22)
+        t2 = np.arange(d2) / SR
+        out[i + d // 2:i + d // 2 + d2] += 0.5 * _bp(rng.normal(0, 1, d2), 1500, 6000) * np.exp(-t2 * 18)
+        i += int(SR * rng.uniform(0.55, 0.9))
+    return _n(out)
+
+
+def flap(n):
+    t = np.arange(n) / SR
+    env = (0.5 + 0.5 * np.sin(2 * np.pi * 7.5 * t)) ** 3
+    return _n(_bp(rng.normal(0, 1, n), 250, 1800) * env)
+
+
+def heartbeat(n):
+    out = np.zeros(n, np.float32)
+    for i in range(0, n - SR // 2, int(SR * 1.05)):
+        for off, v in ((0, 1.0), (0.27, 0.7)):
+            k = _thump(0.16, 55, 0.05) * v
+            j = i + int(SR * off)
+            out[j:j + len(k)] += k
+    return _n(out)
+
+
+def chicks(n):
+    out = np.zeros(n, np.float32)
+    i = int(SR * 0.1)
+    while i < n - SR // 2:
+        d = int(SR * rng.uniform(0.04, 0.07))
+        t = np.arange(d) / SR
+        f = rng.uniform(4200, 5600) * (1 + 0.25 * t / t[-1])
+        out[i:i + d] += np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / t[-1])
+        i += d + int(SR * rng.uniform(0.05, 0.35))
+    return _n(out)
+
+
+def crickets(n):
+    t = np.arange(n) / SR
+    gate = ((t * 32) % 1 < 0.5) * ((t % 0.9) < 0.35)
+    return _n(np.sin(2 * np.pi * 4600 * t) * gate * 0.6)
+
+
+FX.update({"caw": caw, "plop": plop, "flap": flap, "heartbeat": heartbeat, "chicks": chicks, "crickets": crickets})

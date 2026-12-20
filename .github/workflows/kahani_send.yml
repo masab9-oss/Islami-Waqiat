@@ -1,0 +1,34 @@
+name: Kahani send test video to Telegram
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: run id of the build
+        required: true
+      artifact:
+        default: kahani_ai
+      caption:
+        default: "TEST kahani (free, automatic). Kahin upload NAHI hui."
+
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Telegram
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CAPTION: ${{ inputs.caption }}
+        run: |
+          v=$(ls *.mp4 | head -1)
+          curl -s --retry 3 --retry-all-errors --retry-delay 10 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
+            --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
+            --form-string "caption=${CAPTION}" -F "video=@$v" | head -c 150; echo
