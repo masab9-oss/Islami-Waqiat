@@ -125,6 +125,11 @@ def main():
     bad = fb_gate.check(V, CAP) if os.path.exists(V) else ["video file nahi"]
     if bad:
         raise SystemExit("jaanch fail, post NAHI ki: " + "; ".join(bad))
+    import dup_guard   # Masab 20 Dec: duplicate Reel/video kabhi nahi
+    why = dup_guard.duplicate("fb", TITLE, CAP, V)
+    if why:
+        tg(f"⛔ Facebook: DUPLICATE roki, post nahi ki: {why}")
+        print("duplicate:", why); sys.exit(0)
     url = host()
     print(f"duration {dur:.0f}s {w}x{h}, url {url}, at {ts}")
     if dur <= 90 and h > w:
@@ -143,6 +148,7 @@ def main():
     vid = d.get("id") or d.get("video_id") or (d.get("data") or {}).get("id") or ""
     if not vid:
         raise SystemExit("Facebook: video id nahi mili: " + json.dumps(d)[:300])
+    dup_guard.record("fb", TITLE, CAP, V)
     if kind == "Reel":
         ig_queue(url, ts)
     when = dt.datetime.utcfromtimestamp(ts).strftime("%d %b %H:%M UTC") if ts else "abhi"

@@ -8,7 +8,7 @@ Sirf Reels (<=90 s, khari video); lambi qisten YouTube/FB par hi (link bio mein)
 Needs COMPOSIO_API_KEY (Composio Instagram connection "islami-waqiat-ig").
 State: long/ig_done.json (FB video ids jo Instagram par ja chuki).
 """
-import json, os, sys, time
+import json, os, re, sys, time
 import requests
 import yt_upload as Y
 
@@ -53,8 +53,15 @@ def main():
              and x.get("title", "") not in done]   # same Reel dobara nahi (title se bhi)
     if not ready:
         print("Instagram: koi nayi Reel nahi"); return
-    v = sorted(ready, key=lambda x: x["at"])[-1]   # 17 Dec: jis ka waqt abhi aaya woh pehle (Seerah reel 2 waqt par)
+    # 20 Dec: Seerah Reels hamesha qist/hissa ke order mein (20 Dec qist 6 ka hissa 2 hissa 1 se pehle gaya), phir baqi
+    seer = [x for x in ready if re.search(r"seerat|qist|سیرت", (x.get("title", "") + x.get("caption", "")), re.I)]
+    v = sorted(seer or ready, key=lambda x: x["at"])[0]
     cap = v.get("caption") or v.get("title") or ""
+    import dup_guard   # Masab 20 Dec: duplicate Reel kabhi nahi
+    why = dup_guard.duplicate("ig", v.get("title", ""), cap)
+    if why:
+        done += [v["url"], v.get("title", "")]; json.dump(done, open(DONE, "w"))
+        tg("⛔ Instagram: DUPLICATE roki, post nahi ki: " + why); print("duplicate:", why); return
     cap = cap.replace("Like, share aur page follow karein", "Like, share aur follow karein")
     cap = cap.replace("Poori video YouTube par:", "Poori video YouTube par (link bio mein):")
     cap = cap.replace("Poori qist YouTube par dekhein:", "Poori qist YouTube par dekhein (link bio mein bhi):")
@@ -80,6 +87,7 @@ def main():
     mid = p.get("id") or (p.get("data") or {}).get("id")
     done += [v["id"], v.get("title", "")]
     json.dump(done, open(DONE, "w"))
+    dup_guard.record("ig", v.get("title", ""), cap)
     open("long/ig_last.txt", "w").write(str(int(time.time())))
     print("Instagram reel", mid, "from FB", v["id"])
     tg(f"✅ Instagram (@IslamiWaqiat9) par Reel gai\n{(v.get('title') or cap.splitlines()[0])[:120]}")
