@@ -288,7 +288,12 @@ def main():
         left = [x["n"] for x in eds if x["n"] not in used and x.get("approved")]
         if not left:
             sys.exit("edits3 queue empty")
-        n = left[0]
+        import variety   # Masab 20 Dec: never the same / near-same Short, different planet each time
+        pick = variety.choose([x for x in eds if x["n"] in left])
+        if pick is None:
+            sys.exit("edits3: every left edit repeats a used one or the last planet")
+        n = pick["n"]
+        variety.record(pick)
     ed = next(x for x in eds if x["n"] == n)
     pl, fr = TEMPLATES[ed["tpl"]]
     E2.plan, E2.frame_at, E2.FLASH = pl, fr, False

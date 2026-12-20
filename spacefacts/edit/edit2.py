@@ -298,7 +298,7 @@ def frame_at(sh, t):
     elif kind == "info":
         img, _ = sh_body(args[0], lt, dur, VS * 0.30, VS * 0.33, spin=0.4, cy=CY - 60)
         ov.append(overlay_text(args[1], VY0 + VS - 300, 50))
-        ov.append(caption_bar("Follow for a new", "planet edit every day 🪐"))   # Masab 20 Dec: subs CTA
+        ov.append(caption_bar("Subscribe for a new", "planet edit every day 🪐"))   # Masab 20 Dec: subs CTA (YouTube button says Subscribe)
     else:
         img = E.background(t)
     # keep only the visual square; everything else black (like the reference layout)
@@ -350,7 +350,7 @@ def make(edit, music=None):
 def meta(edit):
     tags = ["space", "space facts", "planets", "solar system", "astronomy", "universe", "science", "space edit",
             "planet comparison", "shorts"] + edit.get("tags", [])
-    desc = (edit.get("desc", "") + "\n\nCosmic Fact Zone. Follow for more!\n\n"
+    desc = (edit.get("desc", "") + "\n\nCosmic Fact Zone. Subscribe for a new planet edit every day!\n\n"
             "Planet textures: Solar System Scope (CC BY 4.0).\n#space #planets #astronomy #shorts")
     return {"n": edit["n"], "title": edit["title"][:100], "description": desc.strip(),
             "tags": list(dict.fromkeys(tags))[:18]}
@@ -367,8 +367,12 @@ def main():
         left = [x for x in edits if x["n"] not in used]
         if not left:
             sys.exit("all edits used: add more to spacefacts/edits2.json")
-        e = left[0]
+        import variety   # Masab 20 Dec: never the same / near-same Short, different planet each time
+        e = variety.choose(left)
+        if e is None:
+            sys.exit("variety: every left edit repeats a used one or the last planet: add NEW edits to spacefacts/edits2.json")
         json.dump(used + [e["n"]], open(used_p, "w"))
+        variety.record(e)
     music = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else None
     credit = os.environ.get("MUSIC_CREDIT", "")
     if music and music.startswith("http"):
