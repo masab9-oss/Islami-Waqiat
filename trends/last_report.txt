@@ -1,4 +1,3 @@
 2026-W51
 animal: 1 naye trend facts
-space: 2 naye trend facts
-hairat: 1 naye trend facts
+hairat: 0 naye trend facts
