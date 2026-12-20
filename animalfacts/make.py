@@ -373,6 +373,24 @@ class FewClips(Exception):
     pass
 
 
+def too_common(fact):
+    """Masab 20 Dec (Wild): flops were facts everyone already knows (axolotl regrow, penguin pebbles, giraffe tongue).
+    channel.json "rare_only": true -> AI must say RARE, else the fact is skipped. AI down = allowed (channel never stops)."""
+    if not CH.get("rare_only"):
+        return False
+    try:
+        a = _llm("Animal fact for a YouTube Short:\n" + fact.get("title", "") + "\n" + fact["script"][:600] +
+                 "\n\nAnswer COMMON if most adults already know it, or it is one of the most repeated animal facts "
+                 "online (examples of COMMON: axolotls regrow limbs, penguins give pebbles, giraffe tongues are dark, "
+                 "sloths are slow, octopuses have three hearts, starfish regrow arms, flamingos are pink from food). "
+                 "Answer RARE only if a typical adult would say 'wait, what?'. Reply with one word: COMMON or RARE.")
+        print("rare check:", (a or "").strip()[:20])
+        return "COMMON" in (a or "").upper()
+    except Exception as e:  # noqa: BLE001
+        print("rare check skipped:", e)
+        return False
+
+
 def tighten(script, maxw=62):
     """Shorts retention: ~20-26 s. LLM trims filler; keeps first + last sentence, adds nothing new."""
     if len(script.split()) <= maxw:
@@ -482,6 +500,8 @@ def quiz_audio_ass(fact, script, q, ass):
 
 def make_video(fact):
     os.makedirs(OUT, exist_ok=True)
+    if too_common(fact):
+        raise FewClips(f"fact {fact['n']} is too well known (rare_only): skipped")
     # end on the punchline (no spoken "follow" line) so the Short loops; follow shows as text instead
     script = fact["script"].strip()
     PACK.clear()
@@ -532,7 +552,7 @@ def make_video(fact):
         except Exception as e:  # noqa: BLE001
             print("quiz skipped:", e)
             QUIZ.clear()
-    if not QUIZ and str(CH.get("quiz", "")) in ("alt", "quarter") and os.environ.get("ANIMAL_QUIZ") != "0":
+    if not QUIZ and str(CH.get("quiz", "")) in ("alt", "quarter", "howwhy") and os.environ.get("ANIMAL_QUIZ") != "0":
         # the other half: How/Why question first (Masab 14 Dec: 50% quiz, 50% How/Why, compare after a week)
         try:
             qq = _llm("Write ONE short curiosity question (max 9 words) that starts with How or Why, answered by this "
@@ -564,11 +584,13 @@ def make_video(fact):
         total = duration(audio) + 0.7
         ass = os.path.join(OUT, "subs.ass")
         write_ass(fact["hook"], script, total, ass)
+    if total < float(CH.get("min_sec", 0)) or total > float(CH.get("max_sec", 999)):
+        raise FewClips(f"{total:.1f}s is outside {CH.get('min_sec')}-{CH.get('max_sec')} s (Masab 20 Dec)")
     rest = max(3, int((total - 4.5) // 2.2))           # fast cuts: 3 x 1.5 s, then ~2.2 s each
     durs = [1.5, 1.5, 1.5] + [(total - 4.5) / rest] * rest
     sents = sentences(script)
     per_sent, pool = get_clips(fact, sents)
-    if len(pool) < 4:
+    if len(pool) < int(CH.get("min_clips", 4)):   # Wild: 8 (Masab 20 Dec: fewer real clips = repeated shots)
         raise FewClips(f"only {len(pool)} checked clips of the {fact['animal']}: not making a weak video")
     # when is each sentence spoken (same weighting as the captions)
     w = [len(x) + 12 for x in sents]
@@ -644,7 +666,7 @@ def meta(fact, script):
 
 if __name__ == "__main__":
     force = int(sys.argv[1]) if len(sys.argv) > 1 else None
-    for _ in range(1 if force is not None else 4):
+    for _ in range(1 if force is not None else 8):
         f = pick(force)
         print(f"Fact {f['n']}: {f['title']}")
         try:

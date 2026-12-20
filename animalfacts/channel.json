@@ -5,5 +5,9 @@
  "upload": true,
  "channel_id": "UC0fvTtwj2KAQI5dQEuZODMw",
  "voice_v2": true,
- "quiz": "quarter"
+ "quiz": "howwhy",
+ "rare_only": true,
+ "min_clips": 8,
+ "min_sec": 22,
+ "max_sec": 32
 }
