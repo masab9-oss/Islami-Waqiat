@@ -151,6 +151,11 @@ def main():
         f = imgs[b][use[b] % len(imgs[b])]
         use[b] += 1
         return f
+    # deep-space bodies are named as the chat names them (galaxy = "Andromeda", not always "Milky Way")
+    NM = dict(E2.NAMES)
+    for b, who, _ in edit.get("chat", []):
+        if b in E2.SPECIAL and who.strip(": "):
+            NM[b] = who.strip(": ").upper()
     shots = []
     for s, d, k, a in seq:
         sh = {"s": round(s * FPS), "d": max(1, round(d * FPS)), "k": k}
@@ -159,15 +164,15 @@ def main():
         elif k == "pov":
             sh.update(img=pick(a[2]), l1=a[0], l2=a[1])
         elif k == "stage":
-            sh.update(img=pick(a[0]), stage=a[1] + 1, title=a[2], sub=a[3], name=E2.NAMES.get(a[0], ""))
+            sh.update(img=pick(a[0]), stage=a[1] + 1, title=a[2], sub=a[3], name=NM.get(a[0], ""))
         elif k == "info":
             sh.update(img=pick(a[0]), lines=a[1])
         elif k == "pair":
-            sh.update(img=pick(a[0]), img2=pick(a[1]), name=E2.NAMES[a[0]], name2=E2.NAMES[a[1]])
+            sh.update(img=pick(a[0]), img2=pick(a[1]), name=NM[a[0]], name2=NM[a[1]])
         elif k == "warp":
             sh.update(img=pick(bodies[0]))
         else:
-            sh.update(img=pick(a[0]), name=E2.NAMES.get(a[0], ""))
+            sh.update(img=pick(a[0]), name=NM.get(a[0], ""))
         shots.append(sh)
     props = {"fps": FPS, "dur": round(total * FPS), "drop": round(drop_v * FPS), "beat": period * FPS,
              "fx": edit.get("fx", "classic"), "bar": list(edit["pov"][:2]), "shots": shots}
