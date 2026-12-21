@@ -52,7 +52,8 @@ jobs:
         env:
           MUSIC_CREDIT: ${{ inputs.credit }}
         run: |
-          if [ "${{ inputs.n }}" -ge 100 ] 2>/dev/null; then python spacefacts/edit/edit3.py "${{ inputs.n }}" "${{ inputs.music }}"
+          if [ "${{ inputs.n }}" -ge 200 ] 2>/dev/null; then pip install -q edge-tts && python spacefacts/edit/edit4.py "${{ inputs.n }}" "${{ inputs.music }}"
+          elif [ "${{ inputs.n }}" -ge 100 ] 2>/dev/null; then python spacefacts/edit/edit3.py "${{ inputs.n }}" "${{ inputs.music }}"
           else python spacefacts/edit/edit2.py "${{ inputs.n }}" "${{ inputs.music }}"; fi
       - name: Upload approved edit (scheduled)
         if: inputs.previews == '' && inputs.publish_at != ''

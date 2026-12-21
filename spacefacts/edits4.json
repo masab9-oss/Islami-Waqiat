@@ -1,0 +1,27 @@
+[
+ {"n": 201, "music": 5, "voice": "en-US-ChristopherNeural",
+  "title": "What happens if you fall into a black hole? 🕳️😰 #space #blackhole #shorts",
+  "tags": ["black hole", "what if you fell into a black hole", "spaghettification", "sagittarius a*", "time dilation"],
+  "desc": "What really happens if you fall into a black hole? You cross the event horizon, the point where not even light can escape. Tidal forces stretch you (spaghettification). A far-away observer sees you slow down, freeze at the edge and fade, because gravity slows time. Our galaxy's centre holds Sagittarius A*, about 4 million times the Sun's mass, roughly 27,000 light-years away.",
+  "shots": [
+   {"scene": "blackhole", "args": {"r": 70, "push": 0.25}, "text": "FALLING INTO\nA BLACK HOLE", "hl": "BLACK HOLE", "say": "What actually happens if you fall into a black hole?"},
+   {"scene": "blackhole", "args": {"r": 150}, "text": "NO WAY\nBACK", "hl": "NO", "say": "First, you cross the event horizon. The point of no return. Not even light can escape from here."},
+   {"scene": "blackhole", "args": {"r": 250, "incl": 0.3}, "text": "STRETCHED LIKE\nSPAGHETTI", "hl": "SPAGHETTI", "say": "Gravity pulls your feet much harder than your head, and stretches you out like spaghetti. Scientists literally call it spaghettification."},
+   {"scene": "blackhole", "args": {"r": 190, "incl": 0.16}, "text": "TIME\nFREEZES", "hl": "FREEZES", "say": "But to someone watching from far away, you'd never fall in. You'd slow down, freeze at the edge, and slowly fade away."},
+   {"scene": "galaxy", "args": {"scale": 560}, "text": "ONE IS IN\nOUR GALAXY", "hl": "OUR", "say": "And there's a monster like this at the center of our own galaxy. Sagittarius A star."},
+   {"scene": "blackhole", "args": {"r": 210, "incl": 0.2}, "text": "4 MILLION\nSUNS", "hl": "4 MILLION", "say": "Four million times heavier than the Sun."},
+   {"scene": "galaxy", "args": {"scale": 900, "push": 0.2}, "text": "FOLLOW FOR\nMORE", "hl": "FOLLOW", "say": "Luckily, it's twenty seven thousand light years away. Follow for more."}
+  ]},
+ {"n": 202, "music": 3, "voice": "en-US-ChristopherNeural",
+  "title": "What if the Sun disappeared right now? ☀️😱 #space #sun #shorts",
+  "tags": ["what if the sun disappeared", "sun disappeared", "what if", "space what if"],
+  "desc": "If the Sun vanished, we would not notice for about 8 minutes, because its light (and its gravity) takes that long to reach Earth. Then the sky goes dark, Earth stops orbiting and drifts off in a straight line. Within about a week the average surface temperature would drop below about -17°C, and within a year to around -70°C. Deep oceans would freeze over at the top but stay liquid below, where life near hydrothermal vents could survive.",
+  "shots": [
+   {"scene": "star", "args": {"kind": "sun", "r": 300, "push": 0.2}, "text": "WHAT IF THE SUN\nDISAPPEARED?", "hl": "SUN", "say": "What if the Sun disappeared, right now?"},
+   {"scene": "planet", "args": {"body": "earth", "r": 330}, "text": "8 MINUTES\nOF NOTHING", "hl": "8 MINUTES", "say": "For about eight minutes, nothing would happen. That's how long sunlight, and even its gravity, takes to reach us."},
+   {"scene": "planet", "args": {"body": "earth", "r": 330, "dim": 0.12}, "text": "THEN...\nDARKNESS", "hl": "DARKNESS", "say": "Then, the sky goes black. Earth stops orbiting and flies off into space in a straight line."},
+   {"scene": "planet", "args": {"body": "earth", "r": 300, "dim": 0.35, "ice": true}, "text": "-17°C IN\nONE WEEK", "hl": "-17°C", "say": "Within a week, the average temperature drops below minus seventeen degrees. Within a year, minus seventy."},
+   {"scene": "planet", "args": {"body": "earth", "r": 360, "dim": 0.25, "ice": true}, "text": "LIFE HIDES\nDEEP DOWN", "hl": "LIFE", "say": "The oceans freeze from the top. But deep below the ice, life near volcanic vents could still survive."},
+   {"scene": "star", "args": {"kind": "sun", "r": 380, "push": 0.18}, "text": "FOLLOW FOR\nMORE", "hl": "FOLLOW", "say": "So yeah. Be nice to the Sun. Follow for more."}
+  ]}
+]
