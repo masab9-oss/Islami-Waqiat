@@ -5,7 +5,8 @@ on:
       channel:
         default: "space"
       queries:
-        default: '"space facts" "black hole" "universe" "space edit" "planets" "astronomy"'
+        description: "queries separated by ;"
+        default: "space facts;black hole;universe;space edit;planets;astronomy"
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -16,6 +17,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          Q: ${{ inputs.queries }}
         run: |
           pip install --quiet requests
-          eval "python3 yt_research.py ${{ inputs.channel }} ${{ inputs.queries }}"
+          python3 yt_research.py "${{ inputs.channel }}" "$Q"

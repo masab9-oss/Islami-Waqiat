@@ -11,7 +11,9 @@ def get(ep, **q):
 
 
 vids = {}
-for q in sys.argv[2:]:
+QS = [q.strip() for q in " ".join(sys.argv[2:]).split(";") if q.strip()]
+print("QUERIES", QS)
+for q in QS:
     for order in ("viewCount", "relevance"):
         d = get("/youtube/v3/search", part="snippet", q=q, type="video", videoDuration="short", order=order,
                 maxResults=50, publishedAfter="2026-03-01T00:00:00Z")
@@ -30,11 +32,16 @@ cs = {}
 for i in range(0, len(cid), 50):
     for c in get("/youtube/v3/channels", part="snippet,statistics", id=",".join(cid[i:i + 50])).get("items", []):
         cs[c["id"]] = c
-rank = sorted(cs.values(), key=lambda c: -int(c["statistics"].get("subscriberCount", 0)))
-for c in rank[:25]:
+KW = re.compile(r"space|planet|universe|galax|black hole|\bsun\b|moon|\bstars?\b|nasa|cosmic|cosmos|mars|jupiter|saturn|neptune|uranus|venus|mercury|earth|solar system|astronom|asteroid|nebula|supernova", re.I)
+for k in list(chans):
+    chans[k] = [v for v in chans[k] if KW.search(v["snippet"]["title"])]
+    if not chans[k]:
+        chans.pop(k)
+rank = sorted([c for c in cs.values() if c["id"] in chans], key=lambda c: -sum(int(v["statistics"].get("viewCount", 0)) for v in chans[c["id"]]))
+for c in rank[:30]:
     st = c["statistics"]
     print(f"\n### {c['snippet']['title']} | subs {int(st.get('subscriberCount',0)):,} | videos {st.get('videoCount')} | views {int(st.get('viewCount',0)):,}")
     for v in sorted(chans[c["id"]], key=lambda v: -int(v["statistics"].get("viewCount", 0)))[:6]:
         s = v["statistics"]
         dur = v["contentDetails"]["duration"]
-        print(f"  {int(s.get('viewCount',0)):>11,} views | {int(s.get('likeCount',0) or 0):>8,} likes | {dur:>8} | {v['snippet']['title'][:95]}")
+        print(f"  {v['id']} {int(s.get('viewCount',0)):>11,} views | {int(s.get('likeCount',0) or 0):>8,} likes | {dur:>8} | {v['snippet']['title'][:95]}")
