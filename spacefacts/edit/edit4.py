@@ -306,10 +306,10 @@ def main():
         for i, (c, sh) in enumerate(zip(clips, seq)):
             ins += ["-i", c]
             ms_ = int(sh[0] * 1000) + 120
-            flt.append(f"[{i + 1}:a]adelay={ms_}|{ms_},aformat=channel_layouts=stereo[v{i}]")
+            flt.append(f"[{i + 1}:a]adelay={ms_}|{ms_},aformat=channel_layouts=stereo,volume=1.6[v{i}]")
         mix = "".join(f"[v{i}]" for i in range(len(clips)))
         flt.append(f"{mix}amix=inputs={len(clips)}:normalize=0[vo]")
-        flt.append("[0:a]volume=0.30[mu]")
+        flt.append("[0:a]volume=0.12[mu]")
         flt.append("[mu][vo]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-13:TP=-1[a]")
         out = os.path.join(E2.OUT, "video_vo.mp4")
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", v] + ins + ["-filter_complex", ";".join(flt), "-map", "0:v",
