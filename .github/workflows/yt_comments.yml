@@ -1,15 +1,23 @@
-name: "YouTube comments: list unanswered / reply (own token)"
+name: "YouTube comments: list / draft replies (Claude checks) / post checked replies (own token)"
 on:
+  schedule:
+    - cron: "23 */4 * * *"   # Masab 21 Dec: every comment gets a reply; drafts only, Claude checks and posts
   workflow_dispatch:
     inputs:
       channel:
-        default: "space"
+        description: "space / animal / islami / hairat, or all"
+        default: "all"
       replies:
-        description: 'Empty = list. Else JSON {"commentId": "reply text"}'
+        description: 'Empty = list. "draft" = drafts into comments_drafts.json (nothing posted). JSON {"commentId": "text"} = post these'
         default: ""
+concurrency:
+  group: yt-comments
+permissions:
+  contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - env:
@@ -20,7 +28,26 @@ jobs:
           YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
           YT_REFRESH_HAIRAT: ${{ secrets.YT_REFRESH_HAIRAT }}
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
-          REPLIES: ${{ inputs.replies }}
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GROQ_KEY: ${{ secrets.GROQ_KEY }}
+          REPLIES: ${{ github.event_name == 'schedule' && 'draft' || inputs.replies }}
+          CHS: ${{ (github.event_name == 'schedule' || inputs.channel == 'all') && 'space animal islami hairat' || inputs.channel }}
         run: |
           pip install --quiet requests
-          if [ -n "$REPLIES" ]; then printf '%s' "$REPLIES" > r.json; python3 yt_comments.py "${{ inputs.channel }}" r.json; else python3 yt_comments.py "${{ inputs.channel }}"; fi
+          for c in $CHS; do echo "===== $c"
+            if [ "$REPLIES" = "draft" ] || [ -z "$REPLIES" ]; then python3 yt_comments.py "$c" $REPLIES || true
+            else printf '%s' "$REPLIES" > r.json; python3 yt_comments.py "$c" r.json; fi
+          done
+      - name: Save drafts + tell Masab
+        if: always()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -f comments_drafts.json ] || exit 0
+          N=$(python3 -c "import json;print(sum(len(v) for v in json.load(open('comments_drafts.json')).values()))")
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add comments_drafts.json; git commit -qm "comment drafts ($N)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; done
+          if [ "$N" -gt 0 ] && [ -n "$TELEGRAM_TOKEN" ]; then curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=💬 $N naye comments ke jawab tayyar hain. Claude ko bolo: comments check karo (woh check kar ke post karega)."; fi

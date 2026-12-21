@@ -1,13 +1,26 @@
-"""List unanswered comments on a channel, or reply to them (own token).
-python yt_comments.py CHANNEL               -> prints  C <commentId> | <video title-ish id> | <author>: <text>
-python yt_comments.py CHANNEL replies.json  -> {"commentId": "reply text", ...} posts each reply, prints OK/FAIL
-Never deletes or hides anything."""
-import json, sys
+"""YouTube comments (own token). Never deletes or hides anything.
+python yt_comments.py CHANNEL               -> list every comment the channel has not answered yet (all uploads, held, spam,
+                                               and replies people wrote after our reply)
+python yt_comments.py CHANNEL replies.json  -> {"commentId": "reply text"} posts each reply
+python yt_comments.py CHANNEL draft         -> writes a draft reply for every unanswered comment into comments_drafts.json
+                                               (NOT posted). Masab 21 Dec: every comment gets a reply, but Claude checks
+                                               each draft first and posts it with the replies.json mode."""
+import json, os, re, sys, urllib.request
+from collections import Counter
 import yt_upload
 from yt_upload import proxy
 CH = {"space": "UCMyPZ_yEPXSec2jYXZwiokA", "animal": "UC0fvTtwj2KAQI5dQEuZODMw"}
+STYLE = {
+    "space": ("Cosmic Fact Zone", "English", "a fun space-facts Shorts channel. Playful, curious, 1-2 space emojis."),
+    "animal": ("Wild Fact Zoo", "English", "a funny animal-facts Shorts channel. Playful, light humour, 1-2 animal emojis."),
+    "islami": ("Islami Waqiat", "Urdu (Urdu script)", "a respectful Islamic history / Seerah channel. Warm, humble, short dua "
+               "like JazakAllah. NEVER give a religious ruling or new religious claims; for religious questions say we will "
+               "try to cover it in a coming episode, InshaAllah."),
+    "hairat": ("Hairat Facts", "Urdu (Urdu script)", "a family-friendly amazing-facts channel for Pakistani families. Warm, respectful."),
+}
+MODE = sys.argv[2] if len(sys.argv) > 2 else ""
 yt_upload.CUR[0] = sys.argv[1]
-if len(sys.argv) > 2 and sys.argv[2]:
+if MODE and MODE != "draft":
     for cid, text in json.load(open(sys.argv[2])).items():
         r = proxy("POST", "/youtube/v3/comments?part=snippet", body={"snippet": {"parentId": cid, "textOriginal": text}})
         print("OK" if r.get("status") == 200 else "FAIL", cid, r.get("status"), "" if r.get("status") == 200 else json.dumps(r.get("data"))[:300])
@@ -20,7 +33,7 @@ def pages(params):
         d = proxy("GET", "/youtube/v3/commentThreads", params=ps)
         data = d.get("data") or {}
         if "items" not in data:
-            print("API", json.dumps(data)[:300]); return
+            return   # 403 = comments off / private video
         yield from data["items"]
         tok = data.get("nextPageToken")
         if not tok:
@@ -47,6 +60,7 @@ for v in vids:
         threads.setdefault(t["id"], (t, "published"))
 print("VIDEOS", len(vids), "THREADS", len(threads))
 need = 0
+items = []
 for tid, (t, mod) in threads.items():
     top = t["snippet"]["topLevelComment"]["snippet"]
     if top.get("authorChannelId", {}).get("value") == me:
@@ -60,11 +74,73 @@ for tid, (t, mod) in threads.items():
     mine = [r for r in reps if r["snippet"].get("authorChannelId", {}).get("value") == me]
     if not mine:
         need += 1
+        items.append({"kind": "C", "id": tid, "video": t["snippet"].get("videoId"), "author": top["authorDisplayName"], "text": top["textDisplay"]})
         print("C", tid, "|", t["snippet"].get("videoId"), "|", mod, "|", top["authorDisplayName"] + ":", top["textDisplay"].replace("\n", " ")[:300])
         continue
     last_mine = mine[-1]["snippet"]["publishedAt"]
     for r in reps:   # someone answered after our reply
         if r["snippet"]["publishedAt"] > last_mine and r["snippet"].get("authorChannelId", {}).get("value") != me:
             need += 1
+            items.append({"kind": "R", "id": tid, "video": t["snippet"].get("videoId"), "author": r["snippet"]["authorDisplayName"], "text": r["snippet"]["textDisplay"]})
             print("R", tid, "|", t["snippet"].get("videoId"), "|", r["snippet"]["authorDisplayName"] + ":", r["snippet"]["textDisplay"].replace("\n", " ")[:300])
 print("NEED", need)
+if MODE != "draft" or not items:
+    sys.exit(0)
+
+
+def llm(prompt):
+    k = os.environ.get("GEMINI_KEY", "").strip()
+    for m in ("gemini-flash-latest", "gemini-flash-lite-latest"):
+        if not k:
+            break
+        try:
+            r = json.load(urllib.request.urlopen(urllib.request.Request(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={k}",
+                data=json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode(),
+                headers={"Content-Type": "application/json"}), timeout=60))
+            return r["candidates"][0]["content"]["parts"][0]["text"]
+        except Exception as e:  # noqa: BLE001
+            print("llm", m, str(e)[:100])
+    g = os.environ.get("GROQ_KEY", "").strip()
+    if g:
+        try:
+            r = json.load(urllib.request.urlopen(urllib.request.Request(
+                "https://api.groq.com/openai/v1/chat/completions",
+                data=json.dumps({"model": "openai/gpt-oss-120b", "messages": [{"role": "user", "content": prompt}]}).encode(),
+                headers={"Content-Type": "application/json", "Authorization": "Bearer " + g, "User-Agent": "yc/1.0"}), timeout=60))
+            return r["choices"][0]["message"]["content"]
+        except Exception as e:  # noqa: BLE001
+            print("llm groq", str(e)[:100])
+    return ""
+
+
+name, lang, style = STYLE[sys.argv[1]]
+titles = {}
+ids = list({c["video"] for c in items if c["video"]})
+for i in range(0, len(ids), 50):
+    d = proxy("GET", "/youtube/v3/videos", params=[("part", "snippet", "query"), ("id", ",".join(ids[i:i + 50]), "query")])["data"]
+    for v in d.get("items", []):
+        titles[v["id"]] = v["snippet"]["title"] + " | " + v["snippet"].get("description", "")[:300]
+per_author = Counter(c["author"] for c in items)
+seen = Counter()
+for c in items:
+    seen[c["author"]] += 1
+    rep = per_author[c["author"]]
+    c["title"] = titles.get(c["video"], "")[:120]
+    if re.search(r"https?://|www\.", c["text"]):
+        c["draft"] = ""; c["note"] = "link: maybe spam, Masab decides"; continue
+    prompt = (f"You are the owner of the YouTube channel '{name}', {style}\n"
+              f"Write ONE reply to this viewer comment, in {lang}. Max 2 short sentences, under 200 characters. "
+              "Sound like a real, friendly human creator. Never say or hint that you are AI, a bot or an assistant. "
+              "Only state facts you are completely sure of. If the comment is rude, reply kindly and briefly. "
+              "No hashtags, no links, no quotes around the reply.\n"
+              + (f"This viewer left {rep} comments: make this the warmest, most special reply (true fan / legend). " if rep >= 3 and seen[c["author"]] == 1 else "")
+              + (f"This is comment {seen[c['author']]} of {rep} from the same viewer: say something different, e.g. one extra related fact. " if rep >= 2 and seen[c["author"]] > 1 else "")
+              + f"\nVideo: {c['title']}\nComment by {c['author']}: {c['text'][:500]}\nReply:")
+    c["draft"] = re.sub(r"^(Reply|Answer)\s*:\s*", "", llm(prompt).strip().strip('"').strip(), flags=re.I)
+    print("   ->", c["draft"])
+dp = "comments_drafts.json"
+allp = json.load(open(dp)) if os.path.exists(dp) else {}
+allp[sys.argv[1]] = items
+json.dump(allp, open(dp, "w"), ensure_ascii=False, indent=1)
+print("DRAFTED", len(items))
