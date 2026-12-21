@@ -17,7 +17,7 @@
     {"text": "خرگوش روز کچھوے کا مذاق اڑاتا تھا۔ کچھوے بھائی، اتنا آہستہ چلتے ہو، کہ گھونگے بھی تمہیں اوورٹیک کر جاتے ہیں!",
      "prompt": "{rabbit} laughing and pointing while {tortoise} walks slowly on a forest path and a small snail overtakes the tortoise, funny scene", "sfx": []},
     {"text": "اور پورا جنگل ہنس پڑتا تھا۔",
-     "prompt": "forest animals, a monkey on a branch, a deer and a parrot, laughing together in a sunny jungle clearing, funny cheerful scene", "sfx": [["birds", 0.2]]},
+     "prompt": "forest animals laughing together in a sunny jungle clearing: a monkey sitting on a branch and a squirrel and a fox on the ground, funny cheerful scene", "sfx": [["birds", 0.2]]},
     {"text": "ریس سے ایک رات پہلے، خرگوش نے جھاڑی کے پیچھے سے ایک آواز سنی۔ کچھوے کا ننھا پوتا پوچھ رہا تھا، دادا، آپ کبھی کوئی ریس جیتے ہو؟",
      "prompt": "moonlit night in the forest, {tortoise} sitting with {baby} who looks up at him, {rabbit} secretly peeking from behind a bush", "sfx": [["crickets", 0.12]]},
     {"text": "دادا خاموش رہا۔ بس نظریں جھکا لیں۔",

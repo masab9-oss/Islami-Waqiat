@@ -54,7 +54,7 @@ def ok_picture(im):
 
 ANATOMY_Q = ("Look very carefully at every animal and person in this picture, one by one. Is any of them deformed or wrong? "
              "Examples: two beaks or two mouths on one head, an extra beak or mouth on the neck or body, extra or missing eyes, "
-             "extra or missing legs, extra ears, two heads, two animals merged into one body, a strange ring or collar that is "
+             "extra or missing legs, extra ears, two heads, two animals merged into one body, an animal with body parts of another animal (for example a bird with antlers or horns, a rabbit with a beak), a strange ring or collar that is "
              "not natural, a body part growing from the wrong place, broken or twisted limbs. Also: are there letters or text? "
              'Reply {"deformed": true or false, "text": true or false, "problem": "very short"}')
 
