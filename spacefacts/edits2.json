@@ -1512,7 +1512,7 @@
   "pov": [
    "POV:",
    "The Sun becomes a {black hole}.. ☠️",
-   "blackhole"
+   "sun"
   ],
   "main": [
    "blackhole"
@@ -1521,6 +1521,24 @@
    "{SAME MASS}",
    "EARTH'S ORBIT WOULDN'T CHANGE",
    "[BUT WE'D FREEZE] ☠️"
+  ],
+  "fx": "stages",
+  "stages": [
+   [
+    "sun",
+    "The Sun collapses",
+    "into a black hole of the [same mass] 🕳️"
+   ],
+   [
+    "blackhole",
+    "Gravity stays the same",
+    "Earth keeps the [same orbit] 🌍"
+   ],
+   [
+    "earth",
+    "But the light is gone",
+    "Earth slowly [freezes] ☠️"
+   ]
   ]
  },
  {
@@ -1562,6 +1580,7 @@
    "{NEUTRON STAR}",
    "1 SPOON = BILLIONS OF TONS",
    "[ONLY 20 KM WIDE] ☠️"
-  ]
+  ],
+  "fx": "mono"
  }
 ]

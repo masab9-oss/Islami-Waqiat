@@ -253,7 +253,7 @@ def analyse(path):
 
 
 # ---------- build ----------
-def plan(edit, period):
+def plan_classic(edit, period):
     """List of (start, dur, kind, args)."""
     chat = edit["chat"]
     cl = edit.get("chat_len", 2.5)   # Masab 15 Dec: a bit slower, so viewers can read
@@ -297,7 +297,7 @@ def plan(edit, period):
     return seq, drop, t
 
 
-def frame_at(sh, t):
+def frame_classic(sh, t):
     start, dur, kind, args = sh
     lt = t - start
     ov = []
@@ -332,6 +332,118 @@ def frame_at(sh, t):
     return img, ov
 
 
+# ---------- editing styles (Masab 21 Dec: every video must have its own editing, not only a new planet) ----------
+FX = ["classic"]
+
+
+def _cut(period, lo=0.65):
+    c = period
+    while c < lo:
+        c *= 2
+    return c
+
+
+def plan_stages(edit, period):
+    """Hook = one POV question, then STAGE 1/2/3 story beats (3 beats each), zoom-blur + shake transitions."""
+    STAGE_BAR[0] = tuple(edit["pov"][:2])
+    cut = _cut(period)
+    seq, t = [], 0.0
+    hook = edit.get("hook_len", 2.6)
+    seq.append((t, hook, "pov", tuple(edit["pov"])))
+    t += hook
+    drop = t
+    for k, (body, title, sub) in enumerate(edit["stages"]):
+        d = cut * 3
+        seq.append((t, d, "stage", (body, k, title, sub)))
+        t += d
+    info_d = max(2.6, 3 * cut)
+    seq.append((t, info_d, "info", (edit["main"][0], edit["info"])))
+    return seq, drop, t + info_d
+
+
+def plan_mono(edit, period):
+    """Chat hook, then cuts that speed up towards the end; black & white grade + RGB split (own look)."""
+    seq, drop, _ = plan_classic(edit, period)
+    cut = _cut(period, 0.45)
+    head = [s_ for s_ in seq if s_[2] in ("chat", "pov")]
+    shots = [s_ for s_ in seq if s_[2] not in ("chat", "pov", "info")]
+    info = seq[-1]
+    end = drop + edit.get("montage_len", 9.0)
+    info_d = 2.6
+    pattern = [3, 2, 2, 1.5, 1.5, 1.5] + [1.3] * 30   # speeds up, never under ~0.65 s (Masab 15 Dec)
+    out, t, k = list(head), drop, 0
+    while True:
+        d = cut * pattern[k]
+        if t + d > end - info_d + 0.05:
+            break
+        s_ = shots[k % len(shots)]
+        out.append((t, d, s_[2], s_[3]))
+        t += d
+        k += 1
+    out.append((t, end - t, "info", info[3]))
+    return out, drop, end
+
+
+def plan(edit, period):
+    FX[0] = edit.get("fx", "classic")
+    return {"stages": plan_stages, "mono": plan_mono}.get(FX[0], plan_classic)(edit, period)
+
+
+def _stage_layer(k, title, sub):
+    import edit4 as E4
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    f = E4.font(E4.FONT_A, 92)
+    lab = f"STAGE {k + 1}"
+    d.text(((W - d.textlength(lab, font=f)) / 2, VY0 + 40), lab, font=f, fill=(255, 214, 0), stroke_width=5, stroke_fill=(0, 0, 0))
+    f2 = E4.font(E4.FONT_B, 54)
+    d.text(((W - d.textlength(title, font=f2)) / 2, VY0 + 150), title, font=f2, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
+    if sub:
+        rich_line(lay, VY0 + VS - 200, sub, LAB_FONT(46), 46, fill=(255, 255, 255), stroke=5)
+    return lay
+
+
+def frame_at(sh, t):
+    start, dur, kind, args = sh
+    lt = t - start
+    if kind == "stage":
+        body, k, title, sub = args
+        img, ov = sh_body(body, lt, dur, VS * (0.18 + 0.08 * k), VS * (0.30 + 0.1 * k), spin=0.9)
+        img[:VY0] = 0
+        img[VY0 + VS:] = 0
+        ov = [caption_bar(*STAGE_BAR[0]), _stage_layer(k, title, sub)]
+    else:
+        img, ov = frame_classic(sh, t)
+    fx = FX[0]
+    cut_k = math.exp(-lt * 10) if start > 0 else 0.0
+    if fx == "stages" and cut_k > 0.05:          # zoom-blur + shake on each cut
+        sq = img[VY0:VY0 + VS]
+        acc = sq.copy()
+        pil = Image.fromarray((np.clip(sq, 0, 1) * 255).astype(np.uint8))
+        for z in (1.04, 1.08, 1.12):
+            zz = 1 + (z - 1) * cut_k
+            w2 = int(W * zz)
+            big = pil.resize((w2, int(VS * zz)), Image.BILINEAR)
+            o = (w2 - W) // 2
+            acc += np.asarray(big.crop((o, (big.height - VS) // 2, o + W, (big.height - VS) // 2 + VS)), np.float32) / 255.0
+        sq = acc / 4
+        img[VY0:VY0 + VS] = np.roll(sq, int(16 * cut_k * math.sin(lt * 70)), axis=1)
+    if fx == "mono":                              # black & white grade, RGB split on each cut
+        sq = img[VY0:VY0 + VS]
+        g = sq.mean(axis=2, keepdims=True) * 1.15
+        sq = np.repeat(g, 3, axis=2)
+        if cut_k > 0.2:
+            px = int(14 * cut_k)
+            sq[..., 0] = np.roll(sq[..., 0], px, 1)
+            sq[..., 2] = np.roll(sq[..., 2], -px, 1)
+            sq = sq * (1 + 0.5 * cut_k)
+        img[VY0:VY0 + VS] = sq
+    return img, ov
+
+
+STAGE_BAR = [("POV:", "")]
+
+
 def make(edit, music=None):
     os.makedirs(OUT, exist_ok=True)
     period, drop_m = 0.45, None
@@ -359,7 +471,7 @@ def make(edit, music=None):
         img, ov = frame_at(sh, t)
         fr = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).convert("RGBA")
         # quick white flash on every cut after the drop (the "hit" feel)
-        if FLASH and t >= drop_v and t - sh[0] < 2 / FPS:
+        if FLASH and FX[0] == "classic" and t >= drop_v and t - sh[0] < 2 / FPS:
             box = (0, VY0, W, VY0 + VS)
             fr.paste(Image.blend(fr.crop(box), Image.new("RGBA", (W, VS), (255, 255, 255, 255)), 0.35), box)
         for o in ov:
