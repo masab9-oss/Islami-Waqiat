@@ -175,7 +175,15 @@ def make_voice(story, work, fake):
             from gemini_tts import speak
             need = 0.045 * sum(len(x) for x in texts)      # seconds, very low bound for slow Urdu
             v = None
-            for attempt in range(3):
+            import hashlib
+            vkey = hashlib.sha1((story["voice_style"] + "|".join(texts)).encode()).hexdigest()[:16]
+            vcache = os.path.join(HERE, "voice", os.path.splitext(os.path.basename(sys.argv[1]))[0], vkey + ".mp3")
+            if os.path.exists(vcache):
+                v = pcm(vcache)
+                nz = np.where(np.abs(v) > 0.01)[0]
+                v = v[max(0, nz[0] - 1200): nz[-1] + 2400]
+                log(f"voice part {g}: saved ({len(v) / SR:.1f}s)")
+            for attempt in range(0 if v is not None else 3):
                 p = os.path.join(work, f"voice{g}.mp3")
                 if not speak("\n\n".join(texts), p, voice="Charon", style=story["voice_style"] + "\n\n"):
                     raise SystemExit("TTS failed (free limit)")
@@ -185,6 +193,9 @@ def make_voice(story, work, fake):
                 log(f"voice part {g}: {len(cand) / SR:.1f}s (need >= {need:.1f}s)")
                 if len(cand) / SR >= need:
                     v = cand
+                    os.makedirs(os.path.dirname(vcache), exist_ok=True)
+                    import shutil
+                    shutil.copy(p, vcache)
                     break
             if v is None:
                 raise SystemExit(f"voice part {g} came back too short")
