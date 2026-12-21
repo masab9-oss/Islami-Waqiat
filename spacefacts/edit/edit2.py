@@ -137,10 +137,31 @@ CX, CY = W / 2, VY0 + VS / 2
 
 
 # ---------- shots: each returns (rgb float frame, [overlay RGBA images]) for local time t in [0, dur) ----------
+SPECIAL = {"blackhole": "BLACK HOLE", "pulsar": "NEUTRON STAR", "galaxy": "MILKY WAY", "redgiant": "BETELGEUSE",
+           "bluestar": "BLUE GIANT"}
+NAMES.update(SPECIAL)
+
+
+def draw_body(img, body, cx, cy, r, t):
+    """Planets via the texture renderer; deep-space objects (Masab 21 Dec: bigger topics) via edit4's renderers."""
+    if body not in SPECIAL:
+        E.draw_sphere(img, body, cx, cy, r, t)
+        return
+    import edit4 as E4
+    if body == "blackhole":
+        E4.blackhole(img, cx, cy, r * 0.42, t)
+    elif body == "pulsar":
+        E4.pulsar(img, cx, cy, r * 0.22, t)
+    elif body == "galaxy":
+        E4.galaxy(img, cx, cy, r * 1.5, t)
+    else:
+        E4.star(img, "red" if body == "redgiant" else "blue", cx, cy, r * 0.9, t)
+
+
 def sh_body(body, t, dur, r0, r1, spin=0.35, cy=CY, label=None):
     img = E.background(t * 0.5)
     r = r0 * (r1 / r0) ** E.ease(t / dur) if r0 > 0 else r1
-    E.draw_sphere(img, body, CX, cy, r, t * spin + 1.0)
+    draw_body(img, body, CX, cy, r, t * spin + 1.0)
     ov = [labels([(CX, cy - r - 70, label)], 46)] if label else []
     return img, ov
 
@@ -252,11 +273,15 @@ def plan(edit, period):
     rel = list(dict.fromkeys(main + [c[0] for c in chat]))
     mont = []
     for m in main:
-        mont += [("zoom", (m,)), ("pair", (m, "earth" if m != "earth" else "moon")), ("spin", (m,))]
+        if m in SPECIAL:   # no size pairs for these: drawn sizes are not to scale
+            mont += [("zoom", (m,)), ("spin", (m,)), ("close", (m,))]
+        else:
+            mont += [("zoom", (m,)), ("pair", (m, "earth" if m != "earth" else "moon")), ("spin", (m,))]
     mont += [("warp", ())]
     if edit.get("grid"):   # the 9-planet grid only where the edit is about all planets
         mont += [("grid", (main + ["earth", "jupiter", "saturn", "mars", "neptune", "venus", "uranus", "moon", "mercury"],))]
-    mont += [("pair", (main[0], o)) for o in rel if o != main[0] and o not in ("earth", "moon")]
+    mont += [("pair", (main[0], o)) for o in rel if o != main[0] and o not in ("earth", "moon") and main[0] not in SPECIAL and o not in SPECIAL]
+    mont += [("zoom", (o,)) for o in rel if o != main[0] and (main[0] in SPECIAL or o in SPECIAL)]
     mont += [("close", (main[0],)), ("zoom", (main[0],)), ("spin", (main[0],)), ("close", (main[0],))]
     end = t + edit.get("montage_len", 9.0)
     info_d = max(2.2, 3 * cut)          # the final comparison/info shot always gets its full time (never cut off)
