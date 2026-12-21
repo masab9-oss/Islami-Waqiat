@@ -207,6 +207,16 @@ def main():
     sheet(pics)
     lead, tail = 0.6, 2.0
     voice, segs = make_voice(story, work, fake)
+    target = float(story.get("max_seconds", 88))
+    vd = len(voice) / SR
+    if vd > target:                       # Gemini reads slowly: speed up (pitch kept) to fit 1-1.5 min
+        sp = min(1.35, vd / target)
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                              "-filter:a", f"atempo={sp:.3f}", "-f", "f32le", "-"],
+                             input=voice.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
+        voice = np.frombuffer(raw, np.float32).copy()
+        segs = [(x / sp, y / sp) for (x, y) in segs]
+        log(f"voice {vd:.1f}s -> x{sp:.2f} -> {len(voice) / SR:.1f}s")
     segs = [(a + lead, b + lead) for (a, b) in segs]
     full = np.concatenate([np.zeros(int(SR * lead), np.float32), voice, np.zeros(int(SR * tail), np.float32)])
     total = len(full) / SR
