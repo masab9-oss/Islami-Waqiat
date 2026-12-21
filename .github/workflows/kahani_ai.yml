@@ -1,8 +1,6 @@
 name: Kahani AI story test (build only, no upload)
 
 on:
-  schedule:
-    - cron: "10 8 21 12 *"   # one retry 21 Dec 08:10 UTC, after the Gemini free limit resets
   workflow_dispatch:
     inputs:
       story:
