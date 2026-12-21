@@ -18,7 +18,8 @@ jobs:
           for id in ${{ inputs.ids }}; do
             echo "===== $id"
             yt-dlp -q -f "bv*[height<=720]+ba/b[height<=720]/b" -o "$id.%(ext)s" "https://www.youtube.com/shorts/$id" 2>&1 | tail -2 || true
-            f=$(ls $id.* 2>/dev/null | head -1); [ -n "$f" ] || { echo "DOWNLOAD FAILED $id"; continue; }
+            f=$(ls $id.* 2>/dev/null | head -1)
+            if [ -z "$f" ]; then echo "DOWNLOAD FAILED $id (using cover)"; for q in maxresdefault sddefault hqdefault oardefault; do curl -sfL -o "cov_$id.jpg" "https://i.ytimg.com/vi/$id/$q.jpg" && break; done; continue; fi
             D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"); echo "DURATION $D"
             ffmpeg -v error -i "$f" -vf "select='gt(scene,0.25)',showinfo" -f null - 2>&1 | grep -o "pts_time:[0-9.]*" | cut -d: -f2 | tr '\n' ' ' | sed 's/^/CUTS /'; echo
             ffmpeg -v error -i "$f" -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume"
@@ -27,5 +28,6 @@ jobs:
             rm -f "$f"
           done
           ls
-          git init -q -b tmp-analysis && git add sheet_*.jpg 2>/dev/null && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm sheets \
+          ls cov_*.jpg >/dev/null 2>&1 && ffmpeg -v error -y $(for c in cov_*.jpg; do echo -i $c; done) -filter_complex "$(n=0; for c in cov_*.jpg; do echo -n "[$n:v]scale=480:270:force_original_aspect_ratio=decrease,pad=480:270:(ow-iw)/2:(oh-ih)/2[v$n];"; n=$((n+1)); done; n=0; for c in cov_*.jpg; do echo -n "[v$n]"; n=$((n+1)); done; echo -n "xstack=inputs=$(ls cov_*.jpg | wc -l):grid=4x$(( ($(ls cov_*.jpg | wc -l)+3)/4 ))")" sheet_covers.jpg || true
+          git init -q -b tmp-analysis && git add sheet_*.jpg cov_*.jpg 2>/dev/null && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm sheets \
             && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" tmp-analysis || true
