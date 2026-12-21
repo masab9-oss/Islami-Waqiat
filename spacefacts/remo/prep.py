@@ -1,0 +1,185 @@
+"""Cosmic edit v5 (Remotion + real NASA pictures), Masab 21 Dec: "editing behtar karne ke liye kuch joro".
+Same Sun-edit music structure as edit2 (chat lines, POV on the drop, beat cuts, info end, NCS music),
+but every shot is a real NASA picture (images.nasa.gov, public domain) and the motion graphics are
+rendered by Remotion (src/Edit.tsx): spring text, punch-ins, zoom blur, RGB glitch, film grain.
+
+  python spacefacts/remo/prep.py <n> [music_url]
+writes spacefacts/remo/public/{props.json, music.wav, img_*.jpg} and spacefacts/out/meta.json.
+No NASA picture for a body -> our own render of that body (edit2), never a different object.
+"""
+import json, os, re, subprocess, sys, urllib.parse, urllib.request
+
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DIR = os.path.dirname(HERE)
+PUB = os.path.join(HERE, "public")
+sys.path.insert(0, os.path.join(DIR, "edit"))
+import edit2 as E2  # noqa: E402
+
+FPS = 30
+# search words per body: only pictures OF that object
+Q = {
+    "sun": ["sun solar dynamics observatory", "solar flare sun"],
+    "earth": ["earth from space blue marble", "earth from orbit"],
+    "moon": ["full moon", "moon surface lunar"],
+    "mercury": ["mercury messenger planet"],
+    "venus": ["venus planet"],
+    "mars": ["mars planet globe"],
+    "jupiter": ["jupiter juno", "jupiter great red spot"],
+    "saturn": ["saturn cassini rings"],
+    "uranus": ["uranus planet"],
+    "neptune": ["neptune voyager"],
+    "blackhole": ["black hole illustration", "black hole accretion disk"],
+    "pulsar": ["pulsar neutron star", "magnetar"],
+    "galaxy": ["spiral galaxy hubble", "andromeda galaxy"],
+    "redgiant": ["betelgeuse", "red supergiant star"],
+    "bluestar": ["massive star hubble", "wolf-rayet star"],
+}
+NEED = {  # one of these words must be in the NASA title/keywords
+    "sun": ["sun", "solar"], "earth": ["earth"], "moon": ["moon", "lunar"], "mercury": ["mercury"],
+    "venus": ["venus"], "mars": ["mars"], "jupiter": ["jupiter"], "saturn": ["saturn"], "uranus": ["uranus"],
+    "neptune": ["neptune"], "blackhole": ["black hole"], "pulsar": ["pulsar", "neutron star", "magnetar"],
+    "galaxy": ["galaxy", "andromeda"], "redgiant": ["betelgeuse", "red giant", "supergiant"],
+    "bluestar": ["star", "wolf-rayet"],
+}
+BAD = re.compile(r"team|engineer|technician|briefing|conference|press|award|logo|chart|graph|diagram|model|"
+                 r"mockup|poster|astronaut|launch|rocket|mission control|workers|student|people|scientist|"
+                 r"spacecraft|instrument|telescope mirror|test|clean ?room|artist'?s? (crew|vehicle)", re.I)
+
+
+def _get(url, timeout=40):
+    req = urllib.request.Request(url, headers={"User-Agent": "cosmic-edit/1.0"})
+    return urllib.request.urlopen(req, timeout=timeout).read()
+
+
+def nasa_images(body, want=4, extra=None):
+    out, seen = [], set()
+    for q in ([extra] if extra else []) + Q.get(body, [body]):
+        try:
+            data = json.loads(_get("https://images-api.nasa.gov/search?" + urllib.parse.urlencode(
+                {"q": q, "media_type": "image"})))
+        except Exception as e:  # noqa: BLE001
+            print("nasa search failed", q, e)
+            continue
+        for it in data.get("collection", {}).get("items", [])[:40]:
+            d = it["data"][0]
+            txt = (d.get("title", "") + " " + " ".join(d.get("keywords", []))).lower()
+            if BAD.search(d.get("title", "")) or not any(w in txt for w in NEED.get(body, [body])):
+                continue
+            if body != "sun" and ("sun" in d.get("title", "").lower().split() and body not in txt):
+                continue
+            href = next((l["href"] for l in it.get("links", []) if l.get("render") == "image"), None)
+            if not href or d["nasa_id"] in seen:
+                continue
+            seen.add(d["nasa_id"])
+            out.append((d["nasa_id"], href.replace("~thumb", "~large").replace("http://", "https://")))
+            if len(out) >= want:
+                return out
+    return out
+
+
+def fetch(body, k, edit):
+    """-> list of local file names (public/) for this body."""
+    files = []
+    for i, (nid, url) in enumerate(nasa_images(body, 4, (edit.get("nasa") or {}).get(body))):
+        fn = f"img_{body}_{i}.jpg"
+        try:
+            raw = _get(url, 60)
+            p = os.path.join(PUB, fn)
+            open(p, "wb").write(raw)
+            im = Image.open(p).convert("RGB")
+            if min(im.size) < 500:
+                continue
+            im.thumbnail((1600, 1600))
+            im.save(p, quality=90)
+            files.append(fn)
+            print("nasa", body, nid, im.size)
+        except Exception as e:  # noqa: BLE001
+            print("nasa download failed", nid, e)
+    if not files:   # own render of exactly this body
+        img = np.zeros((E2.H, E2.W, 3), np.float32)   # renderers expect the full frame
+        E2.draw_body(img, body, E2.W // 2, E2.H // 2, 380, 1.0)
+        img = img[E2.H // 2 - 540:E2.H // 2 + 540]
+        fn = f"img_{body}_own.jpg"
+        Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).save(os.path.join(PUB, fn), quality=92)
+        files = [fn]
+        print("own render", body)
+    return files
+
+
+def main():
+    n = int(sys.argv[1])
+    edit = next(x for x in json.load(open(os.path.join(DIR, "edits2.json"))) if x["n"] == n)
+    os.makedirs(PUB, exist_ok=True)
+    os.makedirs(E2.OUT, exist_ok=True)
+    for f in os.listdir(PUB):
+        if f.startswith("img_") or f in ("props.json", "music.wav"):
+            os.remove(os.path.join(PUB, f))
+    music, credit = (sys.argv[2] if len(sys.argv) > 2 else ""), os.environ.get("MUSIC_CREDIT", "")
+    if not music:
+        ms = json.load(open(os.path.join(DIR, "edit", "music.json")))
+        pick = ms[n % len(ms)]
+        music, credit = pick["url"], credit or pick["credit"]
+    local = os.path.join(E2.OUT, "track.mp3")
+    if music.startswith("http"):
+        subprocess.run(["curl", "-sL", "--retry", "3", "-o", local, music], check=True)
+    else:
+        local = music
+    drop_m, period = E2.analyse(local)
+    seq, drop_v, total = E2.plan(edit, period)
+    off = drop_m - drop_v
+    pre = max(0.0, -off)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{max(0.0, off):.3f}", "-i", local, "-t", f"{total:.3f}",
+                    "-af", f"adelay={int(pre * 1000)}|{int(pre * 1000)},afade=t=out:st={total - 0.25:.2f}:d=0.25,"
+                    "loudnorm=I=-12:TP=-1", "-ar", "44100", "-ac", "2", os.path.join(PUB, "music.wav")], check=True)
+    bodies = []
+    for s, d, k, a in seq:
+        if k == "chat":
+            bodies.append(a[0])
+        elif k in ("pov", ):
+            bodies.append(a[2])
+        elif k in ("zoom", "spin", "close", "stage", "info"):
+            bodies.append(a[0])
+        elif k in ("pair", "grid"):
+            bodies += list(a[0]) if k == "grid" else list(a)
+    imgs = {b: fetch(b, i, edit) for i, b in enumerate(dict.fromkeys(bodies))}
+    use = {b: 0 for b in imgs}
+
+    def pick(b):   # a different picture of the same body on every cut
+        f = imgs[b][use[b] % len(imgs[b])]
+        use[b] += 1
+        return f
+    shots = []
+    for s, d, k, a in seq:
+        sh = {"s": round(s * FPS), "d": max(1, round(d * FPS)), "k": k}
+        if k == "chat":
+            sh.update(img=pick(a[0]), l1=a[1], l2=a[2])
+        elif k == "pov":
+            sh.update(img=pick(a[2]), l1=a[0], l2=a[1])
+        elif k == "stage":
+            sh.update(img=pick(a[0]), stage=a[1] + 1, title=a[2], sub=a[3], name=E2.NAMES.get(a[0], ""))
+        elif k == "info":
+            sh.update(img=pick(a[0]), lines=a[1])
+        elif k == "pair":
+            sh.update(img=pick(a[0]), img2=pick(a[1]), name=E2.NAMES[a[0]], name2=E2.NAMES[a[1]])
+        elif k == "warp":
+            sh.update(img=pick(bodies[0]))
+        else:
+            sh.update(img=pick(a[0]), name=E2.NAMES.get(a[0], ""))
+        shots.append(sh)
+    props = {"fps": FPS, "dur": round(total * FPS), "drop": round(drop_v * FPS), "beat": period * FPS,
+             "fx": edit.get("fx", "classic"), "bar": list(edit["pov"][:2]), "shots": shots}
+    json.dump(props, open(os.path.join(PUB, "props.json"), "w"), ensure_ascii=False, indent=1)
+    m = E2.meta(edit)
+    m["description"] = m["description"].replace("Planet textures: Solar System Scope (CC BY 4.0).",
+                                                "Images: NASA (images.nasa.gov, public domain).")
+    if credit:
+        m["description"] += "\n\nMusic: " + credit + "\nMusic provided by NoCopyrightSounds"
+    json.dump(m, open(os.path.join(E2.OUT, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print("props:", len(shots), "shots,", round(total, 1), "s,", {b: len(v) for b, v in imgs.items()})
+
+
+if __name__ == "__main__":
+    main()
