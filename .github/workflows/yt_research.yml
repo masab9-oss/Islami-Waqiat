@@ -1,0 +1,21 @@
+name: "YouTube niche research (read-only)"
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        default: "space"
+      queries:
+        default: '"space facts" "black hole" "universe" "space edit" "planets" "astronomy"'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: |
+          pip install --quiet requests
+          eval "python3 yt_research.py ${{ inputs.channel }} ${{ inputs.queries }}"
