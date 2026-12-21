@@ -1,0 +1,31 @@
+name: "Analyse reference Shorts (frames + cuts, nothing re-uploaded)"
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "space-separated video ids"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q -U yt-dlp
+          mkdir an && cd an
+          for id in ${{ inputs.ids }}; do
+            echo "===== $id"
+            yt-dlp -q -f "bv*[height<=720]+ba/b[height<=720]/b" -o "$id.%(ext)s" "https://www.youtube.com/shorts/$id" 2>&1 | tail -2 || true
+            f=$(ls $id.* 2>/dev/null | head -1); [ -n "$f" ] || { echo "DOWNLOAD FAILED $id"; continue; }
+            D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"); echo "DURATION $D"
+            ffmpeg -v error -i "$f" -vf "select='gt(scene,0.25)',showinfo" -f null - 2>&1 | grep -o "pts_time:[0-9.]*" | cut -d: -f2 | tr '\n' ' ' | sed 's/^/CUTS /'; echo
+            ffmpeg -v error -i "$f" -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume"
+            ffmpeg -v error -i "$f" -af "silencedetect=n=-35dB:d=0.3" -f null - 2>&1 | grep -c silence_start | sed 's/^/SILENCES /'
+            ffmpeg -v error -y -i "$f" -vf "fps=2,scale=180:-2,tile=10x6" -frames:v 1 "sheet_$id.jpg"
+            rm -f "$f"
+          done
+          ls
+          git init -q -b tmp-analysis && git add sheet_*.jpg 2>/dev/null && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm sheets \
+            && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" tmp-analysis || true
