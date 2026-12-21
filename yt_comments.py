@@ -12,12 +12,12 @@ if len(sys.argv) > 2 and sys.argv[2]:
         r = proxy("POST", "/youtube/v3/comments?part=snippet", body={"snippet": {"parentId": cid, "textOriginal": text}})
         print("OK" if r.get("status") == 200 else "FAIL", cid, r.get("status"), "" if r.get("status") == 200 else json.dumps(r.get("data"))[:300])
     sys.exit(0)
-d = proxy("GET", "/youtube/v3/commentThreads", params=[("part", "snippet,replies", "query"), ("allThreadsRelatedToChannelId", CH[sys.argv[1]], "query"),
+me = CH.get(sys.argv[1]) or proxy("GET", "/youtube/v3/channels", params=[("part", "id", "query"), ("mine", "true", "query")])["data"]["items"][0]["id"]
+d = proxy("GET", "/youtube/v3/commentThreads", params=[("part", "snippet,replies", "query"), ("allThreadsRelatedToChannelId", me, "query"),
                                                      ("maxResults", "100", "query"), ("order", "time", "query"), ("textFormat", "plainText", "query")])
 items = (d.get("data") or {}).get("items")
 if items is None:
     sys.exit("API: " + json.dumps(d.get("data"))[:500])
-me = CH[sys.argv[1]]
 for t in items:
     top = t["snippet"]["topLevelComment"]["snippet"]
     reps = (t.get("replies") or {}).get("comments", [])
