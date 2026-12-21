@@ -101,11 +101,15 @@ jobs:
           [ -n "$TELEGRAM_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
           TITLE=$(python3 -c "import json;m=json.load(open('spacefacts/out/meta.json'));print(m['title'])")
           CAP=$(printf '🎬 SAMPLE Cosmic naya style (upload nahi hui)\n%s' "$TITLE")
-          curl -s -o /dev/null --retry 3 --retry-all-errors --retry-delay 10 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
+          V=spacefacts/out/video.mp4; ls -la $V
+          # Telegram bots can't send files over 50 MB (21 Dec: grainy cinematic edits were bigger -> silently not sent)
+          if [ $(stat -c %s $V) -gt 45000000 ]; then ffmpeg -v error -y -i $V -c:v libx264 -preset veryfast -crf 26 -maxrate 9M -bufsize 18M -c:a copy spacefacts/out/tg.mp4 && V=spacefacts/out/tg.mp4; ls -la $V; fi
+          R=$(curl -s --retry 3 --retry-all-errors --retry-delay 10 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
             --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
             --form-string "supports_streaming=true" \
             --form-string "caption=${CAP}" \
-            -F "video=@spacefacts/out/video.mp4"
+            -F "video=@$V")
+          echo "$R" | head -c 300; echo "$R" | grep -q '"ok":true' || { echo "::error::Telegram did not accept the video"; exit 1; }
       - name: Preview frames
         if: inputs.previews == ''
         env:

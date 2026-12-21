@@ -33,7 +33,7 @@ def font(p, s):
 YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
 VIG = (1 - 0.55 * np.clip(((XX - W / 2) / (W * 0.75)) ** 2 + ((YY - H / 2) / (H * 0.62)) ** 2, 0, 1))[..., None]
 _rng = np.random.default_rng(3)
-GRAIN = [(_rng.standard_normal((H // 2, W // 2)).astype(np.float32) * 0.035) for _ in range(6)]
+GRAIN = [(_rng.standard_normal((H // 2, W // 2)).astype(np.float32) * 0.018) for _ in range(6)]
 
 
 # ---------------- bodies ----------------
