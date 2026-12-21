@@ -52,6 +52,37 @@ def ok_picture(im):
     return 25 < m < 235 and s > 18
 
 
+ANATOMY_Q = ("Look very carefully at every animal and person in this picture, one by one. Is any of them deformed or wrong? "
+             "Examples: two beaks or two mouths on one head, an extra beak or mouth on the neck or body, extra or missing eyes, "
+             "extra or missing legs, extra ears, two heads, two animals merged into one body, a strange ring or collar that is "
+             "not natural, a body part growing from the wrong place, broken or twisted limbs. Also: are there letters or text? "
+             'Reply {"deformed": true or false, "text": true or false, "problem": "very short"}')
+
+
+def ai_checks(im, desc):
+    """Two different vision AIs: both must say no deformed animal and no text; the second must also say it shows the scene."""
+    import gen_pics
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=88)
+    jpg = b.getvalue()
+    a = gen_pics.ask_eye(gen_pics.EYE_A, jpg, ANATOMY_Q)
+    if not a or a.get("deformed") is not False or a.get("text") is True:
+        return False, f"check1 {a}"
+    q2 = (ANATOMY_Q[:-len('Reply {"deformed": true or false, "text": true or false, "problem": "very short"}')] +
+          f'Also: does the picture clearly show this scene: "{desc}"? '
+          'Reply {"deformed": true or false, "text": true or false, "shows": true or false, "problem": "very short"}')
+    c = gen_pics.ask_eye(gen_pics.EYE_B, jpg, q2)
+    if not c or c.get("deformed") is not False or c.get("text") is True or c.get("shows") is not True:
+        return False, f"check2 {c}"
+    return True, "ok"
+
+
+def fill(text, story):
+    for k, v in story.get("cast", {}).items():
+        text = text.replace("{" + k + "}", v)
+    return text
+
+
 def make_pictures(story, work, fake):
     pics, makers = [], []
     for i, sh in enumerate(story["shots"]):
@@ -62,7 +93,8 @@ def make_pictures(story, work, fake):
             pics.append(path)
             makers.append("saved")
             continue
-        prompt = sh["prompt"].replace("{crow}", story.get("crow", "")) + ", " + story["look"]
+        desc = fill(sh["prompt"], story)
+        prompt = desc + ", " + story["look"] + ", correct natural anatomy, every animal has exactly one head, one beak or mouth, two eyes"
         if fake:
             g = Image.new("RGB", (PW, PH), (90 + 9 * i, 110, 140 - 5 * i))
             ImageDraw.Draw(g).ellipse([200, 500, 560, 860], fill=(230, 200, 120))
@@ -71,7 +103,7 @@ def make_pictures(story, work, fake):
             makers.append("fake")
             continue
         im, who = None, None
-        for attempt in range(4):
+        for attempt in range(5):
             seed = 1000 + i * 17 + attempt
             for name, fn in (("hf", hf_flux), ("cf", cf_flux)):
                 if name == "hf" and attempt >= 2:
@@ -81,10 +113,14 @@ def make_pictures(story, work, fake):
                 except Exception as e:  # noqa: BLE001
                     log(f"  shot {i} {name} failed: {str(e)[:140]}")
                     continue
-                if ok_picture(cand):
+                if not ok_picture(cand):
+                    log(f"  shot {i} {name}: picture failed file check, again")
+                    continue
+                good, why = ai_checks(cand, desc)
+                if good:
                     im, who = cand, name
                     break
-                log(f"  shot {i} {name}: picture failed file check, again")
+                log(f"  shot {i} {name}: rejected by AI check: {why}")
             if im is not None:
                 break
         if im is None:

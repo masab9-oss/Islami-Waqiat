@@ -1,0 +1,42 @@
+{
+  "title": "Khargosh aur Kachhua (ansuni kahani)",
+  "voice_style": "Read this Urdu story like a warm Pakistani storyteller on a popular reel: natural flowing pace (not slow), playful and lightly funny in the teasing parts, soft and emotional in the touching parts, short natural pauses. Read the last 'follow' line warmly.",
+  "look": "hand-painted anime film style, soft watercolor textures, warm cinematic lighting, rich detail, expressive cute characters, vertical composition, no text, no letters, no watermark",
+  "max_seconds": 95,
+  "cast": {
+    "rabbit": "a slim light-brown cartoon rabbit with long ears and a white belly",
+    "tortoise": "an old green cartoon tortoise with a kind wrinkled face and a brown domed shell",
+    "baby": "a tiny cute baby tortoise with big shiny eyes"
+  },
+  "ambient": [["birds", 0.05]],
+  "shots": [
+    {"text": "سب کہتے ہیں، خرگوش ریس اس لیے ہارا، کیونکہ وہ سو گیا تھا۔",
+     "prompt": "{rabbit} asleep under a big shady tree beside a forest race path, in the far background {tortoise} walking toward a finish ribbon", "sfx": [["snore", 0.25]]},
+    {"text": "پر کسی نے یہ نہیں پوچھا، کہ جنگل کا سب سے تیز خرگوش، ریس کے بیچ میں، اچانک سویا کیوں؟",
+     "prompt": "close-up of the face of {rabbit} lying in the grass with eyes closed, one eye slightly peeking open, a tiny sly smile", "sfx": []},
+    {"text": "خرگوش روز کچھوے کا مذاق اڑاتا تھا۔ کچھوے بھائی، اتنا آہستہ چلتے ہو، کہ گھونگے بھی تمہیں اوورٹیک کر جاتے ہیں!",
+     "prompt": "{rabbit} laughing and pointing while {tortoise} walks slowly on a forest path and a small snail overtakes the tortoise, funny scene", "sfx": []},
+    {"text": "اور پورا جنگل ہنس پڑتا تھا۔",
+     "prompt": "forest animals, a monkey on a branch, a deer and a parrot, laughing together in a sunny jungle clearing, funny cheerful scene", "sfx": [["birds", 0.2]]},
+    {"text": "ریس سے ایک رات پہلے، خرگوش نے جھاڑی کے پیچھے سے ایک آواز سنی۔ کچھوے کا ننھا پوتا پوچھ رہا تھا، دادا، آپ کبھی کوئی ریس جیتے ہو؟",
+     "prompt": "moonlit night in the forest, {tortoise} sitting with {baby} who looks up at him, {rabbit} secretly peeking from behind a bush", "sfx": [["crickets", 0.12]]},
+    {"text": "دادا خاموش رہا۔ بس نظریں جھکا لیں۔",
+     "prompt": "close-up of {tortoise} at night looking down sadly, {baby} beside him looking up, soft moonlight", "sfx": [["heartbeat", 0.3]]},
+    {"text": "خرگوش اس رات سو نہیں سکا۔",
+     "prompt": "{rabbit} lying awake inside a cozy burrow at night, eyes wide open, thinking, moonlight at the entrance", "sfx": [["crickets", 0.1]]},
+    {"text": "اگلے دن ریس شروع ہوئی۔ خرگوش ہوا کی طرح بھاگا۔",
+     "prompt": "{rabbit} sprinting very fast along a forest race path, dust flying, forest animals cheering at the start line", "sfx": [["whoosh", 0.45], ["run", 0.4]]},
+    {"text": "پیچھے مڑ کر دیکھا، تو کچھوا پسینے میں شرابور، ابھی پہلی جھاڑی تک بھی نہیں پہنچا تھا۔",
+     "prompt": "{tortoise} walking slowly and sweating on a long sunny forest path, far behind, determined face", "sfx": [["walk", 0.35]]},
+    {"text": "خرگوش ایک درخت کے نیچے لیٹ گیا۔ اتنے زور سے خراٹے مارے، کہ درخت کے پرندے بھی اُڑ گئے۔ مگر ایک آنکھ، تھوڑی سی کھلی رکھی۔",
+     "prompt": "{rabbit} lying under a tree pretending to sleep with a funny face, a flock of small birds flying away from the tree branches", "sfx": [["snore", 0.4], ["flap", 0.3, 0.5]]},
+    {"text": "کچھوا آہستہ آہستہ پاس سے گزرا، اور جیت کی لکیر پار کر گیا۔ ننھا پوتا چیخا، میرے دادا جیت گئے!",
+     "prompt": "{tortoise} crossing a finish line ribbon in the forest, {baby} jumping with joy, happy animals around", "sfx": [["walk", 0.3, 0.4], ["win", 0.5]]},
+    {"text": "جنگل خرگوش پر ہنسا، بڑا آیا تیز، سو گیا! خرگوش بس مسکرایا، اور کانوں سے مٹی جھاڑ دی۔",
+     "prompt": "{rabbit} smiling calmly and brushing dust off his long ears, forest animals laughing in the background", "sfx": []},
+    {"text": "کیونکہ کبھی کبھی ہارنا پڑتا ہے، تاکہ کسی بچے کی نظر میں اس کا دادا ہیرو بن جائے۔",
+     "prompt": "{baby} hugging {tortoise} happily at golden sunset in the forest, warm emotional moment", "sfx": [["heartbeat", 0.2]]},
+    {"text": "یہ ریل اس دوست کو بھیجو، جو تمہاری خوشی کے لیے ہار جاتا ہے۔ اور ایسی ہی ان سنی کہانیوں کے لیے، فالو کریں۔",
+     "prompt": "{rabbit} and {tortoise} sitting together as friends on a hill at sunset, {baby} between them, peaceful", "sfx": []}
+  ]
+}
