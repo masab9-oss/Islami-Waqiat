@@ -136,7 +136,7 @@ def _gemini(prompt):
 
 def _groq(prompt):
     g = os.environ.get("GROQ_KEY", "").strip()
-    for m in ("openai/gpt-oss-120b", "llama-3.3-70b-versatile", "openai/gpt-oss-20b") if g else ():
+    for m in ("openai/gpt-oss-120b", "openai/gpt-oss-20b") if g else ():
         try:
             body = {"model": m, "messages": [{"role": "user", "content": prompt}], "max_completion_tokens": 8000}
             if m.startswith("openai/gpt-oss"):
@@ -362,7 +362,7 @@ def pixabay_ok(term):
         return True
     try:
         url = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode({"key": k, "q": term, "per_page": 20})
-        return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30)).get("totalHits", 0) >= 8
+        return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30)).get("totalHits", 0) >= 40   # Wild needs 8 checked clips (20 Dec): rare animals fail
     except Exception as e:  # noqa: BLE001
         print("pixabay", e)
         return True

@@ -592,11 +592,428 @@
    "animal body facts"
   ]
  },
-{"n":41,"animal":"wolf","title":"Why does the wolf’s howl sound so terrifying?","hook":"Hear that howl—what’s the secret?","keywords":["wolf howling forest","wolf night call","wolf pack communication","wolf vocal cords"],"script":"The wolf’s howl can travel several kilometres—research shows it’s audible up to about 3–5 km under the right conditions. Its low‑frequency tones help pack members hear each other over long distances, a useful “long‑range call” before any GPS existed. While the sound isn’t meant to mimic wind, the eerie echo can certainly startle nearby animals. Bottom line: wolves have a built‑in alarm system that’s both practical and pretty spooky.","trend":"2026-W51","exact":true,"trend_topic":"SCARIEST ANIMAL VOICES 😱","tags":["scariest animal sounds","weird animal facts","animal superlatives","wolf facts"]},
-{"n":42,"animal":"elephant calf","title":"What makes baby elephants hilariously clumsy?","hook":"Watch the biggest toddlers stumble!","keywords":["baby elephant play","elephant calf funny","elephant herd interaction","elephant baby video"],"script":"Elephant calves are surprisingly hefty, typically weighing 200–250 pounds (about 90–115 kg) when they’re born. Their large ears help dissipate heat, but they don’t act like sails that blow the youngsters off balance. As the calves wobble and splash, older herd members gently steer them away from trouble, though the youngsters often end up rolling in the mud like oversized puppies. Bottom line: even giants start out as adorable klutzes.","trend":"2026-W51","exact":true,"trend_topic":"The Funniest Baby Elephant Moments 🤣🐘 Part(4)","tags":["funny baby animal moments","elephant facts","cute wildlife","baby elephant antics","animal humor"]},
-{"n":43,"animal":"octopus","title":"What secret weapon does an octopus use to escape predators?","hook":"Ink that’s actually a smoke screen!","keywords":["octopus ink cloud","octopus escape","octopus defense","octopus closeup"],"script":"When threatened, an octopus ejects a cloud of melanin‑rich ink that creates a dark visual smokescreen, temporarily obscuring a predator’s view. The ink also contains enzymes such as tyrosinase and catecholamines, which can interfere with a predator’s chemosensory cues, making it harder for the attacker to track the octopus. This two‑fold distraction lets the cephalopod slip away—just like a magician’s vanishing act.","trend":"2026-W51","exact":true,"trend_topic":"Craziest facts about animals","tags":["craziest facts about animals","weird animal facts","animal defense facts","octopus facts","odd animal adaptations"]},
-{"n":44,"animal":"Hyena","title":"Why does a hyena sound like a human scream?","hook":"Hear that terrifying laugh?","keywords":["hyena laughing","hyena night call","hyena vocalization","hyena pack"],"script":"Why does a hyena sound like a human scream? Its “laugh” is actually a complex social call that signals excitement, submission or mild aggression within the clan. The high‑pitched giggle overlaps the frequency range of a human scream, which is why it feels oddly familiar. It’s not a long‑distance warning—research shows these calls are most effective over a few hundred metres. And no, the hyena isn’t laughing at us; it’s just communicating its mood.","trend":"2026-W51","exact":true,"trend_topic":"SCARIEST ANIMAL VOICES 😱","tags":["scary animal sounds","animal scarier voices","wild fact zoo","hyena facts","animal sound compilation"]},
-{"n":45,"animal":"leafcutter ant","title":"Can a tiny ant eat a whole leaf?","hook":"Ants devour leaves like pizza!","keywords":["leafcutter ant farming","ant leaf cutting","ant colony food","leafcutter ant closeup"],"script":"Can a tiny ant eat a whole leaf? Leafcutter ants slice fragments up to a centimeter wide and carry them back to a fungal garden, where the fungus digests the plant material. A single colony can harvest up to fifty kilograms of foliage per year—more than a small backyard garden. Those ants are literally farming machines.","trend":"2026-W51","exact":true,"trend_topic":"This Tiny Animal Is Actually a Food Monster! 😱","tags":["tiny animal eats a lot","weird animal adaptations","insect facts","food monster facts"]},
-{"n":46,"animal":"leafcutter ant","title":"How can a tiny ant devour a whole leaf?","hook":"One ant eats a leaf whole!","keywords":["leafcutter ant colony","leafcutter ant cutting","leafcutter ant forest","leafcutter ant close up"],"script":"How can a tiny ant handle a whole leaf? Leafcutter ants cut leaf fragments and carry them back to the nest, each worker typically transporting material that weighs up to about half its own body weight. The workers chew the fragments into a pulp that feeds a cultivated fungus, which in turn supplies food for the entire colony. One ant may move only a speck of debris, but millions of them work together, turning a modest garden into a bustling fungal farm.","trend":"2026-W52","exact":true,"trend_topic":"This Tiny Animal Is Actually a Food Monster! 😱","tags":["tiny animal eats a lot","weird animal adaptations","leafcutter ant facts","odd animal behaviors","wild fact zoo"]},
-{"n":47,"animal":"Hyena","title":"Why does a hyena scream like a human?","hook":"Hyena scream chills the night","keywords":["hyena laughing call","hyena night scream","hyena wildlife footage","hyena sound"],"script":"Why does a hyena scream like a human? Female spotted hyenas emit a high‑pitched whoop that can sound eerily like a human scream, especially when they’re stressed or asserting dominance. The sound is produced by their regular larynx, but their unusually large vocal folds give them a broad range of calls—including the famous “laugh.” These calls can be heard from several hundred meters away, alerting rivals and startling nearby animals. So that night‑time shriek? Just a hyena doing its thing.","trend":"2026-W52","exact":true,"trend_topic":"SCARIEST ANIMAL VOICES😱","tags":["weird animal sounds","scariest animal noises","hyena facts","odd animal behavior"]}
+ {
+  "n": 41,
+  "animal": "wolf",
+  "title": "Why does the wolf’s howl sound so terrifying?",
+  "hook": "Hear that howl—what’s the secret?",
+  "keywords": [
+   "wolf howling forest",
+   "wolf night call",
+   "wolf pack communication",
+   "wolf vocal cords"
+  ],
+  "script": "The wolf’s howl can travel several kilometres—research shows it’s audible up to about 3–5 km under the right conditions. Its low‑frequency tones help pack members hear each other over long distances, a useful “long‑range call” before any GPS existed. While the sound isn’t meant to mimic wind, the eerie echo can certainly startle nearby animals. Bottom line: wolves have a built‑in alarm system that’s both practical and pretty spooky.",
+  "trend": "2026-W51",
+  "exact": true,
+  "trend_topic": "SCARIEST ANIMAL VOICES 😱",
+  "tags": [
+   "scariest animal sounds",
+   "weird animal facts",
+   "animal superlatives",
+   "wolf facts"
+  ]
+ },
+ {
+  "n": 42,
+  "animal": "elephant calf",
+  "title": "What makes baby elephants hilariously clumsy?",
+  "hook": "Watch the biggest toddlers stumble!",
+  "keywords": [
+   "baby elephant play",
+   "elephant calf funny",
+   "elephant herd interaction",
+   "elephant baby video"
+  ],
+  "script": "Elephant calves are surprisingly hefty, typically weighing 200–250 pounds (about 90–115 kg) when they’re born. Their large ears help dissipate heat, but they don’t act like sails that blow the youngsters off balance. As the calves wobble and splash, older herd members gently steer them away from trouble, though the youngsters often end up rolling in the mud like oversized puppies. Bottom line: even giants start out as adorable klutzes.",
+  "trend": "2026-W51",
+  "exact": true,
+  "trend_topic": "The Funniest Baby Elephant Moments 🤣🐘 Part(4)",
+  "tags": [
+   "funny baby animal moments",
+   "elephant facts",
+   "cute wildlife",
+   "baby elephant antics",
+   "animal humor"
+  ]
+ },
+ {
+  "n": 43,
+  "animal": "octopus",
+  "title": "What secret weapon does an octopus use to escape predators?",
+  "hook": "Ink that’s actually a smoke screen!",
+  "keywords": [
+   "octopus ink cloud",
+   "octopus escape",
+   "octopus defense",
+   "octopus closeup"
+  ],
+  "script": "When threatened, an octopus ejects a cloud of melanin‑rich ink that creates a dark visual smokescreen, temporarily obscuring a predator’s view. The ink also contains enzymes such as tyrosinase and catecholamines, which can interfere with a predator’s chemosensory cues, making it harder for the attacker to track the octopus. This two‑fold distraction lets the cephalopod slip away—just like a magician’s vanishing act.",
+  "trend": "2026-W51",
+  "exact": true,
+  "trend_topic": "Craziest facts about animals",
+  "tags": [
+   "craziest facts about animals",
+   "weird animal facts",
+   "animal defense facts",
+   "octopus facts",
+   "odd animal adaptations"
+  ]
+ },
+ {
+  "n": 44,
+  "animal": "Hyena",
+  "title": "Why does a hyena sound like a human scream?",
+  "hook": "Hear that terrifying laugh?",
+  "keywords": [
+   "hyena laughing",
+   "hyena night call",
+   "hyena vocalization",
+   "hyena pack"
+  ],
+  "script": "Why does a hyena sound like a human scream? Its “laugh” is actually a complex social call that signals excitement, submission or mild aggression within the clan. The high‑pitched giggle overlaps the frequency range of a human scream, which is why it feels oddly familiar. It’s not a long‑distance warning—research shows these calls are most effective over a few hundred metres. And no, the hyena isn’t laughing at us; it’s just communicating its mood.",
+  "trend": "2026-W51",
+  "exact": true,
+  "trend_topic": "SCARIEST ANIMAL VOICES 😱",
+  "tags": [
+   "scary animal sounds",
+   "animal scarier voices",
+   "wild fact zoo",
+   "hyena facts",
+   "animal sound compilation"
+  ]
+ },
+ {
+  "n": 45,
+  "animal": "leafcutter ant",
+  "title": "Can a tiny ant eat a whole leaf?",
+  "hook": "Ants devour leaves like pizza!",
+  "keywords": [
+   "leafcutter ant farming",
+   "ant leaf cutting",
+   "ant colony food",
+   "leafcutter ant closeup"
+  ],
+  "script": "Can a tiny ant eat a whole leaf? Leafcutter ants slice fragments up to a centimeter wide and carry them back to a fungal garden, where the fungus digests the plant material. A single colony can harvest up to fifty kilograms of foliage per year—more than a small backyard garden. Those ants are literally farming machines.",
+  "trend": "2026-W51",
+  "exact": true,
+  "trend_topic": "This Tiny Animal Is Actually a Food Monster! 😱",
+  "tags": [
+   "tiny animal eats a lot",
+   "weird animal adaptations",
+   "insect facts",
+   "food monster facts"
+  ]
+ },
+ {
+  "n": 46,
+  "animal": "leafcutter ant",
+  "title": "How can a tiny ant devour a whole leaf?",
+  "hook": "One ant eats a leaf whole!",
+  "keywords": [
+   "leafcutter ant colony",
+   "leafcutter ant cutting",
+   "leafcutter ant forest",
+   "leafcutter ant close up"
+  ],
+  "script": "How can a tiny ant handle a whole leaf? Leafcutter ants cut leaf fragments and carry them back to the nest, each worker typically transporting material that weighs up to about half its own body weight. The workers chew the fragments into a pulp that feeds a cultivated fungus, which in turn supplies food for the entire colony. One ant may move only a speck of debris, but millions of them work together, turning a modest garden into a bustling fungal farm.",
+  "trend": "2026-W52",
+  "exact": true,
+  "trend_topic": "This Tiny Animal Is Actually a Food Monster! 😱",
+  "tags": [
+   "tiny animal eats a lot",
+   "weird animal adaptations",
+   "leafcutter ant facts",
+   "odd animal behaviors",
+   "wild fact zoo"
+  ]
+ },
+ {
+  "n": 47,
+  "animal": "Hyena",
+  "title": "Why does a hyena scream like a human?",
+  "hook": "Hyena scream chills the night",
+  "keywords": [
+   "hyena laughing call",
+   "hyena night scream",
+   "hyena wildlife footage",
+   "hyena sound"
+  ],
+  "script": "Why does a hyena scream like a human? Female spotted hyenas emit a high‑pitched whoop that can sound eerily like a human scream, especially when they’re stressed or asserting dominance. The sound is produced by their regular larynx, but their unusually large vocal folds give them a broad range of calls—including the famous “laugh.” These calls can be heard from several hundred meters away, alerting rivals and startling nearby animals. So that night‑time shriek? Just a hyena doing its thing.",
+  "trend": "2026-W52",
+  "exact": true,
+  "trend_topic": "SCARIEST ANIMAL VOICES😱",
+  "tags": [
+   "weird animal sounds",
+   "scariest animal noises",
+   "hyena facts",
+   "odd animal behavior"
+  ]
+ },
+ {
+  "n": 48,
+  "animal": "dog",
+  "title": "How strong is a dog's nose?",
+  "hook": "Your dog smells things you never will.",
+  "keywords": [
+   "dog sniffing",
+   "dog nose close up",
+   "dog smelling grass",
+   "dog running"
+  ],
+  "script": "How strong is a dog's nose? Scientists estimate it is tens of thousands of times more sensitive than ours. A dog's nose has up to 300 million smell receptors, and we have about 6 million. Dogs can even smell in stereo, each nostril separately, so they know which direction a smell came from. So yes, your dog knows exactly where you hid the snacks.",
+  "trend": "2026-W52",
+  "tags": [
+   "dog facts",
+   "animal facts",
+   "weird animal facts"
+  ]
+ },
+ {
+  "n": 49,
+  "animal": "cat",
+  "title": "How much of its life does a cat spend sleeping?",
+  "hook": "Your cat has a full-time job: sleeping.",
+  "keywords": [
+   "cat sleeping",
+   "sleepy cat",
+   "kitten sleeping",
+   "cat yawning"
+  ],
+  "script": "How much does a cat really sleep? Most cats sleep around 12 to 16 hours every single day. That means a cat can spend about two thirds of its whole life asleep. Cats are hunters built for short bursts of energy, so they save power by napping. So when your cat ignores you all day, it is not being rude. It is just on a very serious energy saving plan.",
+  "trend": "2026-W52",
+  "tags": [
+   "cat facts",
+   "animal facts",
+   "weird animal facts"
+  ]
+ },
+ {
+  "n": 50,
+  "animal": "horse",
+  "title": "Can horses really sleep standing up?",
+  "hook": "This animal naps without lying down.",
+  "keywords": [
+   "horse standing in field",
+   "horse resting",
+   "horses in meadow",
+   "horse close up"
+  ],
+  "script": "Can a horse really sleep standing up? Yes. Horses have a special locking system in their legs called the stay apparatus, so they can doze on their feet without falling over. This helps them run away fast if danger comes. But for deep dream sleep they still need to lie down, usually just for a short time. A horse basically has a built in standing bed.",
+  "trend": "2026-W52",
+  "tags": [
+   "horse facts",
+   "animal facts",
+   "weird animal facts"
+  ]
+ },
+ {
+  "n": 51,
+  "animal": "elephant",
+  "title": "Why can't elephants jump?",
+  "hook": "The biggest land animal has one thing it can't do.",
+  "keywords": [
+   "elephant walking",
+   "elephant herd",
+   "african elephant",
+   "elephant in savanna"
+  ],
+  "script": "Why can't elephants jump? Their legs are built like strong pillars to carry up to six tonnes of weight, and their bones point straight down instead of being springy. Elephants also always keep at least one foot on the ground when they move, even when walking fast. So the biggest land animal on Earth can do almost anything, except a simple jump. No basketball career for them.",
+  "trend": "2026-W52",
+  "tags": [
+   "elephant facts",
+   "animal facts",
+   "weird animal facts"
+  ]
+ },
+ {
+  "n": 52,
+  "animal": "dolphin",
+  "title": "How do dolphins sleep without drowning?",
+  "hook": "Dolphins sleep with half their brain awake.",
+  "keywords": [
+   "dolphins swimming",
+   "dolphin underwater",
+   "dolphin jumping",
+   "dolphin pod"
+  ],
+  "script": "How do dolphins sleep without drowning? They let only half of their brain sleep at a time. The other half stays awake to keep them breathing and watching for danger. Dolphins must breathe air at the surface, so they can never fully switch off. They often keep one eye open while resting, too. Imagine sleeping and doing your homework at the same time.",
+  "trend": "2026-W52",
+  "tags": [
+   "dolphin facts",
+   "animal facts",
+   "weird animal facts"
+  ]
+ },
+ {
+  "n": 53,
+  "animal": "penguin",
+  "title": "How deep can an emperor penguin dive?",
+  "hook": "This bird dives deeper than a submarine tour.",
+  "keywords": [
+   "emperor penguin",
+   "penguin swimming underwater",
+   "penguins on ice",
+   "penguin colony"
+  ],
+  "script": "How deep can a penguin dive? Emperor penguins have been recorded diving more than 500 meters deep, and some dives last over 20 minutes. They slow their heartbeat to save oxygen while they hunt for fish and squid in the dark. On land they waddle like they are wearing tight shoes, but underwater they are some of the best divers of all birds.",
+  "trend": "2026-W52",
+  "tags": [
+   "penguin facts",
+   "animal facts",
+   "weird animal facts"
+  ]
+ },
+ {
+  "n": 54,
+  "animal": "bee",
+  "title": "How many flowers do bees visit for one jar of honey?",
+  "hook": "One jar of honey is a giant team project.",
+  "keywords": [
+   "bee on flower",
+   "honey bee",
+   "bees flying",
+   "bee collecting pollen"
+  ],
+  "script": "How hard do bees work for honey? To make about one pound of honey, bees visit around two million flowers. One worker bee makes only about a twelfth of a teaspoon of honey in her whole life. So every spoon of honey you eat is the life's work of many tiny workers. Next time, maybe say thank you before your toast.",
+  "trend": "2026-W52",
+  "tags": [
+   "bee facts",
+   "animal facts",
+   "weird animal facts"
+  ]
+ },
+ {
+  "n": 55,
+  "animal": "zebra",
+  "title": "Are any two zebras' stripes the same?",
+  "hook": "No two zebras look exactly alike.",
+  "keywords": [
+   "zebra close up",
+   "zebras in savanna",
+   "zebra herd",
+   "zebra walking"
+  ],
+  "script": "Are all zebra stripes the same? No. Every zebra has its own unique stripe pattern, a bit like a human fingerprint. Scientists can tell individual zebras apart just from their stripes. And studies show the stripes help keep biting flies away, because flies have trouble landing on them. So a zebra wears a personal barcode that is also bug spray.",
+  "trend": "2026-W52",
+  "tags": [
+   "zebra facts",
+   "animal facts",
+   "weird animal facts"
+  ]
+ },
+ {
+  "n": 56,
+  "animal": "tiger",
+  "title": "Are a tiger's stripes on its skin too?",
+  "hook": "Shave a tiger and the stripes are still there.",
+  "keywords": [
+   "tiger walking",
+   "tiger close up",
+   "bengal tiger",
+   "tiger in forest"
+  ],
+  "script": "Where are a tiger's stripes? Not just on its fur. A tiger's skin is striped too, so if you shaved one, which please do not, you would still see the pattern. And like zebras, every tiger has its own unique stripes. The stripes help it hide in tall grass and shadows. The ultimate permanent tattoo, and it comes with very sharp claws.",
+  "trend": "2026-W52",
+  "tags": [
+   "tiger facts",
+   "animal facts",
+   "weird animal facts"
+  ]
+ },
+ {
+  "n": 57,
+  "animal": "duck",
+  "title": "Can ducks sleep with one eye open?",
+  "hook": "Ducks keep watch even while sleeping.",
+  "keywords": [
+   "ducks on pond",
+   "duck sleeping",
+   "duck swimming",
+   "mallard duck"
+  ],
+  "script": "Can a duck sleep with one eye open? Yes. Ducks can rest one half of the brain while the other half stays alert, and the open eye watches for danger. In one study, ducks sleeping at the edge of a row kept their outside eye open much more often. So the duck at the end of the line is basically the night security guard.",
+  "trend": "2026-W52",
+  "tags": [
+   "duck facts",
+   "animal facts",
+   "weird animal facts"
+  ]
+ },
+ {
+  "n": 58,
+  "animal": "polar bear",
+  "title": "What color is a polar bear's skin?",
+  "hook": "A polar bear isn't really white.",
+  "keywords": [
+   "polar bear",
+   "polar bear on ice",
+   "polar bear walking",
+   "polar bear swimming"
+  ],
+  "script": "What color is a polar bear's skin? Black. And its fur is not actually white either. Each hair is see through and hollow, and it only looks white because it reflects light, like snow does. The black skin underneath helps soak up heat from the sun. So the most famous white animal in the Arctic is secretly a black animal in a clever coat.",
+  "trend": "2026-W52",
+  "tags": [
+   "polar bear facts",
+   "animal facts",
+   "weird animal facts"
+  ]
+ },
+ {
+  "n": 59,
+  "animal": "kangaroo",
+  "title": "Why can't kangaroos walk backwards?",
+  "hook": "This animal can only go forward.",
+  "keywords": [
+   "kangaroo hopping",
+   "kangaroo standing",
+   "kangaroos in field",
+   "kangaroo close up"
+  ],
+  "script": "Why can't kangaroos walk backwards? Their big, strong tail and huge back feet are made for moving forward, so stepping backwards is almost impossible for them. Instead they hop forward, and a big kangaroo can cover several meters in one jump. It is one reason the kangaroo is on Australia's coat of arms, an animal that only moves forward.",
+  "trend": "2026-W52",
+  "tags": [
+   "kangaroo facts",
+   "animal facts",
+   "weird animal facts"
+  ]
+ },
+ {
+  "n": 60,
+  "animal": "owl",
+  "title": "How far can an owl turn its head?",
+  "hook": "This bird can almost look straight behind itself.",
+  "keywords": [
+   "owl turning head",
+   "owl close up",
+   "barn owl",
+   "owl in tree"
+  ],
+  "script": "How far can an owl turn its head? Up to about 270 degrees, three quarters of a full circle. Owls need this because their eyes are fixed in place and cannot move like ours. Special blood vessels and extra neck bones let them twist without hurting themselves. So if an owl is staring at you over its own back, that is completely normal.",
+  "trend": "2026-W52",
+  "tags": [
+   "owl facts",
+   "animal facts",
+   "weird animal facts"
+  ]
+ },
+ {
+  "n": 61,
+  "animal": "camel",
+  "title": "What is really inside a camel's hump?",
+  "hook": "It's not water.",
+  "keywords": [
+   "camel walking in desert",
+   "camel close up",
+   "camels in desert",
+   "camel caravan"
+  ],
+  "script": "What is inside a camel's hump? Not water. It is mostly fat. Camels can use that fat for energy when food is hard to find in the desert. And they can drink a huge amount of water very fast, about a hundred liters in just a few minutes. So the hump is a snack bag, and the camel itself is the water bottle.",
+  "trend": "2026-W52",
+  "tags": [
+   "camel facts",
+   "animal facts",
+   "weird animal facts"
+  ]
+ }
 ]
