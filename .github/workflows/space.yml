@@ -74,8 +74,9 @@ jobs:
             # Masab 17 Dec: every edit must look different -> edits3 queue rotates templates (whatif/guess/rank); old edit2 only when it is empty
             # Masab 22 Dec ("jo karna hai karo, behtar se behtar"): edits2 now made with Remotion + real NASA pictures/clips
             # (spacefacts/remo); if that fails, the old edit2 renderer makes the Short so no slot is missed
-            remo() { python spacefacts/remo/prep.py next && cd spacefacts/remo && npm ci --no-audit --no-fund && npx remotion browser ensure \
-              && npx remotion render src/index.ts Edit ../out/video.mp4 --props=public/props.json --concurrency=4 --crf=19 && cd ../..; }
+            # NO_3D: the 3D shots wait for Masab's OK on the 3D sample (samples before new styles)
+            remo() { NO_3D=1 python spacefacts/remo/prep.py next && cd spacefacts/remo && npm ci --no-audit --no-fund && npx remotion browser ensure \
+              && npx remotion render src/index.ts Edit ../out/video.mp4 --props=public/props.json --concurrency=4 --crf=19 --gl=swangle && cd ../..; }
             python spacefacts/edit/edit3.py || remo || { cd "$GITHUB_WORKSPACE"; python spacefacts/edit/edit2.py; }
           else
             FACTS_DIR=spacefacts python animalfacts/make.py ${{ inputs.n }}

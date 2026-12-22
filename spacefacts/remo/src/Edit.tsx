@@ -1,11 +1,12 @@
 import React from 'react';
+import {Shot3D} from './Three3D';
 import {CameraMotionBlur} from '@remotion/motion-blur';
 import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, continueRender, delayRender, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
 export type Shot = {
   s: number; d: number; k: string; img: string; img2?: string;
   l1?: string; l2?: string; name?: string; name2?: string;
-  stage?: number; title?: string; sub?: string; lines?: string[];
+  stage?: number; title?: string; sub?: string; lines?: string[]; td?: string;
 };
 export type Props = {fps: number; dur: number; drop: number; beat: number; fx: string; bar: string[]; shots: Shot[]};
 
@@ -137,7 +138,11 @@ const ShotView: React.FC<{sh: Shot; p: Props; idx: number}> = ({sh, p, idx}) => 
           <feBlend in="rg" in2="b2" mode="screen" />
         </filter>
       </svg>
-      {sh.k === 'pair' && sh.img2 ? (
+      {sh.td ? (
+        <AbsoluteFill style={{filter: grade, transform: `scale(${1 + (p.fx === 'classic' ? 0.14 : 0.2) * (afterDrop ? Math.exp(-t / 3) : 0)})`}}>
+          <Shot3D body={sh.td} kind={sh.k} d={sh.d} seed={idx} />
+        </AbsoluteFill>
+      ) : sh.k === 'pair' && sh.img2 ? (
         <AbsoluteFill style={{filter: grade}}>
           {[sh.img, sh.img2].map((im, k) => (
             <div key={k} style={{position: 'absolute', top: BAR_Y + BAR_H + k * 620, height: 620, width: 1080, overflow: 'hidden'}}>

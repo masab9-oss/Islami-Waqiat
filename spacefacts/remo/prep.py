@@ -195,6 +195,17 @@ def fetch(body, k, edit):
     return files
 
 
+HAS_3D = ["sun", "earth", "moon", "mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "blackhole"]
+
+
+def copy_tex():
+    import shutil
+    for b in HAS_3D:
+        src = os.path.join(DIR, "edit", "tex", b + ".jpg")
+        if os.path.exists(src):
+            shutil.copy(src, os.path.join(PUB, f"tex_{b}.jpg"))
+
+
 def main():
     edits = json.load(open(os.path.join(DIR, "edits2.json")))
     if sys.argv[1] == "next":   # daily Short (Masab 22 Dec: "jo karna hai karo, behtar se behtar"): next unused edits2
@@ -213,7 +224,7 @@ def main():
     os.makedirs(PUB, exist_ok=True)
     os.makedirs(E2.OUT, exist_ok=True)
     for f in os.listdir(PUB):
-        if f.startswith("img_") or f in ("props.json", "music.wav"):
+        if f.startswith(("img_", "tex_")) or f in ("props.json", "music.wav"):
             os.remove(os.path.join(PUB, f))
     music, credit = (sys.argv[2] if len(sys.argv) > 2 else ""), os.environ.get("MUSIC_CREDIT", "")
     if not music:
@@ -242,6 +253,7 @@ def main():
             bodies.append(a[0])
         elif k in ("pair", "grid"):
             bodies += list(a[0]) if k == "grid" else list(a)
+    copy_tex()
     imgs = {b: fetch(b, i, edit) for i, b in enumerate(dict.fromkeys(bodies))}
     use = {b: 0 for b in imgs}
 
@@ -271,13 +283,16 @@ def main():
             sh.update(img=pick(bodies[0]))
         else:
             sh.update(img=pick(a[0]), name=NM.get(a[0], ""))
+            # Masab 22 Dec: real 3D (Remotion Three) for the fly-in / orbit shots of bodies we can model
+            if k in ("zoom", "spin") and a[0] in HAS_3D and not os.environ.get("NO_3D"):
+                sh["td"] = a[0]
         shots.append(sh)
     props = {"fps": FPS, "dur": round(total * FPS), "drop": round(drop_v * FPS), "beat": period * FPS,
              "fx": edit.get("fx", "classic"), "bar": list(edit["pov"][:2]), "shots": shots}
     json.dump(props, open(os.path.join(PUB, "props.json"), "w"), ensure_ascii=False, indent=1)
     m = E2.meta(edit)
     m["description"] = m["description"].replace("Planet textures: Solar System Scope (CC BY 4.0).",
-                                                "Images: NASA (images.nasa.gov, public domain).")
+                                                "Images: NASA (images.nasa.gov, public domain). 3D planet textures: Solar System Scope (CC BY 4.0).")
     if credit:
         m["description"] += "\n\nMusic: " + credit + "\nMusic provided by NoCopyrightSounds"
     json.dump(m, open(os.path.join(E2.OUT, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)

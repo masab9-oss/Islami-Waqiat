@@ -41,7 +41,7 @@ jobs:
       - name: Render (Remotion)
         run: |
           cd spacefacts/remo && START=$(date +%s)
-          npx remotion render src/index.ts Edit ../out/video.mp4 --props=public/props.json --concurrency=4 --crf=19
+          npx remotion render src/index.ts Edit ../out/video.mp4 --props=public/props.json --concurrency=4 --crf=19 --gl=swangle
           echo "render took $(( $(date +%s) - START )) s"
       - name: Send to Telegram
         env:

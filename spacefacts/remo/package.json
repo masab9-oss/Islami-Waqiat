@@ -5,10 +5,14 @@
     "render": "remotion render src/index.ts Edit out/video.mp4 --props=public/props.json"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "4.0.551",
     "@remotion/motion-blur": "^4.0.551",
+    "@remotion/three": "^4.0.551",
+    "@types/three": "^0.170.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "remotion": "4.0.551"
+    "remotion": "4.0.551",
+    "three": "^0.170.0"
   }
 }
