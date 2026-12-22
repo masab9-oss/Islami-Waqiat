@@ -81,7 +81,9 @@ def nasa_images(body, want=4, extra=None):
 
 
 # NASA Scientific Visualization Studio pages (public domain moving animations), checked by hand per body
-SVS = {"blackhole": [13326]}
+SVS = {}
+# direct SVS files (the SVS api page is not JSON for scripts): black hole accretion disk simulation (SVS 13326)
+SVS_MP4 = {"blackhole": ["https://svs.gsfc.nasa.gov/vis/a010000/a013300/a013326/Black_Hole_Accretion_Disk_Sim_1080.mp4"]}
 MOVE = re.compile(r"animation|visualization|simulation|time-?lapse|flyby|fly-?through|zoom|rotat|spin|view of", re.I)
 
 
@@ -104,7 +106,7 @@ def _svs_mp4s(pid):
 
 def nasa_videos(body, want=2):
     """Moving NASA clips of exactly this body (SVS first, then NASA video library titles that name it)."""
-    urls = []
+    urls = list(SVS_MP4.get(body, []))
     for pid in SVS.get(body, []):
         try:
             urls += _svs_mp4s(pid)
