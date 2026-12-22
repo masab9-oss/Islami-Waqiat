@@ -1,6 +1,6 @@
 {
  "title": "Bhediya Aaya (asal kahani)",
- "voice_style": "Read this Urdu story like a gripping, fun Pakistani storyteller on a viral reel: energetic natural pace, dramatic and tense at the start, cheeky and funny in the comic parts (the sweet-maker, the barber, the Chaudhry), soft and emotional for the grandmother, triumphant at the end. Short natural pauses. Read the last 'subscribe' line warmly and clearly.",
+ "voice_style": "Read this Urdu story like a gripping, fun Pakistani storyteller on a viral reel: energetic natural pace, dramatic and tense at the start, cheeky and funny in the comic parts (the sweet-maker, the barber, the Chaudhry), soft and emotional for the grandmother, triumphant at the end. Short natural pauses. Read the last line (subscribe and share with friends) warmly and clearly.",
  "look": "cinematic hand-painted anime film style, dramatic lighting, rich colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
  "max_seconds": 100,
  "cast": {
@@ -183,7 +183,7 @@
    ]
   },
   {
-   "text": "کبھی کبھی جسے دنیا جھوٹا کہتی ہے، وہ بس کسی اپنے کے لیے آواز اٹھا رہا ہوتا ہے۔ ایسی ہی اصل کہانیاں سننے کے لیے، چینل کو سبسکرائب کریں۔",
+   "text": "کبھی کبھی جسے دنیا جھوٹا کہتی ہے، وہ بس کسی اپنے کے لیے آواز اٹھا رہا ہوتا ہے۔ ایسی ہی اصل کہانیاں سننے کے لیے، چینل کو سبسکرائب کریں، اور اپنے دوستوں کے ساتھ شیئر کریں۔",
    "prompt": "{boy} sitting beside {dadi} outside the mountain hut at sunrise, sheep around them, peaceful golden light, emotional",
    "sfx": [
     [
