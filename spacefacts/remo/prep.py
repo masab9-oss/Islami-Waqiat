@@ -80,13 +80,95 @@ def nasa_images(body, want=4, extra=None):
     return out
 
 
+# NASA Scientific Visualization Studio pages (public domain moving animations), checked by hand per body
+SVS = {"blackhole": [13326]}
+MOVE = re.compile(r"animation|visualization|simulation|time-?lapse|flyby|fly-?through|zoom|rotat|spin|view of", re.I)
+
+
+def _svs_mp4s(pid):
+    found = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            u = str(o.get("url", ""))
+            if u.endswith(".mp4") and 600 <= int(o.get("width") or 0) <= 1920:
+                found.append(u.replace("http://", "https://"))
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(json.loads(_get(f"https://svs.gsfc.nasa.gov/api/{pid}")))
+    return found[:2]
+
+
+def nasa_videos(body, want=2):
+    """Moving NASA clips of exactly this body (SVS first, then NASA video library titles that name it)."""
+    urls = []
+    for pid in SVS.get(body, []):
+        try:
+            urls += _svs_mp4s(pid)
+        except Exception as e:  # noqa: BLE001
+            print("svs failed", pid, e)
+        if len(urls) >= want:
+            break
+    for q in Q.get(body, [body])[:1]:
+        if len(urls) >= want:
+            break
+        try:
+            items = json.loads(_get("https://images-api.nasa.gov/search?" + urllib.parse.urlencode(
+                {"q": q, "media_type": "video"}))).get("collection", {}).get("items", [])[:25]
+        except Exception as e:  # noqa: BLE001
+            print("nasa video search failed", e)
+            items = []
+        for it in items:
+            t = it["data"][0].get("title", "")
+            if BAD.search(t) or not MOVE.search(t) or not any(w in t.lower() for w in NEED.get(body, [body])):
+                continue
+            try:
+                fl = json.loads(_get(it["href"], 30))
+                mp4 = [f for f in fl if f.endswith("~mobile.mp4")] or [f for f in fl if f.endswith("~small.mp4")]
+                if mp4:
+                    urls.append(mp4[0].replace("http://", "https://"))
+                    print("nasa video", body, t)
+            except Exception:  # noqa: BLE001
+                continue
+            if len(urls) >= want:
+                break
+    out = []
+    for i, u in enumerate(urls[:want]):
+        raw = os.path.join(PUB, f"raw_{body}_{i}.mp4")
+        fn = f"img_{body}_v{i}.mp4"
+        try:
+            subprocess.run(["curl", "-sL", "--retry", "2", "-m", "180", "-o", raw, u], check=True)
+            # 5 s from a few seconds in (skips title cards), muted, 1080 wide, constant 30 fps
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "3", "-i", raw, "-t", "5", "-an", "-vf",
+                            "scale=1080:-2,fps=30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                            "-pix_fmt", "yuv420p", os.path.join(PUB, fn)], check=True)
+            out.append(fn)
+            print("video", body, u)
+        except Exception as e:  # noqa: BLE001
+            print("video failed", u, e)
+        if os.path.exists(raw):
+            os.remove(raw)
+    return out
+
+
 def fetch(body, k, edit):
-    """-> list of local file names (public/) for this body."""
-    files = []
+    """-> list of local file names (public/) for this body: moving clips first, then pictures."""
+    files = nasa_videos(body)
     for i, (nid, url) in enumerate(nasa_images(body, 4, (edit.get("nasa") or {}).get(body))):
         fn = f"img_{body}_{i}.jpg"
         try:
-            raw = _get(url, 60)
+            raw = None
+            for u in (url, url.replace("~large", "~medium"), url.replace("~large", "~orig")):
+                try:
+                    raw = _get(u, 60)
+                    break
+                except Exception as e:  # noqa: BLE001
+                    print("nasa try failed", u, e)
+            if raw is None:
+                continue
             p = os.path.join(PUB, fn)
             open(p, "wb").write(raw)
             im = Image.open(p).convert("RGB")
@@ -96,15 +178,17 @@ def fetch(body, k, edit):
             im.save(p, quality=90)
             files.append(fn)
             print("nasa", body, nid, im.size)
+            if len(files) >= 5:
+                break
         except Exception as e:  # noqa: BLE001
             print("nasa download failed", nid, e)
-    if not files:   # own render of exactly this body
+    if not files or all(f.endswith(".mp4") for f in files):   # own render of exactly this body
         img = np.zeros((E2.H, E2.W, 3), np.float32)   # renderers expect the full frame
         E2.draw_body(img, body, E2.W // 2, E2.H // 2, 380, 1.0)
         img = img[E2.H // 2 - 540:E2.H // 2 + 540]
         fn = f"img_{body}_own.jpg"
         Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).save(os.path.join(PUB, fn), quality=92)
-        files = [fn]
+        files = files + [fn]
         print("own render", body)
     return files
 

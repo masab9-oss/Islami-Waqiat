@@ -1,5 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Img, Sequence, continueRender, delayRender, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {CameraMotionBlur} from '@remotion/motion-blur';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, continueRender, delayRender, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
 export type Shot = {
   s: number; d: number; k: string; img: string; img2?: string;
@@ -35,15 +36,22 @@ const Rich: React.FC<{text: string; base: string}> = ({text, base}) => {
 
 const ease = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 
-/** Real NASA picture: blurred cover behind, sharp contained picture in front. */
-const Pic: React.FC<{src: string; transform: string; filter?: string; dim?: number; fit?: 'contain' | 'cover'}> = ({src, transform, filter, dim = 1, fit = 'contain'}) => (
-  <AbsoluteFill style={{filter}}>
-    <Img src={staticFile(src)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: `blur(38px) brightness(${0.45 * dim})`, transform: 'scale(1.2)'}} />
-    <AbsoluteFill style={{transform, transformOrigin: '50% 58%'}}>
-      <Img src={staticFile(src)} style={{position: 'absolute', top: BAR_Y + BAR_H, width: '100%', height: 1920 - BAR_Y - BAR_H - 120, objectFit: fit, filter: `brightness(${dim})`}} />
+/** A NASA picture (.jpg) or moving NASA clip (.mp4, muted). */
+const Media: React.FC<{src: string; style: React.CSSProperties}> = ({src, style}) =>
+  src.endsWith('.mp4') ? <OffthreadVideo src={staticFile(src)} muted style={style} /> : <Img src={staticFile(src)} style={style} />;
+
+/** Real NASA picture/clip: blurred cover behind, sharp contained picture in front. */
+const Pic: React.FC<{src: string; transform: string; filter?: string; dim?: number; fit?: 'contain' | 'cover'}> = ({src, transform, filter, dim = 1, fit = 'contain'}) => {
+  const vid = src.endsWith('.mp4');
+  return (
+    <AbsoluteFill style={{filter}}>
+      <Media src={src} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: `blur(38px) brightness(${0.45 * dim})`, transform: 'scale(1.2)'}} />
+      <AbsoluteFill style={{transform, transformOrigin: '50% 58%'}}>
+        <Media src={src} style={{position: 'absolute', top: vid ? 0 : BAR_Y + BAR_H, width: '100%', height: vid ? 1920 : 1920 - BAR_Y - BAR_H - 120, objectFit: vid ? 'cover' : fit, filter: `brightness(${dim})`}} />
+      </AbsoluteFill>
     </AbsoluteFill>
-  </AbsoluteFill>
-);
+  );
+};
 
 const Bar: React.FC<{l1: string; l2: string; pop: number}> = ({l1, l2, pop}) => (
   <div style={{position: 'absolute', top: BAR_Y, left: 0, width: 1080, height: BAR_H, background: 'white', display: 'flex', flexDirection: 'column',
@@ -73,37 +81,46 @@ const Grain: React.FC<{f: number}> = ({f}) => (
   </svg>
 );
 
+const MovingPic: React.FC<{src: string; at: (t: number) => {tf: string; grade: string; dim: number}; fit: 'contain' | 'cover'}> = ({src, at, fit}) => {
+  const m = at(useCurrentFrame());
+  return <Pic src={src} transform={m.tf} filter={m.grade} dim={m.dim} fit={fit} />;
+};
+
 const ShotView: React.FC<{sh: Shot; p: Props; idx: number}> = ({sh, p, idx}) => {
   const t = useCurrentFrame();            // frame inside this shot
   const {fps} = useVideoConfig();
   const g = sh.s + t;                      // global frame
   const pr = t / Math.max(1, sh.d);
   const afterDrop = sh.s >= p.drop - 1 && sh.k !== 'chat' && sh.k !== 'pov';
-  const cutK = afterDrop ? Math.exp(-t / 3) : 0;
-  const ph = g >= p.drop ? ((g - p.drop) % p.beat) / fps : 9;
-  const pulse = g >= p.drop ? 0.03 * Math.exp(-ph * 7) : 0;
   const rnd = (k: string) => random(`${idx}-${k}`) * 2 - 1;
 
-  // motion of the picture for this kind of shot
-  let sc = 1, rot = 0, tx = 0, ty = 0, blur = 0, dim = 1;
-  if (sh.k === 'chat') { sc = 1 + 0.12 * ease(pr); rot = 2 * pr * (idx % 2 ? 1 : -1); }
-  if (sh.k === 'pov') { sc = interpolate(spring({frame: t, fps, config: {damping: 14}}), [0, 1], [1.5, 1.05]); }
-  if (sh.k === 'zoom') sc = 0.85 + 0.45 * ease(pr);
-  if (sh.k === 'spin') { sc = 1.15; rot = (rnd('r') > 0 ? 1 : -1) * 14 * pr; }
-  if (sh.k === 'close') { sc = 1.9 + 0.3 * pr; tx = rnd('x') * 140; ty = rnd('y') * 120; }
-  if (sh.k === 'warp') { sc = 1 + 2.6 * pr * pr; blur = 14 * pr; }
-  if (sh.k === 'stage') sc = 1 + 0.12 * (sh.stage ?? 1) + 0.1 * ease(pr);
-  if (sh.k === 'info') { sc = 1.1 + 0.08 * pr; dim = 0.42; }
-  // per-style cut transitions (Masab 21 Dec: every edit looks different)
-  let shake = 0, flash = 0, split = 0;
-  if (p.fx === 'classic') { sc += 0.14 * cutK; flash = 0.55 * cutK; }
-  if (p.fx === 'stages') { shake = 26 * cutK; blur += 9 * cutK; sc += 0.2 * cutK; }
-  if (p.fx === 'mono') { split = 22 * cutK; }
-  sc += pulse;
-  tx += shake * Math.sin(t * 2.7); ty += shake * Math.cos(t * 3.3);
-  const tf = `translate(${tx}px, ${ty}px) scale(${sc}) rotate(${rot}deg)`;
-  const grade = (p.fx === 'mono' ? 'grayscale(1) contrast(1.35) ' : 'contrast(1.12) saturate(1.2) ') + (blur > 0.2 ? `blur(${blur}px)` : '') + (split > 1 ? ' url(#rgb)' : '');
+  const motion = (t: number) => {   // motion of the picture at (sub)frame t of this shot
+    const pr = t / Math.max(1, sh.d), g = sh.s + t;
+    const cutK = afterDrop ? Math.exp(-t / 3) : 0;
+    const ph = g >= p.drop ? ((g - p.drop) % p.beat) / fps : 9;
+    const pulse = g >= p.drop ? 0.03 * Math.exp(-ph * 7) : 0;
+    let sc = 1, rot = 0, tx = 0, ty = 0, blur = 0, dim = 1;
+    if (sh.k === 'chat') { sc = 1 + 0.12 * ease(pr); rot = 2 * pr * (idx % 2 ? 1 : -1); }
+    if (sh.k === 'pov') { sc = interpolate(spring({frame: t, fps, config: {damping: 14}}), [0, 1], [1.5, 1.05]); }
+    if (sh.k === 'zoom') sc = 0.85 + 0.45 * ease(pr);
+    if (sh.k === 'spin') { sc = 1.15; rot = (rnd('r') > 0 ? 1 : -1) * 14 * pr; }
+    if (sh.k === 'close') { sc = 1.9 + 0.3 * pr; tx = rnd('x') * 140; ty = rnd('y') * 120; }
+    if (sh.k === 'warp') { sc = 1 + 2.6 * pr * pr; blur = 14 * pr; }
+    if (sh.k === 'stage') sc = 1 + 0.12 * (sh.stage ?? 1) + 0.1 * ease(pr);
+    if (sh.k === 'info') { sc = 1.1 + 0.08 * pr; dim = 0.42; }
+    // per-style cut transitions (Masab 21 Dec: every edit looks different)
+    let shake = 0, flash = 0, split = 0;
+    if (p.fx === 'classic') { sc += 0.14 * cutK; flash = 0.55 * cutK; }
+    if (p.fx === 'stages') { shake = 26 * cutK; blur += 9 * cutK; sc += 0.2 * cutK; }
+    if (p.fx === 'mono') { split = 22 * cutK; }
+    sc += pulse;
+    tx += shake * Math.sin(t * 2.7); ty += shake * Math.cos(t * 3.3);
+    const tf = `translate(${tx}px, ${ty}px) scale(${sc}) rotate(${rot}deg)`;
+    const grade = (p.fx === 'mono' ? 'grayscale(1) contrast(1.35) ' : 'contrast(1.12) saturate(1.2) ') + (blur > 0.2 ? `blur(${blur}px)` : '') + (split > 1 ? ' url(#rgb)' : '');
 
+    return {tf, grade, flash, dim, split};
+  };
+  const {flash, split, grade, dim, tf} = motion(t);
   const barL = sh.k === 'chat' || sh.k === 'pov' ? [sh.l1 ?? '', sh.l2 ?? ''] : sh.k === 'info' ? ['Subscribe for a new', 'space edit every day ☠️'] : p.bar;
   const pop = sh.k === 'chat' || sh.k === 'pov' ? interpolate(spring({frame: t, fps, config: {damping: 12, stiffness: 200}}), [0, 1], [0.6, 1]) : 1;
 
@@ -124,13 +141,20 @@ const ShotView: React.FC<{sh: Shot; p: Props; idx: number}> = ({sh, p, idx}) => 
         <AbsoluteFill style={{filter: grade}}>
           {[sh.img, sh.img2].map((im, k) => (
             <div key={k} style={{position: 'absolute', top: BAR_Y + BAR_H + k * 620, height: 620, width: 1080, overflow: 'hidden'}}>
-              <Img src={staticFile(im)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.05 + 0.15 * pr + (k ? 0 : 0.05)})`}} />
+              <Media src={im} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.05 + 0.15 * pr + (k ? 0 : 0.05)})`}} />
               <div style={{position: 'absolute', top: 30, width: 1080, textAlign: 'center', fontFamily: 'Anton', fontSize: 70, color: 'white', textShadow: '0 4px 0 #000, 0 0 20px #000'}}>{k ? sh.name2 : sh.name}</div>
             </div>
           ))}
         </AbsoluteFill>
       ) : (
-        <Pic src={sh.img} transform={tf} filter={grade} dim={dim} fit={sh.k === 'close' || sh.k === 'warp' ? 'cover' : 'contain'} />
+        ['zoom', 'close', 'warp', 'spin'].includes(sh.k) ? (
+          // real camera motion blur on the fast moves (@remotion/motion-blur)
+          <CameraMotionBlur shutterAngle={200} samples={5}>
+            <MovingPic src={sh.img} at={motion} fit={sh.k === 'close' || sh.k === 'warp' ? 'cover' : 'contain'} />
+          </CameraMotionBlur>
+        ) : (
+          <Pic src={sh.img} transform={tf} filter={grade} dim={dim} fit={sh.k === 'close' || sh.k === 'warp' ? 'cover' : 'contain'} />
+        )
       )}
       {sh.k === 'warp' && (
         <AbsoluteFill style={{background: 'repeating-conic-gradient(from 0deg at 50% 58%, rgba(255,255,255,.55) 0deg .6deg, transparent .6deg 7deg)',
