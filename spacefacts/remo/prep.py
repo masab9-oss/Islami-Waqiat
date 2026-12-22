@@ -143,8 +143,12 @@ def nasa_videos(body, want=2):
         fn = f"img_{body}_v{i}.mp4"
         try:
             subprocess.run(["curl", "-sL", "--retry", "2", "-m", "180", "-o", raw, u], check=True)
-            # 5 s from a few seconds in (skips title cards), muted, 1080 wide, constant 30 fps
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "3", "-i", raw, "-t", "5", "-an", "-vf",
+            # 5 s from ~40% into the clip: NASA clips open (and often close) with text/title cards (22 Dec sample
+            # showed one), the middle is the footage. Muted, 1080 wide, constant 30 fps.
+            dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", raw],
+                                       capture_output=True, text=True).stdout.strip() or 0)
+            st = max(3.0, min(dur * 0.4, dur - 6)) if dur > 9 else 0.0
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{st:.2f}", "-i", raw, "-t", "5", "-an", "-vf",
                             "scale=1080:-2,fps=30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                             "-pix_fmt", "yuv420p", os.path.join(PUB, fn)], check=True)
             out.append(fn)
