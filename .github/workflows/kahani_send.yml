@@ -29,6 +29,11 @@ jobs:
           CAPTION: ${{ inputs.caption }}
         run: |
           v=$(ls *.mp4 | head -1)
+          if [ $(stat -c%s "$v") -gt 47000000 ]; then   # Telegram bot limit is 50 MB
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+            ffmpeg -v error -i "$v" -c:v libx264 -preset medium -b:v 3000k -maxrate 3400k -bufsize 6000k -c:a copy -movflags +faststart small.mp4
+            v=small.mp4; ls -la small.mp4
+          fi
           curl -s --retry 3 --retry-all-errors --retry-delay 10 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
             --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
             --form-string "caption=${CAPTION}" -F "video=@$v" | head -c 150; echo
