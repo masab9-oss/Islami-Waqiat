@@ -166,6 +166,29 @@ def pcm(path):
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 
 
+def says_cta(mp3):
+    """Gemini listens to the voice part: True if it says subscribe / follow / channel (or no answer = unsafe)."""
+    key = os.environ.get("GEMINI_KEY", "").strip()
+    data = base64.b64encode(open(mp3, "rb").read()).decode()
+    q = ("Listen to this Urdu audio. Does the speaker say the word subscribe (سبسکرائب), follow (فالو) or channel (چینل), "
+         "or ask the listener to like, share or follow, anywhere? Reply JSON only: {\"cta\": true or false}")
+    import urllib.request
+    for model in ("gemini-flash-lite-latest", "gemini-flash-latest"):
+        body = {"contents": [{"parts": [{"text": q}, {"inline_data": {"mime_type": "audio/mp3", "data": data}}]}],
+                "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
+        try:
+            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
+                                         data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+            out = json.loads(urllib.request.urlopen(req, timeout=120).read())
+            txt = "".join(x.get("text", "") for x in out["candidates"][0]["content"]["parts"])
+            r = json.loads(txt[txt.index("{"): txt.rindex("}") + 1])
+            log(f"   cta check ({model}): {r}")
+            return bool(r.get("cta"))
+        except Exception as e:  # noqa: BLE001
+            log(f"   cta check {model} failed: {str(e)[:120]}")
+    return True
+
+
 def make_voice(story, work, fake):
     """Voice in a few chunks (Gemini cuts long text short), each checked for full length."""
     shots = story["shots"]
@@ -177,9 +200,18 @@ def make_voice(story, work, fake):
         cur.append(i)
         n += len(sh["text"])
     groups.append(cur)
+    CTA = ("سبسکرائب", "subscribe", "فالو", "follow", "چینل")
+    for i, sh in enumerate(shots[:-1]):                    # script check: call-to-action only in the LAST line
+        if any(w in sh["text"].lower() for w in CTA):
+            raise SystemExit(f"line {i} has subscribe/follow in the middle of the story")
     parts, segs, t = [], [], 0.0
     for g, idx in enumerate(groups):
         texts = [shots[i]["text"] for i in idx]
+        last = g == len(groups) - 1
+        style = story["voice_style"] if last else (
+            ". ".join(x for x in story["voice_style"].split(". ") if "subscribe" not in x.lower() and "follow" not in x.lower())
+            + " This is the MIDDLE of the story: read ONLY the given text, word for word. Do not add any ending, "
+              "do not say subscribe, follow or channel.")
         if fake:
             m = int(SR * 0.075 * sum(len(x) for x in texts))
             tt = np.arange(m) / SR
@@ -189,18 +221,19 @@ def make_voice(story, work, fake):
             need = 0.045 * sum(len(x) for x in texts)      # seconds, very low bound for slow Urdu
             v = None
             import hashlib
-            vkey = hashlib.sha1((story["voice_style"] + "|".join(texts)).encode()).hexdigest()[:16]
+            vkey = hashlib.sha1((style + "|".join(texts)).encode()).hexdigest()[:16]
             vcache = os.path.join(HERE, "voice", os.path.splitext(os.path.basename(sys.argv[1]))[0], vkey + ".mp3")
             if os.path.exists(vcache):
                 v = pcm(vcache)
                 nz = np.where(np.abs(v) > 0.01)[0]
                 v = v[max(0, nz[0] - 1200): nz[-1] + 2400]
-                if len(v) / SR > 0.12 * sum(len(x) for x in texts):
+                if len(v) / SR > 0.12 * sum(len(x) for x in texts) or (not last and says_cta(vcache)):
                     v = None
-                log(f"voice part {g}: saved ({len(v) / SR:.1f}s)")
+                else:
+                    log(f"voice part {g}: saved ({len(v) / SR:.1f}s)")
             for attempt in range(0 if v is not None else 3):
                 p = os.path.join(work, f"voice{g}.mp3")
-                if not speak("\n\n".join(texts), p, voice="Charon", style=story["voice_style"] + "\n\n"):
+                if not speak("\n\n".join(texts), p, voice="Charon", style=style + "\n\n"):
                     raise SystemExit("TTS failed (free limit)")
                 cand = pcm(p)
                 nz = np.where(np.abs(cand) > 0.01)[0]
@@ -209,6 +242,9 @@ def make_voice(story, work, fake):
                 too_long = 0.12 * sum(len(x) for x in texts)   # Gemini sometimes repeats lines or adds long silences
                 if len(cand) / SR > too_long:
                     log(f"voice part {g}: too long (> {too_long:.1f}s), again")
+                    continue
+                if not last and says_cta(p):
+                    log(f"voice part {g}: says subscribe/follow in the middle, again")
                     continue
                 if len(cand) / SR >= need:
                     v = cand
