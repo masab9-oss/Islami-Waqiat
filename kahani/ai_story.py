@@ -83,18 +83,29 @@ def fill(text, story):
     return text
 
 
+def visuals(story):
+    """(line index, picture name, prompt) for every picture; a line may have several prompts = fast cuts."""
+    out = []
+    for i, sh in enumerate(story["shots"]):
+        ps = sh.get("prompts") or [sh["prompt"]]
+        for j, pr in enumerate(ps):
+            out.append((i, f"p{i:02d}.jpg" if len(ps) == 1 else f"p{i:02d}_{j}.jpg", pr))
+    return out
+
+
 def make_pictures(story, work, fake):
     pics, makers = [], []
-    for i, sh in enumerate(story["shots"]):
-        path = os.path.join(work, f"p{i:02d}.jpg")
-        cache = os.path.join(HERE, "pics", os.path.splitext(os.path.basename(sys.argv[1]))[0], f"p{i:02d}.jpg")
+    for i, (line, name_, prompt_) in enumerate(visuals(story)):
+        sh = {"prompt": prompt_}
+        path = os.path.join(work, name_)
+        cache = os.path.join(HERE, "pics", os.path.splitext(os.path.basename(sys.argv[1]))[0], name_)
         if not fake and os.path.exists(cache):
             Image.open(cache).save(path, quality=93)
             pics.append(path)
             makers.append("saved")
             continue
         desc = fill(sh["prompt"], story)
-        prompt = desc + ", " + story["look"] + ", correct natural anatomy, every animal has exactly one head, one beak or mouth, two eyes"
+        prompt = desc + ", " + story["look"] + ", correct natural anatomy, every person and animal has exactly one head, two eyes, one mouth, correct number of hands and fingers"
         if fake:
             g = Image.new("RGB", (PW, PH), (90 + 9 * i, 110, 140 - 5 * i))
             ImageDraw.Draw(g).ellipse([200, 500, 560, 860], fill=(230, 200, 120))
@@ -245,9 +256,45 @@ def shot_times(voice, texts, lead):
 
 
 # ---------------- render ----------------
-def ken_burns(k):
-    kinds = ["in", "out", "left", "right", "up", "in"]
-    return kinds[k % len(kinds)]
+KINDS = ["in", "left", "out", "right", "in", "up", "punch"]
+
+
+def captions(story, segs):
+    """Urdu phrase captions, one phrase at a time, timed inside each line by text length. Drawn with PIL (raqm)."""
+    import re
+    from PIL import ImageFont
+    font = ImageFont.truetype(os.path.join(ROOT, "long", "assets", "fonts", "NotoNastaliqUrdu-Bold.ttf"), 64,
+                              layout_engine=ImageFont.Layout.RAQM)
+    rows = []
+    for (a, b), sh in zip(segs, story["shots"]):
+        parts = [x.strip() for x in re.split(r"(?<=[،۔!؟,])\s*", sh["text"]) if x.strip()]
+        w = [len(x) for x in parts]
+        t = a
+        for x, n in zip(parts, w):
+            d = (b - a) * n / sum(w)
+            box = ImageDraw.Draw(Image.new("RGB", (1, 1))).textbbox((0, 0), x, font=font, direction="rtl", stroke_width=6)
+            tw, th = box[2] - box[0] + 40, box[3] - box[1] + 40
+            if tw > OW - 60:                                   # very long phrase: shrink
+                f2 = ImageFont.truetype(font.path, int(64 * (OW - 60) / tw), layout_engine=ImageFont.Layout.RAQM)
+            else:
+                f2 = font
+            box = ImageDraw.Draw(Image.new("RGB", (1, 1))).textbbox((0, 0), x, font=f2, direction="rtl", stroke_width=6)
+            spr = Image.new("RGBA", (box[2] - box[0] + 40, box[3] - box[1] + 40), (0, 0, 0, 0))
+            ImageDraw.Draw(spr).text((20 - box[0], 20 - box[1]), x, font=f2, fill=(255, 255, 255, 255), direction="rtl",
+                                     stroke_width=6, stroke_fill=(15, 15, 15, 255))
+            rows.append((t, t + d, spr))
+            t += d
+    return rows
+
+
+def grade(im):
+    from PIL import ImageEnhance
+    im = ImageEnhance.Contrast(im).enhance(1.1)
+    im = ImageEnhance.Color(im).enhance(1.12)
+    a = np.asarray(im).astype(np.int16)
+    a[..., 0] += 6
+    a[..., 2] -= 6
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
 def main():
@@ -256,13 +303,14 @@ def main():
     fake = "--fake" in sys.argv
     work = os.path.join(os.path.dirname(os.path.abspath(out)), "ai_story_work")
     os.makedirs(work, exist_ok=True)
+    vis = visuals(story)
     pics, makers = make_pictures(story, work, fake)
     sheet(pics)
-    lead, tail = 0.6, 2.0
+    lead, tail = 0.4, 2.0
     voice, segs = make_voice(story, work, fake)
     target = float(story.get("max_seconds", 88))
     vd = len(voice) / SR
-    if vd > target:                       # Gemini reads slowly: speed up (pitch kept) to fit 1-1.5 min
+    if vd > target:                       # Gemini reads slowly: speed up (pitch kept) to fit
         sp = min(1.35, vd / target)
         raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
                               "-filter:a", f"atempo={sp:.3f}", "-f", "f32le", "-"],
@@ -273,40 +321,54 @@ def main():
     segs = [(a + lead, b + lead) for (a, b) in segs]
     full = np.concatenate([np.zeros(int(SR * lead), np.float32), voice, np.zeros(int(SR * tail), np.float32)])
     total = len(full) / SR
+
+    # picture times: each line's time (until the next line starts) split evenly between its pictures
+    starts = [0.0] + [segs[k][0] - 0.15 for k in range(1, len(segs))] + [total]
+    vt = []
+    for k in range(len(segs)):
+        idx = [n for n, v in enumerate(vis) if v[0] == k]
+        a, b = starts[k], starts[k + 1]
+        for m, n in enumerate(idx):
+            vt.append((a + (b - a) * m / len(idx), a + (b - a) * (m + 1) / len(idx), k))
+
     fx = sfx.mix(len(full), segs, story["shots"], story.get("ambient"))
+    for n in range(1, len(vt)):            # whoosh on every cut
+        w = sfx.whoosh(SR) * (0.16 if vt[n][2] == vt[n - 1][2] else 0.1)
+        s0 = max(0, int((vt[n][0] - 0.35) * SR))
+        fx[s0:s0 + len(w)] += w[:len(fx) - s0]
     talking = np.convolve((np.abs(full) > 0.02).astype(np.float32), np.ones(SR // 5) / (SR // 5), mode="same")
     fx *= 1 - 0.4 * np.clip(talking * 3, 0, 1)
-    mix = np.clip(full * 1.0 + fx * 0.8, -1, 1)
+    mix = np.clip(full + fx * 0.8, -1, 1)
     wav = os.path.join(work, "mix.wav")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", wav],
                    input=mix.astype(np.float32).tobytes(), check=True)
+    caps = captions(story, segs)
 
-    # pictures upscaled once to 1.18x of the frame, then the camera moves inside them
-    BW, BH = int(OW * 1.18), int(OH * 1.18)
-    big = [np.asarray(Image.open(p).resize((BW, BH), Image.LANCZOS)) for p in pics]
+    BW, BH = int(OW * 1.25), int(OH * 1.25)
+    big = [np.asarray(grade(Image.open(p).resize((BW, BH), Image.LANCZOS))) for p in pics]
     yy, xx = np.mgrid[0:OH, 0:OW]
-    vig = 1 - 0.38 * np.clip(((xx - OW / 2) / (OW * 0.62)) ** 2 + ((yy - OH / 2) / (OH * 0.62)) ** 2, 0, 1)
+    vig = 1 - 0.42 * np.clip(((xx - OW / 2) / (OW * 0.6)) ** 2 + ((yy - OH / 2) / (OH * 0.6)) ** 2, 0, 1)
     vig = (vig * 256).astype(np.uint16)[..., None]
-    motes = [(rnd.uniform(0, OW), rnd.uniform(0, OH), rnd.uniform(2, 5), rnd.uniform(8, 25), rnd.uniform(0, 6)) for _ in range(40)]
+    g = np.random.default_rng(2)
+    grains = [np.repeat(np.repeat(g.normal(0, 7, (OH // 2, OW // 2, 1)).astype(np.int16), 2, 0), 2, 1) for _ in range(5)]
+    motes = [(rnd.uniform(0, OW), rnd.uniform(0, OH), rnd.uniform(2, 5), rnd.uniform(8, 25), rnd.uniform(0, 6)) for _ in range(30)]
 
-    def view(k, tt):
-        a, b = segs[k]
-        a2, b2 = a - (lead if k == 0 else XF), b + (tail if k == len(segs) - 1 else XF)
-        p = (tt - a2) / max(0.1, b2 - a2)
-        p = p * p * (3 - 2 * p) * 0.6 + p * 0.4
-        kind = ken_burns(k)
-        z = 1.0 + 0.16 * (p if kind == "in" else (1 - p) if kind == "out" else 0.5)
+    def view(n, tt):
+        a, b, _ = vt[n]
+        p = min(1.0, max(0.0, (tt - a) / max(0.1, b - a)))
+        e = p * p * (3 - 2 * p) * 0.5 + p * 0.5
+        kind = KINDS[n % len(KINDS)]
+        if kind == "punch":                # quick punch-in then slow drift
+            z = 1.0 + 0.22 * min(1.0, p * 5) ** 0.5 + 0.04 * p
+        else:
+            z = 1.0 + 0.24 * (e if kind == "in" else (1 - e) if kind == "out" else 0.45)
         cw, ch = BW / z, BH / z
         mx, my = BW - cw, BH - ch
-        if kind == "left":
-            x0, y0 = mx * (1 - p), my / 2
-        elif kind == "right":
-            x0, y0 = mx * p, my / 2
-        elif kind == "up":
-            x0, y0 = mx / 2, my * (1 - p)
-        else:
-            x0, y0 = mx / 2, my / 2
-        im = Image.fromarray(big[k]).crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((OW, OH), Image.BILINEAR)
+        x0, y0 = {"left": (mx * (1 - e), my / 2), "right": (mx * e, my / 2), "up": (mx / 2, my * (1 - e))}.get(kind, (mx / 2, my / 2))
+        x0 += 3 * math.sin(tt * 1.7 + n)    # small handheld feel
+        y0 += 3 * math.cos(tt * 1.3 + n)
+        x0, y0 = min(max(x0, 0), mx), min(max(y0, 0), my)
+        im = Image.fromarray(big[n]).crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((OW, OH), Image.BILINEAR)
         return np.asarray(im)
 
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}",
@@ -315,24 +377,29 @@ def main():
                           stdin=subprocess.PIPE)
     for f in range(int(total * FPS)):
         tt = f / FPS
-        k = 0
-        for i, (a, _) in enumerate(segs):
+        n = 0
+        for i, (a, _, _) in enumerate(vt):
             if tt >= a:
-                k = i
-        frame = view(k, tt)
-        if k + 1 < len(segs) and tt > segs[k][1] - XF / 2:
-            w = min(1.0, (tt - (segs[k][1] - XF / 2)) / XF)
-            frame = (frame.astype(np.uint16) * int((1 - w) * 256) + view(k + 1, tt).astype(np.uint16) * int(w * 256) >> 8).astype(np.uint8)
-        frame = (frame.astype(np.uint16) * vig >> 8).astype(np.uint8)
+                n = i
+        frame = view(n, tt)
+        # crossfade only when the story line changes; hard cut (with whoosh) inside a line
+        if n + 1 < len(vt) and vt[n + 1][2] != vt[n][2] and tt > vt[n][1] - XF / 2:
+            w = min(1.0, (tt - (vt[n][1] - XF / 2)) / XF)
+            frame = (frame.astype(np.uint16) * int((1 - w) * 256) + view(n + 1, tt).astype(np.uint16) * int(w * 256) >> 8).astype(np.uint8)
+        frame = (frame.astype(np.uint16) * vig >> 8).astype(np.int16)
+        frame = np.clip(frame + grains[f % 5], 0, 255).astype(np.uint8)
         im = Image.fromarray(frame)
         d = ImageDraw.Draw(im, "RGBA")
-        for (x, y, r, sp, ph) in motes:
+        for (x, y, r, sp_, ph) in motes:
             px = (x + 12 * math.sin(tt * 0.5 + ph)) % OW
-            py = (y - sp * tt) % OH
-            al = int(70 + 50 * math.sin(tt * 1.3 + ph))
-            d.ellipse([px - r, py - r, px + r, py + r], fill=(255, 236, 190, al))
+            py = (y - sp_ * tt) % OH
+            d.ellipse([px - r, py - r, px + r, py + r], fill=(255, 236, 190, int(60 + 40 * math.sin(tt * 1.3 + ph))))
+        for (c0, c1, spr) in caps:
+            if c0 <= tt < c1:
+                im.paste(spr, ((OW - spr.width) // 2, int(OH * 0.70) - spr.height // 2), spr)
+                break
         arr = np.asarray(im)
-        fade = min(1.0, tt / 0.5, (total - tt) / 1.2)
+        fade = min(1.0, tt / 0.3, (total - tt) / 1.2)
         if fade < 0.999:
             arr = (arr.astype(np.uint16) * int(max(0, fade) * 256) >> 8).astype(np.uint8)
         ff.stdin.write(arr.tobytes())
@@ -340,7 +407,7 @@ def main():
     ff.wait()
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out],
                                capture_output=True, text=True).stdout.strip() or 0)
-    checks = {"pictures": len(pics) == len(story["shots"]), "length 55-130s": 55 <= dur <= 130,
+    checks = {"pictures": len(pics) == len(vis), "length 55-130s": 55 <= dur <= 130,
               "voice length": len(voice) / SR >= 0.045 * sum(len(s["text"]) for s in story["shots"])}
     log("checks:", checks)
     if not all(checks.values()):

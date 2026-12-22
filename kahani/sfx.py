@@ -188,3 +188,22 @@ def crickets(n):
 
 
 FX.update({"caw": caw, "plop": plop, "flap": flap, "heartbeat": heartbeat, "chicks": chicks, "crickets": crickets})
+
+
+def boom(n):     # cinematic low hit at the start
+    out = np.zeros(n, np.float32)
+    d = min(n, int(SR * 2.5))
+    t = np.arange(d) / SR
+    out[:d] = (np.sin(2 * np.pi * 48 * t * (1 - 0.15 * t)) * np.exp(-t * 1.6)
+               + 0.5 * _bp(rng.normal(0, 1, d), 30, 300) * np.exp(-t * 4))
+    return _n(out)
+
+
+def drone(n):    # soft self-made background pad (no music copyright)
+    t = np.arange(n) / SR
+    x = sum(np.sin(2 * np.pi * f * t + p) * (0.6 + 0.4 * np.sin(2 * np.pi * l * t))
+            for f, p, l in ((110, 0, 0.05), (164.8, 1, 0.07), (220, 2, 0.04), (329.6, 3, 0.09)))
+    return _n(_bp(x.astype(np.float32) + 0.2 * rng.normal(0, 1, n).astype(np.float32), 60, 1200))
+
+
+FX.update({"boom": boom, "drone": drone})
