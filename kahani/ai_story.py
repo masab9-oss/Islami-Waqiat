@@ -49,7 +49,9 @@ def cf_flux(prompt, seed):
 def ok_picture(im):
     a = np.asarray(im.resize((96, 168))).astype(np.float32)
     m, s = a.mean(), a.std()
-    return 25 < m < 235 and s > 18
+    g = np.asarray(im.convert("L")).astype(np.float32)
+    bars = min(g[:25].mean(), g[-25:].mean()) < 6 or min(g[:, :15].mean(), g[:, -15:].mean()) < 6   # black letterbox bars
+    return 25 < m < 235 and s > 18 and not bars
 
 
 ANATOMY_Q = ("Look very carefully at every animal and person in this picture, one by one. Is any of them deformed or wrong? "
