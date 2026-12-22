@@ -15,7 +15,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = os.path.dirname(HERE)
 PUB = os.path.join(HERE, "public")
-sys.path.insert(0, os.path.join(DIR, "edit"))
+sys.path.insert(0, os.path.join(DIR, "edit"))  # edit2 + variety
 import edit2 as E2  # noqa: E402
 
 FPS = 30
@@ -196,8 +196,20 @@ def fetch(body, k, edit):
 
 
 def main():
-    n = int(sys.argv[1])
-    edit = next(x for x in json.load(open(os.path.join(DIR, "edits2.json"))) if x["n"] == n)
+    edits = json.load(open(os.path.join(DIR, "edits2.json")))
+    if sys.argv[1] == "next":   # daily Short (Masab 22 Dec: "jo karna hai karo, behtar se behtar"): next unused edits2
+        used_p = os.path.join(DIR, "edits_used.json")
+        used = json.load(open(used_p)) if os.path.exists(used_p) else []
+        import variety
+        edit = variety.choose([x for x in edits if x["n"] not in used])
+        if edit is None:
+            sys.exit("no unused edit left: add new edits to spacefacts/edits2.json")
+        json.dump(used + [edit["n"]], open(used_p, "w"))
+        variety.record(edit)
+        n = edit["n"]
+    else:
+        n = int(sys.argv[1])
+        edit = next(x for x in edits if x["n"] == n)
     os.makedirs(PUB, exist_ok=True)
     os.makedirs(E2.OUT, exist_ok=True)
     for f in os.listdir(PUB):
