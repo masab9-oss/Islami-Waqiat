@@ -182,6 +182,8 @@ def make_voice(story, work, fake):
                 v = pcm(vcache)
                 nz = np.where(np.abs(v) > 0.01)[0]
                 v = v[max(0, nz[0] - 1200): nz[-1] + 2400]
+                if len(v) / SR > 0.12 * sum(len(x) for x in texts):
+                    v = None
                 log(f"voice part {g}: saved ({len(v) / SR:.1f}s)")
             for attempt in range(0 if v is not None else 3):
                 p = os.path.join(work, f"voice{g}.mp3")
@@ -191,6 +193,10 @@ def make_voice(story, work, fake):
                 nz = np.where(np.abs(cand) > 0.01)[0]
                 cand = cand[max(0, nz[0] - 1200): nz[-1] + 2400]
                 log(f"voice part {g}: {len(cand) / SR:.1f}s (need >= {need:.1f}s)")
+                too_long = 0.12 * sum(len(x) for x in texts)   # Gemini sometimes repeats lines or adds long silences
+                if len(cand) / SR > too_long:
+                    log(f"voice part {g}: too long (> {too_long:.1f}s), again")
+                    continue
                 if len(cand) / SR >= need:
                     v = cand
                     os.makedirs(os.path.dirname(vcache), exist_ok=True)
