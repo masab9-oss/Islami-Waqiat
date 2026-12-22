@@ -1,0 +1,66 @@
+name: Kahani nightly stock (1 story, not uploaded)
+
+on:
+  schedule:
+    - cron: "40 6 * * *"   # 06:40 UTC: uses only what is left of the day's free Gemini voice limit (resets 08:00 UTC)
+  workflow_dispatch:
+
+concurrency:
+  group: kahani-nightly
+  cancel-in-progress: false
+
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Next story
+        id: next
+        run: |
+          N=""
+          while read s; do [ -z "$s" ] && continue; grep -q "^$s " kahani/done.txt || { N=$s; break; }; done < kahani/queue.txt
+          echo "name=$N" >> $GITHUB_OUTPUT; echo "next: $N"
+      - if: steps.next.outputs.name != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 >/dev/null
+          pip install --quiet pillow numpy gradio_client
+      - name: Build
+        id: build
+        if: steps.next.outputs.name != ''
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+          PYTHONUNBUFFERED: "1"
+        run: python kahani/ai_story.py "kahani/${{ steps.next.outputs.name }}.json" kahani_${{ steps.next.outputs.name }}.mp4
+      - name: Save pictures, voice and done list
+        if: always() && steps.next.outputs.name != ''
+        run: |
+          git config user.name "kahani-bot"; git config user.email "actions@github.com"
+          if [ "${{ steps.build.outcome }}" = "success" ]; then echo "${{ steps.next.outputs.name }} ${{ github.run_id }}" >> kahani/done.txt; fi
+          git add kahani/pics kahani/voice kahani/done.txt || true
+          git diff --cached --quiet || (git commit -qm "kahani: stock ${{ steps.next.outputs.name }}" && (git push -q || (git fetch -q origin main && git rebase -q origin/main && git push -q)))
+      - uses: actions/upload-artifact@v4
+        if: steps.build.outcome == 'success'
+        with:
+          name: kahani_${{ steps.next.outputs.name }}
+          path: kahani_${{ steps.next.outputs.name }}.mp4
+          retention-days: 60
+      - name: Telegram preview
+        if: steps.build.outcome == 'success'
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          v=kahani_${{ steps.next.outputs.name }}.mp4
+          if [ $(stat -c%s "$v") -gt 47000000 ]; then
+            timeout 900 ffmpeg -v error -i "$v" -c:v libx264 -preset medium -b:v 3000k -maxrate 3400k -bufsize 6000k -c:a copy -movflags +faststart small.mp4 && v=small.mp4
+          fi
+          T=$(python3 -c "import json;print(json.load(open('kahani/${{ steps.next.outputs.name }}.json'))['title'])")
+          curl -s --max-time 600 --retry 3 --retry-all-errors --retry-delay 10 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
+            --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
+            --form-string "caption=Kahani stock tayyar: ${T}. Channel banne tak kahin upload NAHI hogi." -F "video=@$v" | head -c 120; echo

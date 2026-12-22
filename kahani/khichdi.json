@@ -1,0 +1,134 @@
+{
+ "title": "Birbal ki Khichdi (asal kahani)",
+ "voice_style": "Read this Urdu story like a gripping, fun Pakistani storyteller on a viral reel: energetic natural pace, royal and grand for Akbar, witty and funny for Birbal, tense and cold for the night in the lake, emotional for the poor man's family, warm at the end. Short natural pauses. Read the last line (subscribe and share with friends) warmly and clearly.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 100,
+ "cast": {
+  "akbar": "a Mughal emperor in royal robes with a jewelled turban and a moustache",
+  "birbal": "a witty Mughal court minister with a round face, a small turban and a clever smile",
+  "garib": "a thin poor Mughal-era man in a torn shawl",
+  "biwi": "the poor man's wife fully covered in a simple shawl"
+ },
+ "ambient": [
+  [
+   "drone",
+   0.04
+  ]
+ ],
+ "shots": [
+  {
+   "text": "ساری رات برفیلے پانی میں کھڑا آدمی کانپ رہا تھا، اور بادشاہ نے کہا، انعام نہیں ملے گا!",
+   "sfx": [
+    [
+     "boom",
+     0.5
+    ],
+    [
+     "wind",
+     0.25
+    ]
+   ],
+   "prompts": [
+    "a thin man standing chest-deep in an icy lake at night, shivering, mist, dramatic",
+    "{akbar} on his throne pointing sternly, the poor man kneeling, royal court"
+   ]
+  },
+  {
+   "text": "سب کو بیربل کی کھچڑی یاد ہے۔ پر کسی نے یہ نہیں پوچھا، کہ وہ غریب آدمی، اپنی جان پر کھیل کر پانی میں کیوں اترا؟",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ],
+   "prompt": "close-up of the face of {garib}, determined tired eyes, cold blue night light"
+  },
+  {
+   "text": "اکبر بادشاہ نے اعلان کیا تھا، جو ساری رات ٹھنڈی جھیل میں کھڑا رہے گا، اسے ہزار اشرفیاں ملیں گی۔",
+   "sfx": [],
+   "prompt": "a royal announcer reading an announcement in a busy Mughal bazaar, crowd listening"
+  },
+  {
+   "text": "سب ڈر گئے۔ صرف ایک آدمی آگے آیا۔ اس کی بیٹی کی شادی تھی، اور گھر میں ایک دانہ نہیں تھا۔",
+   "sfx": [],
+   "prompts": [
+    "{garib} stepping forward from a scared crowd, everyone surprised",
+    "a poor Mughal-era home with an empty pot, a young bride-to-be sitting sadly"
+   ]
+  },
+  {
+   "text": "اس رات جھیل جمنے لگی۔ آدمی نے دور، اپنے گھر کی چھت پر، ایک چراغ جلتا دیکھا۔",
+   "sfx": [
+    [
+     "wind",
+     0.3
+    ]
+   ],
+   "prompts": [
+    "{garib} in the icy lake at night looking far away, his breath visible",
+    "a tiny oil lamp glowing on a far rooftop across the dark lake"
+   ]
+  },
+  {
+   "text": "وہ چراغ اس کی بیوی نے جلایا تھا، اور ساری رات اسے بجھنے نہیں دیا۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.25
+    ]
+   ],
+   "prompt": "{biwi} sitting on a rooftop at night, shielding a small oil lamp from the wind with her hands, emotional"
+  },
+  {
+   "text": "صبح دربار میں اس نے بتایا، میں اس چراغ کو دیکھ کر زندہ رہا۔ بادشاہ بولا، اسی چراغ کی گرمی ملی تمہیں! انعام نہیں۔",
+   "sfx": [],
+   "prompt": "{akbar} on his throne saying no with his hand, {garib} shocked and heartbroken, courtiers watching"
+  },
+  {
+   "text": "آدمی خالی ہاتھ گھر کو چلا۔ اور بیربل، خاموشی سے، دربار سے غائب ہو گیا۔",
+   "sfx": [],
+   "prompts": [
+    "{garib} walking away sadly through the palace gate",
+    "{birbal} quietly slipping away from the court with a clever look"
+   ]
+  },
+  {
+   "text": "اگلے دن بادشاہ نے بیربل کو بلایا۔ جواب آیا، حضور، کھچڑی پک رہی ہے۔ شام ہوئی، پھر جواب آیا، ابھی پک رہی ہے۔",
+   "sfx": [],
+   "prompt": "{akbar} waiting impatiently on his throne, hungry and annoyed, very funny"
+  },
+  {
+   "text": "بادشاہ خود پہنچا۔ دیکھا، کھچڑی کی ہانڈی درخت پر بہت اونچی لٹکی ہے، اور نیچے ایک چھوٹا سا دیا جل رہا ہے۔",
+   "sfx": [],
+   "prompt": "a clay cooking pot hanging very high on a tree with a tiny oil lamp burning far below it, {birbal} sitting calmly next to it, {akbar} staring, very funny"
+  },
+  {
+   "text": "بادشاہ بولا، اتنی دور سے کیسے پکے گی؟ بیربل مسکرایا، جیسے چراغ کی گرمی، جھیل تک پہنچی تھی، حضور!",
+   "sfx": [],
+   "prompt": "{birbal} smiling cleverly while {akbar} realises his mistake, funny and wise moment"
+  },
+  {
+   "text": "بادشاہ ہنس پڑا، اور اسی شام، غریب کے گھر ہزار اشرفیاں پہنچ گئیں۔ ساتھ میں، شادی کا سارا خرچ بھی۔",
+   "sfx": [
+    [
+     "win",
+     0.35
+    ]
+   ],
+   "prompts": [
+    "royal servants carrying chests of gold coins to a poor house, villagers cheering",
+    "{garib} and {biwi} crying with joy at their door, their daughter smiling"
+   ]
+  },
+  {
+   "text": "اور شادی والے دن، سب سے پہلی دیگ کس کی تھی؟ بیربل کی کھچڑی۔",
+   "sfx": [],
+   "prompt": "{birbal} serving a big pot of khichdi at a village wedding, everyone laughing and eating, very funny"
+  },
+  {
+   "text": "کبھی کبھی ایک چھوٹا سا چراغ، کسی کی پوری رات بچا لیتا ہے۔ تو کسی کا چراغ بنو۔ ایسی ہی اصل کہانیاں سننے کے لیے، چینل کو سبسکرائب کریں، اور اپنے دوستوں کے ساتھ شیئر کریں۔",
+   "sfx": [],
+   "prompt": "a small oil lamp glowing on a rooftop at dawn, the lake shining below, peaceful and emotional"
+  }
+ ]
+}

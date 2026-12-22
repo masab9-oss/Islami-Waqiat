@@ -1,0 +1,130 @@
+{
+ "title": "Lalchi Kutta (asal kahani)",
+ "voice_style": "Read this Urdu story like a gripping, fun Pakistani storyteller on a viral reel: energetic natural pace, playful and funny for the mocking dogs and the crow, soft and emotional for the puppy, warm at the end. Short natural pauses. Read the last line (subscribe and share with friends) warmly and clearly.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 95,
+ "cast": {
+  "kutta": "a big brown village dog with one floppy ear",
+  "pilla": "a tiny thin hungry puppy with big sad eyes",
+  "kawwa": "a black crow"
+ },
+ "ambient": [
+  [
+   "drone",
+   0.04
+  ]
+ ],
+ "shots": [
+  {
+   "text": "ہڈی پانی میں گری، اور پورا محلہ کہنے لگا، دیکھا، لالچ کا انجام!",
+   "sfx": [
+    [
+     "boom",
+     0.5
+    ],
+    [
+     "plop",
+     0.4,
+     0.3
+    ]
+   ],
+   "prompts": [
+    "a juicy bone falling into a river with a big splash, dramatic",
+    "village dogs and a crow laughing on a riverbank, funny"
+   ]
+  },
+  {
+   "text": "سب کہتے ہیں، لالچی کتے نے پانی میں اپنی پرچھائی دیکھی، اور دوسری ہڈی کے لالچ میں، اپنی ہڈی بھی گنوا دی۔",
+   "sfx": [],
+   "prompt": "{kutta} standing on a small wooden bridge looking at his reflection in the river with a bone in his mouth"
+  },
+  {
+   "text": "پر کسی نے یہ نہیں پوچھا، کہ گاؤں کا سب سے سمجھدار کتا، پانی پر بھونکا کیوں؟",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ],
+   "prompt": "close-up of the face of {kutta}, thoughtful eyes, soft light"
+  },
+  {
+   "text": "اس دن قصائی نے پہلی بار، اسے پوری ہڈی دی تھی۔ کتا خوشی سے دم ہلاتا، پل پر پہنچا۔",
+   "sfx": [],
+   "prompts": [
+    "a village butcher giving a big bone to {kutta}, the dog wagging his tail happily",
+    "{kutta} trotting happily onto a small wooden bridge with the bone"
+   ]
+  },
+  {
+   "text": "کوا اوپر سے بولا، واہ بھئی، آج تو دعوت ہے! اکیلے کھاؤ گے؟",
+   "sfx": [],
+   "prompt": "{kawwa} sitting on a branch above the bridge, teasing with a cheeky face, funny"
+  },
+  {
+   "text": "کتے نے نیچے دیکھا۔ پانی میں اس کی پرچھائی کے پیچھے، کنارے پر، ایک ننھا سا پلا بیٹھا تھا۔ تین دن کا بھوکا۔",
+   "sfx": [],
+   "prompts": [
+    "the river surface reflecting {kutta} and, behind him on the bank, {pilla} watching hungrily",
+    "{pilla} sitting alone on the muddy riverbank, very thin and hungry, sad eyes"
+   ]
+  },
+  {
+   "text": "پلا پل تک نہیں آ سکتا تھا، بیچ میں تیز پانی تھا۔ اور کتا جانتا تھا، کہ ہڈی منہ میں لے کر وہ تیر نہیں سکتا۔",
+   "sfx": [
+    [
+     "wind",
+     0.15
+    ]
+   ],
+   "prompt": "a fast flowing stream between the bridge and the small puppy on a muddy bank"
+  },
+  {
+   "text": "تو کتے نے زور سے بھونکا۔ ہڈی گری، پانی میں بہی، اور سیدھی، پلے کے پاس کنارے پر جا لگی۔",
+   "sfx": [
+    [
+     "plop",
+     0.4,
+     0.3
+    ]
+   ],
+   "prompts": [
+    "{kutta} barking loudly on the bridge, the bone dropping from his mouth",
+    "a bone floating down the stream and landing right at the paws of {pilla}"
+   ]
+  },
+  {
+   "text": "پلا ہڈی پر ایسے ٹوٹا، جیسے زندگی میں پہلی بار کچھ ملا ہو۔",
+   "sfx": [
+    [
+     "chicks",
+     0.06
+    ]
+   ],
+   "prompt": "{pilla} happily chewing the big bone, tail wagging, joyful, cute"
+  },
+  {
+   "text": "محلے کے کتے ہنسے، دیکھو، لالچی کو اپنی ہی پرچھائی نے بیوقوف بنا دیا!",
+   "sfx": [],
+   "prompt": "village dogs laughing and rolling on the ground on the riverbank, very funny"
+  },
+  {
+   "text": "کتا بس دم ہلا کر چلا گیا۔ کوے نے سب دیکھا تھا، اور اس دن کے بعد، کوے نے کبھی اسے لالچی نہیں کہا۔",
+   "sfx": [],
+   "prompts": [
+    "{kutta} walking away calmly with a gentle smile, wagging his tail",
+    "{kawwa} looking down respectfully from a branch, thoughtful"
+   ]
+  },
+  {
+   "text": "سالوں بعد، وہی پلا، گاؤں کا سب سے بڑا کتا بنا، اور ہر بھوکے پلے کو، اپنی ہڈی کا آدھا حصہ دیتا تھا۔",
+   "sfx": [],
+   "prompt": "a big strong grown dog sharing half of his bone with a small hungry puppy, sunny village"
+  },
+  {
+   "text": "کبھی کبھی جسے دنیا لالچ کہتی ہے، وہ کسی بھوکے کے لیے، قربانی ہوتی ہے۔ ایسی ہی اصل کہانیاں سننے کے لیے، چینل کو سبسکرائب کریں، اور اپنے دوستوں کے ساتھ شیئر کریں۔",
+   "sfx": [],
+   "prompt": "{kutta} and a grown dog sitting together on the riverbank at sunset, peaceful and happy"
+  }
+ ]
+}

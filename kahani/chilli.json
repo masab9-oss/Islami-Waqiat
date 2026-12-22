@@ -1,0 +1,152 @@
+{
+ "title": "Sheikh Chilli ka Matka (asal kahani)",
+ "voice_style": "Read this Urdu story like a gripping, fun Pakistani storyteller on a viral reel: energetic natural pace, cheeky and very funny in the daydream parts, soft and emotional for the mother, proud at the end. Short natural pauses. Read the last line (subscribe and share with friends) warmly and clearly.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 100,
+ "cast": {
+  "chilli": "a skinny funny young Pakistani man with a big turban and a thin moustache, Sheikh Chilli",
+  "amma": "a kind old Pakistani mother fully covered in a simple dupatta",
+  "lala": "a fat greedy village shopkeeper with a pot belly and a big moustache"
+ },
+ "ambient": [
+  [
+   "drone",
+   0.04
+  ]
+ ],
+ "shots": [
+  {
+   "text": "دھڑام! دودھ کا مٹکا ٹوٹا، اور پورا بازار ہنس ہنس کر لوٹ پوٹ ہو گیا۔",
+   "sfx": [
+    [
+     "boom",
+     0.5
+    ]
+   ],
+   "prompts": [
+    "a clay pot of milk shattering on a village street, milk splashing everywhere, dramatic slow motion",
+    "a crowd of villagers in a Pakistani bazaar laughing loudly and pointing, very funny"
+   ]
+  },
+  {
+   "text": "سب کہتے ہیں، شیخ چلی خیالی پلاؤ پکاتا تھا، اور اپنی بیوقوفی سے مٹکا توڑ بیٹھا۔",
+   "sfx": [],
+   "prompt": "{chilli} sitting on a road with broken pot pieces and milk around him, embarrassed face, villagers laughing"
+  },
+  {
+   "text": "پر کسی نے یہ نہیں پوچھا، کہ شیخ چلی خواب کس کے لیے دیکھتا تھا؟",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ],
+   "prompt": "close-up of {chilli} looking at the sky dreamily, thoughtful eyes, golden light"
+  },
+  {
+   "text": "شیخ چلی سر پر مٹکا رکھے چلا جا رہا تھا، اور خیالوں میں دودھ بیچ کر مرغی خرید چکا تھا۔",
+   "sfx": [],
+   "prompts": [
+    "{chilli} walking on a dusty village road balancing a clay pot of milk on his head, dreamy smile",
+    "a dream bubble scene: {chilli} proudly holding a big hen, funny cartoon style"
+   ]
+  },
+  {
+   "text": "مرغی سے بکری، بکری سے گائے، اور گائے سے اتنی دولت، کہ لالہ جی خود اس کے دروازے پر سلام کرنے آئیں!",
+   "sfx": [
+    [
+     "win",
+     0.25
+    ]
+   ],
+   "prompts": [
+    "a dream scene: {chilli} standing proudly with a goat and a big cow, funny",
+    "a dream scene: {lala} bowing and greeting {chilli} at a grand door, very funny"
+   ]
+  },
+  {
+   "text": "پھر خواب میں اس نے اپنی ماں کے لیے پکا گھر بنایا، جس کی چھت سے بارش نہیں ٹپکتی تھی۔",
+   "sfx": [],
+   "prompt": "a dream scene: {amma} smiling inside a new brick house with a strong roof, warm golden light"
+  },
+  {
+   "text": "کیونکہ اصل گھر میں، ہر بارش میں، اماں ساری رات برتن رکھ کر ٹپکتا پانی جمع کرتی تھی۔",
+   "sfx": [
+    [
+     "wind",
+     0.2
+    ]
+   ],
+   "prompts": [
+    "rain dripping through a leaking roof of a poor mud house at night, pots on the floor",
+    "{amma} placing a pot under a dripping roof at night, tired but patient"
+   ]
+  },
+  {
+   "text": "خوشی میں شیخ چلی نے خواب میں ہی لالہ جی کو لات ماری، اور دھڑام، مٹکا زمین پر۔",
+   "sfx": [
+    [
+     "whoosh",
+     0.4
+    ],
+    [
+     "plop",
+     0.3,
+     0.3
+    ]
+   ],
+   "prompts": [
+    "{chilli} kicking the air happily with a big grin while walking, the pot slipping from his head, funny",
+    "the clay pot falling and breaking on the road, milk splashing"
+   ]
+  },
+  {
+   "text": "لالہ جی، جو سچ میں دکان پر بیٹھے تھے، سب سے زیادہ ہنسے۔ بولے، چلی، تیرا گھر کبھی نہیں بنے گا!",
+   "sfx": [],
+   "prompt": "{lala} laughing loudly at his shop counter, mocking, very funny face"
+  },
+  {
+   "text": "شیخ چلی خالی ہاتھ گھر پہنچا۔ اماں نے ٹوٹا مٹکا دیکھا، اور مسکرا کر کہا، بیٹا، مٹکا ٹوٹا ہے، تیرا خواب نہیں۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ],
+   "prompt": "{amma} hugging {chilli} at the door of a poor mud house, gentle smile, warm evening light"
+  },
+  {
+   "text": "اس دن کے بعد، شیخ چلی نے خواب دیکھنا نہیں چھوڑا، بس مٹکا ہاتھ میں پکڑنا شروع کر دیا۔",
+   "sfx": [],
+   "prompt": "{chilli} walking carefully holding a clay pot with both hands, determined smile, funny"
+  },
+  {
+   "text": "دس سال بعد، گاؤں کی سب سے بڑی ڈیری کا نام تھا، مٹکا ڈیری۔ اور سب سے پہلا دودھ کا گاہک، لالہ جی تھے۔",
+   "sfx": [
+    [
+     "win",
+     0.35
+    ]
+   ],
+   "prompts": [
+    "a big busy village dairy farm with many cows and a big clay pot symbol on the gate, sunny",
+    "{lala} buying milk shyly from {chilli} at the dairy, {chilli} grinning, very funny"
+   ]
+  },
+  {
+   "text": "اور اماں، پکی چھت کے نیچے، بارش کا مزہ لے رہی تھی۔",
+   "sfx": [
+    [
+     "wind",
+     0.12
+    ]
+   ],
+   "prompt": "{amma} sitting happily on a charpai under a strong roof watching rain outside, peaceful, emotional"
+  },
+  {
+   "text": "خواب دیکھنے والوں پر ہنسو مت، کیونکہ کبھی کبھی ٹوٹا ہوا مٹکا ہی، پکے گھر کی پہلی اینٹ ہوتا ہے۔ ایسی ہی اصل کہانیاں سننے کے لیے، چینل کو سبسکرائب کریں، اور اپنے دوستوں کے ساتھ شیئر کریں۔",
+   "sfx": [],
+   "prompt": "{chilli} and {amma} standing in front of their new brick house at sunrise, proud and happy"
+  }
+ ]
+}

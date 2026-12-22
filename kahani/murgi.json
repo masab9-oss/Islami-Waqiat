@@ -1,0 +1,124 @@
+{
+ "title": "Sone ke Ande wali Murgi (asal kahani)",
+ "voice_style": "Read this Urdu story like a gripping, fun Pakistani storyteller on a viral reel: energetic natural pace, funny and sly in the trick parts, tense when the zamindar comes, warm at the end. Short natural pauses. Read the last line (subscribe and share with friends) warmly and clearly.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 100,
+ "cast": {
+  "kisan": "a thin honest Pakistani farmer with a small beard and a white turban",
+  "biwi": "a clever Pakistani farmer's wife fully covered in a dupatta",
+  "zamindar": "a fat greedy zamindar with a huge moustache, rings on his fingers and a big turban",
+  "murgi": "a plump white hen with a red comb"
+ },
+ "ambient": [
+  [
+   "drone",
+   0.04
+  ]
+ ],
+ "shots": [
+  {
+   "text": "زمیندار کے آدمی دروازہ توڑ رہے تھے۔ اور کسان کے ہاتھ میں، سونے کا انڈہ تھا۔",
+   "sfx": [
+    [
+     "boom",
+     0.55
+    ]
+   ],
+   "prompts": [
+    "angry men banging on the wooden door of a poor farmhouse at night, dramatic",
+    "close-up of a shining golden egg in the trembling hands of {kisan}"
+   ]
+  },
+  {
+   "text": "سب کہتے ہیں، کسان لالچی تھا۔ اس نے سارے انڈے ایک ساتھ نکالنے کے لیے، مرغی کا پیٹ چیر دیا۔",
+   "sfx": [],
+   "prompt": "villagers gossiping in a Pakistani village square, shaking heads, daytime"
+  },
+  {
+   "text": "پر کسی نے یہ نہیں پوچھا، کہ یہ کہانی، پورے گاؤں کو سنائی کس نے تھی؟",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ],
+   "prompt": "close-up of {kisan} with a tiny sly smile, one eyebrow raised, soft light"
+  },
+  {
+   "text": "جب مرغی نے پہلا سونے کا انڈہ دیا، تو کسان کی بیوی نے کہا، یہ بات کسی کو پتا نہ چلے۔",
+   "sfx": [],
+   "prompts": [
+    "{murgi} sitting proudly on a shining golden egg in a straw nest, magical glow",
+    "{biwi} whispering seriously to {kisan} in a small mud house"
+   ]
+  },
+  {
+   "text": "مگر گاؤں میں ایک ہی راز چھپتا نہیں، اور وہ ہے نیا بٹوا۔ کسان نے نئی جوتی پہن لی، اور بات پھیل گئی۔",
+   "sfx": [],
+   "prompts": [
+    "{kisan} walking proudly in shiny new shoes through the village, people staring, funny",
+    "village women and men whispering and pointing at the new shoes, funny gossip scene"
+   ]
+  },
+  {
+   "text": "زمیندار تک خبر پہنچی۔ بولا، وہ مرغی کل تک میری حویلی میں ہو، ورنہ کسان کی زمین ضبط۔",
+   "sfx": [],
+   "prompt": "{zamindar} sitting on a big chair in his haveli, angry and greedy, pointing his finger, dramatic"
+  },
+  {
+   "text": "اس رات کسان اور بیوی نے ایک چال سوچی۔",
+   "sfx": [
+    [
+     "crickets",
+     0.1
+    ]
+   ],
+   "prompts": [
+    "{kisan} and {biwi} whispering by a small oil lamp at night, planning, funny secretive faces"
+   ]
+  },
+  {
+   "text": "صبح کسان روتا ہوا بازار پہنچا۔ ہائے، میں لالچ میں مارا گیا! مرغی کا پیٹ چیرا، اور اندر کچھ نہیں نکلا!",
+   "sfx": [],
+   "prompt": "{kisan} crying dramatically in the village bazaar, fake tears, hands raised, villagers gathering, very funny"
+  },
+  {
+   "text": "پورا گاؤں ہنسا۔ زمیندار نے سر پیٹا، بولا، بیوقوف کسان، سونے کی مرغی مار دی!",
+   "sfx": [],
+   "prompt": "{zamindar} slapping his own forehead in frustration, villagers laughing around, very funny"
+  },
+  {
+   "text": "اور اسی رات، کسان کے بھوسے کے کمرے میں، ایک مرغی آرام سے بیٹھی، اگلا انڈہ دے رہی تھی۔",
+   "sfx": [
+    [
+     "chicks",
+     0.1
+    ]
+   ],
+   "prompt": "{murgi} hidden safely in a cozy hay room at night, sitting on a golden egg, lantern light, magical"
+  },
+  {
+   "text": "کسان نے ہر انڈے سے گاؤں میں کنواں کھدوایا، اسکول بنوایا، اور اپنے لیے، بس ایک اور جوتی۔",
+   "sfx": [
+    [
+     "win",
+     0.3
+    ]
+   ],
+   "prompts": [
+    "villagers happily drawing water from a new well in a sunny village",
+    "children running into a new small village school, happy"
+   ]
+  },
+  {
+   "text": "لوگ آج بھی اسے لالچی کسان کہتے ہیں، اور وہ آج بھی مسکرا دیتا ہے۔",
+   "sfx": [],
+   "prompt": "{kisan} smiling quietly while villagers laugh at him, a hen peeking from behind his door, funny"
+  },
+  {
+   "text": "کبھی کبھی بیوقوف کہلانا، سب سے بڑی عقلمندی ہوتی ہے، جب بات اپنی امانت بچانے کی ہو۔ ایسی ہی اصل کہانیاں سننے کے لیے، چینل کو سبسکرائب کریں، اور اپنے دوستوں کے ساتھ شیئر کریں۔",
+   "sfx": [],
+   "prompt": "{kisan} and {biwi} sitting with {murgi} in their courtyard at sunset, peaceful and happy"
+  }
+ ]
+}
