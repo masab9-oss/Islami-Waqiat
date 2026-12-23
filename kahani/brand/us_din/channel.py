@@ -1,4 +1,5 @@
-"""Us Din Kya Hua Tha channel (own token YT_REFRESH_USDIN): sets banner, description and keywords, then reads them back."""
+"""Us Din Kya Hua Tha channel (own token YT_REFRESH_USDIN): sets banner, description and keywords, then reads them back.
+`check` only reads."""
 import json, os, sys
 import requests
 D = os.path.dirname(os.path.abspath(__file__))
@@ -24,18 +25,19 @@ def own():
     return c
 
 
-c = own()
-r = requests.post("https://www.googleapis.com/upload/youtube/v3/channelBanners/insert", params={"uploadType": "media"}, timeout=120,
-                  headers={"Authorization": "Bearer " + Y.google_token("usdin"), "Content-Type": "image/jpeg"},
-                  data=open(os.path.join(D, "banner.jpg"), "rb").read())
-print("banner", r.status_code, "" if r.ok else r.text[:300])
-r.raise_for_status()
-bs = c["brandingSettings"]
-bs.setdefault("channel", {}).update(J("channel_meta.json"))
-bs["channel"].pop("title", None)
-bs.setdefault("image", {})["bannerExternalUrl"] = r.json()["url"]
-call("PUT", "/youtube/v3/channels", part="brandingSettings", body={"id": c["id"], "brandingSettings": bs})
-print("channel description, keywords and banner set for", c["snippet"]["title"], c["snippet"].get("customUrl"))
+if "check" not in sys.argv:
+    c = own()
+    r = requests.post("https://www.googleapis.com/upload/youtube/v3/channelBanners/insert", params={"uploadType": "media"}, timeout=120,
+                      headers={"Authorization": "Bearer " + Y.google_token("usdin"), "Content-Type": "image/jpeg"},
+                      data=open(os.path.join(D, "banner.jpg"), "rb").read())
+    print("banner", r.status_code, "" if r.ok else r.text[:300])
+    r.raise_for_status()
+    bs = c["brandingSettings"]
+    bs.setdefault("channel", {}).update(J("channel_meta.json"))
+    bs["channel"].pop("title", None)
+    bs.setdefault("image", {})["bannerExternalUrl"] = r.json()["url"]
+    call("PUT", "/youtube/v3/channels", part="brandingSettings", body={"id": c["id"], "brandingSettings": bs})
+    print("channel description, keywords and banner set for", c["snippet"]["title"], c["snippet"].get("customUrl"))
 n = own()["brandingSettings"]
 print("NOW:", n["channel"].get("country"), n["channel"].get("defaultLanguage"), "| banner", bool(n.get("image", {}).get("bannerExternalUrl")),
       "|", n["channel"].get("description", "")[:80].replace("\n", " "))

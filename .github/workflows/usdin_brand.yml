@@ -1,6 +1,8 @@
 name: Us Din Kya Hua Tha channel (banner + description)
 on:
   workflow_dispatch:
+    inputs:
+      mode: {description: "set | check (only read)", default: "set"}
 jobs:
   b:
     runs-on: ubuntu-latest
@@ -12,4 +14,4 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_USDIN: ${{ secrets.YT_REFRESH_USDIN }}
-        run: python3 kahani/brand/us_din/channel.py
+        run: python3 kahani/brand/us_din/channel.py ${{ inputs.mode == 'check' && 'check' || '' }}
