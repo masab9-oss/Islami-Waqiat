@@ -18,7 +18,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 >/dev/null
+          # apt sometimes hangs on a slow mirror: time limit + retry
+          for i in 1 2 3; do
+            sudo timeout -k 5 150 bash -c 'apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg libraqm0 libfribidi0 >/dev/null' && break
+            echo "apt try $i failed"; sleep 5
+          done
+          command -v ffmpeg
           pip install --quiet pillow numpy gradio_client
       - name: Pictures and voice
         if: inputs.mode == 'assets'
