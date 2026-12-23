@@ -39,6 +39,7 @@ jobs:
           CF_TOKEN: ${{ secrets.CF_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          AGNES_KEY: ${{ secrets.AGNES_KEY }}
           GEMINI_EYE_KEY: ${{ secrets.GEMINI_KEY_EPISODES_2 }}
           GEMINI_EYE_KEY_2: ${{ secrets.GEMINI_KEY }}
           PYTHONUNBUFFERED: "1"
@@ -73,6 +74,18 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add library/gen long/gen long/ep*_map.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "auto pictures Ep${{ steps.gen.outputs.ep }}" && git pull --rebase && git push)
+      - name: Test pictures to Telegram (samples only)
+        if: always() && inputs.test == '1' && steps.gen.outputs.ep != ''
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          for f in library/gen/ep${{ steps.gen.outputs.ep }}_test/b*.jpg; do
+            [ -f "$f" ] || continue
+            b=$(basename "$f" .jpg); n=$((10#${b#b}))
+            curl -s --max-time 120 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendPhoto" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+              --form-string "caption=NAMUNA Seerah Ep${{ steps.gen.outputs.ep }} beat $n (Agnes AI, 4 checks pass). Pasand aaye to batayein." -F "photo=@${f}" | python3 -c "import json,sys;print('telegram ok:',json.load(sys.stdin).get('ok'))"
+          done
       - name: Build the episode (all pictures placed)
         if: inputs.test != '1' && inputs.build != '0' && steps.gen.outputs.complete == '1'
         env:
