@@ -4,33 +4,67 @@ on:
   workflow_dispatch:
     inputs:
       text:
-        description: "unused on this branch"
+        description: "job: listen, open, or both"
         required: true
 
 permissions:
   contents: write
 
 jobs:
-  try:
+  listen:
+    if: inputs.text != 'open'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        model: [gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts]
+        f: [gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts]
     steps:
       - uses: actions/checkout@v4
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          pip install --quiet numpy faster-whisper 'av<15'
+          pip install --quiet numpy faster-whisper
+          python voicetest/listen.py voicetest/${{ matrix.f }}.mp3 voicetest/ammi1.txt
+  open:
+    if: inputs.text != 'listen'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {m: kokoro, pip: "kokoro soundfile misaki[en] espeakng-loader"}
+          - {m: chatterbox, pip: "chatterbox-tts soundfile setuptools<81"}
+          - {m: voxcpm, pip: "voxcpm soundfile"}
+          - {m: kani, pip: "kani-tts soundfile"}
+          - {m: parler, pip: "git+https://github.com/huggingface/parler-tts.git soundfile"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng >/dev/null
+          pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet ${{ matrix.pip }} --extra-index-url https://download.pytorch.org/whl/cpu
       - env:
-          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          CUDA_VISIBLE_DEVICES: ""
           PYTHONUNBUFFERED: "1"
-        run: python voicetest/try.py ${{ matrix.model }} voicetest/${{ matrix.model }}.mp3
+        run: |
+          python voicetest/open_models.py ${{ matrix.m }} o.wav
+          ffmpeg -y -v error -i o.wav -af loudnorm=I=-16:TP=-1.5:LRA=7 -ar 24000 -c:a libmp3lame -b:a 96k voicetest/open-${{ matrix.m }}.mp3
+      - run: |
+          python -m venv /tmp/w && /tmp/w/bin/pip install --quiet numpy faster-whisper
+          /tmp/w/bin/python voicetest/listen.py voicetest/open-${{ matrix.m }}.mp3 open.txt
       - if: always()
         run: |
+          [ -s voicetest/open-${{ matrix.m }}.mp3 ] || exit 0
+          cp voicetest/open-${{ matrix.m }}.mp3 /tmp/x.mp3
           git config user.name "kahani-bot"; git config user.email "actions@github.com"
-          git add voicetest/*.mp3 || exit 0
-          git diff --cached --quiet && exit 0
-          git commit -qm "voice test: ${{ matrix.model }}"
-          for i in 1 2 3; do git push -q && break; git reset -q --hard HEAD; git clean -fdq; git pull -q --rebase; done
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin kahani-voice-test && git reset -q --hard FETCH_HEAD
+            cp /tmp/x.mp3 voicetest/open-${{ matrix.m }}.mp3; git add voicetest/*.mp3
+            git diff --cached --quiet && break
+            git commit -qm "voice test: open ${{ matrix.m }}" && git push -q origin HEAD:kahani-voice-test && break; sleep $((RANDOM % 8 + 2))
+          done
