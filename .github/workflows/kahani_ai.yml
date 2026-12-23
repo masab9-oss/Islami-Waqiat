@@ -17,6 +17,10 @@ on:
         description: picture names to make again, comma separated (p00,p02_1)
         default: ""
 
+      f_test:
+        description: only check the F sound; "word1,word2|file1.mp3 file2.mp3"
+        default: ""
+
 jobs:
   k:
     runs-on: ubuntu-latest
@@ -28,15 +32,21 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 >/dev/null
           pip install --quiet pillow numpy gradio_client
+      - name: F sound test
+        if: inputs.f_test != ''
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          T: ${{ inputs.f_test }}
+        run: python kahani/f_check.py "${T%%|*}" ${T#*|}
       - name: Pictures (Agnes AI, free)
-        if: inputs.pics_only != 'no'
+        if: inputs.f_test == '' && inputs.pics_only != 'no'
         env:
           AGNES_KEY: ${{ secrets.AGNES_KEY }}
           STORY: ${{ inputs.story }}
           AGAIN: ${{ inputs.again }}
         run: python -u kahani/agnes_pics.py "$STORY" "$AGAIN"
       - name: Build
-        if: inputs.pics_only != 'yes'
+        if: inputs.f_test == '' && inputs.pics_only != 'yes'
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -52,7 +62,7 @@ jobs:
           git add kahani/pics kahani/voice || true
           git diff --cached --quiet || (git commit -qm "kahani: save pictures" && (git push -q || (git fetch -q origin main && git rebase -q origin/main && git push -q)))
       - name: Telegram (only after all checks passed)
-        if: success() && inputs.send != 'no' && inputs.pics_only != 'yes'
+        if: success() && inputs.send != 'no' && inputs.pics_only != 'yes' && inputs.f_test == ''
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

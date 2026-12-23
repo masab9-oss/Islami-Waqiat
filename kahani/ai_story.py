@@ -241,12 +241,16 @@ def make_voice(story, work, fake):
             raise SystemExit(f"line {i} has subscribe/follow in the middle of the story")
     parts, segs, t = [], [], 0.0
     for g, idx in enumerate(groups):
-        texts = [shots[i]["text"] for i in idx]
+        texts = [shots[i].get("say") or shots[i]["text"] for i in idx]      # "say" = spelling for the voice only
+        fwords = [w for i in idx for w in shots[i].get("f_words", [])]
         last = g == len(groups) - 1
         style = story["voice_style"] if last else (
             ". ".join(x for x in story["voice_style"].split(". ") if "subscribe" not in x.lower() and "follow" not in x.lower())
             + " This is the MIDDLE of the story: read ONLY the given text, word for word. Do not add any ending, "
               "do not say subscribe, follow or channel.")
+        if fwords:
+            style += (" Pronounce the letter F / ف exactly as the English F in 'fail' and 'father': upper teeth on the lower lip, "
+                      "soft continuous air. Never the Hindi 'ph' sound.")
         if fake:
             m = int(SR * 0.075 * sum(len(x) for x in texts))
             tt = np.arange(m) / SR
@@ -281,6 +285,12 @@ def make_voice(story, work, fake):
                 if not last and says_cta(p):
                     log(f"voice part {g}: says subscribe/follow in the middle, again")
                     continue
+                if fwords:
+                    from f_check import f_sound
+                    fs = f_sound(p, fwords)
+                    if not fs or "ph" in fs.values():
+                        log(f"voice part {g}: F sound not right {fs}, again")
+                        continue
                 if len(cand) / SR >= need:
                     v = cand
                     os.makedirs(os.path.dirname(vcache), exist_ok=True)
