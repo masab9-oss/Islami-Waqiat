@@ -1,0 +1,28 @@
+name: Kahani channel brand (make / upload)
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "make | upload", default: "make"}
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libraqm0 libfribidi0 fonts-dejavu-core >/dev/null
+          pip install --quiet pillow requests numpy
+      - env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KAHANI: ${{ secrets.YT_REFRESH_KAHANI }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: python kahani/brand/make_brand.py ${{ inputs.mode == 'upload' && '--upload' || '' }}
+      - if: inputs.mode == 'make'
+        run: |
+          git config user.name "kahani-bot"; git config user.email "actions@github.com"
+          git add kahani/brand && git commit -qm "kahani brand images" && (git push -q || (git fetch -q origin main && git rebase -q origin/main && git push -q))
