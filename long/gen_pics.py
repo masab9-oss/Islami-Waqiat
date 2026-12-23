@@ -15,7 +15,7 @@ Free services: Cloudflare Workers AI (FLUX pictures + vision checkers), Hugging 
 import base64, io, json, os, random, re, sys, time, urllib.parse, urllib.request, urllib.error, uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-TRIES = int(os.environ.get("GEN_TRIES", "3"))   # Masab 23 Dec: fewer rejected remakes, they waste the free limit
+TRIES = int(os.environ.get("GEN_TRIES", "2"))   # Masab 23 Dec: fewer rejected remakes, they waste the free limit
 A = os.environ.get("CF_ACCOUNT_ID", "").strip(); T = os.environ.get("CF_TOKEN", "").strip()
 CF = f"https://api.cloudflare.com/client/v4/accounts/{A}/ai/run/"
 GEN_MODELS = ["@cf/black-forest-labs/flux-1-schnell", "@cf/black-forest-labs/flux-2-klein-4b"]   # cheap first (klein-9b ate ~1364 neurons a picture)
@@ -360,7 +360,7 @@ def main():
         log(f"\n== beat {b['n']}: {b['need']}")
         res = {"placed": False, "tries": []}
         for t in range(1, TRIES + 1):
-            pr = b["prompt"] if t <= 2 else b["prompt"] + (" Simple clear composition, the main subject large in the centre, "
+            pr = b["prompt"] if t <= 1 else b["prompt"] + (" Simple clear composition, the main subject large in the centre, "
                                                             "fewer people, any people small and seen from behind.")
             jpg, model = make_picture(pr, no_agnes=t >= 3)   # Agnes often draws the holy light as a figure: tries 3-4 use the other makers
             if not jpg:
