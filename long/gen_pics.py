@@ -31,6 +31,22 @@ def log(*a):
 
 
 # ------------------------------------------------------------------ prompts (same text Masab pasted into Flow)
+ORB = ("a small round glowing orb of pure white light floating at chest height, like a soft lantern glow, "
+       "with NO human shape, no head, no shoulders, no body, no robe, no silhouette inside or around it")
+RULES = (" STRICT RULES: the white light is only a formless round glow, never a person and never a human-shaped silhouette."
+         " No person in the picture wears all-white clothes: everyone wears brown, grey, dark or coloured cloaks."
+         " Every person's head, hair and face are fully wrapped in cloth: no hair visible, no face visible."
+         " No text, no letters, no writing, no signature, no watermark anywhere.")
+
+
+def strong(p):
+    """Masab 23 Dec: Agnes drew the light as a person, a white-robed man from behind and visible hair. Say it so plainly
+    that the wrong picture is not made at all (every rejected picture wastes the free limit)."""
+    p = re.sub(r"\ba soft pure white light\b", ORB, p, flags=re.I)
+    p = re.sub(r"\bsimple white cloak\b", "simple grey-brown cloak", p, flags=re.I)
+    return p + RULES
+
+
 def beats_of(ep):
     d = json.load(open(os.path.join(HERE, f"ep{ep}.json"), encoding="utf-8"))
     beats = [b for s in d["scenes"] for b in s["beats"]]
@@ -47,6 +63,7 @@ def beats_of(ep):
              "paper grain, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark.")
         if "light" in v.get("prompt", "").lower() and "no figure" not in p:
             p += " The white light has no shape, no figure, no person inside it."
+        p = strong(p)
         out.append({"n": i, "text": b["text"], "type": v.get("type"), "need": v.get("need") or v.get("prompt", "")[:80],
                     "scene": v.get("prompt", ""), "prompt": p})
     return out
@@ -262,10 +279,12 @@ ADAB_Q = ("You check a picture for an Islamic history video about the Prophet's 
           "face: is any human facial feature visible (eyes, nose or mouth of any person, even small or drawn)? A face fully "
           "covered by cloth, in solid black shadow, seen from behind, or too far to see features is NOT visible.\n"
           "figure_in_light: is there any human/angel figure, wings or face inside a glow or light?\n"
+          "hair: is any person's hair visible (head not fully wrapped in cloth)?\n"
+          "white_robed: is any person dressed fully in white or very light robes (could be mistaken for the Prophet)?\n"
           "text: any letters, writing, numbers, logo or watermark?\n"
           "modern: anything modern (cars, machines, electric lights, power lines, glass buildings, modern clothes, plastic)?\n"
           "haram: crosses, statues worshipped in the open as the main subject, alcohol, immodest clothing?\n"
-          '{"face": true/false, "figure_in_light": true/false, "text": true/false, "modern": true/false, "haram": true/false, '
+          '{"face": true/false, "hair": true/false, "white_robed": true/false, "figure_in_light": true/false, "text": true/false, "modern": true/false, "haram": true/false, '
           '"seen": "<8-12 words: what the picture shows>"}')
 
 
@@ -273,7 +292,12 @@ def check2_adab(jpg, beat):
     r = ask_eye(EYE_A, jpg, ADAB_Q)
     if r is None:
         return False, "checker gave no answer", None
-    bad = [k for k in ("face", "figure_in_light", "text", "modern", "haram") if r.get(k) is True]
+    bad = [k for k in ("face", "hair", "white_robed", "figure_in_light", "text", "modern", "haram") if r.get(k) is True]
+    if not bad and "white light" in beat["scene"].lower():   # the Prophet's light must really be there, and only as a glow
+        r2 = ask_eye(EYE_A, jpg, 'Is there a clearly visible round glow of white light in this picture, and is it only a glow '
+                     '(no human shape, head, shoulders or body inside it)? {"glow": true/false, "human_shape": true/false}')
+        if r2 is None or r2.get("glow") is not True or r2.get("human_shape") is True:
+            bad.append("light_missing_or_human_shaped")
     if "idol" in beat["scene"].lower() or "statue" in beat["scene"].lower():
         bad = [k for k in bad if k != "haram"]   # beat itself shows Quraysh idols (far, as scenery)
     return (not bad), ("ok" if not bad else "forbidden: " + ",".join(bad)), r.get("seen")
