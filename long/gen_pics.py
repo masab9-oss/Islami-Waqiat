@@ -92,8 +92,8 @@ def agnes(prompt):
     return None
 
 
-def make_picture(prompt):
-    if AGNES and "agnes" not in DEAD:
+def make_picture(prompt, no_agnes=False):
+    if AGNES and "agnes" not in DEAD and not no_agnes:
         jpg = agnes(prompt)
         if jpg:
             return jpg, "agnes-image-2.5-flash"
@@ -338,7 +338,7 @@ def main():
         for t in range(1, TRIES + 1):
             pr = b["prompt"] if t <= 2 else b["prompt"] + (" Simple clear composition, the main subject large in the centre, "
                                                             "fewer people, any people small and seen from behind.")
-            jpg, model = make_picture(pr)
+            jpg, model = make_picture(pr, no_agnes=t >= 3)   # Agnes often draws the holy light as a figure: tries 3-4 use the other makers
             if not jpg:
                 res["tries"].append("no picture made (free limit?)"); break
             steps = []
