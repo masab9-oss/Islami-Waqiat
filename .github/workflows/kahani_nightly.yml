@@ -63,4 +63,4 @@ jobs:
           T=$(python3 -c "import json;print(json.load(open('kahani/${{ steps.next.outputs.name }}.json'))['title'])")
           curl -s --max-time 600 --retry 3 --retry-all-errors --retry-delay 10 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
             --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
-            --form-string "caption=Kahani stock tayyar: ${T}. Channel banne tak kahin upload NAHI hogi." -F "video=@$v" | head -c 120; echo
+            --form-string "caption=Kahani tayyar: ${T}. 08:25 UTC par YouTube par schedule ho jayegi (7:30 PM PKT slot). Rokna ho to Claude ko batayen." -F "video=@$v" | head -c 120; echo
