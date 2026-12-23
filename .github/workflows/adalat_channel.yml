@@ -1,0 +1,41 @@
+name: Sher Ki Adalat channel (brand / schedule one approved video)
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "brand | upload", default: "brand"}
+      name: {description: "video name, e.g. machhar (only after Masab approved it)", default: ""}
+      run_id: {description: "adalat.yml run that built the video", default: ""}
+      publish_at: {description: "UTC, e.g. 2026-12-24T16:00:00Z", default: ""}
+concurrency: {group: adalat-channel, cancel-in-progress: false}
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: {contents: write, actions: read}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_ADALAT: ${{ secrets.YT_REFRESH_ADALAT }}
+      NAME: ${{ inputs.name }}
+      RUN: ${{ inputs.run_id }}
+      AT: ${{ inputs.publish_at }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet requests
+      - if: inputs.mode == 'brand'
+        run: python3 kahani/adalat/channel.py brand
+      - if: inputs.mode == 'upload'
+        run: |
+          set -o pipefail
+          if [ -f kahani/adalat/uploaded.json ] && grep -q "\"$NAME\"" kahani/adalat/uploaded.json; then echo "::error::$NAME is already uploaded"; exit 1; fi
+          [ -n "$AT" ] || { echo "::error::publish_at missing"; exit 1; }
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n adalat -D dl
+          python3 kahani/adalat/channel.py meta "$NAME"
+          python3 yt_upload.py --channel adalat --short --video dl/adalat.mp4 --meta "/tmp/meta_$NAME.json" --privacy private --publish-at "$AT" 2>&1 | tee up.log
+          VID=$(tail -1 up.log)
+          python3 kahani/adalat/channel.py record "$NAME" "$VID" "$AT"
+          git config user.name "kahani-bot"; git config user.email "actions@github.com"
+          git add kahani/adalat/uploaded.json && git commit -qm "adalat: $NAME scheduled $AT ($VID)"
+          git push -q || (git pull -q --rebase origin main && git push -q)
+          python3 kahani/adalat/channel.py verify "$VID"
