@@ -1,0 +1,140 @@
+{
+ "title": "Sir, meri ammi ko fail kar dein (Part 1)",
+ "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering a true moment from his own life: intimate, warm, natural pace, never theatrical. The narrator is a kind teacher; when the small boy speaks, make the voice softer, lighter and innocent. Light smile in the bribe part, then slowly quieter and heavier when the envelope is opened. Short natural pauses. Read the last lines with suspense so listeners want to follow the story into part two.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 88,
+ "cast": {
+  "ali": "a small 8-year-old Pakistani boy with short messy black hair, light blue school shirt, grey trousers and a brown school bag",
+  "sir": "a kind 35-year-old Pakistani male teacher with a short black beard, round glasses, white kurta and brown waistcoat",
+  "ammi": "a gentle young Pakistani mother in a loose plain green shalwar kameez, head fully covered with a cream dupatta"
+ },
+ "ambient": [
+  [
+   "drone",
+   0.03
+  ]
+ ],
+ "shots": [
+  {
+   "text": "سر، آپ میری امی کو فیل کر دیں گے؟",
+   "prompts": [
+    "close-up of {ali} looking up with big worried innocent eyes in a classroom doorway, warm evening light"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.25
+    ]
+   ]
+  },
+  {
+   "text": "میں شام کو محلے کی عورتوں کو پڑھنا لکھنا سکھاتا تھا۔ اس دن کلاس ختم ہوئی، تو آٹھ سال کا علی دروازے پر کھڑا تھا۔",
+   "prompts": [
+    "{sir} teaching a few modest Pakistani women fully covered in dupattas sitting at desks in a small evening classroom, seen from the back of the room, blank blackboard",
+    "{ali} standing alone in the open doorway of a small empty classroom at sunset, long shadow"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "اس نے جیب سے دو ٹافیاں نکالیں، اور میری میز پر رکھ دیں۔ بولا، یہ رشوت ہے۔ کام ہو گیا، تو دو اور دوں گا۔",
+   "prompts": [
+    "close-up of two wrapped colourful toffees on a wooden teacher's desk, a small child's hand beside them",
+    "{ali} standing in front of a big wooden desk with a very serious businesslike face, funny and cute, {sir} sitting behind the desk surprised"
+   ],
+   "sfx": [
+    [
+     "plop",
+     0.3,
+     0.25
+    ]
+   ]
+  },
+  {
+   "text": "میں ہنس پڑا۔ بیٹا، تمہاری امی تو کلاس میں سب سے آگے ہیں۔",
+   "prompts": [
+    "{sir} laughing warmly behind his wooden desk in a small classroom"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "اس کا چہرہ اتر گیا۔ بولا، اسی لیے تو آیا ہوں۔",
+   "prompts": [
+    "close-up of {ali} with a sad fallen face looking down, soft light"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "ابو دبئی میں ہیں۔ ہر مہینے ان کا خط آتا ہے۔ امی کو پڑھنا نہیں آتا، اس لیے میں پڑھ کر سناتا ہوں۔",
+   "prompts": [
+    "a Pakistani construction worker father with a moustache and a yellow helmet standing in front of tall Dubai towers at sunset",
+    "{ali} sitting on a charpai at night reading a letter aloud to {ammi}, who listens smiling, warm lantern light in a small simple room"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "اگر وہ پڑھنا سیکھ گئیں، تو خط خود پڑھ لیں گی۔",
+   "prompts": [
+    "{ammi} sitting at a small table writing in a notebook with a pencil, concentrating, lamp light"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "میں نے کہا، تو اس میں برا کیا ہے؟ اس نے بستے سے ایک لفافہ نکال کر میرے ہاتھ میں دے دیا۔ یہ کل والا ہے۔ امی نے تین دفعہ سنا تھا۔",
+   "prompts": [
+    "{ali} holding out a plain white envelope with both hands to {sir}, tense quiet moment in a classroom"
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.15,
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "میں نے لفافہ کھولا۔ اندر کوئی خط نہیں تھا۔ بجلی کا پرانا بل تھا۔",
+   "prompts": [
+    "close-up of a man's two hands pulling an old crumpled yellowed folded blank paper out of a white envelope, dramatic light",
+    "close-up of the shocked face of {sir}, wide eyes behind glasses, dramatic side light"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.4,
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "میں نے علی کی طرف دیکھا۔ وہ اپنے جوتوں کو دیکھ رہا تھا۔",
+   "prompts": [
+    "{ali} standing with his head bowed looking down at his worn black school shoes, lonely, dim classroom"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "سر، ابو کا آخری خط، چودہ مہینے پہلے آیا تھا۔ اس کے بعد والے سارے خط، میں خود بناتا ہوں۔",
+   "prompts": [
+    "{ali} looking up with teary eyes, close-up, a single tear, soft evening light, very emotional"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "ابو کے خط کیوں بند ہوئے؟ یہ بات، علی کی امی کو پہلے سے معلوم تھی۔ پارٹ ٹو کے لیے، کمنٹ میں لکھیں، خط۔",
+   "prompts": [
+    "{ammi} standing alone by a window at night holding a white envelope to her heart, sad knowing eyes, moonlight"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.3
+    ]
+   ]
+  }
+ ]
+}

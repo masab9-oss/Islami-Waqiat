@@ -12,16 +12,23 @@ def call(path, body=None):
         return e.code, e.read().decode(errors="replace")[:400]
 
 
-ms = call("status/models?type=image&model_state=all")[1]
+print("HEARTBEAT", call("status/heartbeat"))
+code, ms = call("status/models?type=image")
+if code != 200:
+    print("MODELS", code, ms)
+    ms = []
 for m in sorted(ms, key=lambda m: -m["count"])[:12] + [m for m in ms if any(s in m["name"].lower() for s in ("flux", "qwen", "z-image"))]:
     print("MODEL", m["name"], "workers", m["count"], "queued", m["queued"], "eta", m["eta"], "perf", m["performance"])
 print("PERF", call("status/performance")[1])
 
-st = json.load(open("kahani/adalat/machhar.json", encoding="utf-8"))
+st = json.load(open("kahani/ammi1.json", encoding="utf-8"))
+
+
+PR = [p for x in st["shots"] for p in (x.get("prompts") or [x["prompt"]])]
 
 
 def prompt(n):
-    p = st["pics"][n][0]
+    p = PR[n]
     for k, v in st["cast"].items():
         p = p.replace("{" + k + "}", v)
     return p + ", " + st["look"]
@@ -35,11 +42,11 @@ def body(model, steps, w, h, p, sampler="k_euler", cfg=1, dry=False):
 CFG = [("Z-Image-Turbo", 8, 1), ("Flux.1-Schnell fp8 (Compact)", 4, 1), ("Qwen-Image_fp8", 20, 3)]
 for m, s, c in CFG:
     for w, h in ((576, 1024), (768, 1344)):
-        print("PRICE", m, s, f"{w}x{h}", call("generate/async", body(m, s, w, h, prompt("begum"), cfg=c, dry=True)))
+        print("PRICE", m, s, f"{w}x{h}", call("generate/async", body(m, s, w, h, prompt(0), cfg=c, dry=True)))
 os.makedirs("out", exist_ok=True)
 jobs = []
 for m, s, c in CFG[:2]:
-    for n in ("begum", "crowd_gasp", "judge_book"):
+    for n in range(0, len(PR), max(1, len(PR) // 5)):
         for w, h in ((768, 1344), (576, 1024)):
             code, r = call("generate/async", body(m, s, w, h, prompt(n), cfg=c))
             print("ASK", m, n, f"{w}x{h}", code, r, flush=True)
