@@ -151,6 +151,7 @@ def llm(prompt):
 
 
 name, lang, style = STYLE[sys.argv[1]]
+old = {(c["kind"], c["id"], c["text"]): c["draft"] for c in allp.get(sys.argv[1], []) if c.get("draft")}   # keep drafts, so Telegram only pings for new comments
 per_author = Counter(c["author"] for c in items if c["author"])   # Facebook hides viewers' names
 seen = Counter()
 for c in items:
@@ -159,6 +160,8 @@ for c in items:
     c["title"] = titles.get(c["video"], "")[:120]
     if re.search(r"https?://|www\.", c["text"]):
         c["draft"] = ""; c["note"] = "link: maybe spam, Masab decides"; continue
+    if (c["kind"], c["id"], c["text"]) in old:
+        c["draft"] = old[(c["kind"], c["id"], c["text"])]; continue
     prompt = (f"You are the owner of the {SOCIAL.get(sys.argv[1], 'YouTube channel')} '{name}', {style}\n"
               f"Write ONE reply to this viewer comment, in {lang}. Max 2 short sentences, under 200 characters. "
               "Sound like a real, friendly human creator. Never say or hint that you are AI, a bot or an assistant. "

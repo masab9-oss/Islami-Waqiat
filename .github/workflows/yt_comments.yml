@@ -1,7 +1,7 @@
 name: "YouTube comments: list / draft replies (Claude checks) / post checked replies (own token)"
 on:
   schedule:
-    - cron: "23 */4 * * *"   # Masab 21 Dec: every comment gets a reply; drafts only, Claude checks and posts
+    - cron: "23 */2 * * *"   # Masab 21 Dec: every comment gets a reply; drafts only, Claude checks and posts
   workflow_dispatch:
     inputs:
       channel:
