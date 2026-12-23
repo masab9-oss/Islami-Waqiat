@@ -54,8 +54,19 @@ def hf_picture(prompt, seed):
     return Image.open(o[0] if isinstance(o, (list, tuple)) else o).convert("RGB")
 
 
+def pol_picture(prompt, seed):
+    """Pollinations: free, no key, one picture per ~45 s."""
+    import time, urllib.parse
+    u = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:1500]) +
+         f"?width=768&height=1344&model=flux&nologo=true&private=true&seed={seed}")
+    raw = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "video-bot"}), timeout=120).read()
+    im = Image.open(io.BytesIO(raw)).convert("RGB")
+    time.sleep(46)
+    return im
+
+
 def pictures(st, d):
-    ok = True
+    ok, dead = True, set()
     for name, (prompt, ref) in st["pics"].items():
         p = os.path.join(d, name + ".jpg")
         if os.path.exists(p):
@@ -63,19 +74,25 @@ def pictures(st, d):
         for k, v in st["cast"].items():
             prompt = prompt.replace("{" + k + "}", v)
         prompt += ", " + st["look"]
+        plain = prompt
         r = os.path.join(d, ref + ".jpg") if ref else None
         if r and os.path.exists(r):
             prompt = "Keep the same character design, clothes and art style as the reference image, in a new pose and new camera angle: " + prompt
         im = None
         for seed in (st.get("seeds", {}).get(name, 11), 77):
             for who, fn in (("cf", lambda: cf_picture(prompt, seed, r if r and os.path.exists(r) else None)),
-                            ("hf", lambda: hf_picture(prompt, seed))):
+                            ("hf", lambda: hf_picture(plain, seed)),
+                            ("pol", lambda: pol_picture(plain, seed))):
+                if who in dead:
+                    continue
                 try:
                     im = fn()
                     log("picture", name, who)
                     break
                 except Exception as e:  # noqa: BLE001
                     log("picture", name, who, "failed", str(e)[:150], getattr(e, "read", lambda: b"")()[:200])
+                    if "429" in str(e) and who == "cf" or "ZeroGPU" in str(e):   # daily free limit is used up
+                        dead.add(who)
             if im:
                 break
         if im:
@@ -101,6 +118,18 @@ def tts(voice, style, text):
         except Exception as e:  # noqa: BLE001
             log("voice", voice, model, "failed", str(e)[:150])
     return None
+
+
+def squeeze(v, keep=1.2):
+    """Gemini sometimes adds minutes of silence: cut every silence down to `keep` seconds."""
+    hop = SR // 50
+    out, run = [], 0
+    for i in range(0, len(v), hop):
+        x = v[i:i + hop]
+        run = run + 1 if np.sqrt(np.mean(x ** 2)) < 0.006 else 0
+        if run <= keep * 50:
+            out.append(x)
+    return np.concatenate(out)
 
 
 def split(v, texts):
@@ -158,11 +187,12 @@ def voices(st, d):
         if all(os.path.exists(f) for f in files.values()):
             continue
         texts = [st["lines"][i]["text"] for i in idx]
-        style = vo["style"] + " Read ONLY the given lines, word for word, in Pakistani Urdu, and stay silent for two full seconds between separate lines."
-        v = tts(vo["name"], style, "\n\n[long pause]\n\n".join(texts))
+        style = vo["style"] + " Read ONLY the given lines, word for word, in Pakistani Urdu, with a one second pause between separate lines."
+        v = tts(vo["name"], style, "\n\n".join(texts))
         if v is None:
             ok = False
             continue
+        v = squeeze(v)
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-b:a", "128k",
                         os.path.join(d, f"take_{who}.mp3")], input=v.tobytes(), check=True)
         cl = split(v, texts)
