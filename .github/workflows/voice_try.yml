@@ -18,13 +18,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        f: [gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts]
+        f: [gemini-3.8-flash-lite-tts]
     steps:
       - uses: actions/checkout@v4
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install --quiet numpy faster-whisper
-          python voicetest/listen.py voicetest/${{ matrix.f }}.mp3 voicetest/ammi1.txt
+          python voicetest/try.py ${{ matrix.f }} voicetest/${{ matrix.f }}-v2.mp3
+          python voicetest/listen.py voicetest/${{ matrix.f }}-v2.mp3 voicetest/ammi1.txt
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+      - if: always()
+        run: |
+          [ -s voicetest/${{ matrix.f }}-v2.mp3 ] || exit 0
+          cp voicetest/*-v2.mp3 /tmp/; git config user.name "kahani-bot"; git config user.email "actions@github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin kahani-voice-test && git reset -q --hard FETCH_HEAD; cp /tmp/*-v2.mp3 voicetest/; git add voicetest
+            git commit -qm "voice test: lite v2"; git push -q origin HEAD:kahani-voice-test && break; sleep 3
+          done
   open:
     if: inputs.text != 'listen'
     runs-on: ubuntu-latest
@@ -33,8 +44,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {m: kokoro, pip: "kokoro soundfile misaki[en] espeakng-loader"}
-          - {m: chatterbox, pip: "chatterbox-tts soundfile setuptools<81"}
+          - {m: chatterbox, pip: "chatterbox-tts soundfile 'setuptools<81'"}
           - {m: voxcpm, pip: "voxcpm soundfile"}
           - {m: kani, pip: "kani-tts soundfile"}
           - {m: parler, pip: "git+https://github.com/huggingface/parler-tts.git soundfile"}
@@ -45,7 +55,7 @@ jobs:
           python-version: "3.11"
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng >/dev/null
-          pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet ${{ matrix.pip }} --extra-index-url https://download.pytorch.org/whl/cpu
       - env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

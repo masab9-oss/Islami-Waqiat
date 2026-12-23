@@ -9,11 +9,11 @@ SR = 24000
 calls = 0
 
 
-def ask(text):
+def ask(text, style):
     global calls
     calls += 1
-    body = {"contents": [{"parts": [{"text": text}]}], "generationConfig": {
-        "responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}}}}
+    body = {"contents": [{"role": "user", "parts": [{"text": text, "speech_metadata": {"style": style}}]}], "generationConfig": {
+        "responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"voice": "Charon"}}}}
     req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
                                  data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
@@ -29,11 +29,11 @@ def ask(text):
 
 s = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ammi1.json")))
 lines = [x["text"] for x in s["shots"]]
-style = s["voice_style"] + " Read ONLY the given text, word for word."
+style = s["voice_style"]
 raw = None
-for n in range(0 if os.path.exists(OUT) else 2):
+for n in range(1):
     t0 = time.time()
-    raw, why = ask(style + "\n\n" + "\n\n".join(lines))
+    raw, why = ask("\n\n".join(lines), style)
     print("RESULT full story", MODEL, why if raw is None else f"{len(raw) / 2 / SR:.1f}s of voice, took {time.time() - t0:.0f}s, {why}", flush=True)
     if raw:
         break
@@ -50,12 +50,3 @@ if raw:
     print(f"RESULT longest silence {best / 50:.1f}s; loudness by quarter",
           [round(float(np.sqrt(np.mean(p ** 2))), 3) for p in np.array_split(v, 4)])
 
-if os.path.exists(OUT):
-    from faster_whisper import WhisperModel
-    seg, _ = WhisperModel("medium", device="cpu", compute_type="int8").transcribe(OUT, language="ur")
-    seg = list(seg)
-    heard = " ".join(x.text for x in seg)
-    norm = lambda t: re.sub(r"[^\w]", "", t.replace("ي", "ی").replace("ك", "ک"))
-    print("RESULT heard:", " | ".join(f"{x.start:.1f} {x.text.strip()}" for x in seg))
-    m = difflib.SequenceMatcher(None, norm("".join(lines)), norm(heard), autojunk=False)
-    print("RESULT letters matching script: %.0f%%" % (100 * m.ratio()))
