@@ -25,6 +25,7 @@ jobs:
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          AGNES_KEY: ${{ secrets.AGNES_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_TOKEN: ${{ secrets.CF_TOKEN }}
           PYTHONUNBUFFERED: "1"
