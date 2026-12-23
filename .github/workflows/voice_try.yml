@@ -4,77 +4,27 @@ on:
   workflow_dispatch:
     inputs:
       text:
-        description: "job: listen, open, or both"
+        description: "unused: sends the four voice samples to Telegram"
         required: true
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  listen:
-    if: inputs.text != 'open'
+  send:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        f: [gemini-3.8-flash-lite-tts]
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          pip install --quiet numpy faster-whisper
-          python voicetest/try.py ${{ matrix.f }} voicetest/${{ matrix.f }}-v2.mp3
-          python voicetest/listen.py voicetest/${{ matrix.f }}-v2.mp3 voicetest/ammi1.txt
-        env:
-          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
-      - if: always()
-        run: |
-          [ -s voicetest/${{ matrix.f }}-v2.mp3 ] || exit 0
-          cp voicetest/*-v2.mp3 /tmp/; git config user.name "kahani-bot"; git config user.email "actions@github.com"
-          for i in 1 2 3 4 5; do
-            git fetch -q origin kahani-voice-test && git reset -q --hard FETCH_HEAD; cp /tmp/*-v2.mp3 voicetest/; git add voicetest
-            git commit -qm "voice test: lite v2"; git push -q origin HEAD:kahani-voice-test && break; sleep 3
-          done
-  open:
-    if: inputs.text != 'listen'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {m: chatterbox, pip: "chatterbox-tts soundfile 'setuptools<81'"}
-          - {m: voxcpm, pip: "voxcpm soundfile"}
-          - {m: kani, pip: "kani-tts soundfile"}
-          - {m: parler, pip: "git+https://github.com/huggingface/parler-tts.git soundfile"}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng >/dev/null
-          pip install --quiet torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install --quiet ${{ matrix.pip }} --extra-index-url https://download.pytorch.org/whl/cpu
       - env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          CUDA_VISIBLE_DEVICES: ""
-          PYTHONUNBUFFERED: "1"
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          python voicetest/open_models.py ${{ matrix.m }} o.wav
-          ffmpeg -y -v error -i o.wav -af loudnorm=I=-16:TP=-1.5:LRA=7 -ar 24000 -c:a libmp3lame -b:a 96k voicetest/open-${{ matrix.m }}.mp3
-      - run: |
-          python -m venv /tmp/w && /tmp/w/bin/pip install --quiet numpy faster-whisper
-          /tmp/w/bin/python voicetest/listen.py voicetest/open-${{ matrix.m }}.mp3 open.txt
-      - if: always()
-        run: |
-          [ -s voicetest/open-${{ matrix.m }}.mp3 ] || exit 0
-          cp voicetest/open-${{ matrix.m }}.mp3 /tmp/x.mp3
-          git config user.name "kahani-bot"; git config user.email "actions@github.com"
-          for i in 1 2 3 4 5 6; do
-            git fetch -q origin kahani-voice-test && git reset -q --hard FETCH_HEAD
-            cp /tmp/x.mp3 voicetest/open-${{ matrix.m }}.mp3; git add voicetest/*.mp3
-            git diff --cached --quiet && break
-            git commit -qm "voice test: open ${{ matrix.m }}" && git push -q origin HEAD:kahani-voice-test && break; sleep $((RANDOM % 8 + 2))
-          done
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          cd voicetest
+          ffmpeg -y -v error -i gemini-3.8-flash-lite-tts-v2.mp3 -t 30 -af loudnorm=I=-16:TP=-1.5:LRA=7 -ar 24000 -b:a 96k a1.mp3
+          cp open-voxcpm.mp3 a2.mp3; cp open-chatterbox.mp3 a3.mp3; cp open-kokoro.mp3 a4.mp3
+          curl -s --retry 2 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMediaGroup" \
+            --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+            --form-string 'media=[{"type":"audio","media":"attach://a1","title":"1. Charon, Google ka naya model"},{"type":"audio","media":"attach://a2","title":"2. VoxCPM2"},{"type":"audio","media":"attach://a3","title":"3. Chatterbox"},{"type":"audio","media":"attach://a4","title":"4. Kokoro","caption":"Ammi kahani, 4 muft awaazein. 1 = Charon (naya model). 2, 3, 4 = computer par chalne wali awaazein, in ki koi rozana limit nahi. Kaunsi achhi lagi?"}]' \
+            -F a1=@a1.mp3 -F a2=@a2.mp3 -F a3=@a3.mp3 -F a4=@a4.mp3 | python3 -c "import json,sys;r=json.load(sys.stdin);print('RESULT sent',r.get('ok'),len(r['result']) if r.get('ok') else r.get('description'))"
