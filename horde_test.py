@@ -1,7 +1,7 @@
 """AI Horde trial: queue state, kudos price and a few real pictures (nothing is uploaded or saved in the repo)."""
 import json, os, sys, time, urllib.request, urllib.error
 API = "https://aihorde.net/api/v2/"
-H = {"apikey": "0000000000", "Client-Agent": "story-pictures:1:none", "Content-Type": "application/json"}
+H = {"User-Agent": "story-pictures/1.0", "apikey": "0000000000", "Client-Agent": "story-pictures:1:none", "Content-Type": "application/json"}
 
 
 def call(path, body=None):
@@ -16,7 +16,7 @@ print("HEARTBEAT", call("status/heartbeat"))
 code, ms = call("status/models?type=image")
 if code != 200:
     print("MODELS", code, ms)
-    ms = []
+    sys.exit("API refused")
 for m in sorted(ms, key=lambda m: -m["count"])[:12] + [m for m in ms if any(s in m["name"].lower() for s in ("flux", "qwen", "z-image"))]:
     print("MODEL", m["name"], "workers", m["count"], "queued", m["queued"], "eta", m["eta"], "perf", m["performance"])
 print("PERF", call("status/performance")[1])
