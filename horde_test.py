@@ -39,37 +39,40 @@ def body(model, steps, w, h, p, sampler="k_euler", cfg=1, dry=False):
             "params": {"width": w, "height": h, "steps": steps, "cfg_scale": cfg, "sampler_name": sampler, "n": 1, "karras": False}}
 
 
-CFG = [("Z-Image-Turbo", 8, 1), ("Flux.1-Schnell fp8 (Compact)", 4, 1), ("Qwen-Image_fp8", 20, 3)]
-for m, s, c in CFG:
-    for w, h in ((576, 1024), (768, 1344)):
-        print("PRICE", m, s, f"{w}x{h}", call("generate/async", body(m, s, w, h, prompt(0), cfg=c, dry=True)))
 os.makedirs("out", exist_ok=True)
+
+
+def save(i, f):
+    g = call("generate/status/" + i)[1]["generations"][0]
+    open("out/" + f, "wb").write(urllib.request.urlopen(g["img"], timeout=60).read())
+    print("SAVED", f, g.get("model"), g.get("worker_name"), g.get("gen_metadata"), flush=True)
+
+
+try:
+    save("8cf2238e-c0c0-464c-853d-1bd227dc9628", "first_z_15.webp")
+except Exception as e:  # noqa: BLE001
+    print("FIRST", e)
+# grown-up scenes and scenes without people, small free-tier size, models that had shorter queues
+TRY = [("Flux.1-Schnell fp8 (Compact)", 4, 1, "k_euler"), ("AlbedoBase XL (SDXL)", 24, 6, "k_euler_a"), ("Krea2-Turbo_fp8", 8, 1, "k_euler"), ("Z-Image-Turbo", 9, 1, "k_euler")]
 jobs = []
-for m, s, c in CFG[:2]:
-    for n in range(0, len(PR), max(1, len(PR) // 5)):
-        for w, h in ((768, 1344), (576, 1024)):
-            code, r = call("generate/async", body(m, s, w, h, prompt(n), cfg=c))
-            print("ASK", m, n, f"{w}x{h}", code, r, flush=True)
-            if code == 202:
-                jobs.append((time.time(), m, n, w, r["id"]))
-                break
-            time.sleep(2)
-end = time.time() + 1200
+for m, s, c, sm in TRY:
+    for n in (3, 5, 9, 15):
+        time.sleep(1.5)
+        code, r = call("generate/async", body(m, s, 512, 896, prompt(n), sampler=sm, cfg=c))
+        print("ASK", m, n, code, r.get("kudos") if code == 202 else r, flush=True)
+        if code == 202:
+            jobs.append((time.time(), m, n, r["id"]))
+end = time.time() + 660
 while jobs and time.time() < end:
-    time.sleep(15)
+    time.sleep(12)
     for j in list(jobs):
-        t, m, n, w, i = j
+        t, m, n, i = j
+        time.sleep(1)
         code, r = call("generate/check/" + i)
-        if code != 200:
-            print("CHECK", n, code, r)
-            continue
-        if r["faulted"] or not r["is_possible"]:
-            print("BAD", m, n, r)
-        if r["done"]:
-            g = call("generate/status/" + i)[1]["generations"][0]
-            f = f"out/{m.split()[0].split('.')[0]}_{n}.webp"
-            open(f, "wb").write(urllib.request.urlopen(g["img"], timeout=60).read())
-            print("DONE", m, n, w, f"{time.time() - t:.0f}s", g.get("censored"), g.get("gen_metadata"), flush=True)
+        if code == 200 and r["done"]:
+            save(i, f"{m.split()[0].split('.')[0]}_{n}.webp")
+            print("DONE", m, n, f"{time.time() - t:.0f}s", flush=True)
             jobs.remove(j)
-for t, m, n, w, i in jobs:
+for t, m, n, i in jobs:
+    time.sleep(1)
     print("NOT DONE", m, n, call("generate/check/" + i))
