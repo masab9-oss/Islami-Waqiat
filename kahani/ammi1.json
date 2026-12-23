@@ -17,15 +17,13 @@
  "shots": [
   {
    "text": "سر، آپ میری امی کو فیل کر دیں گے؟",
-   "prompts": [
-    "close-up of {ali} looking up with big worried innocent eyes in a classroom doorway, warm evening light"
-   ],
    "sfx": [
     [
      "heartbeat",
      0.25
     ]
-   ]
+   ],
+   "prompt": "close-up of {ali} looking up with big worried innocent eyes in a classroom doorway, warm evening light"
   },
   {
    "text": "میں شام کو محلے کی عورتوں کو پڑھنا لکھنا سکھاتا تھا۔ اس دن کلاس ختم ہوئی، تو آٹھ سال کا علی دروازے پر کھڑا تھا۔",
@@ -51,17 +49,13 @@
   },
   {
    "text": "میں ہنس پڑا۔ بیٹا، تمہاری امی تو کلاس میں سب سے آگے ہیں۔",
-   "prompts": [
-    "{sir} laughing warmly behind his wooden desk in a small classroom"
-   ],
-   "sfx": []
+   "sfx": [],
+   "prompt": "{sir} laughing warmly behind his wooden desk in a small classroom"
   },
   {
    "text": "اس کا چہرہ اتر گیا۔ بولا، اسی لیے تو آیا ہوں۔",
-   "prompts": [
-    "close-up of {ali} with a sad fallen face looking down, soft light"
-   ],
-   "sfx": []
+   "sfx": [],
+   "prompt": "close-up of {ali} with a sad fallen face looking down, soft light"
   },
   {
    "text": "ابو دبئی میں ہیں۔ ہر مہینے ان کا خط آتا ہے۔ امی کو پڑھنا نہیں آتا، اس لیے میں پڑھ کر سناتا ہوں۔",
@@ -73,23 +67,19 @@
   },
   {
    "text": "اگر وہ پڑھنا سیکھ گئیں، تو خط خود پڑھ لیں گی۔",
-   "prompts": [
-    "{ammi} sitting at a small table writing in a notebook with a pencil, concentrating, lamp light"
-   ],
-   "sfx": []
+   "sfx": [],
+   "prompt": "{ammi} sitting at a small table writing in a notebook with a pencil, concentrating, lamp light"
   },
   {
    "text": "میں نے کہا، تو اس میں برا کیا ہے؟ اس نے بستے سے ایک لفافہ نکال کر میرے ہاتھ میں دے دیا۔ یہ کل والا ہے۔ امی نے تین دفعہ سنا تھا۔",
-   "prompts": [
-    "{ali} holding out a plain white envelope with both hands to {sir}, tense quiet moment in a classroom"
-   ],
    "sfx": [
     [
      "whoosh",
      0.15,
      0.4
     ]
-   ]
+   ],
+   "prompt": "{ali} holding out a plain white envelope with both hands to {sir}, tense quiet moment in a classroom"
   },
   {
    "text": "میں نے لفافہ کھولا۔ اندر کوئی خط نہیں تھا۔ بجلی کا پرانا بل تھا۔",
@@ -107,34 +97,33 @@
   },
   {
    "text": "میں نے علی کی طرف دیکھا۔ وہ اپنے جوتوں کو دیکھ رہا تھا۔",
-   "prompts": [
-    "{ali} standing with his head bowed looking down at his worn black school shoes, lonely, dim classroom"
-   ],
-   "sfx": []
+   "sfx": [],
+   "prompt": "{ali} standing with his head bowed looking down at his worn black school shoes, lonely, dim classroom"
   },
   {
    "text": "سر، ابو کا آخری خط، چودہ مہینے پہلے آیا تھا۔ اس کے بعد والے سارے خط، میں خود بناتا ہوں۔",
-   "prompts": [
-    "{ali} looking up with teary eyes, close-up, a single tear, soft evening light, very emotional"
-   ],
    "sfx": [
     [
      "heartbeat",
      0.3
     ]
-   ]
+   ],
+   "prompt": "{ali} looking up with teary eyes, close-up, a single tear, soft evening light, very emotional"
   },
   {
    "text": "ابو کے خط کیوں بند ہوئے؟ یہ بات، علی کی امی کو پہلے سے معلوم تھی۔ پارٹ ٹو کے لیے، کمنٹ میں لکھیں، خط۔",
-   "prompts": [
-    "{ammi} standing alone by a window at night holding a white envelope to her heart, sad knowing eyes, moonlight"
-   ],
    "sfx": [
     [
      "boom",
      0.3
     ]
-   ]
+   ],
+   "prompt": "{ammi} standing alone by a window at night holding a white envelope to her heart, sad knowing eyes, moonlight"
   }
- ]
+ ],
+ "refs": {
+  "ali": "p00",
+  "sir": "p03",
+  "ammi": "p06"
+ }
 }
