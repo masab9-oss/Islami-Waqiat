@@ -1,0 +1,248 @@
+{
+ "title": "Janwaron ki Adalat 2: Murgi banam Insaan",
+ "case": "مرغی بنام انسان",
+ "case_no": 2,
+ "look": "funny expressive 3D animated movie style, warm wood courtroom, cinematic lighting, rich detail, vertical composition, main character large in the frame, no text, no letters, no watermark",
+ "cast": {
+  "judge": "a majestic lion judge with a big golden mane wearing a black judge robe and small round glasses",
+  "man": "a sleepy angry young Pakistani man with messy black hair, dark circles under his eyes and a light blue shalwar kameez",
+  "hen": "a plump funny white cartoon hen with a small red comb, long eyelashes and a small blue dupatta on her shoulders",
+  "cock": "a proud colorful cartoon rooster with a huge red comb and a shiny green tail"
+ },
+ "voices": {
+  "judge": {
+   "name": "Charon",
+   "pitch": 0.94,
+   "speed": 1.2,
+   "color": "#FFD34D",
+   "label": "جج صاحب",
+   "style": "You are a grand, booming, self-important lion judge in a very funny Urdu cartoon courtroom. Commanding, dramatic, brisk pace, comic timing. When shocked, sound really shocked."
+  },
+  "hen": {
+   "name": "Leda",
+   "pitch": 1.15,
+   "speed": 1.1,
+   "color": "#FF9EC7",
+   "label": "مرغی",
+   "style": "You are a loud, dramatic, heartbroken mother hen demanding justice in a very funny Urdu cartoon courtroom. Fast, theatrical, natural Pakistani Urdu; the last line is an outraged shocked scream."
+  },
+  "man": {
+   "name": "Fenrir",
+   "pitch": 1.0,
+   "speed": 1.12,
+   "color": "#7FD6FF",
+   "label": "انسان",
+   "style": "You are a sleepless, furious, sarcastic young Pakistani man in a very funny Urdu cartoon courtroom. Fast, exasperated, natural Pakistani Urdu."
+  },
+  "cock": {
+   "name": "Puck",
+   "pitch": 1.12,
+   "speed": 1.1,
+   "color": "#FFB066",
+   "label": "مرغا",
+   "style": "You are a very proud rooster whose pride has just been shattered in a very funny Urdu cartoon courtroom. Shocked, then almost crying. Natural Pakistani Urdu."
+  }
+ },
+ "options": [
+  "1 انسان",
+  "2 مرغی",
+  "3 مرغا"
+ ],
+ "lines": [
+  {
+   "who": "hen",
+   "text": "جج صاحب! یہ آدمی روز صبح میرے بچے چرا کر، ان کا آملیٹ بنا لیتا ہے!",
+   "pics": [
+    "hen_cry"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "judge",
+   "text": "آرڈر! آرڈر! مقدمہ نمبر دو، مرغی بنام انسان!",
+   "pics": [
+    "judge_gavel",
+    "court_wide"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.9
+    ]
+   ],
+   "stamp": true
+  },
+  {
+   "who": "man",
+   "text": "جناب! میں نے بچے نہیں، انڈے اٹھائے ہیں! اور اسے روز دانہ کون ڈالتا ہے؟ میں!",
+   "pics": [
+    "man_angry",
+    "man_omelette"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "hen",
+   "text": "سال میں تین سو انڈے دیے ہیں! اور بدلے میں کیا ملا؟ دو مٹھی باجرہ!",
+   "pics": [
+    "hen_eggs"
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "who": "judge",
+   "text": "کتاب کہتی ہے، مرغی مرغے کے بغیر بھی انڈے دیتی ہے، اور ان میں بچہ ہوتا ہی نہیں!",
+   "pics": [
+    "judge_book"
+   ],
+   "sfx": [
+    [
+     "page",
+     -0.3,
+     0.6
+    ]
+   ],
+   "fact": true
+  },
+  {
+   "who": "cock",
+   "text": "کیا؟ میرے بغیر؟ تو پھر میں روز صبح اتنا شور کس لیے مچاتا ہوں؟",
+   "pics": [
+    "cock_shock",
+    "crowd_gasp"
+   ],
+   "sfx": [
+    [
+     "boom",
+     -0.1,
+     0.6
+    ],
+    [
+     "gasp",
+     -0.1,
+     0.7,
+     "end"
+    ]
+   ]
+  },
+  {
+   "who": "man",
+   "text": "جناب! اس مرغے پر الگ مقدمہ بنتا ہے! میری نیند یہی خراب کرتا ہے!",
+   "pics": [
+    "man_night"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "judge",
+   "text": "خاموش! مجرم کون ہے؟ انسان، مرغی، یا مرغا؟ کمنٹس میں فیصلہ سنائیں، اور اگلی پیشی کے لیے چینل سبسکرائب کریں!",
+   "pics": [
+    "judge_point",
+    "faceoff"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.8
+    ]
+   ],
+   "vote": true
+  },
+  {
+   "who": "judge",
+   "text": "عدالت برخاست! اب میرے ناشتے کا وقت ہے۔ ذرا ایک آملیٹ لانا!",
+   "pics": [
+    "judge_hungry"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.8
+    ]
+   ],
+   "vote": true
+  },
+  {
+   "who": "hen",
+   "text": "جج صاحب!",
+   "pics": [
+    "hen_scream"
+   ],
+   "sfx": [
+    [
+     "gasp",
+     0.0,
+     0.7
+    ]
+   ],
+   "vote": true
+  }
+ ],
+ "pics": {
+  "hen_cry": [
+   "{hen} standing in a wooden courtroom witness box, crying dramatically with big tears, wings spread wide, beak open, very funny",
+   null
+  ],
+  "man_omelette": [
+   "{man} in a bright kitchen in the morning happily holding a frying pan with an omelette, while an angry white hen stares at him through the window, very funny",
+   "../machhar/ref_man"
+  ],
+  "hen_eggs": [
+   "{hen} standing proudly in a wooden courtroom beside a gigantic mountain of white eggs, one wing pointing at the eggs, angry face, very funny",
+   "hen_cry"
+  ],
+  "cock_shock": [
+   "{cock} standing in a wooden courtroom in total shock, beak wide open, huge eyes, holding his chest with one wing, very funny",
+   null
+  ],
+  "faceoff": [
+   "{man} and {hen} glaring at each other nose to beak in a wooden courtroom, very funny",
+   "../machhar/ref_man"
+  ],
+  "judge_hungry": [
+   "{judge} behind the wooden bench with a white napkin tied around his neck, holding a fork and a knife, dreamy hungry smile, very funny",
+   "../machhar/judge_gavel"
+  ],
+  "hen_scream": [
+   "extreme close-up of {hen} screaming in outrage and shock, beak wide open, huge eyes, feathers flying, very funny",
+   "hen_cry"
+  ],
+  "judge_gavel": [
+   "{judge} sitting behind a tall wooden bench, slamming a big wooden gavel down, roaring with open mouth",
+   null
+  ],
+  "court_wide": [
+   "wide view of a grand wooden courtroom full of animals sitting on benches, a monkey, a donkey, a hen, a goat and a cat, {judge} sitting high behind the bench in the center",
+   "judge_gavel"
+  ],
+  "man_angry": [
+   "{man} standing in a wooden courtroom, shouting angrily and pointing his index finger straight at the viewer, mouth wide open, very funny",
+   "ref_man"
+  ],
+  "judge_book": [
+   "{judge} behind the wooden bench reading a huge old dusty open book, one paw raised as if making an important point",
+   "judge_gavel"
+  ],
+  "crowd_gasp": [
+   "a crowd of animals on wooden courtroom benches gasping in shock with wide open mouths and huge eyes, a monkey, a donkey, a hen and a goat, very funny",
+   "court_wide"
+  ],
+  "man_night": [
+   "{man} sitting up in bed in a dark bedroom at night, pressing a pillow over his ears with both hands in frustration, one tiny mosquito flying beside his head, blue moonlight, very funny",
+   "ref_man"
+  ],
+  "judge_point": [
+   "{judge} behind the wooden bench pointing one paw straight at the viewer, serious dramatic face",
+   "judge_gavel"
+  ]
+ }
+}

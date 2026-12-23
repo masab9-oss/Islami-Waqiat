@@ -227,7 +227,7 @@ def main():
     extra = []                                         # (start, end, sprite, _): shown in place of the title plate
     for l, (a, b), nx in zip(L, seg, seg[1:] + [(total, total)]):
         if l.get("stamp"):
-            extra.append((a + 0.35 * (b - a), b + 0.25, plate([text("مقدمہ نمبر 1", 58, "#FFFFFF", 3), text(st["case"], 82, "#FFD34D", 5)],
+            extra.append((a + 0.35 * (b - a), b + 0.25, plate([text(f"مقدمہ نمبر {st.get('case_no', 1)}", 58, "#FFFFFF", 3), text(st["case"], 82, "#FFD34D", 5)],
                                                  (120, 20, 16, 235), (255, 211, 77, 255)), 0))
         if l.get("fact"):
             extra.append((a + 0.2, b + 0.1, plate([text("بالکل سچا فیکٹ", 56, "#FFFFFF", 3)], (18, 110, 60, 235), (255, 255, 255, 255)), 0))
