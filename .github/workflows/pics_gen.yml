@@ -75,16 +75,17 @@ jobs:
           git add library/gen long/gen long/ep*_map.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "auto pictures Ep${{ steps.gen.outputs.ep }}" && git pull --rebase && git push)
       - name: Test pictures to Telegram (samples only)
-        if: always() && inputs.test == '1' && steps.gen.outputs.ep != ''
+        if: always() && (inputs.test == '1' || inputs.build == '0') && steps.gen.outputs.ep != ''
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          for f in library/gen/ep${{ steps.gen.outputs.ep }}_test/b*.jpg; do
+          D=library/gen/ep${{ steps.gen.outputs.ep }}; [ "${{ inputs.test }}" = "1" ] && D=${D}_test
+          for f in $D/b*.jpg; do
             [ -f "$f" ] || continue
             b=$(basename "$f" .jpg); n=$((10#${b#b}))
             curl -s --max-time 120 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendPhoto" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
-              --form-string "caption=NAMUNA Seerah Ep${{ steps.gen.outputs.ep }} beat $n (Agnes AI, 4 checks pass). Pasand aaye to batayein." -F "photo=@${f}" | python3 -c "import json,sys;print('telegram ok:',json.load(sys.stdin).get('ok'))"
+              --form-string "caption=Seerah Ep${{ steps.gen.outputs.ep }} beat $n (4 checks pass)" -F "photo=@${f}" | python3 -c "import json,sys;print('telegram ok:',json.load(sys.stdin).get('ok'))"
           done
       - name: Build the episode (all pictures placed)
         if: inputs.test != '1' && inputs.build != '0' && steps.gen.outputs.complete == '1'
