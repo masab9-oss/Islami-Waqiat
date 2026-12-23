@@ -1,0 +1,16 @@
+name: AI Horde picture trial (no upload)
+on:
+  push:
+    branches: [horde-test]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -u horde_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: horde, path: out, retention-days: 2}
