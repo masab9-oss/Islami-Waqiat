@@ -1,0 +1,14 @@
+name: Cloudflare usage (read only)
+on:
+  push:
+    branches: [cf-usage]
+permissions: {contents: read}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: python cf_usage.py
