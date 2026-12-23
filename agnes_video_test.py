@@ -6,7 +6,7 @@ RAW = "https://raw.githubusercontent.com/masab9-oss/Islami-Waqiat/66fa3b1/kahani
 H = {"Authorization": "Bearer " + KEY, "Content-Type": "application/json", "User-Agent": "story-pictures/1.0"}
 KEEP = " Keep the same face, clothes, colours and hand-painted anime style. No talking, no new people, no text, no music."
 CLIPS = [("ali", "p00.jpg", "The boy slowly looks up with worried eyes, blinks, breathes in and grips his bag strap tighter; hair and sunlight dust move gently; slow camera push in."),
-         ("ammi", "p08_1.jpg", "The mother writes slowly in the notebook with her pencil, stops, blinks and looks softly at the page; the lamp light flickers gently; slow camera push in.")]
+         ("ammi", "p06.jpg", "The mother writes slowly in the notebook with her pencil, stops, blinks and looks softly at the page; the lamp light flickers gently; slow camera push in.")]
 
 
 def call(url, body=None):
