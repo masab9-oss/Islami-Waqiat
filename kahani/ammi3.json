@@ -6,12 +6,14 @@
  "cast": {
   "ali": "a small 8-year-old Pakistani boy with short messy black hair, light blue school shirt, grey trousers and a brown school bag",
   "sir": "a kind 35-year-old Pakistani male teacher with a short black beard, round glasses, white kurta and brown waistcoat",
-  "ammi": "a gentle young Pakistani mother in a loose plain green shalwar kameez, head fully covered with a cream dupatta"
+  "ammi": "a gentle young Pakistani mother in a loose plain green shalwar kameez, head fully covered with a cream dupatta",
+  "ali_home": "a small 8-year-old Pakistani boy with short messy black hair, light blue school shirt and grey trousers, nothing on his shoulders"
  },
  "refs": {
   "ali": "ammi1/p00",
   "sir": "ammi1/p03",
-  "ammi": "ammi1/p06"
+  "ammi": "ammi1/p06",
+  "ali_home": "ammi3/p03_1"
  },
  "ambient": [
   [
@@ -23,7 +25,7 @@
   {
    "text": "میں بھاگ کر باہر گیا۔ علی سیڑھی پر بیٹھا تھا۔ وہ رو نہیں رہا تھا۔",
    "prompts": [
-    "{sir} rushing out of a classroom door into an evening corridor, worried face",
+    "{sir} running out through a classroom door into an evening corridor, very worried anxious face, eyebrows drawn together, not smiling",
     "{ali} sitting alone on stone school steps at sunset, calm face, not crying, hands on his knees"
    ],
    "sfx": [
@@ -39,7 +41,7 @@
    "f_words": [
     "phone"
    ],
-   "prompt": "flashback at night: {ali} without a school bag peeking from behind a half-open door inside a dark house, shocked wide eyes, while his mother is a blurred figure with a phone in the far background",
+   "prompt": "night scene inside a dark house: in the foreground {ali_home} peeks from behind a half-open door with shocked wide eyes; in the background {ammi} stands far away with a mobile phone at her ear, frozen, blue moonlight",
    "sfx": [
     [
      "heartbeat",
@@ -63,7 +65,7 @@
   },
   {
    "text": "وہ ذرا سا مسکرایا۔ اس رات، امی نے دو روٹیاں کھائی تھیں۔",
-   "prompt": "{ammi} eating roti and smiling through tears at night, {ali} without a school bag sitting opposite and watching her happily, warm lantern light",
+   "prompt": "{ammi} eating roti and smiling through tears at night, {ali_home} sitting beside her and watching her with a happy smile, warm lantern light",
    "sfx": [
     [
      "win",
@@ -74,7 +76,7 @@
   {
    "text": "پھر اس نے میرا ہاتھ پکڑ لیا۔ سر، امی کو مت بتائیے گا کہ مجھے پتا ہے۔ وہ سمجھتی ہیں، میں ابھی چھوٹا ہوں۔",
    "prompts": [
-    "close-up of a small child's hand holding a grown man's hand, warm sunset light",
+    "close-up of a small boy's hand from a light blue shirt sleeve holding a grown man's hand from a white kurta sleeve, stone school steps behind, warm sunset light",
     "close-up of {ali} looking up with an honest pleading face, sunset light"
    ],
    "sfx": [
@@ -115,17 +117,17 @@
   },
   {
    "text": "علی نے ٹیڑھے میڑھے لفظوں کو دیکھا۔ پھر، امی کی انگلیوں پر لگی سیاہی کو۔",
-   "prompt": "close-up of a woman's fingertips stained with dark blue ink, resting on a cream dupatta, soft light",
+   "prompt": "close-up of a woman's bare hand with natural unpainted nails, smudges and streaks of blue pen ink on the skin of her fingertips, holding the edge of a cream dupatta, green sleeve, soft light",
    "sfx": []
   },
   {
    "text": "امی، ابو کی لکھائی بہت خراب ہے۔",
-   "prompt": "{ali} at home without a school bag, smiling through tears, holding a folded paper, looking up",
+   "prompt": "close-up of {ali_home} at home, big loving smile with tears on his cheeks, holding a folded paper against his chest, looking up at someone, soft daylight",
    "sfx": []
   },
   {
    "text": "امی نے دوپٹے سے آنکھیں پونچھیں۔ ہاں بیٹا، نئی نئی سیکھی ہے۔",
-   "prompt": "{ammi} hugging {ali} tightly, wiping her tears with the edge of her dupatta and laughing softly, warm golden light, very emotional",
+   "prompt": "{ammi} hugging {ali_home} tightly, wiping her tears with the edge of her dupatta and laughing softly, both smiling, warm golden light, very emotional",
    "sfx": [
     [
      "win",

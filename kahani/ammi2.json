@@ -6,12 +6,14 @@
  "cast": {
   "ali": "a small 8-year-old Pakistani boy with short messy black hair, light blue school shirt, grey trousers and a brown school bag",
   "sir": "a kind 35-year-old Pakistani male teacher with a short black beard, round glasses, white kurta and brown waistcoat",
-  "ammi": "a gentle young Pakistani mother in a loose plain green shalwar kameez, head fully covered with a cream dupatta"
+  "ammi": "a gentle young Pakistani mother in a loose plain green shalwar kameez, head fully covered with a cream dupatta",
+  "ali_home": "a small 8-year-old Pakistani boy with short messy black hair, light blue school shirt and grey trousers, nothing on his shoulders"
  },
  "refs": {
   "ali": "ammi1/p00",
   "sir": "ammi1/p03",
-  "ammi": "ammi1/p06"
+  "ammi": "ammi1/p06",
+  "ali_home": "ammi3/p03_1"
  },
  "ambient": [
   [
@@ -42,7 +44,7 @@
    "text": "میں حیران رہ گیا۔ آپ کو خطوں کا پتا ہے؟ وہ مسکرائیں۔",
    "prompts": [
     "close-up of {sir} with raised eyebrows, astonished, closed mouth",
-    "close-up of {ammi} smiling softly and looking up, kind tired eyes, evening classroom"
+    "close-up of the face of {ammi} with a clear warm amused smile, looking straight ahead, kind tired eyes, evening classroom"
    ],
    "sfx": []
   },
@@ -58,7 +60,7 @@
   },
   {
    "text": "اس کے ابو نے، دس سال میں، مجھے ایک ہی نام سے بلایا تھا۔ او، سنتی ہو؟",
-   "prompt": "funny scene: a Pakistani husband with a big moustache in a white vest and shalwar calls loudly from a charpai in a village courtyard with a hand beside his mouth, while {ammi} in the background stands by the kitchen with a hand on her hip",
+   "prompt": "light-hearted family comedy: a cheerful Pakistani husband with a big moustache in a plain white shalwar kameez lounges lazily on a charpai in a sunny village courtyard, smiling with one hand raised, calling to his wife; {ammi} stands far behind with a hand on her hip, amused smile, rolling her eyes",
    "sfx": [
     [
      "plop",
@@ -110,13 +112,13 @@
   },
   {
    "text": "علی کو کچھ نہیں معلوم۔ چودہ مہینے سے، روز سوچتی ہوں، کہ آج بتا دوں گی۔",
-   "prompt": "{ammi} sitting awake beside {ali} who is sleeping peacefully under a blanket on a charpai at night, she looks at him with deep sadness, moonlight",
+   "prompt": "{ammi} sits awake at the edge of a charpai at night looking sadly at {ali_home}, who lies flat asleep under a thick blanket up to his chin, only his peaceful sleeping face visible, moonlight",
    "sfx": []
   },
   {
    "text": "میرے پاس کوئی جواب نہیں تھا۔ میں نے نظریں پھیر لیں۔ اور تب مجھے، دروازے کے نیچے سے، دو چھوٹے چھوٹے جوتے نظر آئے۔",
    "prompts": [
-    "{sir} standing silently in the dim classroom, turning his face away, sad serious eyes, closed mouth",
+    "{sir} turned half away toward the window, looking down with sad wet eyes and closed mouth, silent, dim classroom",
     "low angle at floor level: a closed old wooden classroom door with a wide gap under it, two small black children's school shoes visible through the gap, light behind them, suspense"
    ],
    "sfx": [
