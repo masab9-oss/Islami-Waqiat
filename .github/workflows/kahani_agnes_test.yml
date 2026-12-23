@@ -1,0 +1,29 @@
+name: Kahani pictures with Agnes (trial, no upload)
+on:
+  push:
+    branches: [kahani-agnes-test]
+permissions: {contents: read}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          AGNES_KEY: ${{ secrets.AGNES_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+          GEMINI_EYE_KEY: ${{ secrets.GEMINI_KEY }}
+        run: |
+          pip install -q pillow numpy gradio_client
+          cat > t.py <<'P'
+          import sys, json, os
+          sys.argv = ["x", "kahani/kutta.json"]
+          sys.path.insert(0, "kahani")
+          import ai_story as a
+          st = json.load(open("kahani/kutta.json", encoding="utf-8"))
+          st["shots"] = st["shots"][:3]
+          os.makedirs("w", exist_ok=True)
+          print("RESULT", a.make_pictures(st, "w", False)[1])
+          P
+          timeout 600 python -u t.py
