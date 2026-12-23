@@ -47,7 +47,7 @@ def plan(limit=3):
 def meta(name):
     m = json.load(open(os.path.join(D, "yt_meta.json"), encoding="utf-8"))
     c, s = m["_common"], m[name]
-    out = {"yt_title": s["title"], "yt_description": s["desc"] + c["desc_end"], "yt_tags": s["tags"] + c["tags"]}
+    out = {"yt_title": s["title"], "yt_description": c.get("desc_start", "") + s["desc"] + c["desc_end"], "yt_tags": s["tags"] + c["tags"]}
     json.dump(out, open(f"/tmp/meta_{name}.json", "w", encoding="utf-8"), ensure_ascii=False)
 
 

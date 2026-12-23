@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "25 8 * * *"   # after kahani_nightly (06:40) has built the next story
   workflow_dispatch:
+    inputs:
+      seo:
+        description: "1 = only fix titles/tags/playlist/channel keywords of uploaded videos"
+        default: ""
 
 concurrency:
   group: kahani-upload
@@ -28,6 +32,7 @@ jobs:
         run: |
           pip install --quiet requests
           git config user.name "kahani-bot"; git config user.email "actions@github.com"
+          if [ "${{ inputs.seo }}" = "1" ]; then python3 kahani/seo.py all; git add kahani/brand/playlist.txt; git commit -qm "kahani: playlist id" || true; git push -q || true; exit 0; fi
           python3 kahani/schedule.py plan > plan.txt; cat plan.txt
           while read name run art at; do
             [ -z "$name" ] && continue
@@ -41,6 +46,8 @@ jobs:
             vid=$(tail -1 up.log)
             grep -q "languages: ur ur" up.log || echo "::warning::$name language not ur/ur"
             python3 kahani/schedule.py record "$name" "$vid" "$at"
+            python3 kahani/seo.py add "$name" || echo "::warning::$name playlist add failed"
+            git add kahani/brand/playlist.txt 2>/dev/null || true
             git add kahani/uploaded.json && git commit -qm "kahani: $name scheduled $at ($vid)"
             (git push -q || (git fetch -q origin main && git rebase -q origin/main && git push -q))
           done < plan.txt
