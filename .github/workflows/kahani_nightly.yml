@@ -26,7 +26,7 @@ jobs:
       - if: steps.next.outputs.name != ''
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 >/dev/null
-          pip install --quiet pillow numpy gradio_client
+          pip install --quiet pillow numpy gradio_client faster-whisper
       - name: Build
         id: build
         if: steps.next.outputs.name != ''
