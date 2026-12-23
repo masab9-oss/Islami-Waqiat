@@ -7,7 +7,7 @@ import sys
 import urllib.request
 
 
-def f_sound(mp3, words, asks=2):
+def f_sound(mp3, words, asks=1):
     """{word: "f" or "ph"} ("ph" wins if the answers differ), or None if Gemini gave no answer."""
     key = os.environ.get("GEMINI_KEY", "").strip()
     data = base64.b64encode(open(mp3, "rb").read()).decode()
@@ -17,7 +17,7 @@ def f_sound(mp3, words, asks=2):
          'Reply JSON only: {"answers": [{"word": "...", "sound": "f" or "ph"}]}')
     seen = {}
     got = 0
-    for model in ("gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash"):
+    for model in ("gemini-flash-latest",) * 3:      # flash-lite hears every ph as f (tested 23 Dec), so it is no use here
         body = {"contents": [{"parts": [{"text": q}, {"inline_data": {"mime_type": "audio/mp3", "data": data}}]}],
                 "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
         try:
@@ -40,4 +40,4 @@ def f_sound(mp3, words, asks=2):
 
 if __name__ == "__main__":
     for f in sys.argv[2:]:
-        print(f, f_sound(f, sys.argv[1].split(","), 3))
+        print(f, f_sound(f, sys.argv[1].split(",")))

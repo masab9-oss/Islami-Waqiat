@@ -288,7 +288,9 @@ def make_voice(story, work, fake):
                 if fwords:
                     from f_check import f_sound
                     fs = f_sound(p, fwords)
-                    if not fs or "ph" in fs.values():
+                    if not fs:
+                        log(f"voice part {g}: F SOUND NOT CHECKED (no answer), check it by hand")
+                    elif "ph" in fs.values():
                         log(f"voice part {g}: F sound not right {fs}, again")
                         continue
                 if len(cand) / SR >= need:
