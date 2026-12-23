@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: "space / animal / islami / hairat / kahani, or all"
+        description: "space / animal / islami / hairat / kahani / adalat / usdin, or all"
         default: "all"
       replies:
         description: 'Empty = list. "draft" = drafts into comments_drafts.json (nothing posted). JSON {"commentId": "text"} = post these'
@@ -28,11 +28,13 @@ jobs:
           YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
           YT_REFRESH_HAIRAT: ${{ secrets.YT_REFRESH_HAIRAT }}
           YT_REFRESH_KAHANI: ${{ secrets.YT_REFRESH_KAHANI }}
+          YT_REFRESH_ADALAT: ${{ secrets.YT_REFRESH_ADALAT }}
+          YT_REFRESH_USDIN: ${{ secrets.YT_REFRESH_USDIN }}
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           GROQ_KEY: ${{ secrets.GROQ_KEY }}
           REPLIES: ${{ github.event_name == 'schedule' && 'draft' || inputs.replies }}
-          CHS: ${{ (github.event_name == 'schedule' || inputs.channel == 'all') && 'space animal islami hairat kahani' || inputs.channel }}
+          CHS: ${{ (github.event_name == 'schedule' || inputs.channel == 'all') && 'space animal islami hairat kahani adalat usdin' || inputs.channel }}
         run: |
           pip install --quiet requests
           for c in $CHS; do echo "===== $c"

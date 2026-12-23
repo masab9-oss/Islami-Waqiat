@@ -19,6 +19,10 @@ STYLE = {
     "hairat": ("Hairat Facts", "Urdu (Urdu script)", "a family-friendly amazing-facts channel for Pakistani families. Warm, respectful."),
     "kahani": ("Asal Kahani Yeh Thi", "Urdu (Urdu script)", "a family channel that retells famous childhood stories with a "
                "new twist, light humour and a lesson. Warm, playful, respectful."),
+    "adalat": ("Sher Ki Adalat", "Urdu (Urdu script)", "a comedy channel where animals take each other and humans to the lion "
+               "judge's court, built on true facts. Funny, playful, family-friendly."),
+    "usdin": ("Us Din Kya Hua Tha", "Urdu (Urdu script)", "a channel of scripted suspense family stories told in parts. Warm, "
+              "curious. Never reveal what happens in the next part."),
 }
 MODE = sys.argv[2] if len(sys.argv) > 2 else ""
 yt_upload.CUR[0] = sys.argv[1]
@@ -80,13 +84,26 @@ for tid, (t, mod) in threads.items():
         print("C", tid, "|", t["snippet"].get("videoId"), "|", mod, "|", top["authorDisplayName"] + ":", top["textDisplay"].replace("\n", " ")[:300])
         continue
     last_mine = mine[-1]["snippet"]["publishedAt"]
+    if len(reps) - len(mine) >= len(mine):   # more viewer replies than ours: show the whole thread to check none was skipped
+        print("T", tid, "|", top["authorDisplayName"] + ":", top["textDisplay"].replace("\n", " ")[:150], "||",
+              " || ".join(("ME" if r in mine else r["snippet"]["authorDisplayName"]) + ": " + r["snippet"]["textDisplay"].replace("\n", " ")[:150] for r in reps))
     for r in reps:   # someone answered after our reply
         if r["snippet"]["publishedAt"] > last_mine and r["snippet"].get("authorChannelId", {}).get("value") != me:
             need += 1
             items.append({"kind": "R", "id": tid, "video": t["snippet"].get("videoId"), "author": r["snippet"]["authorDisplayName"], "text": r["snippet"]["textDisplay"]})
             print("R", tid, "|", t["snippet"].get("videoId"), "|", r["snippet"]["authorDisplayName"] + ":", r["snippet"]["textDisplay"].replace("\n", " ")[:300])
 print("NEED", need)
-if MODE != "draft" or not items:
+if not items:
+    sys.exit(0)
+titles = {}
+ids = list({c["video"] for c in items if c["video"]})
+for i in range(0, len(ids), 50):
+    d = proxy("GET", "/youtube/v3/videos", params=[("part", "snippet", "query"), ("id", ",".join(ids[i:i + 50]), "query")])["data"]
+    for v in d.get("items", []):
+        titles[v["id"]] = v["snippet"]["title"] + " | " + v["snippet"].get("description", "")[:300]
+for v, t in titles.items():   # quiz options / facts, to check replies against
+    print("V", v, "|", t.replace("\n", " ")[:400])
+if MODE != "draft":
     sys.exit(0)
 
 
@@ -117,12 +134,6 @@ def llm(prompt):
 
 
 name, lang, style = STYLE[sys.argv[1]]
-titles = {}
-ids = list({c["video"] for c in items if c["video"]})
-for i in range(0, len(ids), 50):
-    d = proxy("GET", "/youtube/v3/videos", params=[("part", "snippet", "query"), ("id", ",".join(ids[i:i + 50]), "query")])["data"]
-    for v in d.get("items", []):
-        titles[v["id"]] = v["snippet"]["title"] + " | " + v["snippet"].get("description", "")[:300]
 per_author = Counter(c["author"] for c in items)
 seen = Counter()
 for c in items:
