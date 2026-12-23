@@ -46,6 +46,36 @@ def cf_flux(prompt, seed):
     return Image.open(io.BytesIO(base64.b64decode(r["image"]))).convert("RGB")
 
 
+def agnes(prompt, seed, refs=()):   # noqa: ARG001 (Agnes takes no seed)
+    """Agnes AI (free, secret AGNES_KEY); refs = earlier pictures of the same characters, so their look stays the same."""
+    import time
+    import urllib.request
+    key = os.environ.get("AGNES_KEY", "").strip()
+    if not key:
+        raise RuntimeError("no AGNES_KEY")
+    body = {"model": "agnes-image-2.5-flash", "prompt": prompt, "size": "1K", "ratio": "9:16"}
+    if refs:
+        body["prompt"] = ("Keep the same characters (same face, hair, clothes, colours) and the same art style as in the reference image"
+                          + ("s" if len(refs) > 1 else "") + ", but draw a completely new scene and camera angle: " + prompt)
+        body["extra_body"] = {"image": ["data:image/jpeg;base64," + base64.b64encode(open(r, "rb").read()).decode() for r in refs],
+                              "response_format": "b64_json"}
+    else:
+        body["return_base64"] = True
+    req = urllib.request.Request("https://apihub.agnes-ai.com/v1/images/generations", data=json.dumps(body).encode(), headers={
+        "Authorization": "Bearer " + key, "Content-Type": "application/json", "User-Agent": "story-pictures/1.0"})
+    for wait in (65, 65, 0):
+        try:
+            d = json.loads(urllib.request.urlopen(req, timeout=300).read())["data"][0]
+            break
+        except urllib.error.HTTPError as e:   # per-minute limit: wait and ask again
+            if e.code != 429 or not wait:
+                raise
+            time.sleep(wait)
+    time.sleep(6)
+    raw = base64.b64decode(d["b64_json"].split(",")[-1]) if d.get("b64_json") else urllib.request.urlopen(d["url"], timeout=120).read()
+    return Image.open(io.BytesIO(raw)).convert("RGB")
+
+
 def ok_picture(im):
     a = np.asarray(im.resize((96, 168))).astype(np.float32)
     m, s = a.mean(), a.std()
@@ -97,8 +127,13 @@ def visuals(story):
 
 def make_pictures(story, work, fake):
     pics, makers = [], []
+    looks = {}     # character -> its first good picture = look reference for its later pictures
     for i, (line, name_, prompt_) in enumerate(visuals(story)):
         sh = {"prompt": prompt_}
+        cast_in = [k for k in story.get("cast", {}) if "{" + k + "}" in prompt_]
+        refs = list(dict.fromkeys(looks[k] for k in cast_in if k in looks))[:3]
+        for k in cast_in:
+            looks.setdefault(k, os.path.join(work, name_))
         path = os.path.join(work, name_)
         cache = os.path.join(HERE, "pics", os.path.splitext(os.path.basename(sys.argv[1]))[0], name_)
         if not fake and os.path.exists(cache):
@@ -118,7 +153,7 @@ def make_pictures(story, work, fake):
         im, who = None, None
         for attempt in range(5):
             seed = 1000 + i * 17 + attempt
-            for name, fn in (("hf", hf_flux), ("cf", cf_flux)):
+            for name, fn in (("agnes", lambda p, sd: agnes(p, sd, refs if attempt < 3 else ())), ("hf", hf_flux), ("cf", cf_flux)):
                 if name == "hf" and attempt >= 2:
                     continue
                 try:
