@@ -17,6 +17,8 @@ STYLE = {
                "like JazakAllah. NEVER give a religious ruling or new religious claims; for religious questions say we will "
                "try to cover it in a coming episode, InshaAllah."),
     "hairat": ("Hairat Facts", "Urdu (Urdu script)", "a family-friendly amazing-facts channel for Pakistani families. Warm, respectful."),
+    "kahani": ("Asal Kahani Yeh Thi", "Urdu (Urdu script)", "a family channel that retells famous childhood stories with a "
+               "new twist, light humour and a lesson. Warm, playful, respectful."),
 }
 MODE = sys.argv[2] if len(sys.argv) > 2 else ""
 yt_upload.CUR[0] = sys.argv[1]
