@@ -1,0 +1,46 @@
+name: Kahani schedule on YouTube (Asal Kahani Yeh Thi)
+
+on:
+  schedule:
+    - cron: "25 8 * * *"   # after kahani_nightly (06:40) has built the next story
+  workflow_dispatch:
+
+concurrency:
+  group: kahani-upload
+  cancel-in-progress: false
+
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload + schedule built stories (private until publishAt, one a day 14:30 UTC)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KAHANI: ${{ secrets.YT_REFRESH_KAHANI }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          pip install --quiet requests
+          git config user.name "kahani-bot"; git config user.email "actions@github.com"
+          python3 kahani/schedule.py plan > plan.txt; cat plan.txt
+          while read name run art at; do
+            [ -z "$name" ] && continue
+            rm -rf dl && mkdir dl
+            gh run download "$run" -R "${{ github.repository }}" -n "$art" -D dl || { echo "::warning::$name: video $art (run $run) nahi mili"; continue; }
+            v=$(ls dl/*.mp4 | head -1)
+            python3 kahani/schedule.py meta "$name"
+            python3 yt_upload.py --channel kahani --short --video "$v" --meta "/tmp/meta_$name.json" --privacy private --publish-at "$at" > up.log 2>&1; rc=$?
+            cat up.log
+            [ $rc -eq 0 ] || { echo "::error::$name upload failed"; break; }
+            vid=$(tail -1 up.log)
+            grep -q "languages: ur ur" up.log || echo "::warning::$name language not ur/ur"
+            python3 kahani/schedule.py record "$name" "$vid" "$at"
+            git add kahani/uploaded.json && git commit -qm "kahani: $name scheduled $at ($vid)"
+            (git push -q || (git fetch -q origin main && git rebase -q origin/main && git push -q))
+          done < plan.txt
