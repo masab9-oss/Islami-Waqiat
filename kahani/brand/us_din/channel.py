@@ -1,5 +1,8 @@
 """Us Din Kya Hua Tha channel (own token YT_REFRESH_USDIN): sets banner, description and keywords, then reads them back.
-`check` only reads."""
+    channel.py check                       only reads the channel
+    channel.py meta NAME                   writes /tmp/meta_NAME.json for yt_upload.py
+    channel.py record NAME VIDEO_ID AT     remembers the upload
+    channel.py verify VIDEO_ID             prints language, privacy and publish time"""
 import json, os, sys
 import requests
 D = os.path.dirname(os.path.abspath(__file__))
@@ -25,7 +28,28 @@ def own():
     return c
 
 
-if "check" not in sys.argv:
+cmd, args = (sys.argv + ["brand"])[1], sys.argv[2:]
+if cmd == "meta":
+    m = J("yt_meta.json")
+    c, v = m["_common"], m[args[0]]
+    json.dump({"yt_title": v["title"], "yt_description": c["desc_start"] + v["desc"] + c["desc_end"], "yt_tags": v["tags"] + c["tags"]},
+              open(f"/tmp/meta_{args[0]}.json", "w", encoding="utf-8"), ensure_ascii=False)
+    sys.exit()
+if cmd == "record":
+    up = J("uploaded.json") if os.path.exists(os.path.join(D, "uploaded.json")) else {}
+    up[args[0]] = {"id": args[1], "at": args[2]}
+    json.dump(up, open(os.path.join(D, "uploaded.json"), "w"), indent=1)
+    sys.exit()
+if cmd == "verify":
+    own()
+    v = call("GET", "/youtube/v3/videos", part="snippet,status,contentDetails", id=args[0])["items"][0]
+    s, t = v["snippet"], v["status"]
+    print("VERIFY", s["channelTitle"], "|", s["title"], "| lang", s.get("defaultLanguage"), s.get("defaultAudioLanguage"), "|", t["privacyStatus"],
+          t.get("publishAt"), "|", t.get("uploadStatus"), v["contentDetails"].get("duration"), "| kids", t.get("madeForKids"))
+    if (s.get("defaultLanguage"), s.get("defaultAudioLanguage")) != ("ur", "ur"):
+        raise SystemExit("language is not Urdu")
+    sys.exit()
+if cmd == "brand":
     c = own()
     r = requests.post("https://www.googleapis.com/upload/youtube/v3/channelBanners/insert", params={"uploadType": "media"}, timeout=120,
                       headers={"Authorization": "Bearer " + Y.google_token("usdin"), "Content-Type": "image/jpeg"},

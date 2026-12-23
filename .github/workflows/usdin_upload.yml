@@ -1,0 +1,43 @@
+name: Us Din Kya Hua Tha - schedule one approved video
+on:
+  workflow_dispatch:
+    inputs:
+      name: {description: "video name in yt_meta.json, e.g. ammi1 (only after Masab approved it)", required: true}
+      run_id: {description: "kahani_ai.yml run that built the video", required: true}
+      publish_at: {description: "UTC, e.g. 2026-12-24T17:00:00Z", required: true}
+concurrency: {group: usdin-channel, cancel-in-progress: false}
+jobs:
+  u:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: {contents: write, actions: read}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_USDIN: ${{ secrets.YT_REFRESH_USDIN }}
+      NAME: ${{ inputs.name }}
+      RUN: ${{ inputs.run_id }}
+      AT: ${{ inputs.publish_at }}
+      C: kahani/brand/us_din/channel.py
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: |
+          set -o pipefail
+          pip install --quiet requests
+          if grep -qs "\"$NAME\"" kahani/brand/us_din/uploaded.json; then echo "::error::$NAME is already uploaded"; exit 1; fi
+          [ "$(date -ud "$AT" +%s)" -gt "$(date -ud '+20 minutes' +%s)" ] || { echo "::error::publish_at must be in the future"; exit 1; }
+          python3 $C check
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n kahani_ai -D dl
+          V=$(find dl -name '*.mp4' | head -1); find dl -name '*.mp4' | xargs ls -l
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of compact "$V"
+          python3 $C meta "$NAME"
+          python3 yt_upload.py --channel usdin --short --video "$V" --meta "/tmp/meta_$NAME.json" --privacy private --publish-at "$AT" 2>&1 | tee up.log
+          VID=$(tail -1 up.log)
+          python3 $C record "$NAME" "$VID" "$AT"
+          git config user.name "kahani-bot"; git config user.email "actions@github.com"
+          git add kahani/brand/us_din/uploaded.json && git commit -qm "usdin: $NAME scheduled $AT ($VID)"
+          git push -q || (git pull -q --rebase origin main && git push -q)
+          python3 $C verify "$VID"
