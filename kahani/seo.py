@@ -72,8 +72,25 @@ def channel():
     call("PUT", "/youtube/v3/channels", part="brandingSettings", body={"id": b["id"], "brandingSettings": bs})
 
 
+def check():
+    for n, v in S.uploaded().items():
+        g = call("GET", "/youtube/v3/videos", part="snippet,status,statistics,contentDetails,processingDetails", id=v["id"])["data"].get("items") or []
+        if not g:
+            print(n, v["id"], "NOT FOUND"); continue
+        g = g[0]; st, cd = g["status"], g["contentDetails"]
+        print(n, v["id"], json.dumps({"privacy": st.get("privacyStatus"), "publishAt": st.get("publishAt"), "upload": st.get("uploadStatus"),
+              "reject": st.get("rejectionReason"), "kids": st.get("madeForKids"), "selfKids": st.get("selfDeclaredMadeForKids"),
+              "embed": st.get("embeddable"), "license": st.get("license"), "stats": g.get("statistics"), "dur": cd.get("duration"),
+              "region": cd.get("regionRestriction"), "rating": cd.get("contentRating"), "lang": [g["snippet"].get("defaultLanguage"), g["snippet"].get("defaultAudioLanguage")],
+              "proc": (g.get("processingDetails") or {}).get("processingStatus"), "published": g["snippet"].get("publishedAt")}))
+    r = call("GET", "/youtube/v3/channels", part="status,statistics,brandingSettings", mine="true")["data"]["items"][0]
+    print("CHANNEL", json.dumps({"status": r.get("status"), "stats": r.get("statistics"), "country": r["brandingSettings"]["channel"].get("country")}))
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "add":
+    if sys.argv[1] == "check":
+        check()
+    elif sys.argv[1] == "add":
         add(sys.argv[2])
     else:
         pid = playlist()
@@ -82,3 +99,4 @@ if __name__ == "__main__":
             fix_meta(n)
             add(n, pid, have)
         channel()
+

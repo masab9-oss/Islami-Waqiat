@@ -32,6 +32,7 @@ jobs:
         run: |
           pip install --quiet requests
           git config user.name "kahani-bot"; git config user.email "actions@github.com"
+          if [ "${{ inputs.seo }}" = "check" ]; then python3 kahani/seo.py check; exit 0; fi
           if [ "${{ inputs.seo }}" = "1" ]; then python3 kahani/seo.py all; git add kahani/brand/playlist.txt; git commit -qm "kahani: playlist id" || true; git push -q || true; exit 0; fi
           python3 kahani/schedule.py plan > plan.txt; cat plan.txt
           while read name run art at; do
