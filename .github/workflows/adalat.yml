@@ -1,0 +1,60 @@
+name: Janwaron ki Adalat (test, no upload)
+
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        default: kahani/adalat/machhar.json
+      mode:
+        description: assets (pictures + voice, saved in repo) or video (render + Telegram)
+        default: assets
+
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 >/dev/null
+          pip install --quiet pillow numpy gradio_client
+      - name: Pictures and voice
+        if: inputs.mode == 'assets'
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+          STORY: ${{ inputs.story }}
+        run: python kahani/adalat/assets.py "$STORY"
+      - name: Save them
+        if: always() && inputs.mode == 'assets'
+        run: |
+          git config user.name "kahani-bot"; git config user.email "actions@github.com"
+          git add kahani/adalat
+          git diff --cached --quiet || (git commit -qm "adalat: save pictures and voice" && (git push -q || (git pull -q --rebase origin main && git push -q)))
+      - name: Render
+        if: inputs.mode == 'video'
+        env:
+          STORY: ${{ inputs.story }}
+        run: python kahani/adalat/render.py "$STORY" adalat.mp4
+      - uses: actions/upload-artifact@v4
+        if: inputs.mode == 'video'
+        with:
+          name: adalat
+          path: adalat.mp4
+          retention-days: 7
+      - name: Telegram
+        if: inputs.mode == 'video'
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          ls -la adalat.mp4
+          curl -s --max-time 600 --retry 3 --retry-all-errors --retry-delay 10 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
+            --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" --form-string "width=1080" --form-string "height=1920" \
+            --form-string "caption=NAMUNA: Janwaron ki Adalat, muqadma 1 (Machhar banam Insaan). Kahin upload NAHI hui." \
+            -F "video=@adalat.mp4" > r.json
+          python3 -c "import json;r=json.load(open('r.json'));print('telegram ok:',r.get('ok'),r.get('description',''));assert r.get('ok')"

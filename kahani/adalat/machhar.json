@@ -1,0 +1,51 @@
+{
+ "title": "Janwaron ki Adalat: Machhar banam Insaan",
+ "case": "مچھر بنام انسان",
+ "look": "funny expressive 3D animated movie style, warm wood courtroom, cinematic lighting, rich detail, vertical composition, main character large in the frame, no text, no letters, no watermark",
+ "cast": {
+  "judge": "a majestic lion judge with a big golden mane wearing a black judge robe, a curly white judge wig and small round glasses",
+  "mos": "a cute skinny cartoon grey-brown mosquito character with a long thin nose, big round worried eyes, two transparent wings and a small green bow tie",
+  "man": "a sleepy angry young Pakistani man with messy black hair, dark circles under his eyes and a light blue shalwar kameez",
+  "begum": "a cute round cartoon mosquito lady character with a long thin nose, big eyes with long eyelashes, transparent wings, wearing a pink dupatta shawl over her head and body"
+ },
+ "voices": {
+  "judge": {"name": "Charon", "pitch": 0.94, "color": "#FFD34D", "label": "جج صاحب",
+   "style": "You are a grand, booming, self-important lion judge in a very funny Urdu cartoon courtroom. Commanding, dramatic, brisk pace, comic timing. When shocked, sound really shocked."},
+  "mos": {"name": "Puck", "pitch": 1.32, "color": "#9BE86B", "label": "مچھر",
+   "style": "You are a tiny, whiny, over-dramatic mosquito crying for justice in a very funny Urdu cartoon courtroom. Fast, theatrical, close to tears; the line about the begum is slow, hesitant and embarrassed; the last line is a terrified scream."},
+  "man": {"name": "Fenrir", "pitch": 1.0, "color": "#7FD6FF", "label": "انسان",
+   "style": "You are a sleepless, furious, sarcastic young Pakistani man in a very funny Urdu cartoon courtroom. Fast, exasperated, natural Pakistani Urdu."},
+  "begum": {"name": "Leda", "pitch": 1.18, "color": "#FF9EC7", "label": "بیگم مچھر",
+   "style": "You are a bold, sassy, fearless mosquito wife and mother in a very funny Urdu cartoon courtroom. Loud, proud, quick, natural Pakistani Urdu."}
+ },
+ "lines": [
+  {"who": "mos", "text": "جج صاحب! میں تو بس اس کے کان میں گانا گاتا ہوں، اور یہ تالی مار دیتا ہے!", "pics": ["mos_cry"], "sfx": [["buzz", 0.0, 0.35], ["slap", -0.25, 0.9]]},
+  {"who": "judge", "text": "آرڈر! آرڈر! مقدمہ نمبر ایک، مچھر بنام انسان!", "pics": ["judge_gavel", "court_wide"], "sfx": [["gavel", -0.35, 0.9]], "stamp": true},
+  {"who": "man", "text": "جناب! رات کے تین بجے کون گانا سنتا ہے؟ اور یہ گانا نہیں گاتا، میرا خون پیتا ہے!", "pics": ["man_angry", "man_night"], "sfx": []},
+  {"who": "mos", "text": "جھوٹ! میں نے تو آج تک خون چکھا بھی نہیں۔ میں تو پھولوں کا رس پیتا ہوں!", "pics": ["mos_flower"], "sfx": [["ding", 0.0, 0.3]]},
+  {"who": "judge", "text": "کیا؟ تم خون نہیں پیتے؟ تو پھر کون پیتا ہے؟", "pics": ["judge_shock"], "sfx": [["boom", -0.1, 0.6]]},
+  {"who": "mos", "text": "وہ... جج صاحب... میری بیگم!", "pics": ["mos_shy", "crowd_gasp"], "sfx": [["gasp", -0.1, 0.8, "end"]]},
+  {"who": "judge", "text": "کتاب میں بھی یہی لکھا ہے! صرف مادہ مچھر خون پیتی ہے، نر نہیں!", "pics": ["judge_book"], "sfx": [["page", -0.3, 0.6]], "fact": true},
+  {"who": "begum", "text": "ہاں پیتی ہوں! انڈوں کے لیے خون چاہیے ہوتا ہے۔ ماں ہوں میں، ماں!", "pics": ["begum"], "sfx": [["buzz", -0.3, 0.3]]},
+  {"who": "man", "text": "واہ! بچے تمہارے، اور خون میرا؟ ساتھ میں ملیریا بالکل مفت؟", "pics": ["man_itch"], "sfx": []},
+  {"who": "judge", "text": "خاموش! اب فیصلہ عوام کرے گی۔ مجرم کون ہے؟ انسان، مچھر، یا بیگم؟ کمنٹس میں فیصلہ سنائیں!", "pics": ["judge_point", "faceoff"], "sfx": [["gavel", -0.35, 0.8]], "vote": true},
+  {"who": "mos", "text": "ارے نہیں نہیں! تالی مت بجاؤ! تالی نہیں!", "pics": ["applause"], "sfx": [["applause", -0.9, 0.55], ["buzz", 0.0, 0.3]], "vote": true}
+ ],
+ "pics": {
+  "judge_gavel": ["{judge} sitting behind a tall wooden bench, slamming a big wooden gavel down, roaring with open mouth", null],
+  "mos_cry": ["{mos} standing in a wooden courtroom witness box, crying dramatically with big tears and arms spread wide, open mouth, very funny", null],
+  "man_angry": ["{man} standing in a wooden courtroom, shouting angrily and pointing his finger, mouth open, very funny", null],
+  "court_wide": ["wide view of a grand wooden courtroom full of animals sitting on benches, a monkey, a donkey, a hen, a goat and a cat, {judge} sitting high behind the bench in the center", "judge_gavel"],
+  "man_night": ["{man} sitting up in bed in a dark bedroom at night, holding his ears with both hands in frustration, one tiny mosquito flying beside his head, blue moonlight, very funny", "man_angry"],
+  "mos_flower": ["{mos} in a wooden courtroom proudly drinking from a big pink flower with a straw, innocent sweet smile, eyes sparkling", "mos_cry"],
+  "judge_shock": ["extreme close-up of {judge} leaning forward in shock, eyes huge, glasses slipping off his nose, jaw dropped, very funny", "judge_gavel"],
+  "mos_shy": ["close-up of {mos} in a wooden courtroom looking embarrassed and guilty, eyes looking sideways, nervous smile, sweat drops, very funny", "mos_cry"],
+  "crowd_gasp": ["a crowd of animals on wooden courtroom benches gasping in shock with wide open mouths and huge eyes, a monkey, a donkey, a hen and a goat, very funny", null],
+  "judge_book": ["{judge} behind the wooden bench reading a huge old dusty open book, one paw raised as if making an important point", "judge_gavel"],
+  "begum": ["{begum} standing proudly in a wooden courtroom with hands on hips, angry confident face, three tiny cute baby mosquitoes beside her, very funny", null],
+  "man_itch": ["{man} in a wooden courtroom with several small red mosquito bites on his face and arm, scratching his arm, sarcastic annoyed expression, very funny", "man_angry"],
+  "judge_point": ["{judge} behind the wooden bench pointing one paw straight at the viewer, serious dramatic face", "judge_gavel"],
+  "faceoff": ["{man} and {mos} standing face to face in a wooden courtroom, glaring at each other, the mosquito is as tall as the man, very funny", "man_angry"],
+  "applause": ["{mos} flying in panic with a terrified screaming face and arms up, behind him a crowd of happy courtroom animals clapping their paws, very funny", "mos_cry"]
+ }
+}
