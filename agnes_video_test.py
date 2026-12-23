@@ -22,7 +22,7 @@ for name, pic, move in CLIPS:
     for _ in range(4):
         try:
             r = call("https://apihub.agnes-ai.com/v1/videos", {"model": M, "prompt": move + KEEP, "seconds": "5", "mode": "keyframe",
-                                                               "size": "720P", "aspect_ratio": "9:16", "first_frame": RAW + pic})
+                                                               "size": "720P", "first_frame": RAW + pic})
             vid = r.get("video_id")
             print("TASK", name, r.get("status"), bool(vid), flush=True)
             break
