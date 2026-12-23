@@ -17,6 +17,8 @@ on:
         default: "1"
   schedule:
     - cron: "5 0 * * *"   # 5:05 AM PKT, right after Cloudflare's free daily limit resets: finish any half-done episode
+    - cron: "5 6 * * *"   # second and third try the same day (Agnes rate limit eases), so the episode is ready before the 15:30 UTC slot
+    - cron: "5 10 * * *"
 
 permissions:
   contents: write

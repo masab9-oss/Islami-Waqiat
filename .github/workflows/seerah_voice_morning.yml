@@ -1,0 +1,34 @@
+name: Seerah voice early (next episode)
+
+# 23 Dec: make the next Seerah episode's Charon voice right after the Gemini limit resets (08:00 UTC), even before all
+# pictures are placed, so the build later only reuses long/voice_cache. Seerah has first claim on this limit.
+on:
+  schedule:
+    - cron: "10 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          REL=$(gh api repos/${{ github.repository }}/releases/tags/seerah --jq '[.assets[].name]|join(" ")' || true)
+          EP=$(python3 - "$REL" <<'PY'
+          import json, os, re, sys
+          rel = set(sys.argv[1].split()); yt = json.load(open("long/youtube.json")).get("episodes", {})
+          for n in sorted(re.fullmatch(r"ep(\d\d)\.json", f).group(1) for f in os.listdir("long") if re.fullmatch(r"ep(\d\d)\.json", f)):
+              if n not in yt and f"ep{n}.mp4" not in rel and f"ep{n}_draft.mp4" not in rel:
+                  print(n); break
+          PY
+          )
+          [ -n "$EP" ] || { echo "no episode waiting"; exit 0; }
+          echo "voice for Ep$EP"
+          gh api -X POST repos/${{ github.repository }}/actions/workflows/ep_build.yml/dispatches \
+            -f ref=main -f "inputs[episode]=long/ep$EP.json" -f "inputs[voice_only]=1"
