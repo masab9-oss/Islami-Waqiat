@@ -11,7 +11,7 @@ on:
       channel:
         description: "Kis channel ka login"
         type: choice
-        options: [islami, hairat, animal, space, kahani]
+        options: [islami, hairat, animal, space, kahani, adalat, scripted]
         default: islami
 jobs:
   save:
@@ -43,9 +43,9 @@ jobs:
           if not rt:
               raise SystemExit("EXCHANGE OK lekin refresh token nahi aya")
           print("EXPIRES IN (sec):", j.get("refresh_token_expires_in", "kabhi nahi"))
-          ch = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet", "mine": "true"},
+          ch = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet,brandingSettings", "mine": "true"},
                             headers={"Authorization": "Bearer " + j["access_token"]}, timeout=30).json()
-          print("CHANNEL:", [(c["snippet"]["title"], c["id"]) for c in ch.get("items", [])])
+          print("CHANNEL:", [(c["snippet"]["title"], c["snippet"].get("customUrl"), c["id"]) for c in ch.get("items", [])])
           def run(slug, args):
               out = tool("COMPOSIO_MULTI_EXECUTE_TOOL", {"tools": [{"tool_slug": slug, "account": "github_henry-rue",
                          "arguments": args}], "sync_response_to_workbench": False})
