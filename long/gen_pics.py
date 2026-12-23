@@ -65,7 +65,38 @@ def cf(model, payload=None, multipart=None, timeout=180):
     return json.loads(urllib.request.urlopen(req, timeout=timeout).read())["result"]
 
 
-def make_picture(prompt):
+AGNES = os.environ.get("AGNES_KEY", "").strip()
+
+
+def agnes(prompt):
+    """Agnes AI (free trial price, no card): first choice when AGNES_KEY is set."""
+    from PIL import Image
+    body = {"model": "agnes-image-2.5-flash", "prompt": prompt[:2000], "size": "1K", "ratio": "16:9", "return_base64": True}
+    for _ in range(3):
+        try:
+            r = json.loads(urllib.request.urlopen(urllib.request.Request("https://apihub.agnes-ai.com/v1/images/generations",
+                data=json.dumps(body).encode(), headers={"Authorization": "Bearer " + AGNES, "Content-Type": "application/json",
+                "User-Agent": "story-pictures/1.0"}), timeout=360).read())
+            d = r["data"][0]
+            raw = base64.b64decode(d["b64_json"].split(",")[-1]) if d.get("b64_json") else urllib.request.urlopen(d["url"], timeout=120).read()
+            b = io.BytesIO(); Image.open(io.BytesIO(raw)).convert("RGB").save(b, "JPEG", quality=93)
+            STATS["made"] += 1; time.sleep(4)
+            return b.getvalue()
+        except urllib.error.HTTPError as e:
+            log("   gen agnes", e.code, e.read()[:200])
+            if e.code in (400, 401, 403, 404):
+                DEAD.add("agnes"); return None
+            time.sleep(60)
+        except Exception as e:  # noqa: BLE001
+            log("   gen agnes", str(e)[:150]); time.sleep(20)
+    return None
+
+
+def make_picture(prompt, no_agnes=False):
+    if AGNES and "agnes" not in DEAD and not no_agnes:
+        jpg = agnes(prompt)
+        if jpg:
+            return jpg, "agnes-image-2.5-flash"
     for model in GEN_MODELS:
         if model in DEAD:
             continue
@@ -307,7 +338,7 @@ def main():
         for t in range(1, TRIES + 1):
             pr = b["prompt"] if t <= 2 else b["prompt"] + (" Simple clear composition, the main subject large in the centre, "
                                                             "fewer people, any people small and seen from behind.")
-            jpg, model = make_picture(pr)
+            jpg, model = make_picture(pr, no_agnes=t >= 3)   # Agnes often draws the holy light as a figure: tries 3-4 use the other makers
             if not jpg:
                 res["tries"].append("no picture made (free limit?)"); break
             steps = []

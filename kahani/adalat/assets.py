@@ -54,6 +54,24 @@ def hf_picture(prompt, seed):
     return Image.open(o[0] if isinstance(o, (list, tuple)) else o).convert("RGB")
 
 
+def agnes_picture(prompt, ref=None):
+    """Agnes AI (free, secret AGNES_KEY); ref keeps a character's look."""
+    key = os.environ.get("AGNES_KEY", "").strip()
+    if not key:
+        raise RuntimeError("no AGNES_KEY")
+    body = {"model": "agnes-image-2.5-flash", "prompt": prompt, "size": "1K", "ratio": "9:16"}
+    if ref:
+        uri = "data:image/jpeg;base64," + base64.b64encode(open(ref, "rb").read()).decode()
+        body["extra_body"] = {"image": [uri], "response_format": "b64_json"}
+    else:
+        body["return_base64"] = True
+    req = urllib.request.Request("https://apihub.agnes-ai.com/v1/images/generations", data=json.dumps(body).encode(), headers={
+        "Authorization": "Bearer " + key, "Content-Type": "application/json", "User-Agent": "story-pictures/1.0"})
+    x = json.loads(urllib.request.urlopen(req, timeout=240).read())["data"][0]
+    raw = base64.b64decode(x["b64_json"].split(",")[-1]) if x.get("b64_json") else urllib.request.urlopen(x["url"], timeout=120).read()
+    return Image.open(io.BytesIO(raw)).convert("RGB")
+
+
 def pictures(st, d):
     ok, dead = True, set()
     for name, (prompt, ref) in st["pics"].items():
@@ -69,7 +87,8 @@ def pictures(st, d):
             prompt = "Keep the same character design, clothes and art style as the reference image, in a new pose and new camera angle: " + prompt
         im = None
         for seed in (st.get("seeds", {}).get(name, 11), 77):
-            for who, fn in (("cf", lambda: cf_picture(prompt, seed, r if r and os.path.exists(r) else None)),
+            for who, fn in (("agnes", lambda: agnes_picture(prompt, r if r and os.path.exists(r) else None)),
+                            ("cf", lambda: cf_picture(prompt, seed, r if r and os.path.exists(r) else None)),
                             ("hf", lambda: hf_picture(plain, seed))):
                 if who in dead:
                     continue
