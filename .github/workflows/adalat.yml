@@ -24,6 +24,7 @@ jobs:
         if: inputs.mode == 'assets'
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          AGNES_KEY: ${{ secrets.AGNES_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_TOKEN: ${{ secrets.CF_TOKEN }}
