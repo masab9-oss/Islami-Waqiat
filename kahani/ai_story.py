@@ -239,6 +239,11 @@ def make_voice(story, work, fake):
     for i, sh in enumerate(shots[:-1]):                    # script check: call-to-action only in the LAST line
         if any(w in sh["text"].lower() for w in CTA):
             raise SystemExit(f"line {i} has subscribe/follow in the middle of the story")
+    if not fake:                                           # the whole story in one request, if possible
+        import one_take
+        done = one_take.make(story, os.path.join(HERE, "voice", os.path.splitext(os.path.basename(sys.argv[1]))[0]), pcm, log)
+        if done:
+            return done
     parts, segs, t = [], [], 0.0
     for g, idx in enumerate(groups):
         texts = [shots[i]["text"] for i in idx]

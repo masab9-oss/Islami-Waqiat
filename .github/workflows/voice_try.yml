@@ -1,113 +1,43 @@
 name: Voice try (open-source Urdu)
-
-# Free open-source Urdu voice (AI4Bharat Indic Parler-TTS) on the runner, samples to Telegram.
-# Also lists which Gemini voice models this key can see (no voice request is made).
 on:
   workflow_dispatch:
     inputs:
       text:
-        description: "Urdu lines, one per line"
+        description: story name
         required: true
-
 permissions:
-  contents: read
-
+  contents: write
 jobs:
-  try:
+  t:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 15
     steps:
-      - name: Gemini voice models visible to this key
-        env:
-          K: ${{ secrets.GEMINI_KEY_EPISODES }}
-        run: |
-          curl -s "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=$K" \
-            | python3 -c "import json,sys;[print(m['name']) for m in json.load(sys.stdin).get('models',[]) if 'tts' in m['name'] or 'audio' in m['name']]" || true
       - uses: actions/checkout@v4
-      - name: Charon on the newer Gemini voice models (own free limits)
-        env:
-          K: ${{ secrets.GEMINI_KEY_EPISODES }}
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          LINES: ${{ inputs.text }}
+      - env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          S: ${{ inputs.text }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          cat > g.py <<'PY'
-          import os, sys, json, base64, urllib.request
-          sys.path.insert(0, "."); import gemini_tts
-          PAUSE = ("Keep exactly the same voice, pitch and warmth from the first line to the last. "
-                   "Between paragraphs, take a clear, calm pause of about two seconds before continuing. ")
-          CONTEXT = (" This is a respectful Islamic history (Seerah) narration for a family YouTube channel, based on authentic hadith. "
-                     "Only read the following Urdu text aloud, exactly as written, as audio.")
-          text = "\n\n".join(l.strip() for l in os.environ["LINES"].splitlines() if l.strip())
-          for n, model in enumerate(["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"], 1):
-              body = {"contents": [{"parts": [{"text": gemini_tts.STYLE.replace("\n\n", " ") + PAUSE + CONTEXT + "\n\n" + text}]}],
-                      "generationConfig": {"responseModalities": ["AUDIO"],
-                                           "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}}}}
-              try:
-                  req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={os.environ['K']}",
-                                               data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
-                  r = json.loads(urllib.request.urlopen(req, timeout=240).read())
-                  c0 = (r.get("candidates") or [{}])[0]
-                  if "content" not in c0:
-                      print(model, "NO AUDIO", c0.get("finishReason")); continue
-                  open(f"g{n}.pcm", "wb").write(base64.b64decode(c0["content"]["parts"][0]["inlineData"]["data"]))
-                  print(model, "OK")
-              except Exception as e:
-                  print(model, "FAILED", str(e)[:200], getattr(e, "read", lambda: b"")()[:300])
+          pip install --quiet pillow numpy gradio_client faster-whisper
+          cat > /tmp/t.py <<'PY'
+          import json, os, sys
+          sys.path[:0] = ["kahani"]
+          import one_take
+          from ai_story import pcm
+          log = lambda *a: print("RESULT", *a, flush=True)
+          name = sys.argv[1]
+          st = json.load(open(f"kahani/{name}.json"))
+          for turn in (1, 2):   # turn 2 must use the saved voice, with no new request
+              r = one_take.make(st, f"kahani/voice/{name}", pcm, log)
+              log("turn", turn, "none" if not r else f"{len(r[0]) / 24000:.1f}s")
+          v = f"kahani/voice/{name}/" + [f for f in os.listdir(f"kahani/voice/{name}") if f.startswith("one_")][0]
+          words = one_take.hear(v)
+          for (a, b), s in zip(r[1], st["shots"]):
+              log(f"{a:6.2f}-{b:6.2f} | {s['text'][:45]} | heard: {''.join(w for w, x, y in words if a - .15 <= x < a + 2.2)}")
           PY
-          python3 g.py
-          for n in 1 2; do
-            [ -s g$n.pcm ] || continue
-            ffmpeg -y -v error -f s16le -ar 24000 -ac 1 -i g$n.pcm -af loudnorm=I=-16:TP=-1.5:LRA=7 -c:a libmp3lame -b:a 96k g$n.mp3
-            curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendAudio" \
-              --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "title=Charon naye Gemini model par ($n)" \
-              --form-string "caption=Charon awaaz, naya Gemini model $n (alag free limit)" -F "audio=@g$n.mp3" || true
-          done
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Install
-        continue-on-error: true
-        run: |
-          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
-          pip install --quiet git+https://github.com/huggingface/parler-tts.git soundfile
-      - name: Make and send
-        continue-on-error: true
+          python /tmp/t.py "$S"
+      - run: |
+          git config user.name "kahani-bot"; git config user.email "actions@github.com"
+          git add kahani/voice && git commit -qm "kahani: voice $S" && git push -q
         env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          LINES: ${{ inputs.text }}
-        run: |
-          cat > make.py <<'PY'
-          import os, numpy as np, soundfile as sf, torch
-          from parler_tts import ParlerTTSForConditionalGeneration
-          from transformers import AutoTokenizer
-          M = "ai4bharat/indic-parler-tts"
-          model = ParlerTTSForConditionalGeneration.from_pretrained(M)
-          tok = AutoTokenizer.from_pretrained(M)
-          dtok = AutoTokenizer.from_pretrained(model.config.text_encoder._name_or_path)
-          lines = [l.strip() for l in os.environ["LINES"].splitlines() if l.strip()]
-          descs = [
-            "A male speaker with a deep, warm voice narrates a sad historical story slowly and emotionally, with very clear audio and no background noise.",
-            "A calm, mature male storyteller speaks slowly with a low pitch and gentle emotion, in a very close, clean recording.",
-          ]
-          sr = model.config.sampling_rate
-          for i, d in enumerate(descs, 1):
-            parts = []
-            for l in lines:
-              torch.manual_seed(7)
-              di = dtok(d, return_tensors="pt"); pi = tok(l, return_tensors="pt")
-              a = model.generate(input_ids=di.input_ids, attention_mask=di.attention_mask,
-                                 prompt_input_ids=pi.input_ids, prompt_attention_mask=pi.attention_mask)
-              parts += [a.cpu().numpy().squeeze(), np.zeros(int(sr * 0.4))]
-            sf.write(f"p{i}.wav", np.concatenate(parts), sr)
-            print("made", i, flush=True)
-          PY
-          python3 make.py
-          for i in 1 2; do
-            ffmpeg -y -v error -i p$i.wav -af loudnorm=I=-16:TP=-1.5:LRA=7 -c:a libmp3lame -b:a 96k p$i.mp3
-            curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendAudio" \
-              --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "title=Nayi awaaz $i (open-source Urdu)" \
-              --form-string "caption=Naya sample $i: muft open-source Urdu awaaz" -F "audio=@p$i.mp3" || true
-          done
+          S: ${{ inputs.text }}
