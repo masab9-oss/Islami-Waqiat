@@ -1,0 +1,68 @@
+{
+ "fps": 30,
+ "dur": 446,
+ "drop": 78,
+ "beat": 15.325170068027212,
+ "fx": "stages",
+ "bar": [
+  "POV:",
+  "You get close to a {magnetar}.. ☠️"
+ ],
+ "shots": [
+  {
+   "s": 0,
+   "d": 78,
+   "k": "pov",
+   "img": "img_pulsar_v0.mp4",
+   "l1": "POV:",
+   "l2": "You get close to a {magnetar}.. ☠️",
+   "part": 1
+  },
+  {
+   "s": 78,
+   "d": 92,
+   "k": "stage",
+   "img": "img_pulsar_0.jpg",
+   "stage": 1,
+   "title": "A dead star's core",
+   "sub": "city-sized, [spinning fast] 🌀",
+   "name": "NEUTRON STAR",
+   "part": 1
+  },
+  {
+   "s": 170,
+   "d": 92,
+   "k": "stage",
+   "img": "img_pulsar_1.jpg",
+   "stage": 2,
+   "title": "The strongest magnet known",
+   "sub": "wipes credit cards from [halfway to the Moon] 💳",
+   "name": "NEUTRON STAR",
+   "part": 1
+  },
+  {
+   "s": 262,
+   "d": 92,
+   "k": "stage",
+   "img": "img_pulsar_2.jpg",
+   "stage": 3,
+   "title": "Get within 1,000 km",
+   "sub": "and its field [tears you apart] ☠️",
+   "name": "NEUTRON STAR",
+   "part": 1
+  },
+  {
+   "s": 354,
+   "d": 92,
+   "k": "info",
+   "img": "img_pulsar_3.jpg",
+   "lines": [
+    "{MAGNETAR}",
+    "THE STRONGEST MAGNET KNOWN",
+    "[DEADLY FROM 1,000 KM] ☠️"
+   ],
+   "part": 1
+  }
+ ],
+ "part": 1
+}
