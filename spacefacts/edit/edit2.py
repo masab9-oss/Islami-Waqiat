@@ -501,7 +501,7 @@ def main():
     if force is not None:
         e = next(x for x in edits if x["n"] == force)
     else:
-        left = [x for x in edits if x["n"] not in used]
+        left = [x for x in edits if x["n"] not in used and not x.get("series")]   # series parts only via remo series
         if not left:
             sys.exit("all edits used: add more to spacefacts/edits2.json")
         import variety   # Masab 20 Dec: never the same / near-same Short, different planet each time

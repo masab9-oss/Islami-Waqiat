@@ -212,11 +212,18 @@ def copy_tex():
 
 def main():
     edits = json.load(open(os.path.join(DIR, "edits2.json")))
-    if sys.argv[1] == "next":   # daily Short (Masab 22 Dec: "jo karna hai karo, behtar se behtar"): next unused edits2
+    if sys.argv[1] in ("next", "series"):
+        # next: daily Short (Masab 22 Dec: "jo karna hai karo, behtar se behtar"): next unused edits2
+        # series: Masab 23 Dec, one of the 3 daily Shorts is a numbered series part ("Ranking the scariest
+        # things in space"), in part order; every part also works alone
         used_p = os.path.join(DIR, "edits_used.json")
         used = json.load(open(used_p)) if os.path.exists(used_p) else []
         import variety
-        edit = variety.choose([x for x in edits if x["n"] not in used])
+        if sys.argv[1] == "series":
+            left = sorted([x for x in edits if x.get("series") and x["n"] not in used], key=lambda x: x["part"])
+            edit = left[0] if left else None
+        else:
+            edit = variety.choose([x for x in edits if x["n"] not in used and not x.get("series")])
         if edit is None:
             sys.exit("no unused edit left: add new edits to spacefacts/edits2.json")
         json.dump(used + [edit["n"]], open(used_p, "w"))
@@ -291,8 +298,12 @@ def main():
             if k in ("zoom", "spin") and a[0] in HAS_3D and not os.environ.get("NO_3D"):
                 sh["td"] = a[0]
         shots.append(sh)
+    if edit.get("series"):   # big "PART N" badge + the end card points to the next part
+        for sh in shots:
+            sh["part"] = edit["part"]
     props = {"fps": FPS, "dur": round(total * FPS), "drop": round(drop_v * FPS), "beat": period * FPS,
-             "fx": edit.get("fx", "classic"), "bar": list(edit["pov"][:2]), "shots": shots}
+             "fx": edit.get("fx", "classic"), "bar": list(edit["pov"][:2]), "shots": shots,
+             "part": edit.get("part", 0)}
     json.dump(props, open(os.path.join(PUB, "props.json"), "w"), ensure_ascii=False, indent=1)
     m = E2.meta(edit)
     m["description"] = m["description"].replace("Planet textures: Solar System Scope (CC BY 4.0).",

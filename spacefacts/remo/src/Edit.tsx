@@ -8,7 +8,7 @@ export type Shot = {
   l1?: string; l2?: string; name?: string; name2?: string;
   stage?: number; title?: string; sub?: string; lines?: string[]; td?: string;
 };
-export type Props = {fps: number; dur: number; drop: number; beat: number; fx: string; bar: string[]; shots: Shot[]};
+export type Props = {fps: number; dur: number; drop: number; beat: number; fx: string; bar: string[]; shots: Shot[]; part?: number};
 
 const BAR_Y = 372, BAR_H = 188;
 const RED = '#ff2a2a', GREEN = '#31f05a', YELLOW = '#ffd600';
@@ -63,12 +63,16 @@ const Bar: React.FC<{l1: string; l2: string; pop: number}> = ({l1, l2, pop}) => 
   </div>
 );
 
-const Big: React.FC<{text: string; size: number; font?: string; color?: string; y: number; t: number; delay?: number; fps: number}> = ({text, size, font = 'Anton', color = 'white', y, t, delay = 0, fps}) => {
+const Big: React.FC<{text: string; size: number; font?: string; color?: string; y: number; t: number; delay?: number; fps: number}> = ({text, size: size0, font = 'Anton', color = 'white', y, t, delay = 0, fps}) => {
+  let size = size0;
   const sp = spring({frame: t - delay, fps, config: {damping: 11, stiffness: 180, mass: 0.6}});
   if (t < delay) return null;
+  // keep every big line on ONE line (a wrapped line ran into the next one, 23 Dec)
+  const plain = text.replace(/[{}\[\]]/g, '');
+  size = Math.min(size, Math.floor(980 / ((font === 'Anton' ? 0.47 : 0.5) * Math.max(1, [...plain].length))));
   return (
     <div style={{position: 'absolute', top: y, width: 1080, textAlign: 'center', fontFamily: font, fontSize: size, color, letterSpacing: font === 'Anton' ? 2 : 0,
-      lineHeight: 1.05, transform: `scale(${interpolate(sp, [0, 1], [2.2, 1])})`, opacity: Math.min(1, sp * 1.6), padding: '0 50px', boxSizing: 'border-box',
+      lineHeight: 1.05, whiteSpace: 'nowrap', transform: `scale(${interpolate(sp, [0, 1], [2.2, 1])})`, opacity: Math.min(1, sp * 1.6), padding: '0 50px', boxSizing: 'border-box',
       textShadow: '0 0 6px #000, 0 6px 0 #000, 0 0 30px rgba(0,0,0,.9)', WebkitTextStroke: `${Math.round(size / 24)}px black`, paintOrder: 'stroke fill'}}>
       <Rich text={text} base={color} />
     </div>
@@ -122,7 +126,7 @@ const ShotView: React.FC<{sh: Shot; p: Props; idx: number}> = ({sh, p, idx}) => 
     return {tf, grade, flash, dim, split};
   };
   const {flash, split, grade, dim, tf} = motion(t);
-  const barL = sh.k === 'chat' || sh.k === 'pov' ? [sh.l1 ?? '', sh.l2 ?? ''] : sh.k === 'info' ? ['Subscribe for a new', 'space edit every day ☠️'] : p.bar;
+  const barL = sh.k === 'chat' || sh.k === 'pov' ? [sh.l1 ?? '', sh.l2 ?? ''] : sh.k === 'info' ? (p.part ? [`Part ${p.part + 1} tomorrow.. 👀`, 'Subscribe so you {don\'t miss it} ☠️'] : ['Subscribe for a new', 'space edit every day ☠️']) : p.bar;
   const pop = sh.k === 'chat' || sh.k === 'pov' ? interpolate(spring({frame: t, fps, config: {damping: 12, stiffness: 200}}), [0, 1], [0.6, 1]) : 1;
 
   return (
@@ -180,6 +184,13 @@ const ShotView: React.FC<{sh: Shot; p: Props; idx: number}> = ({sh, p, idx}) => 
         <Big key={k} text={ln} size={[128, 84, 66][k] ?? 60} font={k === 2 ? 'Oswald' : 'Anton'} y={[860, 1030, 1150][k] ?? 1250} t={t} delay={Math.round(k * p.beat)} fps={fps} />
       ))}
       <Bar l1={barL[0]} l2={barL[1]} pop={pop} />
+      {p.part ? (
+        // series badge (Masab 23 Dec): big, so it reads on TV too (40% of watch time)
+        <div style={{position: 'absolute', top: 210, width: 1080, display: 'flex', justifyContent: 'center'}}>
+          <div style={{fontFamily: 'Anton', fontSize: 64, color: 'black', background: YELLOW, padding: '6px 34px', borderRadius: 14, letterSpacing: 3,
+            boxShadow: '0 8px 30px rgba(0,0,0,.6)', transform: `scale(${1 + 0.06 * Math.exp(-t / 4)})`}}>SCARIEST IN SPACE #{p.part}</div>
+        </div>
+      ) : null}
       <AbsoluteFill style={{background: 'white', opacity: flash}} />
       <div style={{position: 'absolute', bottom: 70, width: 1080, textAlign: 'center', fontFamily: 'Oswald', fontSize: 34, color: 'rgba(255,255,255,.65)', letterSpacing: 6}}>COSMIC FACT ZONE</div>
     </AbsoluteFill>
