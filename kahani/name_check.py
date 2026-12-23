@@ -17,4 +17,9 @@ for name in sys.argv[1].split(";"):
     taken = bool(h.get("items"))
     s = api("search", part="snippet", type="channel", q=name, maxResults=5)
     similar = [it["snippet"]["channelTitle"] for it in s.get("items", [])]
+    ids = ",".join(it["id"]["channelId"] for it in s.get("items", []))
+    for c in (api("channels", part="snippet,statistics", id=ids).get("items", []) if ids else []):
+        st = c["statistics"]
+        print(f"CHANNEL {c['snippet']['title']} | {c['snippet'].get('customUrl')} | since {c['snippet']['publishedAt'][:10]} | "
+              f"subs {st.get('subscriberCount')} views {st.get('viewCount')} videos {st.get('videoCount')} | {c['snippet']['description'][:90]!r}")
     print(f"NAME {name} | handle {handle} taken={taken} | similar channels: {similar}")
