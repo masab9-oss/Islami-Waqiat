@@ -2,7 +2,7 @@
  "title": "Sir, meri ammi ko fail kar dein (Part 3)",
  "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering a true moment from his own life: intimate, warm, natural pace, never theatrical. The narrator is a kind teacher. When the small boy speaks, make the voice softer, lighter and innocent; when the mother speaks, gentle. Quiet and very emotional in the middle, a warm smile through tears in the handwriting joke, and a light happy touch at the end. Short natural pauses. Read the final line, where the listeners are asked to subscribe, warmly and clearly.",
  "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
- "max_seconds": 88,
+ "max_seconds": 94,
  "cast": {
   "ali": "a small 8-year-old Pakistani boy with short messy black hair, light blue school shirt, grey trousers and a brown school bag",
   "sir": "a kind 35-year-old Pakistani male teacher with a short black beard, round glasses, white kurta and brown waistcoat",
@@ -166,7 +166,8 @@
    "say": "کہانی کیسی لگی؟ کمنٹ میں ضرور بتائیں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
    "f_words": [
     "follow"
-   ]
+   ],
+   "voice_alone": true
   }
  ]
 }

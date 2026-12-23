@@ -229,7 +229,7 @@ def make_voice(story, work, fake):
     shots = story["shots"]
     groups, cur, n = [], [], 0
     for i, sh in enumerate(shots):
-        if cur and n + len(sh["text"]) > 330:
+        if cur and (n + len(sh["text"]) > 330 or sh.get("voice_alone")):   # voice_alone = its own recording, the rest stays as it is
             groups.append(cur)
             cur, n = [], 0
         cur.append(i)
@@ -243,7 +243,7 @@ def make_voice(story, work, fake):
     for g, idx in enumerate(groups):
         texts = [shots[i].get("say") or shots[i]["text"] for i in idx]      # "say" = spelling for the voice only
         fwords = [w for i in idx for w in shots[i].get("f_words", [])]
-        last = g == len(groups) - 1
+        last = g == len(groups) - 1 or bool(shots[groups[g + 1][0]].get("voice_alone"))
         style = story["voice_style"] if last else (
             ". ".join(x for x in story["voice_style"].split(". ") if "subscribe" not in x.lower() and "follow" not in x.lower())
             + " This is the MIDDLE of the story: read ONLY the given text, word for word. Do not add any ending, "

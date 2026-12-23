@@ -2,7 +2,7 @@
  "title": "Sir, meri ammi ko fail kar dein (Part 1)",
  "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering a true moment from his own life: intimate, warm, natural pace, never theatrical. The narrator is a kind teacher; when the small boy speaks, make the voice softer, lighter and innocent. Light smile in the bribe part, then slowly quieter and heavier when the envelope is opened. Short natural pauses. Read the last lines with suspense so listeners want to follow the story into part two.",
  "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
- "max_seconds": 88,
+ "max_seconds": 94,
  "cast": {
   "ali": "a small 8-year-old Pakistani boy with short messy black hair, light blue school shirt, grey trousers and a brown school bag",
   "sir": "a kind 35-year-old Pakistani male teacher with a short black beard, round glasses, white kurta and brown waistcoat",
@@ -115,18 +115,24 @@
    "prompt": "{ali} looking up with teary eyes, close-up, a single tear, soft evening light, very emotional"
   },
   {
-   "text": "ابو کے خط کیوں بند ہوئے؟ یہ بات، علی کی امی کو پہلے سے معلوم تھی۔ پارٹ ٹو کے لیے، کمنٹ میں لکھیں، خط۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
+   "text": "ابو کے خط کیوں بند ہوئے؟ یہ بات، علی کی امی کو پہلے سے معلوم تھی۔ پارٹ ٹو کے لیے، کمنٹ میں لکھیں، خط۔",
    "sfx": [
     [
      "boom",
      0.3
     ]
    ],
-   "prompt": "{ammi} standing alone by a window at night holding a white envelope to her heart, sad knowing eyes, moonlight",
-   "say": "ابو کے خط کیوں بند ہوئے؟ یہ بات، علی کی امی کو پہلے سے معلوم تھی۔ پارٹ ٹو کے لیے، کمنٹ میں لکھیں، خط۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
+   "prompt": "{ammi} standing alone by a window at night holding a white envelope to her heart, sad knowing eyes, moonlight"
+  },
+  {
+   "text": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
+   "say": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
    "f_words": [
     "follow"
-   ]
+   ],
+   "voice_alone": true,
+   "prompt": "{ammi} standing alone by a window at night holding a white envelope to her heart, sad knowing eyes, moonlight",
+   "sfx": []
   }
  ],
  "refs": {

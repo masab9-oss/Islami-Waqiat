@@ -2,7 +2,7 @@
  "title": "Sir, meri ammi ko fail kar dein (Part 2)",
  "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering a true moment from his own life: intimate, warm, natural pace, never theatrical. The narrator is a kind teacher. When the mother speaks, make the voice gentle and quiet. A light smile in the funny husband part, then slowly heavier and nearly whispering in the phone call part. Short natural pauses. Read the last lines with suspense so listeners want to follow the story into part three.",
  "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
- "max_seconds": 88,
+ "max_seconds": 94,
  "cast": {
   "ali": "a small 8-year-old Pakistani boy with short messy black hair, light blue school shirt, grey trousers and a brown school bag",
   "sir": "a kind 35-year-old Pakistani male teacher with a short black beard, round glasses, white kurta and brown waistcoat",
@@ -130,18 +130,24 @@
    ]
   },
   {
-   "text": "علی، دروازے کے پیچھے کھڑا، سب سن رہا تھا۔ مگر جو اس نے باہر آ کر مجھ سے کہا، وہ میں آج تک نہیں بھولا۔ پارٹ تھری کے لیے، کمنٹ میں لکھیں، علی۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
+   "text": "علی، دروازے کے پیچھے کھڑا، سب سن رہا تھا۔ مگر جو اس نے باہر آ کر مجھ سے کہا، وہ میں آج تک نہیں بھولا۔ پارٹ تھری کے لیے، کمنٹ میں لکھیں، علی۔",
    "prompt": "{ali} standing in a corridor with his back against a closed wooden door, head down, holding his bag strap, lonely evening light",
    "sfx": [
     [
      "boom",
      0.3
     ]
-   ],
-   "say": "علی، دروازے کے پیچھے کھڑا، سب سن رہا تھا۔ مگر جو اس نے باہر آ کر مجھ سے کہا، وہ میں آج تک نہیں بھولا۔ پارٹ تھری کے لیے، کمنٹ میں لکھیں، علی۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
+   ]
+  },
+  {
+   "text": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
+   "say": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
    "f_words": [
     "follow"
-   ]
+   ],
+   "voice_alone": true,
+   "prompt": "{ali} standing in a corridor with his back against a closed wooden door, head down, holding his bag strap, lonely evening light",
+   "sfx": []
   }
  ]
 }
