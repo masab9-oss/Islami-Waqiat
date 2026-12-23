@@ -115,14 +115,18 @@
    "prompt": "{ali} looking up with teary eyes, close-up, a single tear, soft evening light, very emotional"
   },
   {
-   "text": "ابو کے خط کیوں بند ہوئے؟ یہ بات، علی کی امی کو پہلے سے معلوم تھی۔ پارٹ ٹو کے لیے، کمنٹ میں لکھیں، خط۔",
+   "text": "ابو کے خط کیوں بند ہوئے؟ یہ بات، علی کی امی کو پہلے سے معلوم تھی۔ پارٹ ٹو کے لیے، کمنٹ میں لکھیں، خط۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
    "sfx": [
     [
      "boom",
      0.3
     ]
    ],
-   "prompt": "{ammi} standing alone by a window at night holding a white envelope to her heart, sad knowing eyes, moonlight"
+   "prompt": "{ammi} standing alone by a window at night holding a white envelope to her heart, sad knowing eyes, moonlight",
+   "say": "ابو کے خط کیوں بند ہوئے؟ یہ بات، علی کی امی کو پہلے سے معلوم تھی۔ پارٹ ٹو کے لیے، کمنٹ میں لکھیں، خط۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
+   "f_words": [
+    "follow"
+   ]
   }
  ],
  "refs": {
