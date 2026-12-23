@@ -15,10 +15,10 @@ Free services: Cloudflare Workers AI (FLUX pictures + vision checkers), Hugging 
 import base64, io, json, os, random, re, sys, time, urllib.parse, urllib.request, urllib.error, uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-TRIES = int(os.environ.get("GEN_TRIES", "4"))
+TRIES = int(os.environ.get("GEN_TRIES", "3"))   # Masab 23 Dec: fewer rejected remakes, they waste the free limit
 A = os.environ.get("CF_ACCOUNT_ID", "").strip(); T = os.environ.get("CF_TOKEN", "").strip()
 CF = f"https://api.cloudflare.com/client/v4/accounts/{A}/ai/run/"
-GEN_MODELS = ["@cf/black-forest-labs/flux-2-klein-9b", "@cf/black-forest-labs/flux-2-klein-4b", "@cf/black-forest-labs/flux-1-schnell"]
+GEN_MODELS = ["@cf/black-forest-labs/flux-1-schnell", "@cf/black-forest-labs/flux-2-klein-4b"]   # cheap first (klein-9b ate ~1364 neurons a picture)
 # two different families so check 4 is a real second opinion
 EYE_A = ["@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/mistralai/mistral-small-3.1-24b-instruct"]
 EYE_B = ["@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-3.2-11b-vision-instruct"]
