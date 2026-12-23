@@ -1,4 +1,4 @@
-name: Agnes AI picture samples (Telegram only, no upload)
+name: Agnes AI video samples (Telegram only, no upload)
 on:
   push:
     branches: [agnes-test]
@@ -6,18 +6,21 @@ permissions: {contents: read}
 jobs:
   t:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 28
     steps:
       - uses: actions/checkout@v4
       - env:
           AGNES_KEY: ${{ secrets.AGNES_KEY }}
-        run: pip install -q pillow && python -u agnes_test.py
+        run: python -u agnes_video_test.py
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          for f in vid/*.mp4; do echo "PROBE $f $(ffprobe -v error -show_entries stream=codec_type,width,height,avg_frame_rate,duration -of csv=p=0 "$f" | tr '\n' ' ')"; done
       - name: Telegram
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          for f in out/*.jpg; do
-            curl -s --max-time 120 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendPhoto" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
-              --form-string "caption=NAMUNA: Ammi wali kahani (Agnes AI). Kahin upload nahi hui." -F "photo=@${f}" | python3 -c "import json,sys;print('telegram ok:',json.load(sys.stdin).get('ok'))"
+          for f in vid/*.mp4; do
+            curl -s --max-time 180 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
+              --form-string "caption=NAMUNA: tasveer se movement wali video (Agnes AI). Kahin upload nahi hui." -F "video=@${f}" | python3 -c "import json,sys;print('telegram ok:',json.load(sys.stdin).get('ok'))"
           done
