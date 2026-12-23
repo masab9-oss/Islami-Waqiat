@@ -1,0 +1,23 @@
+name: Agnes AI picture samples (Telegram only, no upload)
+on:
+  push:
+    branches: [agnes-test]
+permissions: {contents: read}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          AGNES_KEY: ${{ secrets.AGNES_KEY }}
+        run: pip install -q pillow && python -u agnes_test.py
+      - name: Telegram
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          for f in out/*.jpg; do
+            curl -s --max-time 120 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendPhoto" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+              --form-string "caption=NAMUNA: Ammi wali kahani (Agnes AI). Kahin upload nahi hui." -F "photo=@${f}" | python3 -c "import json,sys;print('telegram ok:',json.load(sys.stdin).get('ok'))"
+          done
