@@ -1,5 +1,6 @@
 """Sher Ki Adalat channel (own token YT_REFRESH_ADALAT).
     python kahani/adalat/channel.py brand                      banner + description + keywords
+    python kahani/adalat/channel.py settings                   texts, country, language; reads them back
     python kahani/adalat/channel.py meta NAME                  writes /tmp/meta_NAME.json for yt_upload.py
     python kahani/adalat/channel.py record NAME VIDEO_ID AT    remembers the upload
     python kahani/adalat/channel.py verify VIDEO_ID            prints language, privacy and publish time"""
@@ -30,7 +31,19 @@ def own():
 
 
 cmd = sys.argv[1]
-if cmd == "brand":
+if cmd == "settings":                                       # texts + country + language, then read back (banner stays)
+    c = own()
+    bs = c["brandingSettings"]
+    bs.setdefault("channel", {}).update(J("brand/channel_meta.json"))
+    bs["channel"].pop("title", None)
+    call("PUT", "/youtube/v3/channels", part="brandingSettings", body={"id": c["id"], "brandingSettings": bs})
+    b = own()["brandingSettings"]
+    ch, want = b["channel"], J("brand/channel_meta.json")
+    print("SETTINGS country", ch.get("country"), "| language", ch.get("defaultLanguage"), "| banner", bool(b.get("image", {}).get("bannerExternalUrl")),
+          "| description ok", ch.get("description", "").strip() == want["description"].strip(), "| keywords", ch.get("keywords"))
+    if (ch.get("country"), ch.get("defaultLanguage")) != ("PK", "ur"):
+        raise SystemExit("country or language not set")
+elif cmd == "brand":
     c = own()
     r = requests.post("https://www.googleapis.com/upload/youtube/v3/channelBanners/insert", params={"uploadType": "media"}, timeout=120,
                       headers={"Authorization": "Bearer " + Y.google_token("adalat"), "Content-Type": "image/jpeg"},
@@ -57,6 +70,6 @@ elif cmd == "verify":
     v = call("GET", "/youtube/v3/videos", part="snippet,status,contentDetails", id=sys.argv[2])["items"][0]
     s, t = v["snippet"], v["status"]
     print("VERIFY", s["channelTitle"], "|", s["title"], "| lang", s.get("defaultLanguage"), s.get("defaultAudioLanguage"), "|", t["privacyStatus"],
-          t.get("publishAt"), "|", v["contentDetails"]["duration"], "| kids", t.get("madeForKids"))
+          t.get("publishAt"), "|", v["contentDetails"]["duration"], "| kids", t.get("madeForKids"), t.get("selfDeclaredMadeForKids"), "| category", s.get("categoryId"))
     if (s.get("defaultLanguage"), s.get("defaultAudioLanguage")) != ("ur", "ur"):
         raise SystemExit("language is not Urdu")

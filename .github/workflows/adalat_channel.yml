@@ -2,8 +2,8 @@ name: Sher Ki Adalat channel (brand / schedule one approved video)
 on:
   workflow_dispatch:
     inputs:
-      mode: {description: "brand | upload", default: "brand"}
-      name: {description: "video name, e.g. machhar (only after Masab approved it)", default: ""}
+      mode: {description: "brand | settings | upload", default: "brand"}
+      name: {description: "video name, e.g. machhar (only after Claude checked it)", default: ""}
       run_id: {description: "adalat.yml run that built the video", default: ""}
       publish_at: {description: "UTC, e.g. 2026-12-24T16:00:00Z", default: ""}
 concurrency: {group: adalat-channel, cancel-in-progress: false}
@@ -25,6 +25,10 @@ jobs:
       - run: pip install --quiet requests
       - if: inputs.mode == 'brand'
         run: python3 kahani/adalat/channel.py brand
+      - if: inputs.mode == 'settings'
+        run: |
+          python3 kahani/adalat/channel.py settings
+          for v in $(jq -r '.[].id' kahani/adalat/uploaded.json); do python3 kahani/adalat/channel.py verify "$v"; done
       - if: inputs.mode == 'upload'
         run: |
           set -o pipefail
