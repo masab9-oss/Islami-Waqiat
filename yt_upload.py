@@ -15,9 +15,9 @@ Prints the new video id on the last line, and writes it to $GITHUB_OUTPUT as vid
 import argparse, json, os, sys, time
 import requests
 
-CHANNELS = {"islami": "UCvNQEsBcww9tXC_z4ypXRrg", "hairat": "UCGVJPhwxU-UnWlUMui3mXVQ", "animal": "UC0fvTtwj2KAQI5dQEuZODMw", "space": "UCMyPZ_yEPXSec2jYXZwiokA", "kahani": "UCylZAl1hsPXepJABFsSmvQw", "adalat": "UCbD7aNQhMRZK4n4YdPfTmfw"}
+CHANNELS = {"islami": "UCvNQEsBcww9tXC_z4ypXRrg", "hairat": "UCGVJPhwxU-UnWlUMui3mXVQ", "animal": "UC0fvTtwj2KAQI5dQEuZODMw", "space": "UCMyPZ_yEPXSec2jYXZwiokA", "kahani": "UCylZAl1hsPXepJABFsSmvQw", "adalat": "UCbD7aNQhMRZK4n4YdPfTmfw", "usdin": "UCKKsYoEn0usfhBUqLIfoK2w"}
 # workbench channels: Composio account alias + YouTube category (15 = Pets & Animals)
-WB_ACCOUNTS = {"hairat": ("hairat-facts", "27"), "animal": ("animal-facts", "15"), "space": ("cosmic-facts", "28"), "kahani": ("asal-kahani", "24"), "adalat": ("", "23")}
+WB_ACCOUNTS = {"hairat": ("hairat-facts", "27"), "animal": ("animal-facts", "15"), "space": ("cosmic-facts", "28"), "kahani": ("asal-kahani", "24"), "adalat": ("", "23"), "usdin": ("", "24")}
 MCP = "https://connect.composio.dev/mcp"
 YT = "https://www.googleapis.com"
 CHUNK = 16 * 1024 * 1024
@@ -80,7 +80,7 @@ def tool(name, args):
 
 _tok = {}
 CUR = ["islami"]   # proxy() kis channel ke apne token se chale
-LANG = {"islami": ("ur", "27"), "hairat": ("ur", "27"), "animal": ("en", "15"), "space": ("en", "28"), "kahani": ("ur", "24"), "adalat": ("ur", "23")}
+LANG = {"islami": ("ur", "27"), "hairat": ("ur", "27"), "animal": ("en", "15"), "space": ("en", "28"), "kahani": ("ur", "24"), "adalat": ("ur", "23"), "usdin": ("ur", "24")}
 
 
 def google_token(ch=None):

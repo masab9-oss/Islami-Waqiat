@@ -1,0 +1,15 @@
+name: Us Din Kya Hua Tha channel (banner + description)
+on:
+  workflow_dispatch:
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet requests
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_USDIN: ${{ secrets.YT_REFRESH_USDIN }}
+        run: python3 kahani/brand/us_din/channel.py
