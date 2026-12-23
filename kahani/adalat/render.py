@@ -100,9 +100,9 @@ def whoosh():
 FX = {k: globals()[k] for k in ("buzz", "slap", "gavel", "ding", "boom", "gasp", "page", "applause", "whoosh")}
 
 
-def voice(path, pitch):
+def voice(path, pitch, speed=1.0):
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-af",
-                        f"aresample={SR},asetrate={int(SR * pitch)},aresample={SR},atempo={1 / pitch:.4f}",
+                        f"aresample={SR},asetrate={int(SR * pitch)},aresample={SR},atempo={speed / pitch:.4f}",
                         "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     v = np.frombuffer(r, np.float32).copy()
     on = np.abs(v) > 0.05
@@ -140,7 +140,7 @@ def main():
     out = sys.argv[2]
     d = os.path.splitext(sys.argv[1])[0]
     L = st["lines"]
-    vs = [voice(os.path.join(d, f"v{i:02d}.mp3"), st["voices"][l["who"]]["pitch"]) for i, l in enumerate(L)]
+    vs = [voice(os.path.join(d, f"v{i:02d}.mp3"), st["voices"][l["who"]]["pitch"], st["voices"][l["who"]].get("speed", 1.0)) for i, l in enumerate(L)]
     want = st.get("max_seconds", 52)
     speech = sum(len(v) for v in vs) / SR
     # timeline
@@ -148,7 +148,7 @@ def main():
     for l, v in zip(L, vs):
         t += l.get("pre", 0.0)
         seg.append((t, t + len(v) / SR))
-        t = seg[-1][1] + l.get("gap", 0.28)
+        t = seg[-1][1] + l.get("gap", 0.2)
     total = t + 1.1
     print(f"speech {speech:.1f}s total {total:.1f}s (target <= {want})")
     n = int(total * SR)
@@ -224,13 +224,13 @@ def main():
             box.alpha_composite(c, ((W - c.width) // 2, tag.height + 4))
             caps.append((s, e + (0.2 if x is merged[-1] else 0), box))
             s = e
-    extra = []                                         # (start, end, sprite, centre y)
+    extra = []                                         # (start, end, sprite, _): shown in place of the title plate
     for l, (a, b), nx in zip(L, seg, seg[1:] + [(total, total)]):
         if l.get("stamp"):
             extra.append((a + 0.35 * (b - a), b + 0.25, plate([text("مقدمہ نمبر 1", 58, "#FFFFFF", 3), text(st["case"], 82, "#FFD34D", 5)],
-                                                 (120, 20, 16, 235), (255, 211, 77, 255)), 470))
+                                                 (120, 20, 16, 235), (255, 211, 77, 255)), 0))
         if l.get("fact"):
-            extra.append((a + 0.2, b + 0.1, plate([text("بالکل سچا فیکٹ", 56, "#FFFFFF", 3)], (18, 110, 60, 235), (255, 255, 255, 255)), 420))
+            extra.append((a + 0.2, b + 0.1, plate([text("بالکل سچا فیکٹ", 56, "#FFFFFF", 3)], (18, 110, 60, 235), (255, 255, 255, 255)), 0))
     vl = [(a, b) for l, (a, b) in zip(L, seg) if l.get("vote")]
     if vl:
         ops = [plate([text(x, 54, "#1a120a", 0)], c, (25, 16, 8, 255), pad=26)
@@ -242,7 +242,7 @@ def main():
             row.alpha_composite(o, (x, (row.height - o.height) // 2))
             x -= 20
         card = plate([text("مجرم کون؟", 74, "#FFD34D", 5), row], (30, 22, 60, 235), (255, 211, 77, 255), gap=4)
-        extra.append((vl[0][0] + (vl[0][1] - vl[0][0]) * 0.42, total, card, 270 + card.height // 2))
+        extra.append((vl[0][0] + (vl[0][1] - vl[0][0]) * 0.42, total, card, 0))
 
     def frame(f):
         t = f / FPS
@@ -259,13 +259,14 @@ def main():
         y0 = (BH - ch) / 2 + 22 * sh * math.cos(t * 83) - 10 * amp
         x0, y0 = min(max(x0, 0), BW - cw), min(max(y0, 0), BH - ch)
         im = big[p].resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
-        im.paste(head, ((W - head.width) // 2, 120), head)
-        for (s, e, spr, cy) in extra:
+        if not any(s <= t < e for (s, e, _, _) in extra):     # cards take the title's place, so faces stay visible
+            im.paste(head, ((W - head.width) // 2, 120), head)
+        for (s, e, spr, _) in extra:
             if s <= t < e:
                 q = min(1, (t - s) / 0.16)
                 g = 1.5 - 0.5 * q if q < 1 else 1
                 sp = spr if g == 1 else spr.resize((int(spr.width * g), int(spr.height * g)))
-                im.paste(sp, ((W - sp.width) // 2, cy - sp.height // 2), sp)
+                im.paste(sp, ((W - sp.width) // 2, 110 + spr.height // 2 - sp.height // 2), sp)
         for (s, e, spr) in caps:
             if s <= t < e:
                 im.paste(spr, (0, 1330), spr)

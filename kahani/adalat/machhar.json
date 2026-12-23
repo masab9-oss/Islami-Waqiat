@@ -9,13 +9,13 @@
   "begum": "a cute round cartoon mosquito lady character with a long thin nose, big eyes with long eyelashes, transparent wings, wearing a pink dupatta shawl over her head and body"
  },
  "voices": {
-  "judge": {"name": "Charon", "pitch": 0.94, "color": "#FFD34D", "label": "جج صاحب",
+  "judge": {"name": "Charon", "pitch": 0.94, "speed": 1.2, "color": "#FFD34D", "label": "جج صاحب",
    "style": "You are a grand, booming, self-important lion judge in a very funny Urdu cartoon courtroom. Commanding, dramatic, brisk pace, comic timing. When shocked, sound really shocked."},
-  "mos": {"name": "Puck", "pitch": 1.32, "color": "#9BE86B", "label": "مچھر",
+  "mos": {"name": "Puck", "pitch": 1.32, "speed": 1.12, "color": "#9BE86B", "label": "مچھر",
    "style": "You are a tiny, whiny, over-dramatic mosquito crying for justice in a very funny Urdu cartoon courtroom. Fast, theatrical, close to tears; the line about the begum is slow, hesitant and embarrassed; the last line is a terrified scream."},
-  "man": {"name": "Fenrir", "pitch": 1.0, "color": "#7FD6FF", "label": "انسان",
+  "man": {"name": "Fenrir", "pitch": 1.0, "speed": 1.12, "color": "#7FD6FF", "label": "انسان",
    "style": "You are a sleepless, furious, sarcastic young Pakistani man in a very funny Urdu cartoon courtroom. Fast, exasperated, natural Pakistani Urdu."},
-  "begum": {"name": "Leda", "pitch": 1.18, "color": "#FF9EC7", "label": "بیگم مچھر",
+  "begum": {"name": "Leda", "pitch": 1.18, "speed": 1.1, "color": "#FF9EC7", "label": "بیگم مچھر",
    "style": "You are a bold, sassy, fearless mosquito wife and mother in a very funny Urdu cartoon courtroom. Loud, proud, quick, natural Pakistani Urdu."}
  },
  "lines": [
@@ -34,18 +34,18 @@
  "pics": {
   "judge_gavel": ["{judge} sitting behind a tall wooden bench, slamming a big wooden gavel down, roaring with open mouth", null],
   "mos_cry": ["{mos} standing in a wooden courtroom witness box, crying dramatically with big tears and arms spread wide, open mouth, very funny", null],
-  "man_angry": ["{man} standing in a wooden courtroom, shouting angrily and pointing his finger, mouth open, very funny", null],
+  "man_angry": ["{man} standing in a wooden courtroom, shouting angrily and pointing his index finger straight at the viewer, mouth wide open, very funny", "ref_man"],
   "court_wide": ["wide view of a grand wooden courtroom full of animals sitting on benches, a monkey, a donkey, a hen, a goat and a cat, {judge} sitting high behind the bench in the center", "judge_gavel"],
-  "man_night": ["{man} sitting up in bed in a dark bedroom at night, holding his ears with both hands in frustration, one tiny mosquito flying beside his head, blue moonlight, very funny", "man_angry"],
+  "man_night": ["{man} sitting up in bed in a dark bedroom at night, pressing a pillow over his ears with both hands in frustration, one tiny mosquito flying beside his head, blue moonlight, very funny", "ref_man"],
   "mos_flower": ["{mos} in a wooden courtroom proudly drinking from a big pink flower with a straw, innocent sweet smile, eyes sparkling", "mos_cry"],
   "judge_shock": ["extreme close-up of {judge} leaning forward in shock, eyes huge, glasses slipping off his nose, jaw dropped, very funny", "judge_gavel"],
   "mos_shy": ["close-up of {mos} in a wooden courtroom looking embarrassed and guilty, eyes looking sideways, nervous smile, sweat drops, very funny", "mos_cry"],
-  "crowd_gasp": ["a crowd of animals on wooden courtroom benches gasping in shock with wide open mouths and huge eyes, a monkey, a donkey, a hen and a goat, very funny", null],
+  "crowd_gasp": ["a crowd of animals on wooden courtroom benches gasping in shock with wide open mouths and huge eyes, a monkey, a donkey, a hen and a goat, very funny", "court_wide"],
   "judge_book": ["{judge} behind the wooden bench reading a huge old dusty open book, one paw raised as if making an important point", "judge_gavel"],
   "begum": ["{begum} standing proudly in a wooden courtroom with hands on hips, angry confident face, three tiny cute baby mosquitoes beside her, very funny", null],
-  "man_itch": ["{man} in a wooden courtroom with several small red mosquito bites on his face and arm, scratching his arm, sarcastic annoyed expression, very funny", "man_angry"],
+  "man_itch": ["{man} in a wooden courtroom with several small red mosquito bites on his face and arm, scratching his arm, sarcastic annoyed expression, very funny", "ref_man"],
   "judge_point": ["{judge} behind the wooden bench pointing one paw straight at the viewer, serious dramatic face", "judge_gavel"],
-  "faceoff": ["{man} and {mos} standing face to face in a wooden courtroom, glaring at each other, the mosquito is as tall as the man, very funny", "man_angry"],
+  "faceoff": ["{man} and {mos} standing face to face in a wooden courtroom, glaring at each other, the mosquito is as tall as the man, very funny", "ref_man"],
   "applause": ["{mos} flying in panic with a terrified screaming face and arms up, behind him a crowd of happy courtroom animals clapping their paws, very funny", "mos_cry"]
  }
 }

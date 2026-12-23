@@ -54,17 +54,6 @@ def hf_picture(prompt, seed):
     return Image.open(o[0] if isinstance(o, (list, tuple)) else o).convert("RGB")
 
 
-def pol_picture(prompt, seed):
-    """Pollinations: free, no key, one picture per ~45 s."""
-    import time, urllib.parse
-    u = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:1500]) +
-         f"?width=768&height=1344&model=flux&nologo=true&private=true&seed={seed}")
-    raw = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "video-bot"}), timeout=120).read()
-    im = Image.open(io.BytesIO(raw)).convert("RGB")
-    time.sleep(46)
-    return im
-
-
 def pictures(st, d):
     ok, dead = True, set()
     for name, (prompt, ref) in st["pics"].items():
@@ -81,8 +70,7 @@ def pictures(st, d):
         im = None
         for seed in (st.get("seeds", {}).get(name, 11), 77):
             for who, fn in (("cf", lambda: cf_picture(prompt, seed, r if r and os.path.exists(r) else None)),
-                            ("hf", lambda: hf_picture(plain, seed)),
-                            ("pol", lambda: pol_picture(plain, seed))):
+                            ("hf", lambda: hf_picture(plain, seed))):
                 if who in dead:
                     continue
                 try:
