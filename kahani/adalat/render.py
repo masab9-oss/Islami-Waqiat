@@ -186,7 +186,7 @@ def main():
             x = (np.sin(2 * np.pi * f * u) + .4 * np.sin(4 * np.pi * f * u)) * np.exp(-u * 13)
             bed[i:i + len(x)] += x[:n - i]
     talk = np.convolve((np.abs(vo) > 0.02).astype(float), np.ones(SR // 5) / (SR // 5), "same")
-    mix = vo * 1.25 + fx * (1 - 0.35 * np.clip(talk * 3, 0, 1)) + bed * 0.05
+    mix = vo * 1.25 + fx * (1 - 0.35 * np.clip(talk * 3, 0, 1)) + bed * st.get("bed", 0)   # off: Facebook videos must have no music
     mix = np.tanh(mix * 1.1) * 0.95
     wav = out + ".wav"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af",
