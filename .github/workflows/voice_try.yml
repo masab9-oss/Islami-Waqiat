@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          pip install --quiet numpy faster-whisper
+          pip install --quiet numpy faster-whisper 'av<15'
       - env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           PYTHONUNBUFFERED: "1"
@@ -33,4 +33,4 @@ jobs:
           git add voicetest/*.mp3 || exit 0
           git diff --cached --quiet && exit 0
           git commit -qm "voice test: ${{ matrix.model }}"
-          for i in 1 2 3; do git push -q && break; git pull -q --rebase; done
+          for i in 1 2 3; do git push -q && break; git reset -q --hard HEAD; git clean -fdq; git pull -q --rebase; done
