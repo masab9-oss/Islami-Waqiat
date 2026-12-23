@@ -224,6 +224,10 @@ def says_cta(mp3):
     return True
 
 
+F_STYLE = (" Pronounce the letter F / ف exactly as the English F in 'fail' and 'father': upper teeth on the lower lip, "
+           "soft continuous air. Never the Hindi 'ph' sound.")
+
+
 def make_voice(story, work, fake):
     """Voice in a few chunks (Gemini cuts long text short), each checked for full length."""
     shots = story["shots"]
@@ -239,6 +243,11 @@ def make_voice(story, work, fake):
     for i, sh in enumerate(shots[:-1]):                    # script check: call-to-action only in the LAST line
         if any(w in sh["text"].lower() for w in CTA):
             raise SystemExit(f"line {i} has subscribe/follow in the middle of the story")
+    if not fake:                                           # the whole story in one request, if possible
+        import one_take
+        done = one_take.make(story, os.path.join(HERE, "voice", os.path.splitext(os.path.basename(sys.argv[1]))[0]), pcm, log, F_STYLE)
+        if done:
+            return done
     parts, segs, t = [], [], 0.0
     for g, idx in enumerate(groups):
         texts = [shots[i].get("say") or shots[i]["text"] for i in idx]      # "say" = spelling for the voice only
@@ -249,8 +258,7 @@ def make_voice(story, work, fake):
             + " This is the MIDDLE of the story: read ONLY the given text, word for word. Do not add any ending, "
               "do not say subscribe, follow or channel.")
         if fwords:
-            style += (" Pronounce the letter F / ف exactly as the English F in 'fail' and 'father': upper teeth on the lower lip, "
-                      "soft continuous air. Never the Hindi 'ph' sound.")
+            style += F_STYLE
         if fake:
             m = int(SR * 0.075 * sum(len(x) for x in texts))
             tt = np.arange(m) / SR
