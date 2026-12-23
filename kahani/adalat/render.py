@@ -266,7 +266,7 @@ def main():
                 q = min(1, (t - s) / 0.16)
                 g = 1.5 - 0.5 * q if q < 1 else 1
                 sp = spr if g == 1 else spr.resize((int(spr.width * g), int(spr.height * g)))
-                im.paste(sp, ((W - sp.width) // 2, 110 + spr.height // 2 - sp.height // 2), sp)
+                im.paste(sp, ((W - sp.width) // 2, 60 + spr.height // 2 - sp.height // 2), sp)
         for (s, e, spr) in caps:
             if s <= t < e:
                 im.paste(spr, (0, 1330), spr)
