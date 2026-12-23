@@ -15,7 +15,9 @@
    "us din kya hua tha",
    "urdu shorts",
    "animated story urdu"
-  ]
+  ],
+  "hi_end": "\n\n💌 उस दिन क्या हुआ था: हर कहानी एक दिन के राज़ की।\nअगला पार्ट मिस न हो, इसलिए चैनल को सब्सक्राइब करें।\n\nयह कहानी काल्पनिक है।\n\n#shorts #hindi #kahani #urdu #story",
+  "en_end": "\n\n💌 Us Din Kya Hua Tha: har kahani ek din ke raaz ki.\nAgla part miss na ho, is liye channel ko subscribe karein.\n\nYeh kahani farzi hai.\n\n#shorts #urdu #hindi #kahani #story"
  },
  "ammi1": {
   "title": "سر، میری امی کو فیل کر دیں! 💌 | Ammi Ko Fail Kar Dein | Part 1 | Urdu Kahani",
@@ -25,6 +27,25 @@
    "maa beta kahani",
    "teacher student story",
    "abbu ka khat"
-  ]
+  ],
+  "playlist": "ammi",
+  "hi": {
+   "title": "सर, मेरी अम्मी को फेल कर दें! 💌 | Part 1 | Emotional Hindi Kahani #shorts",
+   "desc": "आठ साल का अली अपनी अम्मी के उस्ताद के पास दो टॉफ़ियाँ लेकर आया, और एक अजीब बात कही: मेरी अम्मी को फेल कर दें। मगर क्यों?\nवजह एक लिफ़ाफ़े में छुपी है।\n\nपार्ट 2 के लिए कमेंट में लिखें: ख़त"
+  },
+  "en": {
+   "title": "Sir, Meri Ammi Ko Fail Kar Dein! 💌 | Part 1 | Urdu Hindi Kahani #shorts",
+   "desc": "Aath saal ka Ali apni ammi ke ustad ke paas do toffeeyan le kar aaya: \"Meri ammi ko fail kar dein.\" Magar kyun?\nWajah ek lifafe mein chhupi hai.\n\nPart 2 ke liye comment mein likhein: Khat"
+  }
+ },
+ "_playlists": {
+  "ammi": {
+   "title": "سر، میری امی کو فیل کر دیں | Ammi Ko Fail Kar Dein (All Parts)",
+   "desc": "آٹھ سال کا علی، اس کی امی، اور وہ خط جو کبھی آئے ہی نہیں۔ Urdu / Hindi emotional kahani, sab parts tarteeb se.",
+   "hi": {
+    "title": "सर, मेरी अम्मी को फेल कर दें | सभी पार्ट",
+    "description": "आठ साल का अली, उसकी अम्मी, और वो ख़त जो कभी आए ही नहीं। सभी पार्ट तरतीब से।"
+   }
+  }
  }
 }

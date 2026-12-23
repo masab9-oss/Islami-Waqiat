@@ -2,7 +2,9 @@
     channel.py check                       only reads the channel
     channel.py meta NAME                   writes /tmp/meta_NAME.json for yt_upload.py
     channel.py record NAME VIDEO_ID AT     remembers the upload
-    channel.py verify VIDEO_ID             prints language, privacy and publish time"""
+    channel.py verify VIDEO_ID             prints language, privacy and publish time
+    channel.py seo                         Hindi + Roman Urdu titles for people whose app is not in Urdu (channel and every
+                                           uploaded video) and the playlist of each story; safe to run again"""
 import json, os, sys
 import requests
 D = os.path.dirname(os.path.abspath(__file__))
@@ -48,6 +50,39 @@ if cmd == "verify":
           t.get("publishAt"), "|", t.get("uploadStatus"), v["contentDetails"].get("duration"), "| kids", t.get("madeForKids"))
     if (s.get("defaultLanguage"), s.get("defaultAudioLanguage")) != ("ur", "ur"):
         raise SystemExit("language is not Urdu")
+    sys.exit()
+if cmd == "seo":
+    c, m, up = own(), J("yt_meta.json"), J("uploaded.json")
+    call("PUT", "/youtube/v3/channels", part="localizations", body={"id": c["id"], "localizations": J("channel_languages.json")})
+    print("SEO channel languages:", sorted(call("GET", "/youtube/v3/channels", part="localizations", mine="true")["items"][0].get("localizations", {})))
+    PF = os.path.join(D, "playlists.json")
+    pls = J("playlists.json") if os.path.exists(PF) else {}
+    for name, u in up.items():
+        v = m[name]
+        loc = {k: {"title": v[k]["title"][:100], "description": m["_common"]["desc_start"] + v[k]["desc"] + m["_common"][k + "_end"]}
+               for k in ("hi", "en") if k in v}
+        if loc:                                            # only this part is sent, so title, languages and publish time stay as they are
+            call("PUT", "/youtube/v3/videos", part="localizations", body={"id": u["id"], "localizations": loc})
+        g = call("GET", "/youtube/v3/videos", part="snippet,status,localizations", id=u["id"])["items"][0]
+        print("SEO", name, "| lang", g["snippet"].get("defaultLanguage"), g["snippet"].get("defaultAudioLanguage"), "|", g["status"]["privacyStatus"],
+              g["status"].get("publishAt"), "|", {k: x["title"] for k, x in g.get("localizations", {}).items()})
+        key = v.get("playlist")
+        if not key:
+            continue
+        if key not in pls:
+            q = m["_playlists"][key]
+            pls[key] = call("POST", "/youtube/v3/playlists", part="snippet,status,localizations", body={
+                "snippet": {"title": q["title"], "description": q["desc"], "defaultLanguage": "ur"},
+                "status": {"privacyStatus": "public"}, "localizations": {"hi": q["hi"]}})["id"]
+            json.dump(pls, open(PF, "w"), indent=1)
+            have = []                                      # a new playlist can take a moment before it can be read
+        else:
+            have = [i["contentDetails"]["videoId"] for i in
+                    call("GET", "/youtube/v3/playlistItems", part="contentDetails", playlistId=pls[key], maxResults="50").get("items", [])]
+        if u["id"] not in have:
+            call("POST", "/youtube/v3/playlistItems", part="snippet",
+                 body={"snippet": {"playlistId": pls[key], "resourceId": {"kind": "youtube#video", "videoId": u["id"]}}})
+        print("SEO playlist", key, pls[key])
     sys.exit()
 if cmd == "brand":
     c = own()

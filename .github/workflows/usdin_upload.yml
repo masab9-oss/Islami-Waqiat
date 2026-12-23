@@ -38,6 +38,7 @@ jobs:
           VID=$(tail -1 up.log)
           python3 $C record "$NAME" "$VID" "$AT"
           git config user.name "kahani-bot"; git config user.email "actions@github.com"
-          git add kahani/brand/us_din/uploaded.json && git commit -qm "usdin: $NAME scheduled $AT ($VID)"
+          python3 $C seo || echo "::warning::languages or playlist not set, run usdin_brand.yml mode=seo"
+          git add kahani/brand/us_din/uploaded.json kahani/brand/us_din/playlists.json && git commit -qm "usdin: $NAME scheduled $AT ($VID)"
           git push -q || (git pull -q --rebase origin main && git push -q)
           python3 $C verify "$VID"

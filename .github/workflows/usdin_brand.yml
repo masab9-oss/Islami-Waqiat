@@ -2,11 +2,13 @@ name: Us Din Kya Hua Tha channel (banner + description)
 on:
   workflow_dispatch:
     inputs:
-      mode: {description: "brand | check | verify VIDEO_ID (the last two only read)", default: "check"}
+      mode: {description: "seo | brand | check | verify VIDEO_ID (the last two only read)", default: "check"}
+concurrency: {group: usdin-channel, cancel-in-progress: false}
 jobs:
   b:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions: {contents: write}
     steps:
       - uses: actions/checkout@v4
       - run: pip install --quiet requests
@@ -16,3 +18,8 @@ jobs:
           YT_REFRESH_USDIN: ${{ secrets.YT_REFRESH_USDIN }}
           MODE: ${{ inputs.mode }}
         run: python3 kahani/brand/us_din/channel.py $MODE
+      - if: inputs.mode == 'seo' && !cancelled()
+        run: |
+          git config user.name "kahani-bot"; git config user.email "actions@github.com"
+          git add kahani/brand/us_din/playlists.json && git commit -qm "usdin: playlist ids" || exit 0
+          git push -q || (git pull -q --rebase origin main && git push -q)
