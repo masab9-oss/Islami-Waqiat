@@ -590,6 +590,18 @@ def make_video(story: dict, idx: int) -> str:
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.2f}", "-movflags", "+faststart", video]
     subprocess.run(cmd, check=True)
+    try:   # 23 Dec (Masab OK): FB ke liye alag chhota reel (fb_anbiya.py) isi awaz/tasveeron se; YouTube video wahi
+        import shutil
+        fs = os.environ.get("FB_SRC", "/tmp/fb_src")
+        os.makedirs(fs, exist_ok=True)
+        open(os.path.join(fs, "list.txt"), "w").write("".join(f"file '{os.path.abspath(s_)}'\n" for s_ in segs))
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(fs, "list.txt"),
+                        "-c", "copy", os.path.join(fs, "bg.mp4")], check=True)
+        shutil.copy(audio, os.path.join(fs, "voice.mp3"))
+        json.dump({"title": story["title"], "en": story["en"], "script": story["script"], "hook": HOOK["line"],
+                   "cta": CTA, "per": per}, open(os.path.join(fs, "info.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    except Exception as e:  # noqa: BLE001
+        print("fb source save skipped:", e)
     for f in os.listdir(OUT):                          # keep the downloaded artifact small
         if f.startswith(("clip", "seg")):
             os.remove(os.path.join(OUT, f))
