@@ -3,6 +3,7 @@
     python kahani/adalat/channel.py settings                   texts, country, language; reads them back
     python kahani/adalat/channel.py meta NAME                  writes /tmp/meta_NAME.json for yt_upload.py
     python kahani/adalat/channel.py record NAME VIDEO_ID AT    remembers the upload
+    python kahani/adalat/channel.py local NAME VIDEO_ID         Hindi and Roman title + description
     python kahani/adalat/channel.py verify VIDEO_ID            prints language, privacy and publish time"""
 import json, os, sys
 import requests
@@ -43,6 +44,16 @@ if cmd == "settings":                                       # texts + country + 
           "| description ok", ch.get("description", "").strip() == want["description"].strip(), "| keywords", ch.get("keywords"))
     if (ch.get("country"), ch.get("defaultLanguage")) != ("PK", "ur"):
         raise SystemExit("country or language not set")
+    call("PUT", "/youtube/v3/channels", part="localizations", body={"id": c["id"], "localizations": J("brand/channel_local.json")})
+    print("channel languages:", sorted(call("GET", "/youtube/v3/channels", part="localizations", id=c["id"])["items"][0].get("localizations", {})))
+elif cmd == "local":                                        # Hindi + Roman title/description; only this part is sent, language stays ur/ur
+    own()
+    m = J("yt_meta.json")
+    loc = {k: {"title": m[sys.argv[2]][k][0], "description": m["_common"]["desc_start"] + m[sys.argv[2]][k][1] + m["_common"]["end_" + k]} for k in ("hi", "en")}
+    assert all(len(x["title"]) <= 100 for x in loc.values())
+    old = call("GET", "/youtube/v3/videos", part="localizations", id=sys.argv[3])["items"][0].get("localizations", {})
+    call("PUT", "/youtube/v3/videos", part="localizations", body={"id": sys.argv[3], "localizations": {**old, **loc}})
+    print("video languages:", sorted(call("GET", "/youtube/v3/videos", part="localizations", id=sys.argv[3])["items"][0].get("localizations", {})))
 elif cmd == "brand":
     c = own()
     r = requests.post("https://www.googleapis.com/upload/youtube/v3/channelBanners/insert", params={"uploadType": "media"}, timeout=120,

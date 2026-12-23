@@ -28,7 +28,10 @@ jobs:
       - if: inputs.mode == 'settings'
         run: |
           python3 kahani/adalat/channel.py settings
-          for v in $(jq -r '.[].id' kahani/adalat/uploaded.json); do python3 kahani/adalat/channel.py verify "$v"; done
+          jq -r 'to_entries[]|"\(.key) \(.value.id)"' kahani/adalat/uploaded.json | while read -r n v; do
+            python3 kahani/adalat/channel.py local "$n" "$v"
+            python3 kahani/adalat/channel.py verify "$v"
+          done
       - if: inputs.mode == 'upload'
         run: |
           set -o pipefail
@@ -42,4 +45,5 @@ jobs:
           git config user.name "kahani-bot"; git config user.email "actions@github.com"
           git add kahani/adalat/uploaded.json && git commit -qm "adalat: $NAME scheduled $AT ($VID)"
           git push -q || (git pull -q --rebase origin main && git push -q)
+          python3 kahani/adalat/channel.py local "$NAME" "$VID" || echo "::warning::Hindi/Roman title not set"
           python3 kahani/adalat/channel.py verify "$VID"

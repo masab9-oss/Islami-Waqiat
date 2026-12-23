@@ -19,7 +19,9 @@
    "शेर की अदालत",
    "मज़ेदार कार्टून",
    "funny cartoon hindi"
-  ]
+  ],
+  "end_hi": "\n\n⚖️ मुजरिम कौन? अपना फ़ैसला कमेंट्स में सुनाएँ!\nशेर की अदालत: जानवरों के मज़ेदार मुक़दमे, हर मुक़दमे में एक सच्चा फ़ैक्ट।\nअगली पेशी के लिए चैनल को सब्सक्राइब करें।\n\n#shorts #funny #hindi #urdu #animals",
+  "end_en": "\n\n⚖️ Mujrim kaun? Apna faisla comments mein sunayein!\nSher Ki Adalat: janwaron ke mazedar muqadme, har muqadme mein ek sacha fact.\nAgli peshi ke liye channel ko subscribe karein.\n\n#shorts #funny #urdu #hindi #animals"
  },
  "machhar": {
   "title": "مچھر نے انسان پر کیس کر دیا! 🦟⚖️ | Machhar vs Insaan | Funny Urdu Cartoon",
@@ -30,6 +32,14 @@
    "mosquito funny",
    "mosquito facts",
    "machhar vs insaan"
+  ],
+  "hi": [
+   "मच्छर ने इंसान पर केस कर दिया! 🦟⚖️ | Machhar vs Insaan | Funny Cartoon",
+   "मच्छर कहता है: मैं तो फूलों का रस पीता हूँ! तो फिर ख़ून कौन पीता है?"
+  ],
+  "en": [
+   "Machhar ne insaan par case kar diya! 🦟⚖️ | Funny Urdu Hindi Cartoon",
+   "Machhar kehta hai: main to phoolon ka ras peeta hoon! To phir khoon kaun peeta hai?"
   ]
  },
  "murgi": {
@@ -42,6 +52,14 @@
    "funny chicken",
    "egg facts",
    "murgi vs insaan"
+  ],
+  "hi": [
+   "मुर्ग़ी ने इंसान पर केस कर दिया! 🐔⚖️ | Murgi vs Insaan | Funny Cartoon",
+   "मुर्ग़ी कहती है: ये आदमी रोज़ मेरे बच्चों का आमलेट बना लेता है! मगर किताब खुली तो मुर्ग़े के होश उड़ गए।"
+  ],
+  "en": [
+   "Murgi ne insaan par case kar diya! 🐔⚖️ | Funny Urdu Hindi Cartoon",
+   "Murgi kehti hai: yeh aadmi roz mere bachon ka omelette bana leta hai! Magar kitaab khuli to murghe ke hosh urr gaye."
   ]
  }
 }
