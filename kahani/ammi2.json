@@ -1,0 +1,141 @@
+{
+ "title": "Sir, meri ammi ko fail kar dein (Part 2)",
+ "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering a true moment from his own life: intimate, warm, natural pace, never theatrical. The narrator is a kind teacher. When the mother speaks, make the voice gentle and quiet. A light smile in the funny husband part, then slowly heavier and nearly whispering in the phone call part. Short natural pauses. Read the last lines with suspense so listeners want to follow the story into part three.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 88,
+ "cast": {
+  "ali": "a small 8-year-old Pakistani boy with short messy black hair, light blue school shirt, grey trousers and a brown school bag",
+  "sir": "a kind 35-year-old Pakistani male teacher with a short black beard, round glasses, white kurta and brown waistcoat",
+  "ammi": "a gentle young Pakistani mother in a loose plain green shalwar kameez, head fully covered with a cream dupatta"
+ },
+ "refs": {
+  "ali": "ammi1/p00",
+  "sir": "ammi1/p03",
+  "ammi": "ammi1/p06"
+ },
+ "ambient": [
+  [
+   "drone",
+   0.03
+  ]
+ ],
+ "shots": [
+  {
+   "text": "اس نے آپ کو بھی ٹافیاں دی ہیں؟",
+   "f_words": [
+    "ٹافیاں"
+   ],
+   "prompt": "{ammi} sitting at a classroom desk writing in a notebook, a small knowing smile, not looking up, warm evening light",
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "میں نے ابھی علی کا نام ہی لیا تھا، کہ اس کی امی نے، کاپی سے سر اٹھائے بغیر، یہ پوچھ لیا۔",
+   "prompt": "side view in an empty evening classroom: {sir} stands on the left holding two wrapped toffees in his open palm, surprised, closed mouth; {ammi} sits on the right at a desk writing in a notebook, looking down at it",
+   "sfx": []
+  },
+  {
+   "text": "میں حیران رہ گیا۔ آپ کو خطوں کا پتا ہے؟ وہ مسکرائیں۔",
+   "prompts": [
+    "close-up of {sir} with raised eyebrows, astonished, closed mouth",
+    "close-up of {ammi} smiling softly and looking up, kind tired eyes, evening classroom"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "بولیں، سر، پہلے خط میں اس نے پڑھا، میری پیاری بیگم، آپ چاند جیسی ہیں۔",
+   "prompt": "{ali} at home at night without a school bag, standing on a charpai and reading a sheet of paper aloud very dramatically with one arm raised like a poet, funny and cute, lantern light",
+   "sfx": [
+    [
+     "win",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "اس کے ابو نے، دس سال میں، مجھے ایک ہی نام سے بلایا تھا۔ او، سنتی ہو؟",
+   "prompt": "funny scene: a Pakistani husband with a big moustache in a white vest and shalwar calls loudly from a charpai in a village courtyard with a hand beside his mouth, while {ammi} in the background stands by the kitchen with a hand on her hip",
+   "sfx": [
+    [
+     "plop",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "میں ہنس دیا۔ تو آپ اسے بتا کیوں نہیں دیتیں؟",
+   "prompt": "{sir} smiling gently, leaning on a classroom desk, looking down kindly",
+   "sfx": []
+  },
+  {
+   "text": "ان کا قلم رک گیا۔ کیونکہ اس دن، میں تین دن بعد ہنسی تھی۔",
+   "prompts": [
+    "extreme close-up of a woman's hand holding a pencil that has stopped on a blank notebook page, dramatic lamp light",
+    "close-up of {ammi} looking down, her smile gone, wet eyes, dim evening light"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.35
+    ]
+   ]
+  },
+  {
+   "text": "پہلا خط آنے سے تین دن پہلے، دبئی سے فون آیا تھا۔",
+   "say": "پہلا خط آنے سے تین دن پہلے، دبئی سے phone آیا تھا۔",
+   "f_words": [
+    "phone"
+   ],
+   "prompt": "{ammi} standing in a dark room at night holding an old mobile phone to her ear, frozen, shocked wide eyes, blue moonlight",
+   "sfx": [
+    [
+     "heartbeat",
+     0.35
+    ]
+   ]
+  },
+  {
+   "text": "جس عمارت پر علی کے ابو کام کرتے تھے، وہاں حادثہ ہو گیا تھا۔ وہ اب نہیں رہے، سر۔",
+   "prompt": "a yellow construction helmet lying alone on dusty ground in front of an unfinished tall building at dusk, empty scene, no people, sorrowful",
+   "sfx": [
+    [
+     "boom",
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "علی کو کچھ نہیں معلوم۔ چودہ مہینے سے، روز سوچتی ہوں، کہ آج بتا دوں گی۔",
+   "prompt": "{ammi} sitting awake beside {ali} who is sleeping peacefully under a blanket on a charpai at night, she looks at him with deep sadness, moonlight",
+   "sfx": []
+  },
+  {
+   "text": "میرے پاس کوئی جواب نہیں تھا۔ میں نے نظریں پھیر لیں۔ اور تب مجھے، دروازے کے نیچے سے، دو چھوٹے چھوٹے جوتے نظر آئے۔",
+   "prompts": [
+    "{sir} standing silently in the dim classroom, turning his face away, sad serious eyes, closed mouth",
+    "low angle at floor level: a closed old wooden classroom door with a wide gap under it, two small black children's school shoes visible through the gap, light behind them, suspense"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.4,
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "علی، دروازے کے پیچھے کھڑا، سب سن رہا تھا۔ مگر جو اس نے باہر آ کر مجھ سے کہا، وہ میں آج تک نہیں بھولا۔ پارٹ تھری کے لیے، کمنٹ میں لکھیں، علی۔",
+   "prompt": "{ali} standing in a corridor with his back against a closed wooden door, head down, holding his bag strap, lonely evening light",
+   "sfx": [
+    [
+     "boom",
+     0.3
+    ]
+   ]
+  }
+ ]
+}

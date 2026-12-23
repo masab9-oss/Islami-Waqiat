@@ -1,0 +1,166 @@
+{
+ "title": "Sir, meri ammi ko fail kar dein (Part 3)",
+ "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering a true moment from his own life: intimate, warm, natural pace, never theatrical. The narrator is a kind teacher. When the small boy speaks, make the voice softer, lighter and innocent; when the mother speaks, gentle. Quiet and very emotional in the middle, a warm smile through tears in the handwriting joke, and a light happy touch at the end. Short natural pauses. Read the final line, where the listeners are asked to subscribe, warmly and clearly.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 88,
+ "cast": {
+  "ali": "a small 8-year-old Pakistani boy with short messy black hair, light blue school shirt, grey trousers and a brown school bag",
+  "sir": "a kind 35-year-old Pakistani male teacher with a short black beard, round glasses, white kurta and brown waistcoat",
+  "ammi": "a gentle young Pakistani mother in a loose plain green shalwar kameez, head fully covered with a cream dupatta"
+ },
+ "refs": {
+  "ali": "ammi1/p00",
+  "sir": "ammi1/p03",
+  "ammi": "ammi1/p06"
+ },
+ "ambient": [
+  [
+   "drone",
+   0.03
+  ]
+ ],
+ "shots": [
+  {
+   "text": "میں بھاگ کر باہر گیا۔ علی سیڑھی پر بیٹھا تھا۔ وہ رو نہیں رہا تھا۔",
+   "prompts": [
+    "{sir} rushing out of a classroom door into an evening corridor, worried face",
+    "{ali} sitting alone on stone school steps at sunset, calm face, not crying, hands on his knees"
+   ],
+   "sfx": [
+    [
+     "run",
+     0.25
+    ]
+   ]
+  },
+  {
+   "text": "علی، تم نے سن لیا؟ سر، میں نے تو اسی دن سن لیا تھا، جس دن فون آیا تھا۔",
+   "say": "علی، تم نے سن لیا؟ سر، میں نے تو اسی دن سن لیا تھا، جس دن phone آیا تھا۔",
+   "f_words": [
+    "phone"
+   ],
+   "prompt": "flashback at night: {ali} without a school bag peeking from behind a half-open door inside a dark house, shocked wide eyes, while his mother is a blurred figure with a phone in the far background",
+   "sfx": [
+    [
+     "heartbeat",
+     0.4,
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "میں اس کے پاس بیٹھ گیا۔ پھر وہ خط؟",
+   "prompt": "side view: {sir} on the right sits beside {ali} on the left on stone school steps at sunset, {sir} looks at him with a serious soft face, closed mouth",
+   "sfx": []
+  },
+  {
+   "text": "امی نے تین دن سے روٹی نہیں کھائی تھی۔ میں نے سوچا، ابو کا خط آ جائے، تو شاید کھا لیں۔",
+   "prompts": [
+    "an untouched plate with round rotis on a small table in a dim simple room, {ammi} sitting far behind it staring at the wall, sorrowful",
+    "{ali} at home at night without a school bag, sitting on the floor with a pencil and an old piece of paper, thinking hard, lantern light"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "وہ ذرا سا مسکرایا۔ اس رات، امی نے دو روٹیاں کھائی تھیں۔",
+   "prompt": "{ammi} eating roti and smiling through tears at night, {ali} without a school bag sitting opposite and watching her happily, warm lantern light",
+   "sfx": [
+    [
+     "win",
+     0.15
+    ]
+   ]
+  },
+  {
+   "text": "پھر اس نے میرا ہاتھ پکڑ لیا۔ سر، امی کو مت بتائیے گا کہ مجھے پتا ہے۔ وہ سمجھتی ہیں، میں ابھی چھوٹا ہوں۔",
+   "prompts": [
+    "close-up of a small child's hand holding a grown man's hand, warm sunset light",
+    "close-up of {ali} looking up with an honest pleading face, sunset light"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.25
+    ]
+   ]
+  },
+  {
+   "text": "اگلے ہفتے، اس کی امی نے مجھ سے صرف ایک لفظ پوچھا۔ سر، فخر کیسے لکھتے ہیں؟",
+   "f_words": [
+    "فخر"
+   ],
+   "prompt": "side view in an evening classroom: {ammi} on the left stands holding a notebook to her chest, asking shyly; {sir} on the right listens, moved, gentle eyes, closed mouth",
+   "sfx": []
+  },
+  {
+   "text": "دو دن بعد، علی کو دروازے پر ایک لفافہ ملا۔ اس بار، اندر بل نہیں تھا۔",
+   "prompt": "{ali} without a school bag bending down in a sunny house doorway to pick up a white envelope from the floor, curious",
+   "sfx": []
+  },
+  {
+   "text": "پیارے علی، اب تمہیں خط سنانے کی ضرورت نہیں۔ تم بس اپنا سبق پڑھو۔ مجھے تم پر فخر ہے۔ تمہارا ابو۔",
+   "f_words": [
+    "فخر"
+   ],
+   "prompts": [
+    "{ali} at home without a school bag, sitting on a charpai reading a sheet of paper seen from behind the paper, eyes full of tears, soft daylight",
+    "{ammi} standing behind a doorway curtain watching nervously, hands held together, soft daylight"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.25
+    ]
+   ]
+  },
+  {
+   "text": "علی نے ٹیڑھے میڑھے لفظوں کو دیکھا۔ پھر، امی کی انگلیوں پر لگی سیاہی کو۔",
+   "prompt": "close-up of a woman's fingertips stained with dark blue ink, resting on a cream dupatta, soft light",
+   "sfx": []
+  },
+  {
+   "text": "امی، ابو کی لکھائی بہت خراب ہے۔",
+   "prompt": "{ali} at home without a school bag, smiling through tears, holding a folded paper, looking up",
+   "sfx": []
+  },
+  {
+   "text": "امی نے دوپٹے سے آنکھیں پونچھیں۔ ہاں بیٹا، نئی نئی سیکھی ہے۔",
+   "prompt": "{ammi} hugging {ali} tightly, wiping her tears with the edge of her dupatta and laughing softly, warm golden light, very emotional",
+   "sfx": [
+    [
+     "win",
+     0.15
+    ]
+   ]
+  },
+  {
+   "text": "اگلی شام، علی پھر میری میز کے سامنے کھڑا تھا۔ اس نے جیب سے دو ٹافیاں نکال کر رکھ دیں۔",
+   "f_words": [
+    "ٹافیاں"
+   ],
+   "prompt": "side view across a wooden desk: {ali} on the left with a big happy smile pushes two wrapped toffees across the desk; {sir} on the right sits behind it, smiling warmly",
+   "sfx": [
+    [
+     "plop",
+     0.3,
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "سر، اب امی کو پاس کر دیں۔",
+   "prompt": "close-up of {ali} with a bright proud smile and shining eyes, warm sunset light in a classroom",
+   "sfx": [
+    [
+     "win",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "ایسی ہی کہانیاں سننے کے لیے، چینل کو سبسکرائب کریں، اور اپنے دوستوں کے ساتھ شیئر کریں۔",
+   "prompt": "{ammi} and {ali} walking home hand in hand on a village road at sunset, seen from behind, peaceful",
+   "sfx": []
+  }
+ ]
+}

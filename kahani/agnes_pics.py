@@ -49,7 +49,8 @@ def main():
         if os.path.exists(path) and name not in again:
             continue
         who = [k for k in re.findall(r"\{(\w+)\}", prompt) if refs.get(k) not in (None, name)]
-        rp = [os.path.join(out, refs[k] + ".jpg") for k in dict.fromkeys(who)]
+        rp = [os.path.join(HERE, "pics", refs[k] + ".jpg") if "/" in refs[k] else os.path.join(out, refs[k] + ".jpg")   # "ammi1/p00" = from part 1
+              for k in dict.fromkeys(who)]
         rp = [r for r in rp if os.path.exists(r)]
         for k, v in story.get("cast", {}).items():
             prompt = prompt.replace("{" + k + "}", v)
