@@ -60,7 +60,7 @@ jobs:
         run: |
           git config user.name "kahani-bot"; git config user.email "actions@github.com"
           git add kahani/pics kahani/voice || true
-          git diff --cached --quiet || (git commit -qm "kahani: save pictures" && (git push -q || (git fetch -q origin main && git rebase -q origin/main && git push -q)))
+          git diff --cached --quiet || (git commit -qm "kahani: save pictures" && (git push -q || (git fetch -q origin "$GITHUB_REF_NAME" && git rebase -q FETCH_HEAD && git push -q origin HEAD:"$GITHUB_REF_NAME")))
       - name: Telegram (only after all checks passed)
         if: success() && inputs.send != 'no' && inputs.pics_only != 'yes' && inputs.f_test == ''
         env:
