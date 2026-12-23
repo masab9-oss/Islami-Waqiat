@@ -37,7 +37,7 @@
    "text": "اس نے جیب سے دو ٹافیاں نکالیں، اور میری میز پر رکھ دیں۔ بولا، یہ رشوت ہے۔ کام ہو گیا، تو دو اور دوں گا۔",
    "prompts": [
     "close-up of two wrapped colourful toffees on a wooden teacher's desk, a small child's hand beside them",
-    "{ali} standing in front of a big wooden desk with a very serious businesslike face, funny and cute, {sir} sitting behind the desk surprised"
+    "side view across a wooden desk: {ali} stands on the left with a very serious businesslike face, pushing two wrapped toffees across the desk; {sir} sits on the right behind the desk, eyebrows raised, amused and surprised, closed mouth; both looking at each other"
    ],
    "sfx": [
     [
@@ -61,7 +61,7 @@
    "text": "ابو دبئی میں ہیں۔ ہر مہینے ان کا خط آتا ہے۔ امی کو پڑھنا نہیں آتا، اس لیے میں پڑھ کر سناتا ہوں۔",
    "prompts": [
     "a Pakistani construction worker father with a moustache and a yellow helmet standing in front of tall Dubai towers at sunset",
-    "{ali} sitting on a charpai at night reading a letter aloud to {ammi}, who listens smiling, warm lantern light in a small simple room"
+    "{ali} at home at night without his school bag, sitting cross-legged on a charpai, happily reading a sheet of paper aloud with a bright smile to {ammi}, who sits beside him listening and smiling, warm lantern light in a small simple room"
    ],
    "sfx": []
   },
@@ -79,7 +79,7 @@
      0.4
     ]
    ],
-   "prompt": "{ali} holding out a plain white envelope with both hands to {sir}, tense quiet moment in a classroom"
+   "prompt": "side view: {ali} on the left holds out a plain white envelope, {sir} on the right bends down and takes the envelope with his hand, his face serious and curious, not smiling, closed mouth; quiet tense moment in a classroom, both looking at the envelope"
   },
   {
    "text": "میں نے لفافہ کھولا۔ اندر کوئی خط نہیں تھا۔ بجلی کا پرانا بل تھا۔",
