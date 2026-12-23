@@ -8,7 +8,7 @@ for n in (0, 5, 8, 12, 15):
     p = PR[n]
     for k, v in st["cast"].items():
         p = p.replace("{" + k + "}", v)
-    body = {"model": "stable-diffusion-xl-base-v10", "prompt": p + ", " + st["look"], "size": "768x1344"}
+    body = {"model": "stable-diffusion-xl-base-v10", "prompt": p + ", " + st["look"], "size": "1024x1792"}
     t = time.time()
     try:
         r = json.loads(urllib.request.urlopen(urllib.request.Request("https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/images/generations",
@@ -18,6 +18,6 @@ for n in (0, 5, 8, 12, 15):
         print("OVH", n, im.size, f"{time.time() - t:.0f}s", flush=True)
     except urllib.error.HTTPError as e:
         print("OVH", n, e.code, e.read()[:300], flush=True)
-        if e.code in (401, 403, 404, 410):
+        if e.code in (401, 403, 404, 410, 422):
             break
     time.sleep(32)
