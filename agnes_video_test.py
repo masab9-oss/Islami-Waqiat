@@ -19,7 +19,7 @@ made = 0
 for name, pic, move in CLIPS:
     t = time.time()
     vid = None
-    for _ in range(4):
+    for k in range(45):      # the free queue is often full: ask again every 3 minutes
         try:
             r = call("https://apihub.agnes-ai.com/v1/videos", {"model": M, "prompt": move + KEEP, "seconds": "5", "mode": "keyframe",
                                                                "size": "720P", "first_frame": RAW + pic})
@@ -30,8 +30,10 @@ for name, pic, move in CLIPS:
             print("TASK", name, e.code, e.read()[:300], flush=True)
             if e.code != 429 and e.code < 500:
                 break
-            time.sleep(65)
-    while vid and time.time() - t < 600:
+            time.sleep(180)
+    print("QUEUE", name, "tries", k + 1, f"{time.time() - t:.0f}s", flush=True)
+    t = time.time()
+    while vid and time.time() - t < 1200:
         time.sleep(10)
         try:
             r = call(f"https://apihub.agnes-ai.com/agnesapi?video_id={vid}&model_name={M}")
