@@ -121,6 +121,27 @@ def agnes(prompt):
     return None
 
 
+def hf_klein(prompt):
+    """FLUX.2 klein-4B on its makers' own Hugging Face Space: the same model as on Cloudflare, but with a separate daily limit
+    (24 Dec test: 3 of 3, 3 s each). None = limit used up or Space down."""
+    if "hf-klein" in DEAD:
+        return None
+    try:
+        from gradio_client import Client
+        from PIL import Image
+        o = Client("black-forest-labs/FLUX.2-klein-4B", token=os.environ.get("HF_TOKEN", "").strip() or None, verbose=False).predict(
+            prompt=prompt[:2000], input_images=[], mode_choice="Distilled (4 steps)", seed=0, randomize_seed=True, width=1024, height=576,
+            num_inference_steps=4, guidance_scale=1.0, prompt_upsampling=False, api_name="/infer")
+        p = o[0] if isinstance(o, (list, tuple)) else o
+        p = p["path"] if isinstance(p, dict) else p
+        b = io.BytesIO(); Image.open(p).convert("RGB").resize((1280, 720), Image.LANCZOS).save(b, "JPEG", quality=93)
+        STATS["made"] += 1
+        return b.getvalue()
+    except Exception as e:  # noqa: BLE001
+        log("   gen hf-klein", str(e)[:200]); DEAD.add("hf-klein")
+        return None
+
+
 def make_picture(prompt, no_agnes=False, lit=False):
     if lit:
         no_agnes = True   # Masab 24 Dec: Agnes's pictures of the Prophet's light are "bilkul betuki": light beats wait for Cloudflare FLUX
@@ -128,6 +149,10 @@ def make_picture(prompt, no_agnes=False, lit=False):
         jpg = agnes(prompt)
         if jpg:
             return jpg, "agnes-image-2.5-flash"
+    if lit:   # Hugging Face first: Cloudflare's allowance also pays for the picture checks and other channels
+        jpg = hf_klein(prompt)
+        if jpg:
+            return jpg, "hf-flux-2-klein-4b"
     for model in (GEN_MODELS[::-1] if lit else GEN_MODELS):
         if model in DEAD:
             continue
@@ -145,7 +170,7 @@ def make_picture(prompt, no_agnes=False, lit=False):
         except Exception as e:  # noqa: BLE001
             log("   gen", model, str(e)[:150])
     if lit:
-        return None, None   # no Pollinations/HF for the Prophet's light either: wait for tomorrow's Cloudflare allowance
+        return None, None   # no other maker for the Prophet's light: wait until one of the two FLUX.2 klein limits is back
     if "pollinations" not in DEAD:  # backup 1: Pollinations (free, no key)
 
         for _ in range(10):
