@@ -1,18 +1,17 @@
-name: Save the maker comparison pictures on this test branch (15 pictures, main untouched)
+name: Test the official FLUX.2 klein Space (3 pictures, nothing saved or sent)
 on:
   push:
     branches: [agnes-test]
-permissions: {contents: write, actions: read}
+permissions: {contents: read}
 jobs:
   t:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: {name: makers, path: /tmp/makers, run-id: 51562607065, github-token: "${{ github.token }}"}
-      - run: |
-          mkdir -p test_pics && cp /tmp/makers/{agnesref,klein4ref,klein4,zimage}_*.jpg test_pics/
-          ls -la test_pics; [ "$(ls test_pics | wc -l)" -le 16 ]
-          git config user.name "islami-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add test_pics && git commit -m "Test pictures: free makers compared (test branch only)" && git push origin HEAD:agnes-test
+      - uses: actions/checkout@v4
+        with: {ref: main, path: m, sparse-checkout: long}
+      - run: pip install --quiet pillow gradio_client
+      - env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python -u hf_klein_test.py
