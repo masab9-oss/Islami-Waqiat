@@ -620,6 +620,11 @@ def make_video(fact):
             raise FewClips("could not make a non-black segment")
         segs.append(seg)
         t += per
+    if os.environ.get("WILD_REMO") == "1" or (CH.get("remo") and os.environ.get("WILD_REMO") != "0"):
+        try:   # Masab 24 Dec: Wild views falling -> new editing (Remotion), old ffmpeg path stays as fallback
+            return remo_render(segs, durs, audio, ass, total), script
+        except Exception as e:  # noqa: BLE001
+            print("remo render failed, old editing instead:", e)
     cmd = ["ffmpeg", "-y", "-v", "error"]
     for s in segs:
         cmd += ["-i", s]
@@ -635,6 +640,69 @@ def make_video(fact):
         if f.startswith(("clip", "seg")):
             os.remove(os.path.join(OUT, f))
     return video, script
+
+
+REMO = os.path.join(HERE, "..", "spacefacts", "remo")
+
+
+def remo_render(segs, durs, audio, ass, total):
+    """Wild editing v2 (Remotion, spacefacts/remo/src/Wild.tsx): big word-by-word captions with the spoken word
+    in yellow, punch-in + shake + flash on every cut, title card slam, progress bar. Quiz boxes/countdown stay ASS
+    (burned on top afterwards)."""
+    import shutil
+    pub = os.path.join(REMO, "public")
+    os.makedirs(pub, exist_ok=True)
+    for f in os.listdir(pub):
+        if f.startswith("w_"):
+            os.remove(os.path.join(pub, f))
+    clips, t = [], 0.0
+    for i, (sg, d) in enumerate(zip(segs, durs)):
+        fn = f"w_seg{i}.mp4"
+        shutil.copy(sg, os.path.join(pub, fn))
+        clips.append({"src": fn, "s": round(t * 30), "d": max(1, round(d * 30))})
+        t += d
+    shutil.copy(audio, os.path.join(pub, "w_voice" + os.path.splitext(audio)[1]))
+
+    def tt(x):
+        h, m, sec = x.split(":")
+        return int(h) * 3600 + int(m) * 60 + float(sec)
+    head, events = open(ass, encoding="utf-8").read().split("[Events]")
+    caps, hooks, keep = [], [], []
+    for ln in events.splitlines():
+        if not ln.startswith("Dialogue:"):
+            keep.append(ln)
+            continue
+        parts = ln[len("Dialogue:"):].split(",", 9)
+        st, en, style, text = tt(parts[1].strip()), tt(parts[2].strip()), parts[3], parts[9]
+        plain_t = re.sub(r"\{[^}]*\}", "", text).strip()
+        if style == "Sub":
+            caps.append({"s": round(st * 30), "e": round(en * 30), "t": plain_t, "y": "\\c&H0000E5FF&" in text})
+        elif style == "Hook":
+            hooks.append({"s": round(st * 30), "e": round(en * 30), "t": plain_t})
+        elif style == "Brand":
+            continue
+        else:
+            keep.append(ln)
+    props = {"dur": round(total * 30), "clips": clips, "caps": caps, "hooks": hooks,
+             "audio": "w_voice" + os.path.splitext(audio)[1], "brand": CH.get("name", "Wild Fact Zoo")}
+    json.dump(props, open(os.path.join(pub, "w_props.json"), "w"), ensure_ascii=False)
+    raw = os.path.join(OUT, "remo.mp4")
+    subprocess.run(["npx", "remotion", "render", "src/index.ts", "Wild", os.path.abspath(raw), "--props=public/w_props.json",
+                    "--concurrency=4", "--crf=19"], check=True, cwd=REMO)
+    video = os.path.join(OUT, "video.mp4")
+    rest = [ln for ln in keep if ln.startswith("Format:")] + [ln for ln in events.splitlines()
+                                                              if ln.startswith("Dialogue:") and ln.split(",")[3] not in ("Sub", "Hook", "Brand")]
+    if len(rest) > 1:   # quiz question/options/countdown on top
+        left = os.path.join(OUT, "left.ass")
+        open(left, "w", encoding="utf-8").write(head + "[Events]\n" + "\n".join(rest) + "\n")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-vf", f"ass={left}", "-c:v", "libx264", "-preset", "veryfast",
+                        "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", video], check=True)
+    else:
+        os.replace(raw, video)
+    for f in os.listdir(OUT):
+        if f.startswith(("clip", "seg")):
+            os.remove(os.path.join(OUT, f))
+    return video
 
 
 def meta(fact, script):

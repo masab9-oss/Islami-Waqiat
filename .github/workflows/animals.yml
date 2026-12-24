@@ -16,6 +16,9 @@ on:
       sample:
         description: "1 = send this test video to Telegram as a voice sample"
         default: ""
+      remo:
+        description: "1 = new Remotion editing (big word-by-word captions, punch-in cuts), 0 = old; empty = channel.json"
+        default: ""
   schedule:   # 17 Dec Masab: Shorts pehle se bana kar schedule; har run max 1 Short, sirf jab 2 din ka buffer poora na ho
     - cron: "17 0 * * *"
     - cron: "17 6 * * *"
@@ -58,6 +61,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-dejavu-core
           pip install edge-tts
+          # Masab 24 Dec: Remotion editing for Wild (spacefacts/remo); if this fails make.py uses the old editing
+          (cd spacefacts/remo && npm ci --no-audit --no-fund && npx remotion browser ensure) || echo "remotion setup failed"
 
       - name: Make video
         if: steps.gate.outputs.skip != '1'
@@ -72,6 +77,7 @@ jobs:
           GEMINI_VOICE: Puck
           VOICE_V2: ${{ inputs.sample }}
           ANIMAL_QUIZ: ${{ inputs.quiz }}
+          WILD_REMO: ${{ inputs.remo }}
         run: python animalfacts/make.py ${{ inputs.n }}
 
       - name: Upload to YouTube right away (Animal Facts)
