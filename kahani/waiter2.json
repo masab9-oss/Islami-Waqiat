@@ -1,0 +1,136 @@
+{
+ "title": "Waiter ki salami (Part 2)",
+ "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering the day that changed him: intimate, natural pace, never theatrical. The narrator is a young man. The father's lines are soft and humble. The narrator is ashamed. Slow down when the name is read out. Read the last lines with suspense. Short natural pauses.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 94,
+ "cast": {
+  "kamran": "a 27-year-old Pakistani groom with neat black hair, clean-shaven face with light stubble, ivory sherwani with gold buttons, no turban",
+  "sana": "a 24-year-old Pakistani bride in a modest full-sleeve deep red bridal dress, hair fully covered by a red dupatta with a gold border, simple jewellery, confident kind face",
+  "abbu": "a thin 62-year-old Pakistani waiter with short grey hair, a grey moustache, no beard, tired gentle eyes, white shirt, black waistcoat and black bow tie",
+  "molvi": "an old Pakistani nikah registrar with a long white beard, round spectacles, a black karakul cap and a light grey shalwar kameez"
+ },
+ "refs": {
+  "sana": "waiter1/p00_0",
+  "molvi": "waiter1/p01_0",
+  "abbu": "waiter1/p05_0",
+  "kamran": "waiter1/p06_1"
+ },
+ "ambient": [
+  [
+   "drone",
+   0.03
+  ]
+ ],
+ "shots": [
+  {
+   "text": "مجھ سے بھول ہو گئی، بیٹی۔ میں انہیں نہیں جانتا۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ],
+   "prompt": "close-up of {abbu} with lowered wet eyes and a small sad smile, closed mouth, holding plates, wedding lights blurred behind"
+  },
+  {
+   "text": "میرے ابو نے، تین سو لوگوں کے سامنے، میرا جھوٹ بچا لیا۔",
+   "sfx": [],
+   "prompt": "{kamran} on the wedding stage staring with guilt and disbelief, eyes shining, closed mouth, warm light"
+  },
+  {
+   "text": "یہ وہی ابو تھے، جو راتوں کو لوگوں کی گاڑیاں دھوتے تھے، تاکہ میری پڑھائی نہ رکے۔",
+   "sfx": [],
+   "prompts": [
+    "night, cold blue street light: an old thin Pakistani man with grey hair and grey moustache in a wet old shalwar kameez washing a car with a sponge and a bucket, tired but smiling",
+    "a teenage Pakistani boy studying with a book under a lamp in a poor small room at night, through the open door his father is seen carrying a water bucket"
+   ]
+  },
+  {
+   "text": "بڑی کمپنی میں نوکری ملی، تو کسی نے پوچھا، والد صاحب کیا کرتے ہیں؟ مجھے گاڑیاں دھونا بتاتے ہوئے شرم آئی۔",
+   "sfx": [],
+   "prompt": "a young Pakistani man with neat black hair in a new grey suit in a bright modern office, two smiling colleagues in front of him, he looks nervous and avoids their eyes"
+  },
+  {
+   "text": "میں نے کہہ دیا، وہ اب نہیں رہے۔ ایک جملہ تھا۔ پھر میں اسے، کبھی واپس نہ لے سکا۔",
+   "sfx": [
+    [
+     "drone",
+     0.12
+    ]
+   ],
+   "prompt": "a young Pakistani man with neat black hair in a grey suit standing alone at an office window at evening, his sad reflection in the glass"
+  },
+  {
+   "text": "ابو پلیٹیں اٹھا کر مڑنے لگے، تو میں نے سکون کا سانس لیا۔ مجھے آج بھی، اس سانس پر شرم آتی ہے۔",
+   "sfx": [],
+   "prompts": [
+    "seen from behind: {abbu} walking away slowly with a stack of plates through a warmly lit Pakistani wedding hall with marigold flowers and fairy lights, shoulders bent",
+    "close-up of {kamran} with closed eyes and one hand on his chest, relieved and ashamed at once"
+   ]
+  },
+  {
+   "text": "مگر ثنا نہیں مانی۔ مولوی صاحب، نکاح نامے پر، دولہے کے والد کا کیا نام لکھا ہے؟",
+   "sfx": [
+    [
+     "boom",
+     0.25,
+     0.3
+    ]
+   ],
+   "prompt": "{sana} standing up on the wedding stage, serious brave face, one hand pointing at a paper on a small table, closed mouth"
+  },
+  {
+   "text": "مولوی صاحب نے عینک ٹھیک کی۔ محمد یونس۔ مرحوم۔",
+   "sfx": [],
+   "prompt": "close-up of {molvi} adjusting his round spectacles with one hand and looking down at a paper, serious"
+  },
+  {
+   "text": "اور تین سو لوگوں کی نظریں، ایک ساتھ، ویٹر کی وردی پر لگے نام پر گئیں۔ محمد یونس۔",
+   "sfx": [
+    [
+     "boom",
+     0.4,
+     0.7
+    ]
+   ],
+   "prompts": [
+    "wide view of a warmly lit Pakistani wedding hall with marigold flowers and fairy lights, all guests staring at one point with shocked faces, women with covered heads",
+    "extreme close-up of a black waistcoat of a waiter with a small blank shiny brass name badge pinned on the chest, no letters, dramatic light"
+   ]
+  },
+  {
+   "text": "ابو نے جلدی سے نام پر ہاتھ رکھ لیا، جیسے چوری پکڑی گئی ہو۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.35
+    ]
+   ],
+   "prompt": "{abbu} covering the badge on his chest with one trembling hand, frightened ashamed face, closed mouth"
+  },
+  {
+   "text": "پھر بہت آہستہ سے بولے۔ مرحوم لکھا رہنے دیں، مولوی صاحب۔ بچے کی خوشی کا دن ہے۔",
+   "sfx": [],
+   "prompt": "close-up of {abbu} with tears on his cheeks and a loving gentle smile, hands joined in a request, golden light"
+  },
+  {
+   "text": "پھر ثنا نے ایک ایسی شرط رکھی، جو کسی دلہن نے کبھی نہ رکھی ہوگی۔ پارٹ تھری کے لیے، کمنٹ میں لکھیں، شرط۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ],
+   "prompt": "close-up of {sana} with tears in her eyes and a determined face, raising one finger, closed mouth, wedding lights behind"
+  },
+  {
+   "text": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
+   "sfx": [],
+   "prompt": "a pen lying across a blank folded paper on a small table with marigold petals and round spectacles, wedding lights blurred behind, no people, no writing",
+   "say": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
+   "f_words": [
+    "follow"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "title": "Waiter ki salami (Part 1)",
+ "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering the day that changed him: intimate, natural pace, never theatrical. The narrator is a young man. Quietly amused at the raita whisper and the tea advice, then shaken and ashamed. Read the last lines with suspense. Short natural pauses.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 94,
+ "cast": {
+  "kamran": "a 27-year-old Pakistani groom with neat black hair, clean-shaven face with light stubble, ivory sherwani with gold buttons, no turban",
+  "sana": "a 24-year-old Pakistani bride in a modest full-sleeve deep red bridal dress, hair fully covered by a red dupatta with a gold border, simple jewellery, confident kind face",
+  "abbu": "a thin 62-year-old Pakistani waiter with short grey hair, a grey moustache, no beard, tired gentle eyes, white shirt, black waistcoat and black bow tie",
+  "molvi": "an old Pakistani nikah registrar with a long white beard, round spectacles, a black karakul cap and a light grey shalwar kameez"
+ },
+ "refs": {
+  "sana": "p00_0",
+  "molvi": "p01_0",
+  "abbu": "p05_0",
+  "kamran": "p06_1"
+ },
+ "ambient": [
+  [
+   "drone",
+   0.03
+  ]
+ ],
+ "shots": [
+  {
+   "text": "نکاح بعد میں ہوگا۔ پہلے اس بوڑھے ویٹر کو بلائیں، جو پلیٹیں اٹھا رہا ہے۔",
+   "sfx": [
+    [
+     "boom",
+     0.3,
+     0.2
+    ]
+   ],
+   "prompts": [
+    "{sana} sitting on a flower-decorated wedding stage in a warmly lit Pakistani wedding hall with marigold flowers and fairy lights, raising one hand to stop everyone, serious determined face, closed mouth",
+    "seen from behind: a thin old waiter with grey hair, white shirt and black waistcoat carrying a tall stack of dirty plates between tables in a warmly lit Pakistani wedding hall with marigold flowers and fairy lights"
+   ]
+  },
+  {
+   "text": "یہ میری دلہن کی آواز تھی۔ مولوی صاحب کا قلم ہوا میں رک گیا، اور تین سو مہمان چپ ہو گئے۔",
+   "sfx": [],
+   "prompts": [
+    "close-up of {molvi} holding a pen frozen in the air above a blank paper, surprised eyes over his spectacles, wedding lights behind",
+    "wide view of a warmly lit Pakistani wedding hall with marigold flowers and fairy lights, many Pakistani guests at round tables sitting silent, all turning their heads towards the stage, surprised faces, women with covered heads"
+   ]
+  },
+  {
+   "text": "میرے دوست نے کان میں کہا، لگتا ہے رائتہ گرا دیا ہوگا۔",
+   "sfx": [
+    [
+     "plop",
+     0.25,
+     0.7
+    ]
+   ],
+   "prompt": "funny side view on a wedding stage: a chubby young Pakistani friend in a green waistcoat on the left whispers into the ear of {kamran} on the right with a cheeky grin, the groom looks worried"
+  },
+  {
+   "text": "ثنا نے اپنی مٹھی کھولی۔ اس میں کچھ مڑے ہوئے نوٹ تھے۔ انہوں نے ابھی مجھے، بارہ سو روپے سلامی دی ہے۔",
+   "sfx": [],
+   "prompt": "extreme close-up of a bride's open hand with henna patterns and a red sleeve with gold border, holding a few crumpled folded light-blue currency notes with a blurred ornamental pattern, no numbers, no portraits, warm light"
+  },
+  {
+   "text": "کوئی ویٹر، دلہن کو سلامی کیوں دے گا؟ لوگ ایک دوسرے کا منہ دیکھنے لگے۔",
+   "sfx": [],
+   "prompt": "Pakistani wedding guests at a table in a warmly lit Pakistani wedding hall with marigold flowers and fairy lights, two uncles and an aunty with covered head looking at each other with puzzled raised eyebrows, funny confused moment"
+  },
+  {
+   "text": "اور جاتے جاتے کہہ گئے، بیٹی، دولہے کی چائے میں چینی کم رکھنا۔ اس کے دانت بچپن سے کمزور ہیں۔",
+   "sfx": [
+    [
+     "plop",
+     0.25,
+     0.5
+    ]
+   ],
+   "prompts": [
+    "{abbu} bending forward politely and speaking with a loving shy smile, one hand on his heart, wedding lights behind him",
+    "a cup of milky tea on a saucer with a spoon of sugar held above it, wedding table with marigold petals, warm cosy light, no people"
+   ]
+  },
+  {
+   "text": "پورا ہال ہنس پڑا۔ بس میں نہیں ہنسا۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3,
+     0.5
+    ]
+   ],
+   "prompts": [
+    "Pakistani wedding guests laughing out loud together at tables in a warmly lit Pakistani wedding hall with marigold flowers and fairy lights, women with covered heads",
+    "close-up of {kamran} on the stage, pale frightened face, wide eyes, sweat on his forehead, closed mouth, blurred laughing people behind him"
+   ]
+  },
+  {
+   "text": "ویٹر کو سامنے لایا گیا۔ سر جھکا ہوا تھا، اور ہاتھوں میں پلیٹیں کانپ رہی تھیں۔",
+   "sfx": [],
+   "prompt": "{abbu} standing alone in the middle of a warmly lit Pakistani wedding hall with marigold flowers and fairy lights with his head bowed low, holding a stack of plates in both hands, ashamed, guests watching from far behind"
+  },
+  {
+   "text": "اس نے ایک لمحے کے لیے نظر اٹھا کر مجھے دیکھا، اور میرے پیروں تلے سے زمین نکل گئی۔",
+   "sfx": [
+    [
+     "boom",
+     0.35,
+     0.6
+    ]
+   ],
+   "prompts": [
+    "extreme close-up of the wet loving eyes of {abbu} looking up, closed mouth, soft golden light",
+    "{kamran} standing up from a wedding sofa in shock, one hand gripping the armrest, mouth slightly open, dramatic light"
+   ]
+  },
+  {
+   "text": "میں نے ثنا کو، اس کے گھر والوں کو، سب کو بتا رکھا تھا، کہ میرے ابو کا، دس سال پہلے انتقال ہو چکا ہے۔",
+   "sfx": [
+    [
+     "drone",
+     0.12
+    ]
+   ],
+   "prompts": [
+    "an old empty wooden chair with a folded shawl on it beside a dark window at night, a single candle, lonely mood, no people",
+    "{kamran} looking down with a guilty face, half of his face in shadow, closed mouth"
+   ]
+  },
+  {
+   "text": "اور اب، وہ میرے سامنے، پلیٹیں لیے کھڑے تھے۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.35
+    ]
+   ],
+   "prompt": "side view in a wedding hall: {abbu} on the left holding a stack of plates, {kamran} on the right in his ivory sherwani, facing each other in silence, a few steps apart, both sad, warm dramatic light"
+  },
+  {
+   "text": "ثنا نے پوچھا، بابا جی، آپ انہیں کیسے جانتے ہیں؟ ابو نے جو جواب دیا، اس کی مجھے امید نہیں تھی۔ پارٹ ٹو کے لیے، کمنٹ میں لکھیں، ابو۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3,
+     0.5
+    ]
+   ],
+   "prompt": "side view in a wedding hall: {sana} on the left asking gently with an open hand, {abbu} on the right with lowered eyes holding plates"
+  },
+  {
+   "text": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
+   "sfx": [],
+   "prompt": "a stack of white plates left on a table beside a few crumpled light-blue currency notes with a blurred ornamental pattern and marigold petals in an empty wedding hall, warm light, no people",
+   "say": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
+   "f_words": [
+    "follow"
+   ]
+  }
+ ]
+}

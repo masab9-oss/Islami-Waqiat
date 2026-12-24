@@ -1,0 +1,159 @@
+{
+ "title": "Waiter ki salami (Part 3)",
+ "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering the day that changed him: intimate, natural pace, never theatrical. The narrator is a young man. Tender at the hug, then playful and quick in the serving part; the father calls out for raita loudly and cheekily. The last word of the story is shy and happy. Read the final line warmly and clearly. Short natural pauses.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 94,
+ "cast": {
+  "kamran": "a 27-year-old Pakistani groom with neat black hair, clean-shaven face with light stubble, ivory sherwani with gold buttons, no turban",
+  "sana": "a 24-year-old Pakistani bride in a modest full-sleeve deep red bridal dress, hair fully covered by a red dupatta with a gold border, simple jewellery, confident kind face",
+  "abbu": "a thin 62-year-old Pakistani waiter with short grey hair, a grey moustache, no beard, tired gentle eyes, white shirt, black waistcoat and black bow tie",
+  "molvi": "an old Pakistani nikah registrar with a long white beard, round spectacles, a black karakul cap and a light grey shalwar kameez"
+ },
+ "refs": {
+  "sana": "waiter1/p00_0",
+  "molvi": "waiter1/p01_0",
+  "abbu": "waiter1/p05_0",
+  "kamran": "waiter1/p06_1"
+ },
+ "ambient": [
+  [
+   "drone",
+   0.03
+  ]
+ ],
+ "shots": [
+  {
+   "text": "میں نے مولوی صاحب کے ہاتھ سے قلم لیا، اور لکھا ہوا مرحوم، کاٹ دیا۔",
+   "sfx": [
+    [
+     "whoosh",
+     0.3,
+     0.5
+    ]
+   ],
+   "prompt": "extreme close-up of a young man's hand in an ivory sleeve pressing a black pen hard on a paper and drawing one thick line, blurred scribbles, no readable letters"
+  },
+  {
+   "text": "یہ میرے ابو ہیں۔ ہال میں کوئی نہیں بولا۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ],
+   "prompt": "{kamran} standing on the wedding stage pointing with an open hand, tears on his face, brave, mouth slightly open"
+  },
+  {
+   "text": "میں ان کے سامنے جا کھڑا ہوا۔ ابو، آپ یہاں، ویٹر بن کر کیوں آئے؟",
+   "sfx": [],
+   "prompt": "side view in a wedding hall: {kamran} on the right crying in front of {abbu} on the left, who holds plates and looks at him with love"
+  },
+  {
+   "text": "وہ ذرا سا ہنسے۔ بیٹا، تم نے بلایا تو تھا نہیں۔ سوچا، کام کے بہانے، تمہیں دولہا بنا دیکھ لوں گا۔ اوپر سے، دیہاڑی بھی مل رہی تھی۔",
+   "sfx": [
+    [
+     "plop",
+     0.25,
+     0.85
+    ]
+   ],
+   "prompt": "close-up of {abbu} laughing softly with wet eyes and a playful shrug; the expression must be completely different from the reference image"
+  },
+  {
+   "text": "میں ان سے لپٹ کر رو پڑا۔",
+   "sfx": [],
+   "prompt": "{kamran} hugging {abbu} tightly, both crying, plates put down on a table beside them, golden light"
+  },
+  {
+   "text": "ثنا نے کہا، کامران، جھوٹ آپ نے مجھ سے بھی بولا ہے۔ میری ایک شرط ہے۔ یہ نکاح ہوگا یا نہیں، یہ ابو بتائیں گے۔",
+   "sfx": [],
+   "prompt": "{sana} standing with folded arms on the wedding stage, strict but kind face, one eyebrow raised, closed mouth"
+  },
+  {
+   "text": "ابو نے کچھ دیر سوچا۔ پھر اپنا ایپرن اتارا، اور میری شیروانی کے اوپر باندھ دیا۔ پہلے، تین سو مہمانوں کو کھانا کھلاؤ۔",
+   "sfx": [
+    [
+     "boom",
+     0.25,
+     0.8
+    ]
+   ],
+   "prompts": [
+    "close-up of {abbu} thinking with one hand on his chin and a mischievous smile; the expression must be completely different from the reference image",
+    "funny scene: {abbu} on the left tying a white waiter's apron over the ivory sherwani of {kamran} on the right, who looks surprised with raised hands"
+   ]
+  },
+  {
+   "text": "وہ خود، میری جگہ، اسٹیج پر جا بیٹھے۔ اور میں، دیگوں اور میزوں کے بیچ، دوڑتا رہا۔",
+   "sfx": [
+    [
+     "walk",
+     0.4,
+     0.5
+    ]
+   ],
+   "prompts": [
+    "{abbu} sitting proudly like a king on a big decorated red and gold wedding sofa, legs crossed, happy smile; the expression must be completely different from the reference image",
+    "funny scene: {kamran} in his ivory sherwani with a white apron over it, running between tables in a warmly lit Pakistani wedding hall with marigold flowers and fairy lights with big trays of biryani in both hands, sweating"
+   ]
+  },
+  {
+   "text": "دو گھنٹے بعد، جب میری کمر جواب دے گئی، تو اسٹیج سے آواز آئی۔ بیٹا! ادھر رائتہ نہیں آیا!",
+   "sfx": [
+    [
+     "plop",
+     0.3,
+     0.8
+    ]
+   ],
+   "prompts": [
+    "funny scene: {kamran} with a white apron over his ivory sherwani, bent forward holding his aching back with one hand, exhausted face",
+    "{abbu} on a decorated wedding sofa raising an empty steel bowl high in the air and calling out with a cheeky laugh; the expression must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "پورا ہال ہنس پڑا۔ اس بار، میں بھی ہنسا۔ دس سال بعد، انہوں نے سب کے سامنے، مجھے بیٹا کہہ کر پکارا تھا۔",
+   "sfx": [
+    [
+     "win",
+     0.2,
+     0.2
+    ]
+   ],
+   "prompt": "close-up of {kamran} with a white apron over his ivory sherwani laughing happily with tears in his eyes; the expression must be completely different from the reference image"
+  },
+  {
+   "text": "رات گئے، مولوی صاحب نے نیا کاغذ نکالا۔ دولہے کے والد کا نام؟",
+   "sfx": [],
+   "prompt": "{molvi} smiling kindly, holding a pen over a new blank paper on a small table, warm lamp light"
+  },
+  {
+   "text": "میں نے اتنی زور سے کہا، کہ باہر کھڑے باورچیوں نے بھی سنا۔ محمد یونس! اللہ انہیں لمبی عمر دے۔",
+   "sfx": [],
+   "prompts": [
+    "{kamran} calling out loudly with joy, one arm around the shoulders of {abbu}, who wipes his eyes and smiles",
+    "three Pakistani cooks beside big steaming cooking pots outside at night turning their heads in surprise and laughing"
+   ]
+  },
+  {
+   "text": "مولوی صاحب، ابھی اگلا سوال پڑھنے ہی لگے تھے، کہ ثنا بول پڑی۔ قبول ہے۔",
+   "sfx": [
+    [
+     "win",
+     0.3,
+     0.7
+    ]
+   ],
+   "prompt": "{sana} smiling brightly and shyly, holding the edge of her red dupatta, eyes sparkling, wedding lights behind; the expression must be completely different from the reference image"
+  },
+  {
+   "text": "کہانی کیسی لگی؟ کمنٹ میں ضرور بتائیں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
+   "sfx": [],
+   "prompt": "joyful family portrait on a decorated wedding stage: {abbu} sits in the middle, {sana} stands on the left and {kamran} with a white apron over his ivory sherwani stands on the right, all three laughing happily; the expression must be completely different from the reference image",
+   "say": "کہانی کیسی لگی؟ کمنٹ میں ضرور بتائیں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
+   "f_words": [
+    "follow"
+   ]
+  }
+ ]
+}
