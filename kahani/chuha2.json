@@ -55,13 +55,13 @@
    ],
    "prompts": [
     "close-up of a man's hand opening the lid of a round steel flour tin in moonlight",
-    "dramatic night kitchen: {hamza} on the right grabs the wrist of {bilal} on the left, who turns around frightened with wide eyes"
+    "night, lamp switched off, the room is almost black and lit only by cold blue moonlight from a window: {hamza} on the right grabs the wrist of {bilal} on the left, who turns around frightened with wide eyes; no light bulb, no yellow light"
    ]
   },
   {
    "text": "وہ گھبرا کر بولا، بھائی آہستہ! خالہ جاگ جائیں گی۔",
    "sfx": [],
-   "prompt": "close-up of {bilal} with a panicked face holding one finger on his lips asking for silence, dark kitchen"
+   "prompt": "night, lamp switched off, lit only by cold blue moonlight from a window: close-up of {bilal} with a panicked face holding one finger on his lips asking for silence; no light bulb, no yellow light"
   },
   {
    "text": "میں نے بتی جلائی۔ سامنے بائیس تئیس سال کا لڑکا تھا۔ ہاتھوں پر گریس لگی تھی، اور مٹھی میں ہزار کا نوٹ تھا۔",
@@ -74,7 +74,7 @@
    ],
    "prompts": [
     "{bilal} standing in a small kitchen now lit by a warm yellow bulb, shoulders lowered, shy guilty face, closed mouth",
-    "close-up of a young man's grease-stained fist holding one crumpled banknote, warm light"
+    "close-up of a young man's open grease-stained palm with one single crumpled plain light-blue paper note on it, the note has no print, no portrait and no numbers, warm light"
    ]
   },
   {
@@ -123,7 +123,7 @@
     ]
    ],
    "prompts": [
-    "a wooden rolling pin falling on a kitchen floor beside bare feet, dramatic light",
+    "a wooden rolling pin bouncing on a tiled kitchen floor, seen from floor level, small dust, dramatic light, no people, no feet",
     "{abbu} smiling lovingly and holding up an old brass key, soft golden glowing memory light"
    ]
   },
@@ -135,7 +135,7 @@
      0.3
     ]
    ],
-   "prompt": "side view memory scene at night in golden light: {abbu} on the right placing an old brass key into the hand of {bilal} on the left, who looks astonished"
+   "prompt": "side view memory scene in golden light: {bilal} on the left holds out his open palm with an astonished face, {abbu} on the right smiles and puts one old brass key into that palm of the young man"
   },
   {
    "text": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
