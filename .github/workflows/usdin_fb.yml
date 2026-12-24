@@ -2,8 +2,8 @@ name: Us Din Kya Hua Tha - Facebook page
 on:
   workflow_dispatch:
     inputs:
-      mode: {description: "check (posts nothing), post, list, or cover", default: check, required: true}
-      items: {description: "in story order: name:build_run_id, e.g. ammi1:51431139400 ammi2:51559989472", default: ""}
+      mode: {description: "check (posts nothing), post, list, links (edits the text of posts already there), or cover", default: check, required: true}
+      items: {description: "in story order: name:build_run_id, e.g. ammi1:51431139400 ammi2:51559989472 (links: names only, empty = all)", default: ""}
 concurrency: {group: "usdin-facebook-${{ inputs.mode == 'post' }}", cancel-in-progress: false}
 jobs:
   f:
@@ -22,6 +22,7 @@ jobs:
       - run: |
           pip install --quiet requests
           if [ "$MODE" = list ] || [ "$MODE" = cover ]; then python3 -B $F "$MODE"; exit; fi
+          if [ "$MODE" = links ]; then python3 -B $F links $ITEMS && python3 -B $F list; exit; fi
           sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
           git config user.name "kahani-bot"; git config user.email "actions@github.com"
           bad=0

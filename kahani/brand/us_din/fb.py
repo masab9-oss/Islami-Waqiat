@@ -4,11 +4,13 @@
     fb.py check NAME VIDEO     fb_gate.py and duplicate checks, posts nothing
     fb.py post NAME VIDEO      the same checks, then schedules it FB_DELAY_MIN minutes after its YouTube time
     fb.py list                 what the page has, scheduled posts included
+    fb.py links [NAME..]       puts the caption, with its YouTube link, on posts already on the page (edits in place)
     fb.py cover                sets fb_cover.jpg as the page's cover picture (Composio has no tool for this)
 
-Captions: fb_captions.json. YouTube times: uploaded.json. Finished posts: uploaded_fb.json.
+Captions: fb_captions.json; each video's own YouTube link is added under the first line (Masab, 24 Dec).
+YouTube ids and times: uploaded.json. Finished posts: uploaded_fb.json.
 """
-import datetime as dt, json, os, subprocess, sys, time
+import datetime as dt, json, os, re, subprocess, sys, time
 
 sys.path.insert(0, os.getcwd())
 import requests
@@ -50,6 +52,35 @@ def on_page(tok):
     return have + [get(tok, d["id"], fields=f) for d in load("uploaded_fb.json", {}).values() if d["id"] not in ids]
 
 
+def caption(name):
+    """The first line stays first: dup_guard and Facebook's preview both go by it."""
+    first, rest = load("fb_captions.json")[name]["text"].split("\n\n", 1)
+    text = f"{first}\n\n▶ YouTube par dekhein: https://youtu.be/{load('uploaded.json')[name]['id']}\n\n{rest}"
+    if len(text) >= 400:
+        raise SystemExit(f"{name}: caption is {len(text)} characters, 400 is the limit")
+    return text
+
+
+def links(tok, names):
+    """Changes only the text. Stops at once if a post's time or state is not what it was before."""
+    f = "description,published,scheduled_publish_time"
+    for name, d in load("uploaded_fb.json").items():
+        if names and name not in names:
+            continue
+        text, before = caption(name), get(tok, d["id"], fields=f)
+        if (before.get("description") or "").strip() != text:
+            r = requests.post(G + d["id"], data={"access_token": tok, "description": text}, timeout=60).json()
+            if not r.get("success"):
+                raise SystemExit(f"{name}: {(r.get('error') or {}).get('message') or r}")
+            time.sleep(8)
+        now = get(tok, d["id"], fields=f)
+        same = all(now.get(k) == before.get(k) for k in ("published", "scheduled_publish_time"))
+        ok = same and (now.get("description") or "").strip() == text
+        print("LINK", name, d["id"], len(text), "OK" if ok else f"PROBLEM before={before} now={now}")
+        if not ok:
+            sys.exit(1)
+
+
 def host(video, name):
     """Facebook fetches the file from the public release fbtmp (cleaned after 7 days by fb_composio.py)."""
     f = f"/tmp/usdin_{name}_{int(time.time())}.mp4"
@@ -83,6 +114,8 @@ def execute(slug, args):
 def main():
     cmd = sys.argv[1]
     tok = page_token()
+    if cmd == "links":
+        return links(tok, sys.argv[2:])
     have = on_page(tok)
     if cmd == "cover":
         r = requests.post(G + PAGE + "/photos", data={"access_token": tok, "published": "false"},
@@ -101,10 +134,10 @@ def main():
             t = t if not isinstance(t, int) else dt.datetime.fromtimestamp(t, dt.timezone.utc).isoformat()
             print("ON PAGE", v["id"], "published" if v.get("published") else "not published", t,
                   (v.get("status") or {}).get("video_status"), v.get("length"),
-                  (v.get("description") or "").split("\n")[0])
+                  (v.get("description") or "").split("\n")[0], "|", *re.findall(r"https://youtu\.be/\S+", v.get("description") or "") or ["NO LINK"])
         return
     name, video = sys.argv[2], no_dark_start(sys.argv[3])
-    cap, done = load("fb_captions.json")[name], load("uploaded_fb.json", {})
+    cap, done = {**load("fb_captions.json")[name], "text": caption(name)}, load("uploaded_fb.json", {})
     first = dup_guard.norm(cap["text"])
     bad = fb_gate.check(video, cap["text"])
     if name in done:
