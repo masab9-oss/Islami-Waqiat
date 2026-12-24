@@ -36,9 +36,9 @@ def log(*a):
 # light best; positive words only (naming "head/ball" made models draw them).
 ORB = ("a brilliant soft white glare of holy light pouring in through an opening and spilling low over the ground, "
        "its misty edges dissolving into the air")
-LIGHT_RULE = (" The glare is only light and mist. Any person stands at the far side of the frame, well away from the light,"
+LIGHT_RULE = (" The glare is only light and mist, and the space inside the light is empty. Any person stands at the far side of the frame, well away from the light, in a dark brown or teal cloak,"
               " and there are only the people named in this description.")
-NO_LIGHT = " Natural light only, from the sky, lamps or fires."
+NO_LIGHT = " Natural light only, from the sky, lamps or fires. Only low flat-roofed mud houses, no towers."
 RULES = (" No person in the picture wears all-white clothes: everyone wears brown, grey, dark or coloured cloaks."
          " Every person's head, hair and face are fully wrapped in cloth: no hair visible, no face visible."
          " No text, no letters, no writing, no signature, no watermark anywhere."
