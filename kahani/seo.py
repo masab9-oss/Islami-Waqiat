@@ -83,8 +83,8 @@ def check():
               "embed": st.get("embeddable"), "license": st.get("license"), "stats": g.get("statistics"), "dur": cd.get("duration"),
               "region": cd.get("regionRestriction"), "rating": cd.get("contentRating"), "lang": [g["snippet"].get("defaultLanguage"), g["snippet"].get("defaultAudioLanguage")],
               "proc": (g.get("processingDetails") or {}).get("processingStatus"), "published": g["snippet"].get("publishedAt")}))
-    r = call("GET", "/youtube/v3/channels", part="status,statistics,brandingSettings", mine="true")["data"]["items"][0]
-    print("CHANNEL", json.dumps({"status": r.get("status"), "stats": r.get("statistics"), "country": r["brandingSettings"]["channel"].get("country")}))
+    r = call("GET", "/youtube/v3/channels", part="status,statistics,brandingSettings,snippet", mine="true")["data"]["items"][0]
+    print("CHANNEL", json.dumps({"status": r.get("status"), "stats": r.get("statistics"), "country": r["brandingSettings"]["channel"].get("country"), "thumb": r["snippet"]["thumbnails"]["default"]["url"], "banner": bool(r["brandingSettings"].get("image"))}))
 
 
 if __name__ == "__main__":
