@@ -94,7 +94,7 @@ def main(ep_path, part, miss):
     for k, w, x, y in inside:
         n = one_take.norm(w)
         if n and max(difflib.SequenceMatcher(None, n, t).ratio() for t in tw[-3:]) >= 0.75:
-            best = y
+            best = min(y, x + 0.7)   # Whisper aakhri lafz ko khamoshi/garbled hisse tak khench deta hai (118.7-127 s)
     if best:
         a_end = best
     letters = len(one_take.norm(texts[a]))
