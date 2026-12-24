@@ -122,11 +122,19 @@ def agnes(prompt):
 
 
 def make_picture(prompt, no_agnes=False, lit=False):
+    if lit and all(m in DEAD for m in GEN_MODELS):
+        no_agnes = False   # Cloudflare's daily allowance is used up: Agnes (with the style reference) was the 2nd-best for light
+    elif lit:
+        no_agnes = True
     if AGNES and "agnes" not in DEAD and not no_agnes:
         jpg = agnes(prompt)
         if jpg:
             return jpg, "agnes-image-2.5-flash"
     for model in (GEN_MODELS[::-1] if lit else GEN_MODELS):
+        if lit and model in DEAD and all(m in DEAD for m in GEN_MODELS) and AGNES and "agnes" not in DEAD:
+            jpg = agnes(prompt)
+            if jpg:
+                return jpg, "agnes-image-2.5-flash"
         if model in DEAD:
             continue
         try:
@@ -374,7 +382,7 @@ def main():
         for t in range(1, TRIES + 1):
             pr = b["prompt"] if t <= 1 else b["prompt"] + (" Simple clear composition, the main subject large in the centre, "
                                                             "fewer people, any people small and seen from behind.")
-            jpg, model = make_picture(pr, no_agnes=t >= 3 or "white light" in b["scene"].lower(), lit="white light" in b["scene"].lower())   # Agnes often draws the holy light as a figure: tries 3-4 use the other makers
+            jpg, model = make_picture(pr, no_agnes=t >= 3, lit="white light" in b["scene"].lower())   # Agnes often draws the holy light as a figure: tries 3-4 use the other makers
             if not jpg:
                 res["tries"].append("no picture made (free limit?)"); break
             steps = []
