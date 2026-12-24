@@ -1,0 +1,166 @@
+{
+ "title": "Chuhay ki chaabi (Part 3)",
+ "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering a true moment from his own life: intimate, natural pace, never theatrical. The narrator is a young man. When the young thief speaks, make the voice soft and ashamed; the father's lines warm and amused; the mother gentle, then playfully strict. Smile through tears, a happy light end. Read the final line warmly and clearly. Short natural pauses.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 94,
+ "cast": {
+  "hamza": "a 20-year-old Pakistani young man with short black hair, light stubble and a plain maroon kurta",
+  "ammi": "a 55-year-old Pakistani mother with a kind wrinkled face, loose plain blue shalwar kameez, head fully covered with a grey dupatta",
+  "abbu": "a cheerful 60-year-old Pakistani father with a short white beard, white prayer cap and beige shalwar kameez",
+  "bilal": "a thin 22-year-old Pakistani motor mechanic with messy hair, a thin moustache and a dark navy work shirt with grease stains"
+ },
+ "refs": {
+  "ammi": "chuha1/p01_0",
+  "hamza": "chuha2/p06",
+  "abbu": "chuha2/p10_1",
+  "bilal": "chuha2/p04_0"
+ },
+ "ambient": [
+  [
+   "drone",
+   0.03
+  ]
+ ],
+ "shots": [
+  {
+   "text": "وہ چوہا، میں تھا۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ],
+   "prompt": "close-up of {bilal} looking straight ahead with tears in his eyes and a tiny sad smile, warm kitchen light"
+  },
+  {
+   "text": "لڑکا فرش پر بیٹھ گیا۔ پانچ سال پہلے، میں آپ کی کھڑکی توڑ کر اندر آیا تھا۔ گھر میں ماں بیمار تھی، اور چولہا ٹھنڈا تھا۔",
+   "sfx": [],
+   "prompts": [
+    "{bilal} sitting on a kitchen floor leaning on the wall, remembering, sad face",
+    "a broken window at night with moonlight, a thin teenage boy climbing in, seen from inside a dark room",
+    "a sick old Pakistani mother lying under a blanket on a charpai in a very poor room, head covered, an empty cold clay stove beside her"
+   ],
+   "f_words": [
+    "فرش"
+   ]
+  },
+  {
+   "text": "آپ کے ابو، یہیں اندھیرے میں بیٹھے، پانی پی رہے تھے۔ میں کھڑکی کی طرف بھاگا، تو بولے، ادھر سے مت جاؤ، گر جاؤ گے۔ دروازہ اس طرف ہے۔",
+   "sfx": [
+    [
+     "run",
+     0.25,
+     0.5
+    ]
+   ],
+   "prompts": [
+    "{abbu} sitting calmly on a chair in a dark moonlit kitchen holding a glass of water, amused smile",
+    "{abbu} pointing politely towards a door with one hand, kind smile; {bilal} frozen beside a window with one leg up, terrified face, funny moment"
+   ],
+   "f_words": [
+    "طرف"
+   ]
+  },
+  {
+   "text": "میری ہنسی بھی نکلی، اور آنکھیں بھی بھر آئیں۔",
+   "sfx": [],
+   "prompt": "close-up of {hamza} laughing and crying at the same time, wiping his eye with his sleeve"
+  },
+  {
+   "text": "انہوں نے مجھے کھانا کھلایا۔ پھر یہ چابی دی۔ کہنے لگے، آئندہ کھڑکی مت توڑنا، شیشہ مہنگا آتا ہے۔ پیسے آٹے کے ڈبے میں ہوتے ہیں۔",
+   "sfx": [],
+   "prompts": [
+    "{abbu} serving a plate of hot food to {bilal}, who sits on a floor mat eating hungrily, golden memory light",
+    "{abbu} smiling and holding out an old brass key on his palm, a round steel flour tin on the shelf behind him, golden memory light"
+   ]
+  },
+  {
+   "text": "بھائی، میں گیارہ دفعہ آیا۔ ڈبہ کبھی خالی نہیں ملا۔",
+   "sfx": [],
+   "prompt": "{abbu} secretly putting folded banknotes into a round steel flour tin at night, gentle smile, golden light",
+   "f_words": [
+    "دفعہ"
+   ]
+  },
+  {
+   "text": "پیچھے سے امی کی آواز آئی۔ اور میں، گیارہ دفعہ، ان سے لڑی تھی۔ وہ نہ جانے کب سے دروازے پر کھڑی تھیں۔",
+   "sfx": [],
+   "prompt": "{ammi} standing in a kitchen doorway at night, tears in her eyes, one hand on the door frame, closed mouth",
+   "f_words": [
+    "دفعہ"
+   ]
+  },
+  {
+   "text": "لڑکا اٹھ کھڑا ہوا۔ خالہ، پہلی تنخواہ ملی، تو میں پیسے لوٹانے آیا تھا۔ گلی میں، ان کا جنازہ کھڑا تھا۔",
+   "sfx": [
+    [
+     "drone",
+     0.12
+    ]
+   ],
+   "prompt": "{bilal} standing in a narrow street at sunset clutching an envelope to his chest, heartbroken, a quiet group of men in white seen far away from behind"
+  },
+  {
+   "text": "اس نے آخری ہزار کا نوٹ ڈبے میں رکھا، اور چابی میز پر رکھ دی۔ آج گیارہ پورے ہو گئے۔ حساب برابر۔",
+   "sfx": [
+    [
+     "lock",
+     0.25,
+     0.6
+    ]
+   ],
+   "prompt": "close-up of a grease-stained hand placing an old brass key on a wooden table beside a round steel flour tin"
+  },
+  {
+   "text": "امی نے چابی اٹھائی، اور واپس اس کی مٹھی میں دے دی۔ چابی چور لوٹاتے ہیں۔ بیٹے نہیں لوٹاتے۔",
+   "sfx": [],
+   "prompts": [
+    "close-up of an old mother's wrinkled hands closing a young man's grease-stained fingers around a brass key, warm light",
+    "side view: {ammi} on the right looking up at {bilal} on the left with loving tearful eyes, he is crying, warm kitchen light"
+   ]
+  },
+  {
+   "text": "پھر اس کا کان پکڑ لیا۔ اور آئندہ رات کو نہیں، دن میں آنا۔ کھانا کھا کر جانا۔",
+   "sfx": [
+    [
+     "plop",
+     0.25,
+     0.3
+    ]
+   ],
+   "prompt": "funny warm scene: {ammi} on the right pulling the ear of {bilal} on the left, she pretends to be strict, he laughs with tears"
+  },
+  {
+   "text": "جمعے کو ہم دسترخوان پر بیٹھے ہی تھے، کہ تالے میں چابی گھومی۔",
+   "sfx": [
+    [
+     "lock",
+     0.45
+    ]
+   ],
+   "prompt": "{hamza} sitting on the floor at a dastarkhwan with bowls of food in a sunny room, turning his head to look at the door with a smile, closed mouth"
+  },
+  {
+   "text": "امی نے باورچی خانے سے آواز لگائی۔ حمزہ، ایک پلیٹ اور رکھ دو۔ چوہا آ گیا ہے۔",
+   "sfx": [
+    [
+     "win",
+     0.25
+    ]
+   ],
+   "prompts": [
+    "{ammi} in a sunny kitchen holding a pot of food, turning around with a big happy smile",
+    "{bilal} in clean clothes standing in an open sunny doorway holding a box of sweets and an old brass key, shy happy smile"
+   ]
+  },
+  {
+   "text": "کہانی کیسی لگی؟ کمنٹ میں ضرور بتائیں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
+   "sfx": [],
+   "prompt": "seen through a window at sunset: a happy Pakistani family of three, {ammi}, {hamza} and {bilal}, eating together on a dastarkhwan, one empty cushion with a white prayer cap on it",
+   "say": "کہانی کیسی لگی؟ کمنٹ میں ضرور بتائیں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
+   "f_words": [
+    "follow"
+   ]
+  }
+ ]
+}

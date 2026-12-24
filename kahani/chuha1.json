@@ -1,0 +1,161 @@
+{
+ "title": "Chuhay ki chaabi (Part 1)",
+ "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering a true moment from his own life: intimate, natural pace, never theatrical. The narrator is a young man. Playful and curious in the mouse part, then quieter after the father's death, tense and slow in the night part. Read the last lines with suspense. Short natural pauses.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 94,
+ "cast": {
+  "hamza": "a 20-year-old Pakistani young man with short black hair, light stubble and a plain maroon kurta",
+  "ammi": "a 55-year-old Pakistani mother with a kind wrinkled face, loose plain blue shalwar kameez, head fully covered with a grey dupatta",
+  "abbu": "a cheerful 60-year-old Pakistani father with a short white beard, white prayer cap and beige shalwar kameez",
+  "bilal": "a thin 22-year-old Pakistani motor mechanic with messy hair, a thin moustache and a dark navy work shirt with grease stains"
+ },
+ "refs": {
+  "ammi": "p01_0",
+  "hamza": "chuha2/p06",
+  "abbu": "chuha2/p10_1"
+ },
+ "ambient": [
+  [
+   "drone",
+   0.03
+  ]
+ ],
+ "shots": [
+  {
+   "text": "ہمارے گھر ہر مہینے چور آتا تھا، اور ہزار روپے رکھ کر چلا جاتا تھا۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ],
+   "prompts": [
+    "a mysterious dark silhouette of a man standing in a small moonlit Pakistani kitchen at night, reaching towards a round steel flour tin on a shelf, face hidden in shadow",
+    "close-up of a round steel flour tin with its lid off, a few plain folded banknotes lying on the white flour, moonlight"
+   ]
+  },
+  {
+   "text": "امی گھر کے پیسے آٹے کے ڈبے میں رکھتی تھیں۔ جب ابو زندہ تھے، تو معاملہ الٹا تھا۔ ڈبے سے پیسے غائب ہوتے تھے۔",
+   "sfx": [],
+   "prompts": [
+    "{ammi} in a small sunny Pakistani kitchen putting folded banknotes into a round steel flour tin, closed mouth",
+    "{ammi} in her kitchen looking into the open round steel flour tin with an annoyed suspicious face, one hand on her hip"
+   ]
+  },
+  {
+   "text": "امی شور مچاتیں، تو ابو ہنس کر کہتے، چوہا لے گیا ہوگا۔ بھوکا ہوگا بیچارہ۔",
+   "sfx": [],
+   "prompt": "side view in a small kitchen by day: {ammi} on the left scolding with a rolling pin in her hand, {abbu} on the right laughing with his palms raised innocently"
+  },
+  {
+   "text": "امی کہتیں، یہ کیسا چوہا ہے، جو آٹا چھوڑ کر صرف نوٹ کھاتا ہے؟",
+   "sfx": [
+    [
+     "plop",
+     0.25,
+     0.4
+    ]
+   ],
+   "prompt": "a cute small grey mouse sitting on the edge of a round steel flour tin holding a folded banknote in its paws, flour on its nose, playful warm light",
+   "f_words": [
+    "صرف"
+   ]
+  },
+  {
+   "text": "پھر ابو کا انتقال ہو گیا۔ اور اگلے ہی مہینے، ڈبے میں ہزار روپے زیادہ نکلے۔",
+   "sfx": [],
+   "prompts": [
+    "an empty wooden chair with a white prayer cap and walking stick resting on it beside a window, soft sad evening light, no people",
+    "close-up of the surprised face of {ammi} holding a folded banknote dusted with flour"
+   ]
+  },
+  {
+   "text": "امی سمجھیں، گنتی میں غلطی ہوئی ہے۔ مگر دوسرے مہینے پھر ہزار۔ تیسرے مہینے، پھر ہزار۔",
+   "sfx": [],
+   "prompts": [
+    "{ammi} sitting on a charpai counting banknotes on her lap, confused face",
+    "top view of three folded banknotes lying in a neat row on white flour inside a steel tin"
+   ]
+  },
+  {
+   "text": "دس مہینے یہی ہوتا رہا۔ نہ کوئی تالا ٹوٹا، نہ کوئی کھڑکی کھلی۔",
+   "sfx": [],
+   "prompt": "close-up of an old unbroken brass padlock hanging on a wooden door of a Pakistani house at night, moonlight"
+  },
+  {
+   "text": "گیارہویں مہینے، میں بیلن لے کر باورچی خانے میں چھپ گیا۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ],
+   "prompt": "{hamza} crouching behind a kitchen cupboard at night, gripping a wooden rolling pin with both hands, nervous wide eyes, moonlight"
+  },
+  {
+   "text": "رات کے دو بجے، باہر قدموں کی آواز آئی۔ میں نے سانس روک لی۔ مجھے لگا، اب تالا ٹوٹے گا۔",
+   "sfx": [
+    [
+     "walk",
+     0.4,
+     0.5
+    ],
+    [
+     "heartbeat",
+     0.35
+    ]
+   ],
+   "prompts": [
+    "long shadow of a man falling across a narrow Pakistani street at night in front of a wooden house door",
+    "extreme close-up of the tense sweating face of {hamza} in the dark, holding his breath, closed mouth"
+   ]
+  },
+  {
+   "text": "تالا نہیں ٹوٹا۔ تالے میں چابی گھومی۔",
+   "sfx": [
+    [
+     "lock",
+     0.5
+    ]
+   ],
+   "prompt": "extreme close-up of an old brass key turning in the lock of a wooden door, moonlight, dramatic"
+  },
+  {
+   "text": "ہمارے گھر کی صرف دو چابیاں تھیں۔ ایک امی کے تکیے کے نیچے تھی۔ دوسری ابو کی تھی۔ اور ابو کو میں نے اپنے ہاتھوں سے دفنایا تھا۔",
+   "sfx": [
+    [
+     "drone",
+     0.1
+    ]
+   ],
+   "prompts": [
+    "{ammi} asleep in bed at night, an old brass key showing from under her pillow",
+    "{hamza} standing alone with head bowed in a quiet graveyard at sunset, a simple earthen grave covered with rose petals in front of him, plain stone without writing"
+   ],
+   "f_words": [
+    "صرف",
+    "دفنایا"
+   ]
+  },
+  {
+   "text": "دروازہ کھلا۔ اور کوئی، جوتے اتار کر، اندر آ گیا۔ پارٹ ٹو کے لیے، کمنٹ میں لکھیں، چابی۔",
+   "sfx": [
+    [
+     "boom",
+     0.35,
+     0.3
+    ]
+   ],
+   "prompt": "a wooden house door half open at night, a dark silhouette of a thin man bending down to take off his shoes on the doorstep, moonlight behind him"
+  },
+  {
+   "text": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
+   "sfx": [],
+   "prompt": "the open wooden door of a small Pakistani house at night, warm light falling on a pair of worn shoes left neatly on the doorstep, no people",
+   "say": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
+   "f_words": [
+    "follow"
+   ]
+  }
+ ]
+}

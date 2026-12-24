@@ -153,6 +153,18 @@ def plop(n):
     return _n(out)
 
 
+def lock(n):     # key rattles into an old lock, turns with two metal clicks
+    out = np.zeros(n, np.float32)
+    for at, vol, ring in ((0.30, 0.25, 90), (0.38, 0.2, 90), (0.47, 0.3, 80), (0.85, 0.9, 40), (1.10, 1.0, 28)):
+        i, d = int(SR * at), int(SR * 0.16)
+        if i + d >= n:
+            break
+        t = np.arange(d) / SR
+        tone = sum(np.sin(2 * np.pi * f * t) for f in (1900, 2750, 4300)) / 3
+        out[i:i + d] += vol * (0.6 * tone + 0.8 * _bp(rng.normal(0, 1, d), 900, 6000) / 0.5) * np.exp(-t * ring)
+    return _n(out)
+
+
 def flap(n):
     t = np.arange(n) / SR
     env = (0.5 + 0.5 * np.sin(2 * np.pi * 7.5 * t)) ** 3
@@ -207,3 +219,4 @@ def drone(n):    # soft self-made background pad (no music copyright)
 
 
 FX.update({"boom": boom, "drone": drone})
+FX["lock"] = lock

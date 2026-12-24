@@ -1,0 +1,150 @@
+{
+ "title": "Chuhay ki chaabi (Part 2)",
+ "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering a true moment from his own life: intimate, natural pace, never theatrical. The narrator is a young man. Tense at first, a smile when the thief whispers, then puzzled and softer. Read the last lines with suspense. Short natural pauses.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 94,
+ "cast": {
+  "hamza": "a 20-year-old Pakistani young man with short black hair, light stubble and a plain maroon kurta",
+  "ammi": "a 55-year-old Pakistani mother with a kind wrinkled face, loose plain blue shalwar kameez, head fully covered with a grey dupatta",
+  "abbu": "a cheerful 60-year-old Pakistani father with a short white beard, white prayer cap and beige shalwar kameez",
+  "bilal": "a thin 22-year-old Pakistani motor mechanic with messy hair, a thin moustache and a dark navy work shirt with grease stains"
+ },
+ "refs": {
+  "bilal": "p04_0",
+  "hamza": "p06",
+  "abbu": "p10_1"
+ },
+ "ambient": [
+  [
+   "drone",
+   0.03
+  ]
+ ],
+ "shots": [
+  {
+   "text": "چور نے گھر میں آ کر، سب سے پہلے، اپنے جوتے اتارے۔",
+   "sfx": [
+    [
+     "plop",
+     0.2,
+     0.8
+    ]
+   ],
+   "prompt": "close-up of a pair of worn shoes placed very neatly side by side on a doorstep at night, bare feet of a man stepping inside, moonlight"
+  },
+  {
+   "text": "پھر وہ اندھیرے میں سیدھا باورچی خانے کی طرف آیا، جیسے یہ گھر اس کا دیکھا بھالا ہو۔",
+   "sfx": [
+    [
+     "walk",
+     0.35
+    ]
+   ],
+   "prompt": "a dark silhouette of a thin man walking down a dim house corridor at night towards a kitchen, seen from behind",
+   "f_words": [
+    "طرف"
+   ]
+  },
+  {
+   "text": "اس نے آٹے کا ڈبہ اتارا، ڈھکن کھولا، اور میں نے پیچھے سے اس کی کلائی پکڑ لی۔ چور!",
+   "sfx": [
+    [
+     "whoosh",
+     0.3
+    ]
+   ],
+   "prompts": [
+    "close-up of a man's hand opening the lid of a round steel flour tin in moonlight",
+    "dramatic night kitchen: {hamza} on the right grabs the wrist of {bilal} on the left, who turns around frightened with wide eyes"
+   ]
+  },
+  {
+   "text": "وہ گھبرا کر بولا، بھائی آہستہ! خالہ جاگ جائیں گی۔",
+   "sfx": [],
+   "prompt": "close-up of {bilal} with a panicked face holding one finger on his lips asking for silence, dark kitchen"
+  },
+  {
+   "text": "میں نے بتی جلائی۔ سامنے بائیس تئیس سال کا لڑکا تھا۔ ہاتھوں پر گریس لگی تھی، اور مٹھی میں ہزار کا نوٹ تھا۔",
+   "sfx": [
+    [
+     "plop",
+     0.3,
+     0.2
+    ]
+   ],
+   "prompts": [
+    "{bilal} standing in a small kitchen now lit by a warm yellow bulb, shoulders lowered, shy guilty face, closed mouth",
+    "close-up of a young man's grease-stained fist holding one crumpled banknote, warm light"
+   ]
+  },
+  {
+   "text": "کون ہو تم؟ وہی، جو آپ نے ابھی کہا۔ چور۔",
+   "sfx": [],
+   "prompt": "side view: {hamza} on the right pointing a wooden rolling pin at {bilal} on the left, who looks down embarrassed, warm kitchen light"
+  },
+  {
+   "text": "چور پیسے لے کر جاتے ہیں، رکھ کر نہیں۔",
+   "sfx": [],
+   "prompt": "close-up of the confused face of {hamza}, one eyebrow raised, rolling pin on his shoulder"
+  },
+  {
+   "text": "اس نے نظریں جھکا لیں۔ لے کر تو میں جا چکا ہوں۔ اب واپس رکھ رہا ہوں۔",
+   "sfx": [],
+   "prompt": "close-up of {bilal} with lowered wet eyes, sad gentle face, closed mouth"
+  },
+  {
+   "text": "میں نے اس کے ہاتھ سے چابی چھین لی۔ وہ ابو ہی کی چابی تھی۔",
+   "sfx": [
+    [
+     "lock",
+     0.3
+    ]
+   ],
+   "prompt": "close-up of a young man's hand snatching an old brass key with a small piece of cloth tied to it, warm light"
+  },
+  {
+   "text": "اس کے ساتھ، کپڑے کا ایک چھوٹا سا ٹکڑا بندھا تھا۔ اور اس پر، ابو کی لکھائی میں، تین لفظ لکھے تھے۔",
+   "sfx": [],
+   "prompts": [
+    "extreme close-up of an old brass key lying in an open palm, a small folded blank piece of beige cloth tied to it with thread",
+    "{hamza} staring at a key in his palm with trembling lips and shocked eyes, warm lamp light"
+   ],
+   "f_words": [
+    "لفظ"
+   ]
+  },
+  {
+   "text": "میں نے پڑھا، تو بیلن میرے ہاتھ سے گر گیا۔ چوہے کی چابی۔",
+   "sfx": [
+    [
+     "boom",
+     0.3,
+     0.4
+    ]
+   ],
+   "prompts": [
+    "a wooden rolling pin falling on a kitchen floor beside bare feet, dramatic light",
+    "{abbu} smiling lovingly and holding up an old brass key, soft golden glowing memory light"
+   ]
+  },
+  {
+   "text": "ابو نے اپنے گھر کی چابی، ایک چور کو، خود دی تھی۔ کیوں؟ پارٹ تھری کے لیے، کمنٹ میں لکھیں، چوہا۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ],
+   "prompt": "side view memory scene at night in golden light: {abbu} on the right placing an old brass key into the hand of {bilal} on the left, who looks astonished"
+  },
+  {
+   "text": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
+   "sfx": [],
+   "prompt": "an old brass key with a small blank piece of cloth tied to it lying on a wooden table beside a round steel flour tin, warm lamp light, no people",
+   "say": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
+   "f_words": [
+    "follow"
+   ]
+  }
+ ]
+}
