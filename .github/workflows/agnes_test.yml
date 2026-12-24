@@ -1,4 +1,4 @@
-name: Agnes AI video samples (Telegram only, no upload)
+name: Compare free picture makers (test only, nothing sent or saved in the repo)
 on:
   push:
     branches: [agnes-test]
@@ -6,21 +6,17 @@ permissions: {contents: read}
 jobs:
   t:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: main, path: m, sparse-checkout: "long\nlibrary/clips"}
+      - run: pip install --quiet pillow gradio_client
       - env:
+          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           AGNES_KEY: ${{ secrets.AGNES_KEY }}
-        run: python -u agnes_video_test.py
-      - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          for f in vid/*.mp4; do echo "PROBE $f $(ffprobe -v error -show_entries stream=codec_type,width,height,avg_frame_rate,duration -of csv=p=0 "$f" | tr '\n' ' ')"; done
-      - name: Telegram
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          for f in vid/*.mp4; do
-            curl -s --max-time 180 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
-              --form-string "caption=NAMUNA: tasveer se movement wali video (Agnes AI). Kahin upload nahi hui." -F "video=@${f}" | python3 -c "import json,sys;print('telegram ok:',json.load(sys.stdin).get('ok'))"
-          done
+        run: python -u seerah_makers_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: makers, path: out, retention-days: 3}
