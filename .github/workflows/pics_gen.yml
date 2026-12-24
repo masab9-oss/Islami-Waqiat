@@ -83,7 +83,9 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           D=library/gen/ep${{ steps.gen.outputs.ep }}; [ "${{ inputs.test }}" = "1" ] && D=${D}_test
-          for f in $D/b*.jpg; do
+          FILES=$D/b*.jpg
+          [ "${{ inputs.test }}" = "1" ] || FILES=$(git diff --name-only ${{ github.sha }} HEAD -- "$D" | grep '/b[0-9]*\.jpg$')   # only this run's new pictures
+          for f in $FILES; do
             [ -f "$f" ] || continue
             b=$(basename "$f" .jpg); n=$((10#${b#b}))
             curl -s --max-time 120 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendPhoto" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
