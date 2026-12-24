@@ -203,7 +203,7 @@ def main():
         big[p] = ImageEnhance.Color(ImageEnhance.Contrast(im).enhance(1.06)).enhance(1.1)
 
     # overlays, drawn once
-    head = plate([text("جانوروں کی عدالت", 50, "#FFE08A", 3)], (60, 32, 14, 225), (212, 160, 60, 255), pad=30)
+    head = plate([text("شیر کی عدالت", 50, "#FFE08A", 3)], (60, 32, 14, 225), (212, 160, 60, 255), pad=30)
     caps = []
     for l, (a, b) in zip(L, seg):
         vo_ = st["voices"][l["who"]]

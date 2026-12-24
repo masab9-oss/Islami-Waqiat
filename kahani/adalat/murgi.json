@@ -136,7 +136,7 @@
    "who": "man",
    "text": "جناب! اس مرغے پر الگ مقدمہ بنتا ہے! میری نیند یہی خراب کرتا ہے!",
    "pics": [
-    "man_night"
+    "man_rooster"
    ],
    "sfx": []
   },
@@ -228,13 +228,13 @@
    "a crowd of animals on wooden courtroom benches gasping in shock with wide open mouths and huge eyes, a monkey, a donkey, a hen and a goat, very funny",
    "court_wide"
   ],
-  "man_night": [
-   "{man} sitting up in bed in a dark bedroom at night, pressing a pillow over his ears with both hands in frustration, one tiny mosquito flying beside his head, blue moonlight, very funny",
-   "ref_man"
-  ],
   "judge_point": [
    "{judge} behind the wooden bench pointing one paw straight at the viewer, serious dramatic face",
    "judge_gavel"
+  ],
+  "man_rooster": [
+   "{man} sitting up in bed at dawn pressing pillows over both ears, furious, while {cock} crows loudly with wide open beak on the open window sill right behind him, orange sunrise light, very funny",
+   "../machhar/ref_man"
   ]
  }
 }
