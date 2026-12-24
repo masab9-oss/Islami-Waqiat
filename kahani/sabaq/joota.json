@@ -1,6 +1,6 @@
 {
  "title": "Jannat ki qeemat?",
- "look": "warm 2D storybook cartoon illustration, clean dark outlines, simple friendly round faces with small dot eyes, soft painted light and shadow, rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark",
+ "look": "warm 2D storybook cartoon illustration, clean dark outlines, people have simple friendly round faces with small dot eyes, objects and buildings are ordinary lifeless things without any eyes or faces, soft painted light and shadow, rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark",
  "cast": {
   "admi": "a lean 35-year-old traveller man with a short dark beard, brown skin, plain dusty olive-brown robe, sand-coloured cloth turban and simple brown leather shoes",
   "kutta": "a thin sandy-brown stray dog with floppy ears",
@@ -12,7 +12,7 @@
    "text": "Jannat ki qeemat kya hai?",
    "hi": "जन्नत की क़ीमत क्या है?",
    "prompts": [
-    "a single worn brown leather shoe standing on a flat stone in a golden desert at sunrise, seen from low down, a warm beam of sun on it, nobody around"
+    "a single simple old brown leather slip-on shoe without laces standing on a flat stone in a golden desert at sunrise, seen from low down, a warm beam of sun on it, nobody around"
    ],
    "sfx": [
     [
@@ -42,7 +42,7 @@
    "hi": "एक आदमी को अल्लाह ने जन्नत दी, और उसके हाथ में था बस एक जूता.",
    "prompts": [
     "{admi}, close-up from the chest up, standing in a desert, looking down thoughtfully at one brown leather shoe that he holds in both hands",
-    "close-up of two hands holding one worn brown leather shoe, water dripping from it, desert behind"
+    "close-up of a brown-skinned man's two hands holding one simple old brown leather slip-on shoe without laces, water dripping from it, desert behind"
    ],
    "sfx": [
     [
@@ -75,7 +75,7 @@
    "hi": "एक कुआँ मिला. नीचे उतरा, पानी पिया, और बाहर आ गया.",
    "prompts": [
     "an old round stone well in the desert beside one small tree, wide view, nobody around",
-    "{admi} at the bottom of an old stone well, kneeling at the water and drinking from his cupped hands, a beam of daylight from above"
+    "{admi} deep inside at the bottom of an old well, round stone walls all around him, standing knee-deep in dark water and drinking water from his two bare cupped hands, no cup, daylight falling from the opening far above"
    ],
    "sfx": [
     [
@@ -128,7 +128,7 @@
    "hi": "वो दोबारा कुएँ में उतरा. जूते में पानी भरा.",
    "prompts": [
     "{admi} climbing down inside an old round stone well, seen from above looking down",
-    "close-up of a hand dipping one brown leather shoe into dark clear water at the bottom of a stone well, ripples"
+    "close-up of a brown-skinned man's hand dipping one simple old brown leather slip-on shoe without laces into dark clear water at the bottom of a stone well, ripples"
    ],
    "sfx": [
     [
@@ -156,8 +156,8 @@
    "text": "Kutte ne paani piya, aur Allah ne us aadmi ko bakhsh diya.",
    "hi": "कुत्ते ने पानी पिया, और अल्लाह ने उस आदमी को बख़्श दिया.",
    "prompts": [
-    "{kutta} happily drinking water from a brown leather shoe that {admi} holds out for it, both beside an old stone well, warm golden evening light",
-    "wide golden sunrise over a peaceful desert with an old stone well, one brown leather shoe standing beside it, sky opening with soft clouds, nobody around"
+    "{admi} kneeling low on the sand, holding one simple old brown leather slip-on shoe without laces full of water in both hands like a bowl right under the dog's mouth, {kutta} with its muzzle inside the shoe drinking the water, old stone well behind them, warm golden evening light",
+    "wide golden sunrise over a peaceful desert with an old open stone well, one simple old brown leather slip-on shoe without laces standing beside it, sky opening with soft clouds, nobody around"
    ],
    "sfx": [
     [
@@ -231,7 +231,7 @@
    "text": "Nabi ﷺ se poocha gaya, kya jaanwaron par bhi ajar hai?",
    "hi": "नबी सल्लल्लाहु अलैहि वसल्लम से पूछा गया, क्या जानवरों पर भी अज्र है?",
    "prompts": [
-    "birds, a cat and two goats drinking together at a small stone water basin under a date palm in an old desert town, morning, no people"
+    "small brown sparrows, a cat and two goats drinking together at a small stone water basin under a date palm in an old desert town, morning, no people"
    ],
    "sfx": [
     [
@@ -259,8 +259,8 @@
    "text": "To socho. Agar ek kutte ko paani pilana itna bara hai, to ek insaan ko?",
    "hi": "तो सोचो. अगर एक कुत्ते को पानी पिलाना इतना बड़ा है, तो एक इंसान को?",
    "prompts": [
-    "{kutta} drinking water from a brown leather shoe on desert sand, close-up",
-    "{larka} standing still in his kitchen, looking thoughtfully at a cold glass of water in his hand"
+    "close-up of {kutta} drinking water out of the opening of one simple old brown leather slip-on shoe without laces that is full of water, standing on desert sand",
+    "{larka}, clean-shaven, standing still in his simple kitchen with only plates and a kettle on the shelf, no bottles, looking thoughtfully at a cold glass of water in his hand"
    ],
    "sfx": [
     [
@@ -286,7 +286,7 @@
    "text": "Agli baar ghanti baje, to khana baad mein lena. Pehle paani dena.",
    "hi": "अगली बार घंटी बजे, तो खाना बाद में लेना. पहले पानी देना.",
    "prompts": [
-    "{larka} at his open apartment door offering a glass of cold water to {rider} with a warm smile",
+    "{larka}, clean-shaven without any moustache, at his open apartment door offering a glass of cold water to {rider} with a warm smile",
     "{rider} drinking a glass of water in a sunny stairway, eyes closed, relieved"
    ],
    "sfx": [
@@ -313,7 +313,7 @@
    "text": "Ab batao. Jannat ki qeemat kya hai?",
    "hi": "अब बताओ. जन्नत की क़ीमत क्या है?",
    "prompts": [
-    "an old stone well at golden sunrise with one worn brown leather shoe on its edge, water dripping from it, calm desert, nobody around"
+    "an old stone well at golden sunrise with one simple old brown leather slip-on shoe without laces standing on its edge, water dripping from it, calm desert, nobody around"
    ],
    "sfx": [
     [

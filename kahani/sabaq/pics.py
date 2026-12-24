@@ -34,8 +34,9 @@ for i, s in enumerate([] if "page" in again else st["shots"]):
         if not os.path.exists(path) or name in again:
             refs = [looks[k] for k in who if k in looks]
             t = p
+            look = st["look"] if who else st["look"].replace("people have simple friendly round faces with small dot eyes, objects and buildings are ordinary lifeless things without any eyes or faces, ", "realistic ordinary lifeless objects, no eyes, no faces, no smiles on anything, ")
             for k, v in st["cast"].items(): t = t.replace("{" + k + "}", v)
-            im = agnes(t + ". " + st["look"], list(dict.fromkeys(refs))[:3])
+            im = agnes(t + ". " + look, list(dict.fromkeys(refs))[:3])
             if im is None:
                 bad += 1; print("FAILED", name, flush=True); continue
             im.resize((1080, 1080), Image.LANCZOS).save(path, quality=92); print("made", name, im.size, flush=True); time.sleep(4)
