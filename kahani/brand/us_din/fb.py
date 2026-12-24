@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Schedules the "Us Din Kya Hua Tha" stories on that story page, and only there.
+
+    fb.py check NAME VIDEO     fb_gate.py and duplicate checks, posts nothing
+    fb.py post NAME VIDEO      the same checks, then schedules it FB_DELAY_MIN minutes after its YouTube time
+    fb.py list                 what the page has, scheduled posts included
+
+Captions: fb_captions.json. YouTube times: uploaded.json. Finished posts: uploaded_fb.json.
+"""
+import datetime as dt, json, os, subprocess, sys, time
+
+sys.path.insert(0, os.getcwd())
+import requests
+import dup_guard, fb_gate, yt_upload as Y
+
+PAGE, NAME_ON_FB = "1589723437550167", "Us Din Kya Hua Tha"
+D = "kahani/brand/us_din/"
+G = dup_guard.G
+REPO = os.environ.get("GITHUB_REPOSITORY", "masab9-oss/Islami-Waqiat")
+DELAY = int(os.environ.get("FB_DELAY_MIN", "15"))
+
+
+def load(name, default=None):
+    p = D + name
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else default
+
+
+def page_token():
+    acc = dup_guard._proxy("facebook", G + "me/accounts?fields=id,name,access_token")
+    acc = acc if isinstance(acc, list) else (acc or {}).get("data", [])
+    for a in acc:
+        if a["id"] == PAGE and a["name"] == NAME_ON_FB:
+            return a["access_token"]
+    raise SystemExit(f"page {NAME_ON_FB} is not in the Facebook connection")
+
+
+def get(tok, path, **q):
+    r = requests.get(G + path, params={"access_token": tok, **q}, timeout=60).json()
+    if "error" in r:
+        raise SystemExit(f"Facebook {path}: {r['error'].get('message')}")
+    return r
+
+
+def on_page(tok):
+    return get(tok, PAGE + "/videos", limit=100,
+               fields="id,title,description,length,published,scheduled_publish_time,status,permalink_url")["data"]
+
+
+def host(video, name):
+    """Facebook fetches the file from the public release fbtmp (cleaned after 7 days by fb_composio.py)."""
+    f = f"/tmp/usdin_{name}_{int(time.time())}.mp4"
+    subprocess.check_call(["cp", video, f])
+    if subprocess.run(["gh", "release", "view", "fbtmp", "-R", REPO], capture_output=True).returncode:
+        subprocess.check_call(["gh", "release", "create", "fbtmp", "-R", REPO, "--title", "FB temp",
+                               "--notes", "Temporary copies for Facebook to fetch. Auto-cleaned."])
+    subprocess.check_call(["gh", "release", "upload", "fbtmp", f, "-R", REPO])
+    return f"https://github.com/{REPO}/releases/download/fbtmp/{os.path.basename(f)}"
+
+
+def execute(slug, args):
+    out = Y.tool("COMPOSIO_MULTI_EXECUTE_TOOL", {"tools": [{"tool_slug": slug, "arguments": args}],
+                 "sync_response_to_workbench": False, "thought": "Schedule a story on its Facebook page"})
+    resp = (((out.get("data") or {}).get("results") or [{}])[0]).get("response") or {}
+    if not resp.get("successful"):
+        raise SystemExit(f"{slug} failed: {json.dumps(resp)[:500]}")
+    return resp.get("data") or {}
+
+
+def main():
+    cmd = sys.argv[1]
+    tok = page_token()
+    have = on_page(tok)
+    if cmd == "list":
+        for v in have:
+            t = v.get("scheduled_publish_time")
+            t = t if not isinstance(t, int) else dt.datetime.fromtimestamp(t, dt.timezone.utc).isoformat()
+            print("ON PAGE", v["id"], "published" if v.get("published") else "not published", t,
+                  (v.get("status") or {}).get("video_status"), v.get("length"),
+                  (v.get("description") or "").split("\n")[0])
+        return
+    name, video = sys.argv[2:4]
+    cap, done = load("fb_captions.json")[name], load("uploaded_fb.json", {})
+    first = dup_guard.norm(cap["text"])
+    bad = fb_gate.check(video, cap["text"])
+    if name in done:
+        bad.append("already in uploaded_fb.json")
+    if any(first in (dup_guard.norm(v.get("description")), dup_guard.norm(v.get("title"))) for v in have):
+        bad.append("already on the page")
+    at = dt.datetime.fromisoformat(load("uploaded.json")[name]["at"].replace("Z", "+00:00")) + dt.timedelta(minutes=DELAY)
+    if at.timestamp() < time.time() + 20 * 60:
+        bad.append(f"{at.isoformat()} is too soon to schedule")
+    dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]))
+    print("CHECK", name, f"{dur:.1f}s", at.isoformat(), "caption", len(cap["text"]), "->", "; ".join(bad) or "OK")
+    if bad:
+        sys.exit(1)
+    if cmd != "post":
+        return
+    a = {"page_id": PAGE, "file_url": host(video, name), "description": cap["text"], "title": cap["title"],
+         "scheduled_publish_time": int(at.timestamp())}
+    if dur <= 90:
+        r = execute("FACEBOOK_PUBLISH_PAGE_REEL", {**a, "video_state": "SCHEDULED"})
+    else:
+        r = execute("FACEBOOK_CREATE_VIDEO_POST", {**a, "published": False})
+    vid = r.get("id") or r.get("video_id") or (r.get("data") or {}).get("id")
+    if not vid:
+        raise SystemExit("no video id: " + json.dumps(r)[:300])
+    done[name] = {"id": vid, "at": at.isoformat().replace("+00:00", "Z")}
+    json.dump(done, open(D + "uploaded_fb.json", "w"), indent=1)
+    print("SCHEDULED", name, vid, done[name]["at"])
+
+
+main()

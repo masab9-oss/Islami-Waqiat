@@ -1,0 +1,39 @@
+name: Us Din Kya Hua Tha - Facebook page
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "check (posts nothing), post, or list", default: check, required: true}
+      items: {description: "in story order: name:build_run_id, e.g. ammi1:51431139400 ammi2:51559989472", default: ""}
+concurrency: {group: usdin-facebook, cancel-in-progress: false}
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: {contents: write, actions: read}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+      MODE: ${{ inputs.mode }}
+      ITEMS: ${{ inputs.items }}
+      F: kahani/brand/us_din/fb.py
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: |
+          pip install --quiet requests
+          if [ "$MODE" = list ]; then python3 -B $F list; exit; fi
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          git config user.name "kahani-bot"; git config user.email "actions@github.com"
+          bad=0
+          for i in $ITEMS; do
+            n=${i%%:*}; r=${i##*:}
+            gh run download "$r" -R "$GITHUB_REPOSITORY" -n kahani_ai -D "dl/$n"
+            python3 -B $F "$MODE" "$n" "$(find "dl/$n" -name '*.mp4' | head -1)" || { bad=1; [ "$MODE" = post ] && break; }
+            if [ "$MODE" = post ]; then
+              git add kahani/brand/us_din/uploaded_fb.json && git commit -qm "usdin: $n scheduled on Facebook"
+              git push -q || (git pull -q --rebase origin main && git push -q)
+            fi
+          done
+          [ "$MODE" = post ] && sleep 20
+          python3 -B $F list
+          exit $bad
