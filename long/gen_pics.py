@@ -23,6 +23,7 @@ GEN_MODELS = ["@cf/black-forest-labs/flux-1-schnell", "@cf/black-forest-labs/flu
 EYE_A = ["@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/mistralai/mistral-small-3.1-24b-instruct"]
 EYE_B = ["@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-3.2-11b-vision-instruct"]
 DEAD = set()
+STYLE_REF = "library/clips/20261210_AQADqRJrG3jO2VB-.jpg"   # Ep8 beat 12 (no odd person in it: references leak content)
 STATS = {"made": 0, "checks": 0}
 
 
@@ -94,6 +95,12 @@ def agnes(prompt):
     """Agnes AI (free trial price, no card): first choice when AGNES_KEY is set."""
     from PIL import Image
     body = {"model": "agnes-image-2.5-flash", "prompt": prompt[:2000], "size": "1K", "ratio": "16:9", "return_base64": True}
+    ref = os.path.join(ROOT, STYLE_REF)
+    if os.path.exists(ref):   # 24 Dec test: one old Seerah picture as style reference stopped faces/white robes
+        body.pop("return_base64")
+        body["prompt"] = prompt[:1800] + " Use the reference picture only for the drawing style; draw a completely new scene."
+        body["extra_body"] = {"image": ["data:image/jpeg;base64," + base64.b64encode(open(ref, "rb").read()).decode()],
+                              "response_format": "b64_json"}
     for _ in range(3):
         try:
             r = json.loads(urllib.request.urlopen(urllib.request.Request("https://apihub.agnes-ai.com/v1/images/generations",
