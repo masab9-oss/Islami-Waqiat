@@ -35,7 +35,7 @@
   {
    "text": "میرے ابو نے، تین سو لوگوں کے سامنے، میرا جھوٹ بچا لیا۔",
    "sfx": [],
-   "prompt": "{kamran} on the wedding stage staring with guilt and disbelief, eyes shining, closed mouth, warm light"
+   "prompt": "close-up of a handsome 27-year-old Pakistani groom with neat black hair, light stubble, ivory sherwani with gold buttons, on a wedding stage, a single tear in his eye, guilty heartbroken face, eyebrows drawn together, closed mouth, looking down to the left, blurred marigold flowers and fairy lights behind him, no other people"
   },
   {
    "text": "یہ وہی ابو تھے، جو راتوں کو لوگوں کی گاڑیاں دھوتے تھے، تاکہ میری پڑھائی نہ رکے۔",
@@ -65,7 +65,7 @@
    "sfx": [],
    "prompts": [
     "seen from behind: {abbu} walking away slowly with a stack of plates through a warmly lit Pakistani wedding hall with marigold flowers and fairy lights, shoulders bent",
-    "close-up of {kamran} with closed eyes and one hand on his chest, relieved and ashamed at once"
+    "close-up of a handsome 27-year-old Pakistani groom with neat black hair, light stubble, ivory sherwani with gold buttons, eyes closed, head bowed, one hand flat on his chest, breathing out, ashamed face, closed mouth, blurred marigold flowers and fairy lights behind him, no other people"
    ]
   },
   {
@@ -94,7 +94,7 @@
     ]
    ],
    "prompts": [
-    "wide view of a warmly lit Pakistani wedding hall with marigold flowers and fairy lights, all guests staring at one point with shocked faces, women with covered heads",
+    "wide view of a warmly lit Pakistani wedding hall with marigold flowers and fairy lights, many Pakistani guests at round tables, men with moustaches in white shalwar kameez and dark waistcoats, a few women with covered heads, all staring in the same direction with shocked silent faces",
     "extreme close-up of a black waistcoat of a waiter with a small blank shiny brass name badge pinned on the chest, no letters, dramatic light"
    ]
   },
@@ -106,12 +106,12 @@
      0.35
     ]
    ],
-   "prompt": "{abbu} covering the badge on his chest with one trembling hand, frightened ashamed face, closed mouth"
+   "prompt": "a thin 62-year-old Pakistani waiter with short grey hair, a grey moustache, white shirt, black waistcoat and black bow tie, in a warmly lit Pakistani wedding hall with marigold flowers and fairy lights, frightened ashamed face, eyes wide and lowered, shoulders pulled in, quickly pressing his flat right hand over a small brass badge on the chest of his waistcoat, closed mouth"
   },
   {
    "text": "پھر بہت آہستہ سے بولے۔ مرحوم لکھا رہنے دیں، مولوی صاحب۔ بچے کی خوشی کا دن ہے۔",
    "sfx": [],
-   "prompt": "close-up of {abbu} with tears on his cheeks and a loving gentle smile, hands joined in a request, golden light"
+   "prompt": "close-up of a thin 62-year-old Pakistani waiter with short grey hair, a grey moustache, white shirt, black waistcoat and black bow tie, tears running down his cheeks, a gentle loving smile with closed mouth, both palms pressed together in a humble request, soft golden light, blurred fairy lights behind"
   },
   {
    "text": "پھر ثنا نے ایک ایسی شرط رکھی، جو کسی دلہن نے کبھی نہ رکھی ہوگی۔ پارٹ تھری کے لیے، کمنٹ میں لکھیں، شرط۔",
