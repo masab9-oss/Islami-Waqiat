@@ -31,9 +31,10 @@ def log(*a):
 
 
 # ------------------------------------------------------------------ prompts (same text Masab pasted into Flow)
-ORB = ("a small round glowing orb of pure white light floating at chest height, like a soft lantern glow, "
-       "with NO human shape, no head, no shoulders, no body, no robe, no silhouette inside or around it")
-LIGHT_RULE = " STRICT RULES: the white light is one single plain round ball of glow, never a person, never two balls, never a head-and-body shape."
+ORB = ("a soft radiant glow of pure white light resting on the ground, about as tall as a standing person, misty glowing edges "
+       "and gentle rays spreading around it, brighter than everything else, like the holy light in a sacred scene; it is NOT a "
+       "ball, NOT the sun or moon, and has no head, no shoulders, no body, no robe, no silhouette inside it")
+LIGHT_RULE = " STRICT RULES: the holy white light is one soft misty glow on the ground among the people, never a ball in the sky, never a person, never a head-and-body shape."
 NO_LIGHT = " STRICT RULES: there is NO glowing ball or orb of light anywhere in this picture."
 RULES = (" No person in the picture wears all-white clothes: everyone wears brown, grey, dark or coloured cloaks."
          " Every person's head, hair and face are fully wrapped in cloth: no hair visible, no face visible."
@@ -295,7 +296,7 @@ def check2_adab(jpg, beat):
         return False, "checker gave no answer", None
     bad = [k for k in ("face", "hair", "white_robed", "figure_in_light", "text", "modern", "haram") if r.get(k) is True]
     if not bad and "white light" in beat["scene"].lower():   # the Prophet's light must really be there, and only as a glow
-        r2 = ask_eye(EYE_A, jpg, 'Is there a clearly visible round glow of white light in this picture, and is it only a glow '
+        r2 = ask_eye(EYE_A, jpg, 'Is there a clearly visible soft glow of white light standing on the ground near the people (not the sun or moon in the sky), and is it only a glow '
                      '(no human shape, head, shoulders or body inside it, not two stacked balls)? {"glow": true/false, "human_shape": true/false}')
         if r2 is None or r2.get("glow") is not True or r2.get("human_shape") is True:
             bad.append("light_missing_or_human_shaped")
