@@ -1,6 +1,6 @@
 """Voice by VoxCPM2 (open model, runs on this machine, no key, no limit). One designed speaker for every line.
 Each line is heard by Whisper; saves voice/NN.wav and voice/words.json (word times)."""
-import difflib, json, os, re, time
+import difflib, json, os, re, subprocess, time
 import numpy as np, soundfile as sf
 from voxcpm import VoxCPM
 from faster_whisper import WhisperModel
@@ -8,6 +8,9 @@ D = os.path.dirname(os.path.abspath(__file__)); V = D + "/voice"; os.makedirs(V,
 st = json.load(open(D + "/joota.json"))
 m = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False); sr = m.tts_model.sample_rate
 w = WhisperModel("medium", device="cpu", compute_type="int8")
+def hear(p):   # decoded here: faster-whisper's own reader breaks with the runner's PyAV
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 norm = lambda t: re.sub(r"[^\u0904-\u0939\u0958-\u0961\u093e-\u094c]", "", t.replace("\u093c", ""))
 DESC = "(A warm young South Asian man, deep calm voice, talking quietly and sincerely to a close friend, clear natural pace)"
 ref, meta, t0 = None, [], time.time()
@@ -18,7 +21,7 @@ for i, s in enumerate(st["shots"]):
         a = np.asarray(m.generate(text=("" if ref else DESC) + s["hi"], cfg_value=2.0, inference_timesteps=10, **kw), np.float32)
         nz = np.where(np.abs(a) > 0.01)[0]; a = a[max(0, nz[0] - sr // 25): nz[-1] + sr // 12]
         sf.write("t.wav", a, sr)
-        ws = [(x.word, x.start, x.end) for g in w.transcribe("t.wav", language="hi", word_timestamps=True)[0] for x in g.words]
+        ws = [(x.word, x.start, x.end) for g in w.transcribe(hear("t.wav"), language="hi", word_timestamps=True)[0] for x in g.words]
         r = difflib.SequenceMatcher(None, norm(s["hi"]), norm("".join(x[0] for x in ws)), autojunk=False).ratio()
         rate = len(a) / sr / max(1, len(s["hi"]))
         score = r - (0.3 if rate > 0.16 else 0)
