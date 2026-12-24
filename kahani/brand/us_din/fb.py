@@ -57,6 +57,16 @@ def host(video, name):
     return f"https://github.com/{REPO}/releases/download/fbtmp/{os.path.basename(f)}"
 
 
+def no_dark_start(video):
+    """The stories fade in from black over 0.3 s, which fb_gate.py refuses: hold the first full frame instead. Sound untouched."""
+    out = video[:-4] + "_fb.mp4"
+    subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", video, "-vf",
+                           "trim=start_frame=11,setpts=PTS-STARTPTS,tpad=start=11:start_mode=clone",
+                           "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p",
+                           "-c:a", "copy", "-movflags", "+faststart", out])
+    return out
+
+
 def execute(slug, args):
     out = Y.tool("COMPOSIO_MULTI_EXECUTE_TOOL", {"tools": [{"tool_slug": slug, "arguments": args}],
                  "sync_response_to_workbench": False, "thought": "Schedule a story on its Facebook page"})
@@ -78,7 +88,7 @@ def main():
                   (v.get("status") or {}).get("video_status"), v.get("length"),
                   (v.get("description") or "").split("\n")[0])
         return
-    name, video = sys.argv[2:4]
+    name, video = sys.argv[2], no_dark_start(sys.argv[3])
     cap, done = load("fb_captions.json")[name], load("uploaded_fb.json", {})
     first = dup_guard.norm(cap["text"])
     bad = fb_gate.check(video, cap["text"])
