@@ -62,13 +62,16 @@ def shot_from_clip(clip, d, out):
 
 
 CHARON_MODELS = ["gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview"]
-PAUSE = ("Keep exactly the same voice, pitch and warmth from the first line to the last. "
-         "Between paragraphs, take a clear, calm pause of about two seconds before continuing. ")
+PAUSE = ("Keep exactly the same voice, pitch, pace and warmth from the first line to the last. "
+         "Between paragraphs, take a short calm pause of about one second before continuing. ")
+INNER_MAX = 0.8   # Masab 24 Dec: long silences inside the narration felt like gaps; any pause longer than this is shortened
+INNER_KEEP = 0.5
 GAP = 0.45     # natural gap kept between beats after the long marker pauses are shortened
 CUTS = {}      # audio file -> beat boundaries found before shortening
 GROUPS = []   # beat texts of each voice part, filled in main()
 
 
+PART_CHARS = int(os.environ.get("PART_CHARS", "99999"))   # Masab 24 Dec: the voice changed between parts -> whole episode in ONE request
 CACHE = os.path.join(HERE, "voice_cache")   # saved Charon parts, reused on every rebuild (no Gemini call)
 
 
@@ -99,7 +102,7 @@ def _speak_one(text, path, model):
             try:
                 req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
                                              data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
-                r = json.loads(urllib.request.urlopen(req, timeout=240).read())
+                r = json.loads(urllib.request.urlopen(req, timeout=900).read())
                 c0 = (r.get("candidates") or [{}])[0]
                 if "content" not in c0:
                     print("no audio:", c0.get("finishReason"), json.dumps(r.get("promptFeedback", {}))[:200], "chars", len(text), flush=True)
@@ -338,16 +341,34 @@ def tighten(audio, texts):
     so every part flows and sounds the same. Remembers where each beat now starts."""
     cuts, sil = align_cuts(texts, audio)
     dmap = {round(c, 3): d for c, d in sil}
-    keep, t0, new_cuts, pos = [], 0.0, [], 0.0
+    rem = []                                   # (a, b) stretches of silence to take out
     for c in cuts:
         d = dmap.get(round(c, 3), 0.0)
         if d > GAP:
-            cut_a, cut_b = c - d / 2 + GAP / 2, c + d / 2 - GAP / 2     # remove the middle of the pause
-        else:
-            cut_a = cut_b = c
-        keep.append((t0, cut_a)); pos += cut_a - t0
-        new_cuts.append(pos); t0 = cut_b
-    L = END.get(audio, M.dur(audio)); keep.append((t0, L)); pos += L - t0
+            rem.append((c - d / 2 + GAP / 2, c + d / 2 - GAP / 2))     # remove the middle of the pause
+    L = END.get(audio, M.dur(audio))
+    det = subprocess.run(["ffmpeg", "-v", "info", "-i", audio, "-af", f"silencedetect=n=-40dB:d={INNER_MAX}", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    import re as _re
+    starts = [float(x) for x in _re.findall(r"silence_start: ([0-9.]+)", det)]
+    ends = [float(x) for x in _re.findall(r"silence_end: ([0-9.]+)", det)]
+    for a, b in zip(starts, ends):               # long pauses inside a beat: keep only INNER_KEEP
+        if b > L or any(not (b <= ra or a >= rb) for ra, rb in rem) or any(a < c < b for c in cuts):
+            continue
+        rem.append((a + INNER_KEEP / 2, b - INNER_KEEP / 2))
+    rem.sort()
+    keep, t0 = [], 0.0
+    for a, b in rem:
+        if a > t0:
+            keep.append((t0, a))
+        t0 = max(t0, b)
+    keep.append((t0, L))
+    def moved(x):                               # where a time ends up after the cuts
+        return x - sum(min(b, x) - a for a, b in rem if a < x)
+    new_cuts = [moved(c) for c in cuts]
+    pos = sum(b - a for a, b in keep)
+    if rem:
+        print(f"pauses shortened: {len(rem)}, {sum(b - a for a, b in rem):.1f}s taken out", flush=True)
     import numpy as np      # cut the samples ourselves (ffmpeg aselect did not shorten on the CI runner)
     SR = 24000
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", audio, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"],
@@ -416,7 +437,7 @@ def main(ep_path):
     sc = [si for si, s_ in enumerate(ep["scenes"]) for _ in s_["beats"]]
     for i, b in enumerate(beats):
         cur.append(i)
-        if sum(len(beats[k]["text"]) for k in cur) > 1300 and (i + 1 == len(beats) or sc[i + 1] != sc[i]):
+        if sum(len(beats[k]["text"]) for k in cur) > PART_CHARS and (i + 1 == len(beats) or sc[i + 1] != sc[i]):
             groups.append(cur); cur = []
     if cur:
         groups.append(cur)
