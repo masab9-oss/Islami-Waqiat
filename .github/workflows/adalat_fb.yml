@@ -2,7 +2,7 @@ name: Sher Ki Adalat - Facebook page
 on:
   workflow_dispatch:
     inputs:
-      mode: {description: "cover, check (posts nothing), post, or list", default: check, required: true}
+      mode: {description: "cover, links, check (posts nothing), post, or list", default: check, required: true}
       items: {description: "in order: name:adalat.yml_run_id, e.g. machhar:51416827171 murgi:51567112318", default: ""}
 concurrency: {group: adalat-facebook, cancel-in-progress: false}
 jobs:
@@ -21,8 +21,8 @@ jobs:
         with: {ref: main}
       - run: |
           pip install --quiet requests
-          if [ "$MODE" = cover ]; then python3 -B $F cover; fi
-          if [ "$MODE" = cover ] || [ "$MODE" = list ]; then python3 -B $F list; exit; fi
+          if [ "$MODE" = cover ] || [ "$MODE" = links ]; then python3 -B $F "$MODE"; fi
+          if [ "$MODE" = cover ] || [ "$MODE" = links ] || [ "$MODE" = list ]; then python3 -B $F list; exit; fi
           command -v ffmpeg >/dev/null || for i in 1 2 3; do
             sudo timeout -k 5 150 bash -c 'apt-get update -qq && apt-get install -y -qq ffmpeg >/dev/null' && break; sleep 5
           done

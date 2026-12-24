@@ -4,9 +4,10 @@
     fb.py cover                sets brand/fb_cover.jpg as the page cover
     fb.py check NAME VIDEO     fb_gate.py and duplicate checks, posts nothing
     fb.py post NAME VIDEO      the same checks, then schedules it FB_DELAY_MIN minutes after its YouTube time
+    fb.py links                edits posts already on the page (live or scheduled) that lack their YouTube link
     fb.py list                 page details and videos, scheduled ones included
 
-Captions: fb_captions.json. YouTube times: uploaded.json. Finished posts: uploaded_fb.json.
+Captions: fb_captions.json; the video's own YouTube link goes in under the first line (Masab, 24 Dec). YouTube times: uploaded.json. Finished posts: uploaded_fb.json.
 """
 import datetime as dt, json, os, subprocess, sys, time
 
@@ -24,6 +25,22 @@ DELAY = int(os.environ.get("FB_DELAY_MIN", "15"))
 def load(name, default=None):
     p = D + name
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else default
+
+
+def caption(name):
+    first, rest = load("fb_captions.json")[name]["text"].split("\n", 1)
+    return f"{first}\n▶️ YouTube: https://youtube.com/shorts/{load('uploaded.json')[name]['id']}\n{rest}"
+
+
+def links(tok):
+    for name, x in load("uploaded_fb.json", {}).items():
+        want, now = caption(name), get(tok, x["id"], fields="description").get("description") or ""
+        if now.strip() == want:
+            print("LINK already there", name)
+            continue
+        if len(want) > 400:
+            raise SystemExit(f"{name}: caption is {len(want)} characters")
+        print("LINK", name, len(want), answer(requests.post(G + x["id"], data={"access_token": tok, "description": want}, timeout=60), "edit"))
 
 
 def page_token():
@@ -80,6 +97,8 @@ def main():
     tok = page_token()
     if cmd == "cover":
         return cover(tok)
+    if cmd == "links":
+        return links(tok)
     have = on_page(tok)
     if cmd == "list":
         p = get(tok, PAGE, fields="name,about,description,website,cover,category,picture{is_silhouette}")
@@ -93,12 +112,13 @@ def main():
             t = v.get("scheduled_publish_time")
             t = t if not isinstance(t, int) else dt.datetime.fromtimestamp(t, dt.timezone.utc).isoformat()
             print("ON PAGE", v["id"], "published" if v.get("published") else "not published", t,
-                  (v.get("status") or {}).get("video_status"), v.get("length"), (v.get("description") or "").split("\n")[0])
+                  (v.get("status") or {}).get("video_status"), v.get("length"), " / ".join((v.get("description") or "").split("\n")[:2]))
         return
     name, video = sys.argv[2], sys.argv[3]
     cap, done = load("fb_captions.json")[name], load("uploaded_fb.json", {})
-    first = dup_guard.norm(cap["text"])
-    bad = fb_gate.check(video, cap["text"])
+    text = caption(name)
+    first = dup_guard.norm(text)
+    bad = fb_gate.check(video, text)
     if name in done:
         bad.append("already in uploaded_fb.json")
     if any(first in (dup_guard.norm(v.get("description")), dup_guard.norm(v.get("title"))) for v in have):
@@ -109,12 +129,12 @@ def main():
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]))
     if dur > 90:
         bad.append(f"{dur:.0f}s is too long for a Reel")
-    print("CHECK", name, f"{dur:.1f}s", at.isoformat(), "caption", len(cap["text"]), "->", "; ".join(bad) or "OK")
+    print("CHECK", name, f"{dur:.1f}s", at.isoformat(), "caption", len(text), "->", "; ".join(bad) or "OK")
     if bad:
         sys.exit(1)
     if cmd != "post":
         return
-    r = reel({"page_id": PAGE, "file_url": host(video, name), "description": cap["text"], "title": cap["title"],
+    r = reel({"page_id": PAGE, "file_url": host(video, name), "description": text, "title": cap["title"],
               "video_state": "SCHEDULED", "scheduled_publish_time": int(at.timestamp())})
     vid = r.get("id") or r.get("video_id") or (r.get("data") or {}).get("id")
     if not vid:
