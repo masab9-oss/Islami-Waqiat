@@ -38,7 +38,7 @@
    "prompts": [
     "{bilal} sitting on a kitchen floor leaning on the wall, remembering, sad face",
     "a broken window at night with moonlight, a thin teenage boy climbing in, seen from inside a dark room",
-    "a sick old Pakistani mother lying under a blanket on a charpai in a very poor room, head covered, an empty cold clay stove beside her"
+    "a sick tired old Pakistani woman lying awake under a blanket on a charpai in a very poor room, her pale face clearly visible, eyes open, grey dupatta around her hair, an empty cold clay stove without fire beside her"
    ],
    "f_words": [
     "فرش"
@@ -55,7 +55,7 @@
    ],
    "prompts": [
     "{abbu} sitting calmly on a chair in a dark moonlit kitchen holding a glass of water, amused smile",
-    "{abbu} pointing politely towards a door with one hand, kind smile; {bilal} frozen beside a window with one leg up, terrified face, funny moment"
+    "funny night scene in blue moonlight, no lamp: {bilal} on the right is climbing out of an open window with one leg over the sill, frozen, looking back with a terrified face; {abbu} on the left politely points the other way to a wooden door with a kind smile"
    ],
    "f_words": [
     "طرف"
@@ -77,7 +77,7 @@
   {
    "text": "بھائی، میں گیارہ دفعہ آیا۔ ڈبہ کبھی خالی نہیں ملا۔",
    "sfx": [],
-   "prompt": "{abbu} secretly putting folded banknotes into a round steel flour tin at night, gentle smile, golden light",
+   "prompt": "{abbu} secretly putting one folded light-blue currency note with a blurred ornamental pattern into a round steel flour tin at night, gentle closed-mouth smile, looking down at the tin, golden light, no numbers, no portraits on the note",
    "f_words": [
     "دفعہ"
    ]
@@ -115,7 +115,7 @@
    "text": "امی نے چابی اٹھائی، اور واپس اس کی مٹھی میں دے دی۔ چابی چور لوٹاتے ہیں۔ بیٹے نہیں لوٹاتے۔",
    "sfx": [],
    "prompts": [
-    "close-up of an old mother's wrinkled hands closing a young man's grease-stained fingers around a brass key, warm light",
+    "extreme close-up of four hands only: two wrinkled old hands with light-blue sleeves gently fold the fingers of a young man's grease-stained hand around an old brass key, warm light, no faces, no heads",
     "side view: {ammi} on the right looking up at {bilal} on the left with loving tearful eyes, he is crying, warm kitchen light"
    ]
   },
@@ -138,7 +138,7 @@
      0.45
     ]
    ],
-   "prompt": "{hamza} sitting on the floor at a dastarkhwan with bowls of food in a sunny room, turning his head to look at the door with a smile, closed mouth"
+   "prompt": "{hamza} sitting on the floor at a dastarkhwan with bowls of food in a bright sunny room, turning his head to the door with a big happy smile and bright eyes; the expression must be completely different from the reference image"
   },
   {
    "text": "امی نے باورچی خانے سے آواز لگائی۔ حمزہ، ایک پلیٹ اور رکھ دو۔ چوہا آ گیا ہے۔",
@@ -149,14 +149,14 @@
     ]
    ],
    "prompts": [
-    "{ammi} in a sunny kitchen holding a pot of food, turning around with a big happy smile",
-    "{bilal} in clean clothes standing in an open sunny doorway holding a box of sweets and an old brass key, shy happy smile"
+    "{ammi} in a sunny kitchen carrying a big steaming pot of biryani with both hands, looking over her shoulder, laughing happily, no money, no tin; the expression must be completely different from the reference image",
+    "{bilal} standing in an open doorway in bright daylight, holding a box of sweets, grinning with a big joyful smile, head up, bright eyes looking straight ahead; the expression must be completely different from the reference image"
    ]
   },
   {
    "text": "کہانی کیسی لگی؟ کمنٹ میں ضرور بتائیں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
    "sfx": [],
-   "prompt": "seen through a window at sunset: a happy Pakistani family of three, {ammi}, {hamza} and {bilal}, eating together on a dastarkhwan, one empty cushion with a white prayer cap on it",
+   "prompt": "joyful scene at sunset in a warm room: {ammi}, {hamza} and {bilal} sit around a dastarkhwan full of food, all three laughing out loud and eating together, happy bright faces; beside them an empty cushion with a white prayer cap on it; the expression must be completely different from the reference image",
    "say": "کہانی کیسی لگی؟ کمنٹ میں ضرور بتائیں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
    "f_words": [
     "follow"
