@@ -43,8 +43,11 @@ def get(tok, path, **q):
 
 
 def on_page(tok):
-    return get(tok, PAGE + "/videos", limit=100,
-               fields="id,title,description,length,published,scheduled_publish_time,status,permalink_url")["data"]
+    """The /videos list leaves scheduled ones out, so the recorded ones are read by id too."""
+    f = "id,title,description,length,published,scheduled_publish_time,status,permalink_url"
+    have = get(tok, PAGE + "/videos", limit=100, fields=f)["data"]
+    ids = {v["id"] for v in have}
+    return have + [get(tok, d["id"], fields=f) for d in load("uploaded_fb.json", {}).values() if d["id"] not in ids]
 
 
 def host(video, name):
