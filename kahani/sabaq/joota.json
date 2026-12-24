@@ -156,7 +156,7 @@
    "text": "Kutte ne paani piya, aur Allah ne us aadmi ko bakhsh diya.",
    "hi": "कुत्ते ने पानी पिया, और अल्लाह ने उस आदमी को बख़्श दिया.",
    "prompts": [
-    "{admi} kneeling low on the sand, holding one simple old brown leather slip-on shoe without laces full of water in both hands like a bowl right under the dog's mouth, {kutta} with its muzzle inside the shoe drinking the water, old stone well behind them, warm golden evening light",
+    "side view: {admi} kneeling on the sand and stretching out both hands, holding up one long brown leather shoe with a clear toe, heel and sole, filled with water; {kutta} drinks the water from the opening of this shoe with its tongue; it is a shoe, not a bowl; old stone well behind them, warm golden evening light",
     "wide golden sunrise over a peaceful desert with an old open stone well, one simple old brown leather slip-on shoe without laces standing beside it, sky opening with soft clouds, nobody around"
    ],
    "sfx": [
@@ -231,7 +231,7 @@
    "text": "Nabi ﷺ se poocha gaya, kya jaanwaron par bhi ajar hai?",
    "hi": "नबी सल्लल्लाहु अलैहि वसल्लम से पूछा गया, क्या जानवरों पर भी अज्र है?",
    "prompts": [
-    "small brown sparrows, a cat and two goats drinking together at a small stone water basin under a date palm in an old desert town, morning, no people"
+    "two white goats with lowered heads and three small brown sparrows, all drinking with their mouths in the water of a small stone basin under a date palm in an old desert town, morning, no people"
    ],
    "sfx": [
     [
