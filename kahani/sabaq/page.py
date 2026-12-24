@@ -29,3 +29,8 @@ if sys.argv[1] == "art":
     r = post(PAGE + "/photos", "cover upload", files={"source": open(D + "cover.jpg", "rb")}, published="false")
     if r.get("id"): post(PAGE, "cover", cover=r["id"], no_feed_story="true")
     time.sleep(10); show("after")
+if sys.argv[1] == "pic":
+    post(PAGE + "/picture", "profile picture", files={"source": open(D + "profile.jpg", "rb")}, no_feed_story="true")
+    time.sleep(12)
+    u = requests.get(G + PAGE + "/picture", params={"access_token": tok, "width": 480, "redirect": "0"}, timeout=60).json()["data"]
+    open(D + "live_picture.jpg", "wb").write(requests.get(u["url"], timeout=60).content)   # read back what the page shows now

@@ -34,7 +34,7 @@ jobs:
         run: |
           pip install --quiet requests; mkdir -p kahani/sabaq/page
           python -B kahani/sabaq/page.py "${MODE#page_}"
-      - if: always() && (inputs.story == 'pics' || inputs.story == 'voice' || inputs.story == 'page_bio')
+      - if: always() && (inputs.story == 'pics' || inputs.story == 'voice' || inputs.story == 'page_pic')
         run: |
           git config user.name "kahani-bot"; git config user.email "actions@github.com"
           git add kahani/sabaq && git diff --cached --quiet && exit 0
