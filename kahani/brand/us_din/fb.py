@@ -4,6 +4,7 @@
     fb.py check NAME VIDEO     fb_gate.py and duplicate checks, posts nothing
     fb.py post NAME VIDEO      the same checks, then schedules it FB_DELAY_MIN minutes after its YouTube time
     fb.py list                 what the page has, scheduled posts included
+    fb.py cover                sets fb_cover.jpg as the page's cover picture (Composio has no tool for this)
 
 Captions: fb_captions.json. YouTube times: uploaded.json. Finished posts: uploaded_fb.json.
 """
@@ -62,7 +63,7 @@ def no_dark_start(video):
     out = video[:-4] + "_fb.mp4"
     subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", video, "-vf",
                            "trim=start_frame=11,setpts=PTS-STARTPTS,tpad=start=11:start_mode=clone",
-                           "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p",
+                           "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p",
                            "-c:a", "copy", "-movflags", "+faststart", out])
     return out
 
@@ -80,6 +81,17 @@ def main():
     cmd = sys.argv[1]
     tok = page_token()
     have = on_page(tok)
+    if cmd == "cover":
+        r = requests.post(G + PAGE + "/photos", data={"access_token": tok, "published": "false"},
+                          files={"source": open(D + "fb_cover.jpg", "rb")}, timeout=120).json()
+        if "id" not in r:
+            raise SystemExit(f"cover upload: {(r.get('error') or {}).get('message')}")
+        r = requests.post(G + PAGE, data={"access_token": tok, "cover": r["id"], "no_feed_story": "true"}, timeout=60).json()
+        if not r.get("success"):
+            raise SystemExit(f"cover: {(r.get('error') or {}).get('message')}")
+        time.sleep(10)
+        print("COVER", (get(tok, PAGE, fields="cover").get("cover") or {}).get("id"))
+        return
     if cmd == "list":
         for v in have:
             t = v.get("scheduled_publish_time")
