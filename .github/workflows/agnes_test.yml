@@ -1,4 +1,4 @@
-name: Test the official FLUX.2 klein Space (3 pictures, nothing saved or sent)
+name: List free official AI Spaces (read only, nothing saved or sent)
 on:
   push:
     branches: [agnes-test]
@@ -9,9 +9,5 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with: {ref: main, path: m, sparse-checkout: long}
-      - run: pip install --quiet pillow gradio_client
-      - env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python -u hf_klein_test.py
+      - run: pip install --quiet huggingface_hub
+      - run: python -u hf_list.py
