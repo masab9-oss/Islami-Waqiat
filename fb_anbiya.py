@@ -116,9 +116,24 @@ makes it confusing or misleading) and easy to follow? Answer only JSON: {{"ok": 
 
 
 def ask(prompt):
+    """24 Dec: pehla asli run 18 min LLM ke intezar mein phans kar job timeout se mar gaya. Ab sirf tez raaste,
+    har ek par chhota waqt; Gemini sirf ek key, ek koshish (us ke 429 par 20 s neend wala raasta nahi)."""
     import scout
-    for fn in (scout._groq, scout._cf, scout._gemini):
+    import time as _t
+    def gem(p):
+        k = os.environ.get("GEMINI_KEY", "").strip()
+        if not k:
+            return ""
+        try:
+            r = scout._post(f"https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key={k}",
+                            {"contents": [{"parts": [{"text": p}]}]}, {}, timeout=40)
+            return r["candidates"][0]["content"]["parts"][0]["text"]
+        except Exception as e:  # noqa: BLE001
+            print("gemini", str(e)[:80]); return ""
+    for name, fn in (("groq", scout._groq), ("cf", scout._cf), ("gemini", gem)):
+        t0 = _t.time()
         j = scout._json(fn(prompt), "{")
+        print(f"  {name}: {'JSON' if isinstance(j, dict) else 'nahi'} ({_t.time() - t0:.0f}s)", flush=True)
         if isinstance(j, dict):
             return j
     return None
@@ -128,7 +143,7 @@ def plan(us, cta_i):
     story = [i for i in range(len(us)) if i not in cta_i]
     lines = "\n".join(f"{i}. ({us[i]['d']:.1f}s){' CTA' if i in cta_i else ''} {us[i]['text']}" for i in range(len(us)))
     orig = " ".join(us[i]["text"] for i in story)
-    for _ in range(3):
+    for _ in range(2):
         j = ask(PICK.format(units=lines, tmax=TEASER_MAX, mn=45, mx=MAX_LEN))
         print("AI pick:", j)
         try:
