@@ -71,7 +71,7 @@ CUTS = {}      # audio file -> beat boundaries found before shortening
 GROUPS = []   # beat texts of each voice part, filled in main()
 
 
-PART_CHARS = int(os.environ.get("PART_CHARS", "99999"))   # Masab 24 Dec: the voice changed between parts -> whole episode in ONE request
+PART_CHARS = int(os.environ.get("PART_CHARS", "1300"))   # 24 Dec: one request for a whole episode (3809 chars) is refused by 2.5-flash-tts (OTHER) and halves come back cut; keep ~1300-char parts
 CACHE = os.path.join(HERE, "voice_cache")   # saved Charon parts, reused on every rebuild (no Gemini call)
 
 
