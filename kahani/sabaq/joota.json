@@ -49,7 +49,8 @@
      "heartbeat",
      0.2
     ]
-   ]
+   ],
+   "ref": "Sahih Bukhari 173, 2466"
   },
   {
    "text": "Woh raaste mein tha, pyaas se bura haal.",
@@ -66,7 +67,8 @@
      "wind",
      0.12
     ]
-   ]
+   ],
+   "ref": "Sahih Bukhari 173, 2466"
   },
   {
    "text": "Ek kuan mila. Neeche utra, paani piya, aur bahar aa gaya.",
@@ -80,7 +82,8 @@
      "plop",
      0.35
     ]
-   ]
+   ],
+   "ref": "Sahih Bukhari 173, 2466"
   },
   {
    "text": "Bahar ek kutta tha. Pyaas se geeli mitti chaat raha tha.",
@@ -94,7 +97,8 @@
      "wind",
      0.15
     ]
-   ]
+   ],
+   "ref": "Sahih Bukhari 173, 2466"
   },
   {
    "text": "Woh chala jaata, to kisne dekhna tha?",
@@ -107,7 +111,8 @@
      "wind",
      0.15
     ]
-   ]
+   ],
+   "ref": "Sahih Bukhari 173, 2466"
   },
   {
    "text": "Par usne socha, isko bhi wahi pyaas lagi hai, jo mujhe lagi thi.",
@@ -115,7 +120,8 @@
    "prompts": [
     "{admi} crouching down in the desert sand, eye to eye with {kutta}, his face full of mercy"
    ],
-   "sfx": []
+   "sfx": [],
+   "ref": "Sahih Bukhari 173, 2466"
   },
   {
    "text": "Woh dobara kuen mein utra. Joote mein paani bhara.",
@@ -129,7 +135,8 @@
      "plop",
      0.4
     ]
-   ]
+   ],
+   "ref": "Sahih Bukhari 173, 2466"
   },
   {
    "text": "Joota daanton mein pakra, aur upar charh aaya.",
@@ -142,7 +149,8 @@
      "plop",
      0.3
     ]
-   ]
+   ],
+   "ref": "Sahih Bukhari 173, 2466"
   },
   {
    "text": "Kutte ne paani piya, aur Allah ne us aadmi ko bakhsh diya.",
@@ -156,7 +164,8 @@
      "win",
      0.22
     ]
-   ]
+   ],
+   "ref": "Sahih Bukhari 173, 2466"
   },
   {
    "text": "Ab yeh suno. Aaj, dopahar ke do baj rahe hain.",
@@ -229,7 +238,8 @@
      "birds",
      0.15
     ]
-   ]
+   ],
+   "ref": "Sahih Bukhari 2466"
   },
   {
    "text": "Aap ﷺ ne bataya, har jaandar ke saath bhalai mein ajar hai.",
@@ -242,7 +252,8 @@
      "birds",
      0.15
     ]
-   ]
+   ],
+   "ref": "Sahih Bukhari 2466"
   },
   {
    "text": "To socho. Agar ek kutte ko paani pilana itna bara hai, to ek insaan ko?",

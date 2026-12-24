@@ -32,9 +32,10 @@ L = [
  ("Us aadmi ke paas bhi bas ek joota tha.", "उस आदमी के पास भी बस एक जूता था.", ["{admi} walking away into a golden sunset desert, one shoe on and carrying the other shoe in his hand, {kutta} walking beside him, seen from behind"], [["walk", .3]]),
  ("Ab batao. Jannat ki qeemat kya hai?", "अब बताओ. जन्नत की क़ीमत क्या है?", ["an old stone well at golden sunrise with one worn brown leather shoe on its edge, water dripping from it, calm desert, nobody around"], [["boom", .3]]),
 ]
+REF = {**{i: "Sahih Bukhari 173, 2466" for i in range(3, 12)}, 17: "Sahih Bukhari 2466", 18: "Sahih Bukhari 2466"}
 LOOK = ("warm 2D storybook cartoon illustration, clean dark outlines, simple friendly round faces with small dot eyes, soft painted light and shadow, "
         "rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark")
-shots = [{"text": r, "hi": h, "prompts": p, "sfx": s} for r, h, p, s in L]
+shots = [{"text": r, "hi": h, "prompts": p, "sfx": s, **({"ref": REF[i]} if i in REF else {})} for i, (r, h, p, s) in enumerate(L)]
 json.dump({"title": "Jannat ki qeemat?", "look": LOOK, "cast": cast, "shots": shots},
           open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "joota.json"), "w"), ensure_ascii=False, indent=1)
 print(len(shots), sum(len(s["prompts"]) for s in shots), sum(len(s["text"].split()) for s in shots))

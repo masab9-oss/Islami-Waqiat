@@ -27,7 +27,14 @@ jobs:
           pip install --quiet torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet voxcpm faster-whisper soundfile
           python kahani/sabaq/voice.py
-      - if: always() && inputs.story != 'send'
+      - if: startsWith(inputs.story, 'page_')
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          MODE: ${{ inputs.story }}
+        run: |
+          pip install --quiet requests
+          python -B kahani/sabaq/page.py "${MODE#page_}"
+      - if: always() && (inputs.story == 'pics' || inputs.story == 'voice')
         run: |
           git config user.name "kahani-bot"; git config user.email "actions@github.com"
           git add kahani/sabaq && git diff --cached --quiet && exit 0
