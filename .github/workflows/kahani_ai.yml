@@ -55,11 +55,18 @@ jobs:
           CF_TOKEN: ${{ secrets.CF_TOKEN }}
           PYTHONUNBUFFERED: "1"
         run: python kahani/ai_story.py "${{ inputs.story || 'kahani/kawwa.json' }}" kahani_ai.mp4
+      - name: Contact sheet (a still every 2 s, to check the finished video by eye)
+        if: success() && inputs.f_test == '' && inputs.pics_only != 'yes'
+        env:
+          STORY: ${{ inputs.story || 'kahani/kawwa.json' }}
+        run: |
+          mkdir -p kahani/check
+          ffmpeg -y -v error -i kahani_ai.mp4 -vf "fps=1/2,scale=216:-1,tile=10x7" -frames:v 1 -q:v 4 "kahani/check/$(basename "$STORY" .json).jpg"
       - name: Save pictures (so a retry does not make them again)
         if: always()
         run: |
           git config user.name "kahani-bot"; git config user.email "actions@github.com"
-          git add kahani/pics kahani/voice || true
+          git add kahani/pics kahani/voice || true; git add kahani/check || true
           git diff --cached --quiet || (git commit -qm "kahani: save pictures" && (git push -q || (git fetch -q origin "$GITHUB_REF_NAME" && git rebase -q FETCH_HEAD && git push -q origin HEAD:"$GITHUB_REF_NAME")))
       - name: Telegram (only after all checks passed)
         if: success() && inputs.send != 'no' && inputs.pics_only != 'yes' && inputs.f_test == ''

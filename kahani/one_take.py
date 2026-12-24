@@ -101,6 +101,7 @@ def make(story, folder, pcm, log, f_style=""):
     texts = [s.get("say") or s["text"] for s in story["shots"]]
     fwords = [w for s in story["shots"] for w in s.get("f_words", [])]
     style = story["voice_style"] + (f_style if fwords else "")
+    times = os.path.join(folder, "one_times.json")
     saved = os.path.join(folder, "one_" + hashlib.sha1((style + "|".join(texts)).encode()).hexdigest()[:16] + ".mp3")
     if not os.path.exists(saved) and os.path.isdir(folder) and any(not f.startswith("one_") for f in os.listdir(folder)):
         return None                                        # this story already has a voice made in parts: keep it
@@ -123,7 +124,8 @@ def make(story, folder, pcm, log, f_style=""):
         tmp = path + ".check.wav"
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", tmp],
                        input=v.astype(np.float32).tobytes(), check=True)
-        starts, bad = place(hear(tmp), texts)
+        words = hear(tmp)
+        starts, bad = place(words, texts)
         os.remove(tmp)
         if bad:
             return None, bad
@@ -132,6 +134,8 @@ def make(story, folder, pcm, log, f_style=""):
             near = [p for p in ps if s - 1.0 <= p <= s + 0.35 and p > cuts[-1]]
             cuts.append(min(near, key=lambda p: abs(p - s)) if near else max(s - 0.05, cuts[-1] + 0.1))
         cuts.append(sec)
+        json.dump({"cuts": [round(float(c), 3) for c in cuts], "words": [[w, round(float(a), 2), round(float(b), 2)] for w, a, b in words]},
+                  open(times, "w", encoding="utf-8"), ensure_ascii=False)   # for checking by hand: when each line and word is said
         return (v, list(zip(cuts, cuts[1:]))), None
 
     if os.path.exists(saved):
