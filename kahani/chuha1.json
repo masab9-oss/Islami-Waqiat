@@ -56,7 +56,7 @@
      0.4
     ]
    ],
-   "prompt": "a cute small grey mouse sitting on the edge of a round steel flour tin holding a folded banknote in its paws, flour on its nose, playful warm light",
+   "prompt": "a cute small grey mouse sitting on the edge of a round steel flour tin holding a folded light-blue currency note with a blurred ornamental pattern in its paws, no numbers, flour on its nose, playful warm light",
    "f_words": [
     "صرف"
    ]
@@ -74,7 +74,7 @@
    "sfx": [],
    "prompts": [
     "{ammi} sitting on a charpai counting banknotes on her lap, confused face",
-    "top view of three folded banknotes lying in a neat row on white flour inside a steel tin"
+    "top view of three separate folded light-blue currency notes with a blurred ornamental pattern lying side by side on white flour inside a round steel tin, no numbers, no portraits"
    ]
   },
   {
@@ -90,7 +90,7 @@
      0.3
     ]
    ],
-   "prompt": "{hamza} crouching behind a kitchen cupboard at night, gripping a wooden rolling pin with both hands, nervous wide eyes, moonlight"
+   "prompt": "night, lamp switched off, lit only by cold blue moonlight: {hamza} crouching low and hiding behind a kitchen cupboard, gripping a wooden rolling pin with both hands, nervous wide eyes; no light bulb, no yellow light"
   },
   {
    "text": "رات کے دو بجے، باہر قدموں کی آواز آئی۔ میں نے سانس روک لی۔ مجھے لگا، اب تالا ٹوٹے گا۔",
@@ -106,8 +106,8 @@
     ]
    ],
    "prompts": [
-    "long shadow of a man falling across a narrow Pakistani street at night in front of a wooden house door",
-    "extreme close-up of the tense sweating face of {hamza} in the dark, holding his breath, closed mouth"
+    "a long black shadow of a walking man stretched across the ground of an empty narrow Pakistani street at night, ending at a closed wooden house door, blue moonlight, only the shadow is visible, no person",
+    "night, lit only by cold blue moonlight: extreme close-up of the frightened sweating face of {hamza} with wide eyes, holding his breath, closed mouth; no yellow light"
    ]
   },
   {
