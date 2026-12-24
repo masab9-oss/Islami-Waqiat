@@ -40,7 +40,8 @@ for i, s in enumerate([] if "page" in again else st["shots"]):
                 bad += 1; print("FAILED", name, flush=True); continue
             im.resize((1080, 1080), Image.LANCZOS).save(path, quality=92); print("made", name, im.size, flush=True); time.sleep(4)
         for k in who: looks.setdefault(k, path)
-PAGE = {"profile": ("1:1", "round-badge friendly portrait: a thoughtful young Pakistani man with short black hair and a plain deep teal shirt, chin resting on his hand, looking up and to the side with a gentle smile, a small glowing brass lantern beside him, plain deep navy blue night background with a few stars, centered, big simple shapes"),
+PAGE = {"brain": ("1:1", "one single friendly cartoon human brain, seen from the side, rounded clear folds, turquoise blue with soft light blue highlights, a warm golden glow shining softly from inside between the folds and around it, floating in the upper middle of the picture, plain very dark navy blue background, wide empty dark space below the brain, no face, no arms, no circle, no frame, nothing else"),
+        "profile": ("1:1", "round-badge friendly portrait: a thoughtful young Pakistani man with short black hair and a plain deep teal shirt, chin resting on his hand, looking up and to the side with a gentle smile, a small glowing brass lantern beside him, plain deep navy blue night background with a few stars, centered, big simple shapes"),
         "cover": ("21:9", "one very wide panoramic scene: on the left an old stone well in a golden desert at sunset with a small date palm and one brown leather shoe on its edge; in the middle the desert path turns into a street; on the right a quiet modern Pakistani street at blue evening with warm lit windows and a young man sitting on the steps with a glowing brass lantern, thinking; no signs")}
 for k, (ratio, p) in PAGE.items():
     f = f"{D}/page/{k}_raw.jpg"
