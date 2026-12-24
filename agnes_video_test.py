@@ -14,12 +14,15 @@ def call(url, body=None):
     return json.loads(urllib.request.urlopen(r, timeout=120).read())
 
 
+START = time.time()
 os.makedirs("vid", exist_ok=True)
 made = 0
 for name, pic, move in CLIPS:
     t = time.time()
     vid = None
-    for k in range(45):      # the free queue is often full: ask again every 3 minutes
+    k = 0
+    while time.time() - START < 2700:      # the free queue is often full: ask every 3 minutes, 45 minutes for both clips together
+        k += 1
         try:
             r = call("https://apihub.agnes-ai.com/v1/videos", {"model": M, "prompt": move + KEEP, "seconds": "5", "mode": "keyframe",
                                                                "size": "720P", "first_frame": RAW + pic})
@@ -30,10 +33,12 @@ for name, pic, move in CLIPS:
             print("TASK", name, e.code, e.read()[:300], flush=True)
             if e.code != 429 and e.code < 500:
                 break
-            time.sleep(180)
-    print("QUEUE", name, "tries", k + 1, f"{time.time() - t:.0f}s", flush=True)
+        except OSError as e:
+            print("TASK", name, "network", e, flush=True)
+        time.sleep(180)
+    print("QUEUE", name, "tries", k, f"{time.time() - t:.0f}s", flush=True)
     t = time.time()
-    while vid and time.time() - t < 1200:
+    while vid and time.time() - START < 3300:
         time.sleep(10)
         try:
             r = call(f"https://apihub.agnes-ai.com/agnesapi?video_id={vid}&model_name={M}")
