@@ -54,3 +54,7 @@ if sys.argv[1] == "post":     # schedules the approved video; only after Masab's
     if not i: sys.exit(1)
     json.dump({"id": i, "at": os.environ["POST_AT"]}, open(D + "posted.json", "w")); time.sleep(20)
     print("RESULT now", requests.get(G + str(i), params={"access_token": tok, "fields": "published,scheduled_publish_time,status,length"}, timeout=60).json())
+if sys.argv[1] == "look":     # reads the scheduled/published video back
+    import json
+    i = json.load(open(D + "posted.json"))["id"]
+    print("RESULT video", requests.get(G + str(i), params={"access_token": tok, "fields": "published,scheduled_publish_time,status,length,permalink_url,views"}, timeout=60).json())
