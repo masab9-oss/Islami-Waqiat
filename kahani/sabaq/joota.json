@@ -1,0 +1,315 @@
+{
+ "title": "Jannat ki qeemat?",
+ "look": "warm 2D storybook cartoon illustration, clean dark outlines, simple friendly round faces with small dot eyes, soft painted light and shadow, rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark",
+ "cast": {
+  "admi": "a lean 35-year-old traveller man with a short dark beard, brown skin, plain dusty olive-brown robe, sand-coloured cloth turban and simple brown leather shoes",
+  "kutta": "a thin sandy-brown stray dog with floppy ears",
+  "rider": "a tired 25-year-old Pakistani delivery rider with a light moustache, plain orange t-shirt, dark blue trousers, a plain orange helmet under his arm",
+  "larka": "a 20-year-old Pakistani young man with short black hair, plain teal t-shirt and grey trousers"
+ },
+ "shots": [
+  {
+   "text": "Jannat ki qeemat kya hai?",
+   "hi": "जन्नत की क़ीमत क्या है?",
+   "prompts": [
+    "a single worn brown leather shoe standing on a flat stone in a golden desert at sunrise, seen from low down, a warm beam of sun on it, nobody around"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.35
+    ]
+   ]
+  },
+  {
+   "text": "Karoron rupay?",
+   "hi": "करोड़ों रुपए?",
+   "prompts": [
+    "an open wooden treasure chest full of gold coins in a dim old stone room"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Bara naam? Nahin.",
+   "hi": "बड़ा नाम? नहीं.",
+   "prompts": [
+    "an empty grand golden throne on a high stone platform in a big empty hall"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Ek aadmi ko Allah ne jannat di, aur uske haath mein tha bas ek joota.",
+   "hi": "एक आदमी को अल्लाह ने जन्नत दी, और उसके हाथ में था बस एक जूता.",
+   "prompts": [
+    "{admi}, close-up from the chest up, standing in a desert, looking down thoughtfully at one brown leather shoe that he holds in both hands",
+    "close-up of two hands holding one worn brown leather shoe, water dripping from it, desert behind"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Woh raaste mein tha, pyaas se bura haal.",
+   "hi": "वो रास्ते में था, प्यास से बुरा हाल.",
+   "prompts": [
+    "{admi} walking alone on a long empty desert path, exhausted, one hand on his throat, wide view"
+   ],
+   "sfx": [
+    [
+     "walk",
+     0.35
+    ],
+    [
+     "wind",
+     0.12
+    ]
+   ]
+  },
+  {
+   "text": "Ek kuan mila. Neeche utra, paani piya, aur bahar aa gaya.",
+   "hi": "एक कुआँ मिला. नीचे उतरा, पानी पिया, और बाहर आ गया.",
+   "prompts": [
+    "an old round stone well in the desert beside one small tree, wide view, nobody around",
+    "{admi} at the bottom of an old stone well, kneeling at the water and drinking from his cupped hands, a beam of daylight from above"
+   ],
+   "sfx": [
+    [
+     "plop",
+     0.35
+    ]
+   ]
+  },
+  {
+   "text": "Bahar ek kutta tha. Pyaas se geeli mitti chaat raha tha.",
+   "hi": "बाहर एक कुत्ता था. प्यास से गीली मिट्टी चाट रहा था.",
+   "prompts": [
+    "{kutta} beside an old stone well, very thirsty, head down, licking wet mud on the ground, desert",
+    "close-up of the sad tired face of {kutta}, tongue out, panting"
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.15
+    ]
+   ]
+  },
+  {
+   "text": "Woh chala jaata, to kisne dekhna tha?",
+   "hi": "वो चला जाता, तो किसने देखना था?",
+   "prompts": [
+    "{admi} standing with his back half turned beside an old stone well, looking over his shoulder at {kutta}, long empty desert road ahead"
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.15
+    ]
+   ]
+  },
+  {
+   "text": "Par usne socha, isko bhi wahi pyaas lagi hai, jo mujhe lagi thi.",
+   "hi": "पर उसने सोचा, इसको भी वही प्यास लगी है, जो मुझे लगी थी.",
+   "prompts": [
+    "{admi} crouching down in the desert sand, eye to eye with {kutta}, his face full of mercy"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Woh dobara kuen mein utra. Joote mein paani bhara.",
+   "hi": "वो दोबारा कुएँ में उतरा. जूते में पानी भरा.",
+   "prompts": [
+    "{admi} climbing down inside an old round stone well, seen from above looking down",
+    "close-up of a hand dipping one brown leather shoe into dark clear water at the bottom of a stone well, ripples"
+   ],
+   "sfx": [
+    [
+     "plop",
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "Joota daanton mein pakra, aur upar charh aaya.",
+   "hi": "जूता दाँतों में पकड़ा, और ऊपर चढ़ आया.",
+   "prompts": [
+    "{admi} climbing up the inside stone wall of a well with both hands on the stones, holding a brown leather shoe by its edge between his teeth, water dripping, effort on his face, seen from above"
+   ],
+   "sfx": [
+    [
+     "plop",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Kutte ne paani piya, aur Allah ne us aadmi ko bakhsh diya.",
+   "hi": "कुत्ते ने पानी पिया, और अल्लाह ने उस आदमी को बख़्श दिया.",
+   "prompts": [
+    "{kutta} happily drinking water from a brown leather shoe that {admi} holds out for it, both beside an old stone well, warm golden evening light",
+    "wide golden sunrise over a peaceful desert with an old stone well, one brown leather shoe standing beside it, sky opening with soft clouds, nobody around"
+   ],
+   "sfx": [
+    [
+     "win",
+     0.22
+    ]
+   ]
+  },
+  {
+   "text": "Ab yeh suno. Aaj, dopahar ke do baj rahe hain.",
+   "hi": "अब ये सुनो. आज, दोपहर के दो बज रहे हैं.",
+   "prompts": [
+    "a hot modern Pakistani city street at midday, strong sun, apartment buildings with balconies, one motorbike parked, no signs, no writing"
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Tumhari ghanti bajti hai. Khana aa gaya.",
+   "hi": "तुम्हारी घंटी बजती है. खाना आ गया.",
+   "prompts": [
+    "{rider} standing at an open apartment door, sweating heavily, holding out a plain brown paper bag, sunny stairway behind him"
+   ],
+   "sfx": [
+    [
+     "bell",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Tum packet lete ho, aur darwaza band.",
+   "hi": "तुम पैकेट लेते हो, और दरवाज़ा बंद.",
+   "prompts": [
+    "{larka} inside his cool apartment, holding a plain brown paper bag, pushing his front door closed with his other hand, not looking back"
+   ],
+   "sfx": [
+    [
+     "door",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Bahar woh seerhiyon par baitha, apni khaali botal dekh raha hai.",
+   "hi": "बाहर वो सीढ़ियों पर बैठा, अपनी ख़ाली बोतल देख रहा है.",
+   "prompts": [
+    "{rider} sitting alone on the stairs of an apartment building, head low, looking at an empty clear plastic water bottle in his hand, hot sunlight through a window"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Tumne kuch bura nahin kiya. Bas dekha nahin.",
+   "hi": "तुमने कुछ बुरा नहीं किया. बस देखा नहीं.",
+   "prompts": [
+    "{larka} sitting on a sofa in a cool living room, eating from a plate, eyes on his phone, a cold glass of water with ice on the table beside him"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Nabi ﷺ se poocha gaya, kya jaanwaron par bhi ajar hai?",
+   "hi": "नबी सल्लल्लाहु अलैहि वसल्लम से पूछा गया, क्या जानवरों पर भी अज्र है?",
+   "prompts": [
+    "birds, a cat and two goats drinking together at a small stone water basin under a date palm in an old desert town, morning, no people"
+   ],
+   "sfx": [
+    [
+     "birds",
+     0.15
+    ]
+   ]
+  },
+  {
+   "text": "Aap ﷺ ne bataya, har jaandar ke saath bhalai mein ajar hai.",
+   "hi": "आप सल्लल्लाहु अलैहि वसल्लम ने बताया, हर जानदार के साथ भलाई में अज्र है.",
+   "prompts": [
+    "close-up of a clay bowl of clear water on a sunny stone wall, small sparrows drinking from it, green leaves, no people"
+   ],
+   "sfx": [
+    [
+     "birds",
+     0.15
+    ]
+   ]
+  },
+  {
+   "text": "To socho. Agar ek kutte ko paani pilana itna bara hai, to ek insaan ko?",
+   "hi": "तो सोचो. अगर एक कुत्ते को पानी पिलाना इतना बड़ा है, तो एक इंसान को?",
+   "prompts": [
+    "{kutta} drinking water from a brown leather shoe on desert sand, close-up",
+    "{larka} standing still in his kitchen, looking thoughtfully at a cold glass of water in his hand"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Ghar mein thanda paani hai. Ek glass, das second.",
+   "hi": "घर में ठंडा पानी है. एक गिलास, दस सेकंड.",
+   "prompts": [
+    "close-up of cold water being poured from a jug into a clear glass on a kitchen counter, drops on the glass, sunlight"
+   ],
+   "sfx": [
+    [
+     "pour",
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "Agli baar ghanti baje, to khana baad mein lena. Pehle paani dena.",
+   "hi": "अगली बार घंटी बजे, तो खाना बाद में लेना. पहले पानी देना.",
+   "prompts": [
+    "{larka} at his open apartment door offering a glass of cold water to {rider} with a warm smile",
+    "{rider} drinking a glass of water in a sunny stairway, eyes closed, relieved"
+   ],
+   "sfx": [
+    [
+     "bell",
+     0.25
+    ]
+   ]
+  },
+  {
+   "text": "Us aadmi ke paas bhi bas ek joota tha.",
+   "hi": "उस आदमी के पास भी बस एक जूता था.",
+   "prompts": [
+    "{admi} walking away into a golden sunset desert, one shoe on and carrying the other shoe in his hand, {kutta} walking beside him, seen from behind"
+   ],
+   "sfx": [
+    [
+     "walk",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Ab batao. Jannat ki qeemat kya hai?",
+   "hi": "अब बताओ. जन्नत की क़ीमत क्या है?",
+   "prompts": [
+    "an old stone well at golden sunrise with one worn brown leather shoe on its edge, water dripping from it, calm desert, nobody around"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.3
+    ]
+   ]
+  }
+ ]
+}
