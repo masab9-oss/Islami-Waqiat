@@ -1,7 +1,9 @@
 name: "YouTube comments: list / draft replies (Claude checks) / post checked replies (own token)"
 on:
   schedule:
-    - cron: "23 */2 * * *"   # Masab 21 Dec: every comment gets a reply; drafts only, Claude checks and posts
+    # Masab 21 Dec: every comment gets a reply; drafts only, Claude checks and posts. 23 Dec: every 2 hours.
+    # GitHub drops many scheduled runs, so it is asked often and "Due?" skips when the last check is under 105 min old.
+    - cron: "13,33,53 * * * *"
   workflow_dispatch:
     inputs:
       channel:
@@ -20,7 +22,15 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - env:
+      - name: Due?
+        id: due
+        run: |
+          LAST=$(cat comments_last.txt 2>/dev/null || echo 0)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ $(( $(date +%s) - LAST )) -lt 6300 ]; then
+            echo "SKIP: checked less than 105 min ago"; echo "go=0" >> "$GITHUB_OUTPUT"
+          else echo "go=1" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.due.outputs.go == '1'
+        env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
@@ -42,15 +52,18 @@ jobs:
             else printf '%s' "$REPLIES" > r.json; python3 yt_comments.py "$c" r.json; fi
           done
       - name: Save drafts + tell Masab
-        if: always()
+        if: always() && steps.due.outputs.go == '1'
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          EVENT: ${{ github.event_name }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          [ -f comments_drafts.json ] || exit 0
-          N=$(python3 -c "import json;print(sum(len(v) for v in json.load(open('comments_drafts.json')).values()))")
+          N=$(python3 -c "import json;print(sum(len(v) for v in json.load(open('comments_drafts.json')).values()))" 2>/dev/null || echo 0)
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add comments_drafts.json; git commit -qm "comment drafts ($N)" || exit 0
+          [ -f comments_drafts.json ] && git add comments_drafts.json
+          NEW=0; git diff --cached --quiet || NEW=1   # drafts changed = something new came or was answered
+          if [ "$EVENT" = "schedule" ]; then date +%s > comments_last.txt; git add comments_last.txt; fi
+          git commit -qm "comment drafts ($N)" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; done
-          if [ "$N" -gt 0 ] && [ -n "$TELEGRAM_TOKEN" ]; then curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+          if [ "$NEW" = 1 ] && [ "$N" -gt 0 ] && [ -n "$TELEGRAM_TOKEN" ]; then curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=💬 $N naye comments ke jawab tayyar hain. Claude ko bolo: comments check karo (woh check kar ke post karega)."; fi
