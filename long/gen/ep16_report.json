@@ -1,41 +1,10 @@
 {
  "ep": "16",
  "test": false,
- "made": 2,
- "checks": 7,
+ "made": 0,
+ "checks": 0,
  "placed": [],
- "failed": [
-  8
- ],
- "still_missing": [
-  8
- ],
- "report": {
-  "8": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Group of veiled men gathered near a cave entrance eating.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right A (A group of men in simple cloaks are seated close among rocks)"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Several robed figures sitting near a glowing cave entrance at night.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked D, right D (Shows a narrow rocky valley at night, a white light source ()",
-      "4 second: {\"shows\": false, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": false
-    }
-   ]
-  }
- }
+ "failed": [],
+ "still_missing": [],
+ "report": {}
 }
