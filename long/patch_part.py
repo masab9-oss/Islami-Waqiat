@@ -69,8 +69,10 @@ def main(ep_path, part, miss):
     texts = groups(ep)[part]
     miss = [int(x) - 1 for x in miss.split(",")]
     cache = B._cache_path("\n\n".join(texts), "gemini-2.5-flash-preview-tts")
-    assert os.path.exists(cache), cache
-    run("ffmpeg", "-y", "-v", "error", "-i", cache, "-ar", str(SR), "-ac", "1", "/tmp/part.wav")
+    orig = cache.replace(".flac", ".orig.flac")
+    src = orig if os.path.exists(orig) else cache      # dobara chale to hamesha asal se
+    assert os.path.exists(src), src
+    run("ffmpeg", "-y", "-v", "error", "-i", src, "-ar", str(SR), "-ac", "1", "/tmp/part.wav")
     words = one_take.hear("/tmp/part.wav")
     sp = line_spans(words, texts)
     for i, s in enumerate(sp):
@@ -142,7 +144,8 @@ def main(ep_path, part, miss):
         filt.append(f"[{k}:a]aformat=sample_rates={SR}:channel_layouts=mono[p{k}]")
     filt = ";".join(filt) + ";" + "".join(f"[p{k}]" for k in range(len(pieces))) + f"concat=n={len(pieces)}:v=0:a=1[o]"
     run("ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", filt, "-map", "[o]", "/tmp/patched.wav")
-    os.replace(cache, cache.replace(".flac", ".orig.flac"))
+    if not os.path.exists(orig):
+        os.replace(cache, orig)
     run("ffmpeg", "-y", "-v", "error", "-i", "/tmp/patched.wav", cache)
     print(f"PATCHED {os.path.basename(cache)}: {', '.join(str(i + 1) for i in miss)} nayi ({got}), gain {gain:+.1f} dB", flush=True)
     # poora hissa dobara suno: ab har line honi chahiye
