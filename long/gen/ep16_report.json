@@ -1,0 +1,638 @@
+{
+ "ep": "16",
+ "test": false,
+ "made": 45,
+ "checks": 94,
+ "placed": [
+  3,
+  4,
+  8,
+  9,
+  10,
+  14,
+  27,
+  35,
+  36
+ ],
+ "failed": [
+  5,
+  7,
+  13,
+  17,
+  18,
+  19,
+  20,
+  21,
+  24,
+  25,
+  26,
+  28,
+  30,
+  32,
+  33,
+  34
+ ],
+ "still_missing": [
+  5,
+  7,
+  13,
+  17,
+  18,
+  19,
+  20,
+  21,
+  24,
+  25,
+  26,
+  28,
+  30,
+  32,
+  33,
+  34
+ ],
+ "report": {
+  "3": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "two people in dark robes in desert at sunset",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (matches the scene and description.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep16/b03.jpg"
+  },
+  "4": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "a man in brown robe standing before seated figures in desert",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (Group teaching scene with date palms.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep16/b04.jpg"
+  },
+  "5": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "a group of people in robes and headscarves with glowing eyes",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (Group of people in cloaks, desert setting)",
+      "4 second: {\"shows\": false, \"face\": false, \"wrong\": true}"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "a group of people walking in the desert",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (Caravan of people in cloaks in a desert setting.)",
+      "4 second: {\"shows\": false, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "7": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "a group of people in robes with glowing eyes",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: face"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "a group of people in desert robes with glowing eyes",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: face"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "8": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "a person in brown robe and head wrap looking at a glowing orb",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (Narrow valley, night, white light, older man, cloak, stars.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep16/b08.jpg"
+  },
+  "9": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "a man in brown robe standing before seated people at night",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: figure_in_light"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "a man in dark robes stands before seated figures in desert",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (matches the scene best)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep16/b09.jpg"
+  },
+  "10": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Group of seated figures wearing traditional desert head coverings looking upwards.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked D, right D (Shows men in cloaks seated together, viewed from behind, fac)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep16/b10.jpg"
+  },
+  "13": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "A central figure teaching seated men beneath a bright sun.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: white_robed"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Figures with covered faces and glowing eyes gather under a full moon.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (A man standing and raising a hand among a seated group under)",
+      "4 second: {\"shows\": false, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "14": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Hooded figures sitting in a circle surrounding a glowing orb.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (Seated men around a glowing white light.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Hooded figures sitting in a circle around a glowing sphere.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (Seated figures surrounding a glowing light source.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep16/b14.jpg"
+  },
+  "17": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Group of veiled warriors holding swords with glowing white eyes.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: face,white_robed"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Five mysterious figures in robes with glowing eyes and swords.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: white_robed"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "18": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Group of men with covered faces and glowing eyes standing near tents.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: face"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Group of veiled figures inside a tent with glowing eyes.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: white_robed,figure_in_light"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "19": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Horsemen with glowing white eyes surround a captive in desert.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: figure_in_light"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": null,
+     "steps": [
+      "1 file: ok",
+      "2 adab: checker gave no answer"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "20": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Three men in traditional robes holding ropes with glowing orb",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (Two men in cloaks untying ropes from a man's wrists in Mecca)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "three robed figures with glowing eyes tying ropes together outdoors",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (Two men untying a tired man's wrists in a lane)",
+      "4 second: {\"shows\": false, \"face\": false, \"wrong\": true}"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "21": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "a column of robed figures walking through the desert towards sun",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (The image shows a line of people walking along a sandy deser)",
+      "4 second: {\"shows\": false, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Group of figures walking in desert toward bright light sphere.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: white_robed"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "24": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "A person on camel and figures with glowing eyes in desert",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: white_robed,figure_in_light"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "A group of cloaked people traveling across the desert.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: white_robed"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "25": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Robed figures with glowing eyes surrounding a child in the desert",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: face"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Three robed and veiled figures walking with glowing eyes in desert.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: white_robed,figure_in_light"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "26": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "A robed figure with glowing white eyes sits on rock overlooking desert.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: figure_in_light"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "A veiled figure sitting on a rock in desert landscape.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (A covered figure is sitting on a rock in a dry valley with m)",
+      "4 second: {\"shows\": false, \"face\": true, \"wrong\": false}"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "27": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Two cloaked figures with glowing eyes embracing in a desert.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked D, right D (The image shows a covered figure embracing a small child tig)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Two veiled figures embracing with a glowing light between them outdoors",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (The image shows a fully covered figure embracing a smaller f)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep16/b27.jpg"
+  },
+  "28": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Covered figures traveling through a desert landscape on camels.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (The image shows a fully covered woman riding a camel with a )",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Two travelers journeying through a sandy desert landscape on camelback.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: figure_in_light"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "30": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "A central leader in white with a bow facing veiled figures with glowing eyes in the desert.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: white_robed"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Group of robed and turbanned horsemen riding in desert at sunset.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: white_robed"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "32": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "A man in traditional attire looking at the sun among palm trees.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: face"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Several figures in desert garb with glowing eyes near palms.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right D (Men in cloaks and turbans in a desert/valley looking at a br)"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "33": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "A person viewed from behind looking at footprints in desert",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (The image shows a lone figure looking at footprints in the d)",
+      "4 second: {\"shows\": false, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Figures walking away across the desert leaving footprints in sand",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (Footprints in desert sand with people walking toward the sun)",
+      "4 second: {\"shows\": false, \"face\": false, \"wrong\": true}"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "34": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "People in robes viewed from behind amidst palm trees and bright sun",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right A (Shows people in cloaks looking towards a bright light amongs)"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "A group of robed figures walking through a palm grove.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: white_robed"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "35": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Several hooded figures with glowing eyes standing in an ancient village.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: figure_in_light"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Four robed figures with glowing eyes stand in a dark street.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (Night scene in a mud-brick lane with cloaked figures in shad)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep16/b35.jpg"
+  },
+  "36": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "People in traditional clothing gather around the Kaaba in Mecca.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked D, right D (Shows the Kaaba draped in black cloth with people watching a)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep16/b36.jpg"
+  }
+ }
+}
