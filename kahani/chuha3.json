@@ -39,9 +39,6 @@
     "{bilal} sitting on a kitchen floor leaning on the wall, remembering, sad face",
     "a broken window at night with moonlight, a thin teenage boy climbing in, seen from inside a dark room",
     "a sick tired old Pakistani woman lying awake under a blanket on a charpai in a very poor room, her pale face clearly visible, eyes open, grey dupatta around her hair, an empty cold clay stove without fire beside her"
-   ],
-   "f_words": [
-    "فرش"
    ]
   },
   {
@@ -77,18 +74,12 @@
   {
    "text": "بھائی، میں گیارہ بار آیا۔ ڈبہ کبھی خالی نہیں ملا۔",
    "sfx": [],
-   "prompt": "{abbu} secretly putting one folded light-blue currency note with a blurred ornamental pattern into a round steel flour tin at night, gentle closed-mouth smile, looking down at the tin, golden light, no numbers, no portraits on the note",
-   "f_words": [
-    "دفعہ"
-   ]
+   "prompt": "{abbu} secretly putting one folded light-blue currency note with a blurred ornamental pattern into a round steel flour tin at night, gentle closed-mouth smile, looking down at the tin, golden light, no numbers, no portraits on the note"
   },
   {
    "text": "پیچھے سے امی کی آواز آئی۔ اور میں، گیارہ بار، ان سے لڑی تھی۔ وہ نہ جانے کب سے دروازے پر کھڑی تھیں۔",
    "sfx": [],
-   "prompt": "{ammi} standing in a kitchen doorway at night, tears in her eyes, one hand on the door frame, closed mouth",
-   "f_words": [
-    "دفعہ"
-   ]
+   "prompt": "{ammi} standing in a kitchen doorway at night, tears in her eyes, one hand on the door frame, closed mouth"
   },
   {
    "text": "لڑکا اٹھ کھڑا ہوا۔ خالہ، پہلی تنخواہ ملی، تو میں پیسے لوٹانے آیا تھا۔ گلی میں، ان کا جنازہ کھڑا تھا۔",
