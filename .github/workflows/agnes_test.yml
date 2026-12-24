@@ -1,21 +1,20 @@
-name: Test official Spaces for later use (no upload)
+name: Send the LTX sample clip to Telegram (one clip, no upload)
 on:
   push:
     branches: [agnes-test]
-permissions: {contents: read}
+permissions: {contents: read, actions: read}
 jobs:
   t:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-      - run: pip install --quiet pillow gradio_client
-      - run: python -u hf_models_test.py
-      - name: Measure the clip
+      - uses: actions/download-artifact@v4
+        with: {name: ltx, path: vid, run-id: 51615898859, github-token: "${{ github.token }}"}
+      - env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          [ -f vid/ltx.mp4 ] || exit 0
-          which ffprobe || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
-          echo "PROBE $(ffprobe -v error -show_entries stream=codec_type,width,height,avg_frame_rate,duration -of csv=p=0 vid/ltx.mp4 | tr '\n' ' ')"
-          for t in 0.2 2 3.7; do echo "FRAME $t $(ffmpeg -v error -ss $t -i vid/ltx.mp4 -frames:v 1 -vf signalstats,metadata=print:file=- -f null - | grep -E 'YAVG|YDIF' | tr '\n' ' ')"; done
-      - uses: actions/upload-artifact@v4
-        with: {name: ltx, path: vid, retention-days: 3, if-no-files-found: ignore}
+          which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          ffmpeg -v error -i vid/ltx.mp4 -an -c copy vid/s.mp4
+          curl -s --max-time 120 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
+            --form-string "caption=NAMUNA: Ammi ki tasveer se movement wali video (LTX, muft). 4 second, baghair awaaz. Kahin upload nahi hui." -F "video=@vid/s.mp4" | python3 -c "import json,sys;print('telegram ok:',json.load(sys.stdin).get('ok'))"
