@@ -80,7 +80,7 @@ def main(out):
             cur.append((w, a))
             if len(cur) >= 5 or w[-1] in ",.?": ph.append(cur); cur = []
         if cur: ph.append(cur)
-        if len(ph) > 1 and len(ph[-1]) == 1 and len(ph[-2]) <= 4: ph[-2] += ph.pop()
+        if len(ph) > 1 and len(ph[-1]) == 1 and len(ph[-2]) <= 5 and ph[-2][-1][0][-1] not in ",.?": last = ph.pop(); ph[-1] += last
         flat = [a for p in ph for _, a in p] + [segs[i][1] + .25]; k = 0
         for p in ph:
             show = [w.strip(",.") for w, _ in p]
