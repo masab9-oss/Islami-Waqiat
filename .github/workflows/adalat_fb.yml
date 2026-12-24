@@ -1,0 +1,42 @@
+name: Sher Ki Adalat - Facebook page
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "cover, check (posts nothing), post, or list", default: check, required: true}
+      items: {description: "in order: name:adalat.yml_run_id, e.g. machhar:51416827171 murgi:51567112318", default: ""}
+concurrency: {group: adalat-facebook, cancel-in-progress: false}
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: {contents: write, actions: read}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+      MODE: ${{ inputs.mode }}
+      ITEMS: ${{ inputs.items }}
+      F: kahani/adalat/fb.py
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: |
+          pip install --quiet requests
+          if [ "$MODE" = cover ]; then python3 -B $F cover; fi
+          if [ "$MODE" = cover ] || [ "$MODE" = list ]; then python3 -B $F list; exit; fi
+          command -v ffmpeg >/dev/null || for i in 1 2 3; do
+            sudo timeout -k 5 150 bash -c 'apt-get update -qq && apt-get install -y -qq ffmpeg >/dev/null' && break; sleep 5
+          done
+          git config user.name "kahani-bot"; git config user.email "actions@github.com"
+          bad=0
+          for i in $ITEMS; do
+            n=${i%%:*}; r=${i##*:}
+            gh run download "$r" -R "$GITHUB_REPOSITORY" -n adalat -D "dl/$n"
+            python3 -B $F "$MODE" "$n" "dl/$n/adalat.mp4" || { bad=1; [ "$MODE" = post ] && break; }
+            if [ "$MODE" = post ]; then
+              git add kahani/adalat/uploaded_fb.json && git commit -qm "adalat: $n scheduled on Facebook"
+              git push -q || (git pull -q --rebase origin main && git push -q)
+            fi
+          done
+          [ "$MODE" = post ] && sleep 20
+          python3 -B $F list
+          exit $bad
