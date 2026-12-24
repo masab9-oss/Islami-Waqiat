@@ -55,7 +55,7 @@ Har prompt ka box copy karo, Google Flow (ya Gemini) mein paste karo. Image ka n
 آپ صلی اللہ علیہ وسلم اپنے چچا عباس کے ساتھ آئے، جو ابھی مسلمان نہیں ہوئے تھے مگر بھتیجے کی حفاظت چاہتے تھے۔
 
 ```
-16:9 wide landscape image. A narrow rocky valley at night: a soft pure white light arriving with an older man in a fine cloak walking beside it, seen from behind, stars above. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible. The white light has no shape, no figure, no child, no person inside it.
+16:9 wide landscape image. A narrow rocky valley at night under stars. On the left side of the picture, a soft pure white light fills a gap between the cliffs. Far away on the right side, small in the frame, an older man in a dark brown cloak and wrapped turban walks along the valley floor, seen from behind. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible. The white light has no shape, no figure, no child, no person inside it.
 ```
 
 ## 9. Beat 3.4
@@ -118,7 +118,7 @@ Har prompt ka box copy karo, Google Flow (ya Gemini) mein paste karo. Image ka n
 عباس بن عبادہ نے کہا: آپ حکم دیں تو کل ہم منیٰ والوں پر تلواریں لے کر ٹوٹ پڑیں۔ آپ نے فرمایا: ہمیں اس کا حکم نہیں ملا، اپنے خیموں میں لوٹ جاؤ۔
 
 ```
-16:9 wide landscape image. A young man in a cloak gripping his sword hilt eagerly, a soft pure white light before him, calm, the group rising to leave, seen from behind. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible. The white light has no shape, no figure, no child, no person inside it.
+16:9 wide landscape image. A dark rocky valley at night. On the left side of the picture, a soft pure white light fills a cleft in the rocks. On the right side, a young man in a dark brown cloak and a fully wrapped dark turban grips his sword hilt, seen from behind; in the background a group of cloaked men rise to leave. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible. The white light has no shape, no figure, no child, no person inside it.
 ```
 
 ## 18. Beat 5.3
@@ -183,7 +183,7 @@ Har prompt ka box copy karo, Google Flow (ya Gemini) mein paste karo. Image ka n
 ابو سلمہ اکیلے مدینہ چلے گئے۔ اور اُمِ سلمہ روز اسی وادی میں آ کر روتیں، تقریباً ایک سال تک۔
 
 ```
-16:9 wide landscape image. The fully covered woman sitting alone on the low rock in the dry valley, seen from behind, the sun rising behind the mountains. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible.
+16:9 wide landscape image. One fully covered woman in a dark blue-grey cloak sits alone on a low rock in an empty dry valley at sunrise, seen from behind, the sun rising behind the mountains. She is the only person in the whole picture: empty valley, no houses. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible.
 ```
 
 ## 27. Beat 7.4
