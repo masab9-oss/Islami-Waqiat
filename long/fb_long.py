@@ -23,7 +23,10 @@ vf = ("[0:v]split[a][b];"
       "[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:2,eq=brightness=-0.2[bg];"
       "[b]scale=1600:-2,crop=1080:ih[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2+80,"
       + txt +
-      f"drawtext=fontfile='{font}':text='Seerat un Nabi  -  Qist {ep}':fontsize=50:fontcolor=white:x=(w-text_w)/2:y=170:borderw=4:bordercolor=black")
+      f"drawtext=fontfile='{font}':text='Seerat un Nabi  -  Qist {ep}':fontsize=50:fontcolor=white:x=(w-text_w)/2:y=170:borderw=4:bordercolor=black,"
+      # 24 Dec: qist 13 ka pehla frame andhera tha (YAVG 25) -> FB jaanch fail, Telegram baar baar. Pehle 1.5 s
+      # thoda roshan, phir aahista asal roshni (picture wahi).
+      "eq=brightness='0.16*max(0\\,1-t/1.5)':eval=frame")
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "1.2", "-i", src, "-filter_complex", vf,
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-r", "30",
                 "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out], check=True)
