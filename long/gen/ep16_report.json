@@ -1,18 +1,16 @@
 {
  "ep": "16",
  "test": false,
- "made": 6,
+ "made": 3,
  "checks": 9,
  "placed": [
-  26
+  17
  ],
  "failed": [
-  8,
-  17
+  8
  ],
  "still_missing": [
-  8,
-  17
+  8
  ],
  "report": {
   "8": {
@@ -20,7 +18,7 @@
    "tries": [
     {
      "model": "pollinations-flux",
-     "seen": "A starry night sky over dark mountains and a glowing canyon.",
+     "seen": "A misty, cavernous canyon with steep rocky cliffs and glowing light.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: text"
@@ -28,65 +26,34 @@
      "pass": false
     },
     {
-     "model": "pollinations-flux",
-     "seen": "A dark night canyon landscape under a starry sky with a bright light source.",
+     "model": "agnes-image-2.5-flash",
+     "seen": "Several people in traditional robes gathered in a canyon at night.",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: text"
+      "2 adab: ok",
+      "3 blind: picked C, right C (The image shows a narrow rocky valley at night with a bright)",
+      "4 second: {\"shows\": false, \"face\": false, \"wrong\": false}"
      ],
      "pass": false
     }
    ]
   },
   "17": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "pollinations-flux",
-     "seen": "Dark rocky cave interior with atmospheric mist and light shining through.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    },
-    {
-     "model": "pollinations-flux",
-     "seen": "A misty dark cave landscape with dramatic rocks and light.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "26": {
    "placed": true,
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "A group of people sitting in a desert circle at sunset.",
+     "seen": "several robed figures gathered in a dimly lit canyon cave",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked D, right A (It is the only option that describes the seated men gathered)"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A person sitting in a desert landscape during sunset.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked B, right B (Shows a covered figure sitting on a rock in a dry valley wit)",
+      "3 blind: picked C, right C (Shows a young man gripping a sword hilt with a bright light )",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
      "pass": true
     }
    ],
-   "file": "library/gen/ep16/b26.jpg"
+   "file": "library/gen/ep16/b17.jpg"
   }
  }
 }
