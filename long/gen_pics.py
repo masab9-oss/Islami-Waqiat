@@ -150,6 +150,10 @@ def make_picture(prompt, no_agnes=False, lit=False):
                 DEAD.add(model)
         except Exception as e:  # noqa: BLE001
             log("   gen", model, str(e)[:150])
+    if lit and AGNES and "agnes" not in DEAD:   # Cloudflare used up: Agnes before the text-prone backups
+        jpg = agnes(prompt)
+        if jpg:
+            return jpg, "agnes-image-2.5-flash"
     if "pollinations" not in DEAD:  # backup 1: Pollinations (free, no key)
 
         for _ in range(10):
