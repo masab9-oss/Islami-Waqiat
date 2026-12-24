@@ -80,7 +80,29 @@ def main(ep_path, part, miss):
         raise SystemExit("missing lines ke aas paas wali lines bhi nahi milin: jorna mehfooz nahi")
     if any(sp[i] is not None for i in miss):
         print("NOTE: kuch 'missing' line Whisper ko suni di:", [i + 1 for i in miss if sp[i]], flush=True)
-    t_end = sp[a][1] + 0.25
+    for w, x, y in words:
+        if sp[a][0] - 2 <= x <= (sp[b][1] if b < len(texts) and sp[b] else x + 1):
+            print(f"  {x:7.2f}-{y:7.2f} {w}", flush=True)
+    # 24 Dec: Whisper ne pichli line ka hissa garbled awaz tak khench diya tha (15 s / 73 harf). Asal khatma =
+    # line ke aakhri alfaaz jahan sunai diye.
+    import difflib
+    tw = [one_take.norm(x) for x in texts[a].split() if one_take.norm(x)]
+    a_end, best = sp[a][1], None
+    inside = [(k, w, x, y) for k, (w, x, y) in enumerate(words) if sp[a][0] - 0.1 <= x <= sp[a][1]]
+    for k, w, x, y in inside:
+        n = one_take.norm(w)
+        if n and max(difflib.SequenceMatcher(None, n, t).ratio() for t in tw[-3:]) >= 0.75:
+            best = y
+    if best:
+        a_end = best
+    letters = len(one_take.norm(texts[a]))
+    pace = [(s[1] - s[0]) / max(1, len(one_take.norm(t))) for s, t in zip(sp, texts) if s]
+    med = sorted(pace)[len(pace) // 2]
+    r = (a_end - sp[a][0]) / letters / med
+    print(f"line {a + 1} asal khatma {a_end:.2f} (pehle {sp[a][1]:.2f}), pace {r:.2f}x", flush=True)
+    if not 0.6 <= r <= 1.6:
+        raise SystemExit("pichli line ka khatma theek nahi mila: jorna mehfooz nahi")
+    t_end = a_end + 0.25
     t_start = (sp[b][0] - 0.25) if b < len(texts) else None
     between = [w for w, x, y in words if t_end - 0.25 < x and (t_start is None or y < t_start + 0.25)]
     print("beech mein suna gaya:", " ".join(between) or "-", flush=True)
