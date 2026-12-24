@@ -33,18 +33,19 @@ def log(*a):
 # ------------------------------------------------------------------ prompts (same text Masab pasted into Flow)
 ORB = ("a small round glowing orb of pure white light floating at chest height, like a soft lantern glow, "
        "with NO human shape, no head, no shoulders, no body, no robe, no silhouette inside or around it")
-RULES = (" STRICT RULES: the white light is only a formless round glow, never a person and never a human-shaped silhouette."
-         " No person in the picture wears all-white clothes: everyone wears brown, grey, dark or coloured cloaks."
+LIGHT_RULE = " STRICT RULES: the white light is one single plain round ball of glow, never a person, never two balls, never a head-and-body shape."
+NO_LIGHT = " STRICT RULES: there is NO glowing ball or orb of light anywhere in this picture."
+RULES = (" No person in the picture wears all-white clothes: everyone wears brown, grey, dark or coloured cloaks."
          " Every person's head, hair and face are fully wrapped in cloth: no hair visible, no face visible."
          " No text, no letters, no writing, no signature, no watermark anywhere.")
 
 
-def strong(p):
+def strong(p, lit):
     """Masab 23 Dec: Agnes drew the light as a person, a white-robed man from behind and visible hair. Say it so plainly
     that the wrong picture is not made at all (every rejected picture wastes the free limit)."""
     p = re.sub(r"\ba soft pure white light\b", ORB, p, flags=re.I)
     p = re.sub(r"\bsimple white cloak\b", "simple grey-brown cloak", p, flags=re.I)
-    return p + RULES
+    return p + (LIGHT_RULE if lit else NO_LIGHT) + RULES
 
 
 def beats_of(ep):
@@ -61,9 +62,9 @@ def beats_of(ep):
         p = full.get(i) or ("16:9 wide landscape image. " + v.get("prompt", "") + " Hand-drawn graphic novel illustration, "
              "fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured "
              "paper grain, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark.")
-        if "light" in v.get("prompt", "").lower() and "no figure" not in p:
+        if "white light" in v.get("prompt", "").lower() and "no figure" not in p:
             p += " The white light has no shape, no figure, no person inside it."
-        p = strong(p)
+        p = strong(p, "white light" in v.get("prompt", "").lower())
         out.append({"n": i, "text": b["text"], "type": v.get("type"), "need": v.get("need") or v.get("prompt", "")[:80],
                     "scene": v.get("prompt", ""), "prompt": p})
     return out
@@ -295,7 +296,7 @@ def check2_adab(jpg, beat):
     bad = [k for k in ("face", "hair", "white_robed", "figure_in_light", "text", "modern", "haram") if r.get(k) is True]
     if not bad and "white light" in beat["scene"].lower():   # the Prophet's light must really be there, and only as a glow
         r2 = ask_eye(EYE_A, jpg, 'Is there a clearly visible round glow of white light in this picture, and is it only a glow '
-                     '(no human shape, head, shoulders or body inside it)? {"glow": true/false, "human_shape": true/false}')
+                     '(no human shape, head, shoulders or body inside it, not two stacked balls)? {"glow": true/false, "human_shape": true/false}')
         if r2 is None or r2.get("glow") is not True or r2.get("human_shape") is True:
             bad.append("light_missing_or_human_shaped")
     if "idol" in beat["scene"].lower() or "statue" in beat["scene"].lower():
