@@ -96,7 +96,7 @@ def agnes(prompt):
     from PIL import Image
     body = {"model": "agnes-image-2.5-flash", "prompt": prompt[:2000], "size": "1K", "ratio": "16:9", "return_base64": True}
     ref = os.path.join(ROOT, STYLE_REF)
-    if os.path.exists(ref):   # 24 Dec test: one old Seerah picture as style reference stopped faces/white robes
+    if os.environ.get("AGNES_REF") == "1" and os.path.exists(ref):   # OFF: the reference (men seated in a room) leaked into most Ep17 pictures. 24 Dec test: one old Seerah picture as style reference stopped faces/white robes
         body.pop("return_base64")
         body["prompt"] = prompt[:1800] + " Use the reference picture only for the drawing style; draw a completely new scene."
         body["extra_body"] = {"image": ["data:image/jpeg;base64," + base64.b64encode(open(ref, "rb").read()).decode()],
@@ -122,19 +122,13 @@ def agnes(prompt):
 
 
 def make_picture(prompt, no_agnes=False, lit=False):
-    if lit and all(m in DEAD for m in GEN_MODELS):
-        no_agnes = False   # Cloudflare's daily allowance is used up: Agnes (with the style reference) was the 2nd-best for light
-    elif lit:
-        no_agnes = True
+    if lit:
+        no_agnes = True   # Masab 24 Dec: Agnes's pictures of the Prophet's light are "bilkul betuki": light beats wait for Cloudflare FLUX
     if AGNES and "agnes" not in DEAD and not no_agnes:
         jpg = agnes(prompt)
         if jpg:
             return jpg, "agnes-image-2.5-flash"
     for model in (GEN_MODELS[::-1] if lit else GEN_MODELS):
-        if lit and model in DEAD and all(m in DEAD for m in GEN_MODELS) and AGNES and "agnes" not in DEAD:
-            jpg = agnes(prompt)
-            if jpg:
-                return jpg, "agnes-image-2.5-flash"
         if model in DEAD:
             continue
         try:
@@ -150,10 +144,8 @@ def make_picture(prompt, no_agnes=False, lit=False):
                 DEAD.add(model)
         except Exception as e:  # noqa: BLE001
             log("   gen", model, str(e)[:150])
-    if lit and AGNES and "agnes" not in DEAD:   # Cloudflare used up: Agnes before the text-prone backups
-        jpg = agnes(prompt)
-        if jpg:
-            return jpg, "agnes-image-2.5-flash"
+    if lit:
+        return None, None   # no Pollinations/HF for the Prophet's light either: wait for tomorrow's Cloudflare allowance
     if "pollinations" not in DEAD:  # backup 1: Pollinations (free, no key)
 
         for _ in range(10):
