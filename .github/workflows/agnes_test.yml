@@ -1,22 +1,18 @@
-name: Compare free picture makers (test only, nothing sent or saved in the repo)
+name: Save the maker comparison pictures on this test branch (15 pictures, main untouched)
 on:
   push:
     branches: [agnes-test]
-permissions: {contents: read}
+permissions: {contents: write, actions: read}
 jobs:
   t:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with: {ref: main, path: m, sparse-checkout: "long\nlibrary/clips"}
-      - run: pip install --quiet pillow gradio_client
-      - env:
-          CF_TOKEN: ${{ secrets.CF_TOKEN }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          AGNES_KEY: ${{ secrets.AGNES_KEY }}
-        run: python -u seerah_makers_test.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: makers, path: out, retention-days: 3}
+      - uses: actions/download-artifact@v4
+        with: {name: makers, path: /tmp/makers, run-id: 51562607065, github-token: "${{ github.token }}"}
+      - run: |
+          mkdir -p test_pics && cp /tmp/makers/{agnesref,klein4ref,klein4,zimage}_*.jpg test_pics/
+          ls -la test_pics; [ "$(ls test_pics | wc -l)" -le 16 ]
+          git config user.name "islami-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add test_pics && git commit -m "Test pictures: free makers compared (test branch only)" && git push origin HEAD:agnes-test
