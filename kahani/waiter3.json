@@ -41,7 +41,7 @@
      0.3
     ]
    ],
-   "prompt": "{kamran} standing on the wedding stage pointing with an open hand, tears on his face, brave, mouth slightly open"
+   "prompt": "a handsome 27-year-old Pakistani groom with neat black hair, light stubble, ivory sherwani with gold buttons, standing on a wedding stage, tears running down his cheeks, brave and proud face, his open palm held out to the left towards a thin 62-year-old Pakistani waiter with short grey hair, a grey moustache, white shirt, black waistcoat and black bow tie, who stands beside him with a bowed head, silent guests far behind, a warmly lit Pakistani wedding hall with marigold flowers and fairy lights"
   },
   {
    "text": "میں ان کے سامنے جا کھڑا ہوا۔ ابو، آپ یہاں، ویٹر بن کر کیوں آئے؟",
@@ -62,7 +62,7 @@
   {
    "text": "میں ان سے لپٹ کر رو پڑا۔",
    "sfx": [],
-   "prompt": "{kamran} hugging {abbu} tightly, both crying, plates put down on a table beside them, golden light"
+   "prompt": "an emotional tight embrace seen from the side: a handsome 27-year-old Pakistani groom with neat black hair, light stubble, ivory sherwani with gold buttons, eyes closed and crying, his face buried on the shoulder of his father, a thin 62-year-old Pakistani waiter with short grey hair, a grey moustache, white shirt, black waistcoat and black bow tie, who wraps both arms around his son's back with closed eyes and a gentle smile, golden light, a warmly lit Pakistani wedding hall with marigold flowers and fairy lights"
   },
   {
    "text": "ثنا نے کہا، کامران، جھوٹ آپ نے مجھ سے بھی بولا ہے۔ میری ایک شرط ہے۔ یہ نکاح ہوگا یا نہیں، یہ ابو بتائیں گے۔",
@@ -131,7 +131,7 @@
    "text": "میں نے اتنی زور سے کہا، کہ باہر کھڑے باورچیوں نے بھی سنا۔ محمد یونس! اللہ انہیں لمبی عمر دے۔",
    "sfx": [],
    "prompts": [
-    "{kamran} calling out loudly with joy, one arm around the shoulders of {abbu}, who wipes his eyes and smiles",
+    "a handsome 27-year-old Pakistani groom with neat black hair, light stubble, ivory sherwani with gold buttons, shouting happily with a huge joyful smile and his head up, one arm around the shoulders of his father, a thin 62-year-old Pakistani waiter with short grey hair, a grey moustache, white shirt, black waistcoat and black bow tie, who laughs and wipes a tear, a warmly lit Pakistani wedding hall with marigold flowers and fairy lights",
     "three Pakistani cooks beside big steaming cooking pots outside at night turning their heads in surprise and laughing"
    ]
   },
@@ -149,7 +149,7 @@
   {
    "text": "کہانی کیسی لگی؟ کمنٹ میں ضرور بتائیں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
    "sfx": [],
-   "prompt": "joyful family portrait on a decorated wedding stage: {abbu} sits in the middle, {sana} stands on the left and {kamran} with a white apron over his ivory sherwani stands on the right, all three laughing happily; the expression must be completely different from the reference image",
+   "prompt": "joyful family portrait on a decorated wedding stage: in the middle a thin 62-year-old Pakistani waiter with short grey hair, a grey moustache, white shirt, black waistcoat and black bow tie sits proudly on a red and gold sofa laughing, on the left stands a 24-year-old Pakistani bride in a modest full-sleeve deep red bridal dress, hair fully covered by a red dupatta with a gold border, smiling brightly, on the right stands a handsome 27-year-old Pakistani groom with neat black hair, light stubble, ivory sherwani with gold buttons, with a white cooking apron over the sherwani, laughing, a warmly lit Pakistani wedding hall with marigold flowers and fairy lights",
    "say": "کہانی کیسی لگی؟ کمنٹ میں ضرور بتائیں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
    "f_words": [
     "follow"
