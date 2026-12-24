@@ -1,0 +1,60 @@
+name: Fix missing line in saved voice (then voice-only FB copy)
+
+# 24 Dec (Masab): qist 9 ki save ki hui awaz mein 2 lines missing thin. Sirf wohi lines gemini-3.8 Charon
+# (GEMINI_KEY, apni alag had; Seerah episode keys nahi) se bana kar jorte hain, phir qist bina nasheed
+# dobara banti hai (poora sync check). Purani video epNN_nasheed.mp4 ban kar rehti hai (kuch delete nahi).
+on:
+  workflow_dispatch:
+    inputs:
+      ep: {description: "qist (09)", required: true}
+      part: {description: "awaz ka hissa, 0 se", required: true, default: "0"}
+      beats: {description: "missing lines us hisse mein (1 se), jaise 17,18", required: true}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: long-video
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
+          pip install --quiet edge-tts pillow matplotlib cartopy faster-whisper requests numpy
+      - name: Patch voice, rebuild, upload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GEMINI_VOICE: Charon
+          PYTHONUNBUFFERED: "1"
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          tg() { [ -n "$TELEGRAM_TOKEN" ] && curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=$1"; true; }
+          EP=$(printf '%02d' "$((10#${{ inputs.ep }}))")
+          if gh release view seerah --json assets -q '.assets[].name' | grep -qx "ep${EP}_nasheed.mp4"; then echo "ep$EP already clean"; exit 0; fi
+          if ! python long/patch_part.py "long/ep${EP}.json" "${{ inputs.part }}" "${{ inputs.beats }}"; then
+            tg "❌ Qist ${EP}: missing line nayi awaz se nahi ban saki. Purani video wahi hai."; exit 1
+          fi
+          # cache ki nayi file save (agli dafa bhi kaam aaye)
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add long/voice_cache; git commit -qm "voice cache: qist ${EP} missing lines jori" || true
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 7; done
+          rm -rf out_long
+          # baqi sab cache se (GEMINI_KEY khali); poora sync check build ke andar
+          if ! GEMINI_KEY= python long/build_from_library.py "long/ep${EP}.json" > make.log 2>&1; then
+            tail -40 make.log; tg "❌ Qist ${EP}: jori hui awaz se video nahi bani (sync check). Purani video wahi hai."; exit 1
+          fi
+          grep -E "SYNC CHECK|voice part from cache" make.log | tail -5
+          gh release download seerah -p "ep${EP}.mp4" -O old.mp4 --clobber
+          cp old.mp4 "ep${EP}_nasheed.mp4"; gh release upload seerah "ep${EP}_nasheed.mp4" --clobber
+          cp out_long/video.mp4 "ep${EP}.mp4"; gh release upload seerah "ep${EP}.mp4" --clobber
+          tg "✅ Qist ${EP}: 2 missing lines nayi Charon awaz se jor di, video bina nasheed dobara bani (sync check pass). Facebook/Instagram par yehi jayegi. Purani copy ep${EP}_nasheed.mp4 mehfooz hai."
