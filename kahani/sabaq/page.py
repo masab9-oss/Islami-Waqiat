@@ -18,9 +18,13 @@ def post(path, what, files=None, **d):
     print("RESULT", what, "OK" if r.get("success") or r.get("id") else r.get("error", r), flush=True)
     return r
 show("before")
-if sys.argv[1] == "set":
+if sys.argv[1] == "bio":
+    u = requests.get(G + PAGE + "/picture", params={"access_token": tok, "width": 720, "redirect": "0"}, timeout=60).json()["data"]
+    open(D + "old_picture.jpg", "wb").write(requests.get(u["url"], timeout=60).content)   # what the page had before we change it
     post(PAGE, "about", about=ABOUT)
     post(PAGE, "description", description=DESC)
+    time.sleep(5); show("after")
+if sys.argv[1] == "art":
     post(PAGE + "/picture", "profile picture", files={"source": open(D + "profile.jpg", "rb")}, no_feed_story="true")
     r = post(PAGE + "/photos", "cover upload", files={"source": open(D + "cover.jpg", "rb")}, published="false")
     if r.get("id"): post(PAGE, "cover", cover=r["id"], no_feed_story="true")
