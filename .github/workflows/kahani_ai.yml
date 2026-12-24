@@ -39,7 +39,7 @@ jobs:
           git config user.name "kahani-bot"; git config user.email "actions@github.com"
           git add kahani/sabaq && git diff --cached --quiet && exit 0
           git commit -qm "sabaq: save ${{ inputs.story }}"
-          for n in 1 2 3; do git push -q && break; git pull -q --rebase; done
+          for n in 1 2 3; do git push -q && break; git pull -q --rebase -X theirs; done
       - if: inputs.story == 'send'
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -49,3 +49,6 @@ jobs:
             --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
             --form-string "caption=$(cat kahani/sabaq/caption.txt)" -F "video=@kahani/sabaq/namuna.mp4" \
             | python3 -c "import json,sys;r=json.load(sys.stdin);print('RESULT sent',r.get('ok'),r.get('description'));sys.exit(0 if r.get('ok') else 1)"
+      - uses: actions/upload-artifact@v4
+        if: always() && (inputs.story == 'pics' || inputs.story == 'voice')
+        with: {name: 'sabaq_${{ inputs.story }}', path: kahani/sabaq, retention-days: 2}
