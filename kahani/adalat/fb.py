@@ -85,6 +85,10 @@ def main():
         p = get(tok, PAGE, fields="name,about,description,website,cover,category,picture{is_silhouette}")
         print("PAGE", p["name"], "|", p.get("category"), "| about:", p.get("about"), "| website:", p.get("website"), "| description:",
               bool(p.get("description")), "| cover:", bool(p.get("cover")), "| picture:", not p["picture"]["data"]["is_silhouette"])
+        # the page's video list leaves out scheduled Reels, so ask for ours by id as well
+        shown = {v["id"] for v in have}
+        have += [get(tok, x["id"], fields="id,description,length,published,scheduled_publish_time,status")
+                 for x in load("uploaded_fb.json", {}).values() if x["id"] not in shown]
         for v in have:
             t = v.get("scheduled_publish_time")
             t = t if not isinstance(t, int) else dt.datetime.fromtimestamp(t, dt.timezone.utc).isoformat()
