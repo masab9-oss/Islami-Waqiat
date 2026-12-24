@@ -55,7 +55,7 @@
    ],
    "prompts": [
     "{abbu} sitting calmly on a chair in a dark moonlit kitchen holding a glass of water, amused smile",
-    "funny night scene in blue moonlight, no lamp: {bilal} on the right is climbing out of an open window with one leg over the sill, frozen, looking back with a terrified face; {abbu} on the left politely points the other way to a wooden door with a kind smile"
+    "funny night scene inside a dark kitchen lit by blue moonlight, no lamp, both people at the same distance and natural size: {abbu} sits on a chair on the left and points with his arm to a wooden door on the far left, kind amused smile; {bilal} stands on the right in front of a broken window with one hand on the window frame, frozen, looking back with a terrified face"
    ],
    "f_words": [
     "طرف"
