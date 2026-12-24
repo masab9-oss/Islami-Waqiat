@@ -33,7 +33,7 @@
    "prompt": "close-up of {bilal} looking straight ahead with tears in his eyes and a tiny sad smile, warm kitchen light"
   },
   {
-   "text": "لڑکا فرش پر بیٹھ گیا۔ پانچ سال پہلے، میں آپ کی کھڑکی توڑ کر اندر آیا تھا۔ گھر میں ماں بیمار تھی، اور چولہا ٹھنڈا تھا۔",
+   "text": "لڑکا زمین پر بیٹھ گیا۔ پانچ سال پہلے، میں آپ کی کھڑکی توڑ کر اندر آیا تھا۔ گھر میں ماں بیمار تھی، اور چولہا ٹھنڈا تھا۔",
    "sfx": [],
    "prompts": [
     "{bilal} sitting on a kitchen floor leaning on the wall, remembering, sad face",
@@ -75,7 +75,7 @@
    ]
   },
   {
-   "text": "بھائی، میں گیارہ دفعہ آیا۔ ڈبہ کبھی خالی نہیں ملا۔",
+   "text": "بھائی، میں گیارہ بار آیا۔ ڈبہ کبھی خالی نہیں ملا۔",
    "sfx": [],
    "prompt": "{abbu} secretly putting one folded light-blue currency note with a blurred ornamental pattern into a round steel flour tin at night, gentle closed-mouth smile, looking down at the tin, golden light, no numbers, no portraits on the note",
    "f_words": [
@@ -83,7 +83,7 @@
    ]
   },
   {
-   "text": "پیچھے سے امی کی آواز آئی۔ اور میں، گیارہ دفعہ، ان سے لڑی تھی۔ وہ نہ جانے کب سے دروازے پر کھڑی تھیں۔",
+   "text": "پیچھے سے امی کی آواز آئی۔ اور میں، گیارہ بار، ان سے لڑی تھی۔ وہ نہ جانے کب سے دروازے پر کھڑی تھیں۔",
    "sfx": [],
    "prompt": "{ammi} standing in a kitchen doorway at night, tears in her eyes, one hand on the door frame, closed mouth",
    "f_words": [
