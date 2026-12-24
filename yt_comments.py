@@ -26,7 +26,8 @@ STYLE = {
               "curious. Never reveal what happens in the next part."),
 }
 STYLE["fb"] = STYLE["ig"] = ("Islamic Waqiat",) + STYLE["islami"][1:]
-SOCIAL = {"fb": "Facebook page", "ig": "Instagram account"}   # Masab 23 Dec: Facebook + Instagram too
+STYLE["fbadalat"], STYLE["fbusdin"] = STYLE["adalat"], STYLE["usdin"]
+SOCIAL = {"fb": "Facebook page", "fbadalat": "Facebook page", "fbusdin": "Facebook page", "ig": "Instagram account"}   # Masab 23 Dec: Facebook + Instagram too
 MODE = sys.argv[2] if len(sys.argv) > 2 else ""
 yt_upload.CUR[0] = sys.argv[1]
 if MODE and MODE != "draft":

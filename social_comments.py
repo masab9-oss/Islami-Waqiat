@@ -1,9 +1,9 @@
-"""Facebook page (Islamic Waqiat) and Instagram (@islamiwaqiat9) comments through Composio, for yt_comments.py.
+"""Facebook pages and Instagram (@islamiwaqiat9) comments through Composio, for yt_comments.py.
 fetch(ch) -> (unanswered items, {post id: caption}); post(ch, comment_id, text). Never deletes or hides anything."""
 import json
 import yt_upload as Y
 
-PAGE = "1560061957181011"
+PAGES = {"fb": "1560061957181011", "fbadalat": "1491929814007980", "fbusdin": "1589723437550167"}   # Islamic Waqiat, Sher Ki Adalat, Us Din Kya Hua Tha
 IG_USER = "islamiwaqiat9"
 
 
@@ -29,10 +29,10 @@ def paged(slug, args):
         after = new
 
 
-def fb_threads():
+def fb_threads(page):
     posts, until = {}, None
     while True:   # this tool has no cursor: walk back in time
-        rows = run("FACEBOOK_GET_PAGE_POSTS", {"page_id": PAGE, "limit": 100, **({"until": until} if until else {}),
+        rows = run("FACEBOOK_GET_PAGE_POSTS", {"page_id": page, "limit": 100, **({"until": until} if until else {}),
                    "fields": "id,message,created_time,comments.summary(true).limit(0)"}).get("data") or []
         fresh = [p for p in rows if p["id"] not in posts]
         posts.update({p["id"]: p for p in fresh})
@@ -45,8 +45,8 @@ def fb_threads():
             continue
         cs = [{"id": c["id"], "parent": (c.get("parent") or {}).get("id"), "at": c["created_time"],
                "text": c.get("message") or "(sticker/photo)", "author": (c.get("from") or {}).get("name", ""),   # viewers' names are hidden
-               "me": (c.get("from") or {}).get("id") == PAGE}
-              for c in paged("FACEBOOK_GET_COMMENTS", {"object_id": p["id"], "page_id": PAGE, "limit": 100, "filter": "stream",
+               "me": (c.get("from") or {}).get("id") == page}
+              for c in paged("FACEBOOK_GET_COMMENTS", {"object_id": p["id"], "page_id": page, "limit": 100, "filter": "stream",
                              "fields": "id,message,created_time,from,parent"})]
         yield p["id"], p.get("message") or "", cs
 
@@ -75,7 +75,7 @@ def ig_threads():
 
 def fetch(ch):
     items, titles = [], {}
-    for pid, caption, cs in (fb_threads if ch == "fb" else ig_threads)():
+    for pid, caption, cs in (fb_threads(PAGES[ch]) if ch in PAGES else ig_threads()):
         by = {c["id"]: c for c in cs}
 
         def root(c):
@@ -99,6 +99,6 @@ def fetch(ch):
 
 
 def post(ch, cid, text):
-    if ch == "fb":
-        return run("FACEBOOK_CREATE_COMMENT", {"object_id": cid, "page_id": PAGE, "message": text})
+    if ch in PAGES:
+        return run("FACEBOOK_CREATE_COMMENT", {"object_id": cid, "page_id": PAGES[ch], "message": text})
     return run("INSTAGRAM_POST_IG_COMMENT_REPLIES", {"ig_comment_id": cid, "message": text})
