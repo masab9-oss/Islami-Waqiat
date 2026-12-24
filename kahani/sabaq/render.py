@@ -78,9 +78,9 @@ def main(out):
         ph, cur = [], []
         for w, a in ws:
             cur.append((w, a))
-            if len(cur) >= 5 or w[-1] in ",.?": ph.append(cur); cur = []
-        if cur: ph.append(cur)
-        if len(ph) > 1 and len(ph[-1]) == 1 and len(ph[-2]) <= 5 and ph[-2][-1][0][-1] not in ",.?": last = ph.pop(); ph[-1] += last
+            if w[-1] in ",.?" or (w, a) == ws[-1]:            # one clause: split evenly, at most 5 words a time
+                k = -(-len(cur) // 5); e = [round(len(cur) * q / k) for q in range(k + 1)]
+                ph += [cur[x:y] for x, y in zip(e, e[1:])]; cur = []
         flat = [a for p in ph for _, a in p] + [segs[i][1] + .25]; k = 0
         for p in ph:
             show = [w.strip(",.") for w, _ in p]
@@ -105,8 +105,8 @@ def main(out):
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", "/tmp/mix.wav", "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     for fr in range(int(total * FPS)):
         tt = fr / FPS; n = max(k for k, c in enumerate(cuts) if c[0] <= tt or k == 0)
-        a, b = cuts[n][0], cuts[n + 1][0] if n + 1 < len(cuts) else total; p = min(1, (tt - a) / (b - a)); e = .5 - .5 * math.cos(math.pi * p) if b - a < 3 else p
-        z = [1.0 + .13 * e, 1.13 - .13 * e, 1.08, 1.08][n % 4]; c = 1260 / z / 1.0; m = 1260 - c
+        a, b = cuts[n][0], cuts[n + 1][0] if n + 1 < len(cuts) else total; p = min(1, max(0, (tt - a) / (b - a))); e = .5 - .5 * math.cos(math.pi * p) if b - a < 3 else p
+        z = [1.0 + .13 * e, 1.13 - .13 * e, 1.08, 1.08][n % 4]; c = min(1260, 1260 / z); m = 1260 - c - .01 if c < 1259.9 else 0; m = max(0, m)
         x0, y0 = {2: (m * e, m / 2), 3: (m * (1 - e), m / 2)}.get(n % 4, (m / 2, m / 2))
         im = base.copy(); im.paste(big[cuts[n][1]].resize((W, W), Image.BILINEAR, box=(x0, y0, x0 + c, y0 + c)), (0, TOP))
         for s0, s1, g in strips:

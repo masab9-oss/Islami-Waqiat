@@ -17,15 +17,15 @@ for take in sys.argv[1:]:
     q, pos, cuts = quiet(x), 0, [0]
     for l in L[:-1]:
         pos += len(norm(l)); g = next(pos + k for k in range(12) if pos + k in at); guess = tm[max(0, at[g] - (g - pos))]
-        best = None; k = max(0, int((guess - .9) * 100))
-        while k < min(len(q), int((guess + .5) * 100)):      # longest silence near the guessed start of the next line
+        cost = lambda k, e: min(e - k, 40) / 40 - 1.5 * abs((k + e) / 200 + .1 - guess); best = None; k = max(0, int((guess - .9) * 100))
+        while k < min(len(q), int((guess + .5) * 100)):      # long silence close to the guessed start of the next line
             if q[k]:
                 e = k
                 while e < len(q) and q[e]: e += 1
-                if best is None or e - k > best[1] - best[0]: best = (k, e)
+                if e - k >= 8 and (best is None or cost(k, e) > cost(*best)): best = (k, e)
                 k = e
             k += 1
-        assert best and best[1] - best[0] >= 8, (take, l, guess, best)
+        assert best, (take, l, guess, best)
         cuts.append((best[0] + best[1]) / 200)
     cuts.append(len(x) / SR)
     for a, b in zip(cuts, cuts[1:]):
@@ -43,6 +43,6 @@ for take in sys.argv[1:]:
         new = np.cumsum(keep) / SR; i = len(meta)
         t = lambda v: float(new[min(len(new) - 1, max(0, int((v - a) * SR)))])
         sf.write(f"{D}/voice/{i:02d}.wav", y[keep], SR)
-        meta.append({"sec": float(keep.sum() / SR), "words": [(w, t(u), t(v)) for w, u, v in ws if a - .1 <= (u + v) / 2 < b + .1]})
+        meta.append({"sec": float(keep.sum() / SR), "words": [(w, t(u), t(v)) for w, u, v in ws if a <= (u + v) / 2 < b]})
         print(i, f"{meta[-1]['sec']:.1f}s", "".join(w[0] for w in meta[-1]["words"]))
 json.dump(meta, open(D + "/voice/words.json", "w"), ensure_ascii=False); print("total", round(sum(m["sec"] for m in meta), 1))
