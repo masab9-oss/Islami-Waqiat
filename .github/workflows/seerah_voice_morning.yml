@@ -3,8 +3,9 @@ name: Seerah voice early (next episode)
 # 23 Dec: make the next Seerah episode's Charon voice right after the Gemini limit resets (08:00 UTC), even before all
 # pictures are placed, so the build later only reuses long/voice_cache. Seerah has first claim on this limit.
 on:
-  schedule:
-    - cron: "10 8 * * *"
+  # schedule paused 24 Dec: Ep17+ voice must be ONE consistent take (Masab), old part-by-part voice must not start by itself
+  # schedule:
+  #   - cron: "10 8 * * *"
   workflow_dispatch:
 
 permissions:
