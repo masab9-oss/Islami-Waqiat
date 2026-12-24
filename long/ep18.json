@@ -1,0 +1,375 @@
+{
+ "title": "مدینہ میں آمد اور مسجدِ نبوی | سیرت النبی ﷺ قسط 18 | Islami Waqiat",
+ "description": "سیرت النبی ﷺ سیریز کی اٹھارھویں قسط: قبا میں قیام اور مسجدِ قبا، پہلا جمعہ، مدینہ کا استقبال، اونٹنی کا بیٹھنا، سہل اور سہیل کی زمین، ابو ایوب انصاری کا گھر، مسجدِ نبوی کی تعمیر، اور عبداللہ بن سلام۔\n\nحوالہ جات: قرآن مجید، سورۃ التوبہ؛ صحیح بخاری؛ صحیح مسلم؛ جامع ترمذی؛ سیرت ابنِ ہشام (ابنِ اسحاق)۔\n\nArrival in Madinah and the building of the Prophet's Mosque. Seerah series, episode 18.\n\n#Seerah #IslamicHistory #Madinah #MasjidNabawi #IslamiWaqiat",
+ "tags": [
+  "seerah",
+  "islamic history",
+  "madinah",
+  "masjid nabawi",
+  "quba",
+  "abu ayyub ansari",
+  "abdullah bin salam",
+  "hijrah",
+  "islami waqiat",
+  "urdu islamic story",
+  "سیرت النبی",
+  "مدینہ",
+  "مسجد نبوی",
+  "ابو ایوب انصاری"
+ ],
+ "scenes": [
+  {
+   "beats": [
+    {
+     "text": "ہر قبیلہ آگے بڑھ کر اونٹنی کی لگام پکڑتا: یا رسول اللہ، ہمارے پاس رکیے، ہمارے پاس گھر بھی ہے، طاقت بھی۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A crowded street of a palm oasis town: many men in cloaks reaching out toward the rein of a tall camel, seen from behind, excited, sunlight through palm fronds.",
+      "need": "men reaching for a camel's rein"
+     }
+    },
+    {
+     "text": "آپ فرماتے: اسے چھوڑ دو، یہ اللہ کے حکم سے چل رہی ہے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A tall camel walking slowly through a joyful crowd in a palm-lined street, a soft pure white light upon the camel's saddle, people stepping aside, seen from behind.",
+      "need": "a camel walking on, people stepping aside"
+     }
+    },
+    {
+     "text": "پورا شہر سانس روکے دیکھ رہا تھا۔ اونٹنی کہاں بیٹھے گی؟",
+     "visual": {
+      "type": "ai",
+      "prompt": "Close-up: a camel's legs and padded feet stepping slowly on a dusty sandy path between mud-brick walls, palm shadows, no people.",
+      "need": "a camel's feet on a dusty path"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "سیرت النبی ﷺ  ·  قسط 18",
+   "beats": [
+    {
+     "text": "پچھلی قسط میں ہم نے دیکھا کہ آپ ہجرت کی رات تلواروں کے بیچ سے نکلے، غارِ ثور میں تین راتیں رہے، اور قبا پہنچے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A small palm village on the edge of a black stone plain at sunrise, mud-brick houses among date palms, peaceful, no people.",
+      "need": "a palm village at sunrise"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "قبا میں قیام",
+   "beats": [
+    {
+     "text": "صحیح بخاری میں ہے کہ آپ قبا میں بنو عمرو بن عوف کے پاس دس سے کچھ زیادہ راتیں ٹھہرے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A simple courtyard of a mud-brick house among date palms, a soft pure white light under a palm tree, men in cloaks sitting around in respect, seen from behind.",
+      "need": "a white light in a palm courtyard"
+     }
+    },
+    {
+     "text": "یہیں وہ مسجد بنی جس کی بنیاد پہلے دن سے تقویٰ پر رکھی گئی۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Men in cloaks laying the first rows of mud bricks for a simple low square mosque among date palms, seen from behind, morning light.",
+      "need": "men laying the first mud bricks of a mosque"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "سورۃ التوبہ",
+   "quran": "لَّمَسْجِدٌ أُسِّسَ عَلَى التَّقْوَىٰ مِنْ أَوَّلِ يَوْمٍ أَحَقُّ أَن تَقُومَ فِيهِ",
+   "beats": [
+    {
+     "text": "وہ مسجد جس کی بنیاد پہلے دن سے تقویٰ پر رکھی گئی، زیادہ حق رکھتی ہے کہ آپ اس میں کھڑے ہوں۔",
+     "visual": {
+      "type": "card",
+      "bg_prompt": "A low simple mud-brick mosque wall among date palms in soft dawn light, lots of empty space in the centre for text, no people."
+     }
+    },
+    {
+     "text": "اسی دوران حضرت علی بھی، مکہ میں امانتیں لوٹا کر، پیدل چلتے ہوئے قبا آ پہنچے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A tired young man in a dusty dark cloak walking alone on a long desert road toward green palm trees, seen from behind, evening light.",
+      "need": "a tired young man walking toward the palms"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "پہلا جمعہ",
+   "beats": [
+    {
+     "text": "پھر آپ مدینہ کی طرف چلے۔ ابنِ اسحاق لکھتے ہیں کہ راستے میں بنو سالم کی وادی میں جمعہ کا وقت ہوا، اور آپ نے وہیں پہلا جمعہ پڑھایا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A green valley with palm trees: rows of men in cloaks sitting on the ground facing a soft pure white light in front of them, seen from behind, midday light.",
+      "need": "rows of men sitting before a white light in a valley"
+     }
+    },
+    {
+     "text": "یہ مدینہ کے لیے ایک نئی زندگی کا آغاز تھا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Wide view of the palm oasis of Yathrib from a low hill, mud-brick houses and green palm groves spreading to the horizon, bright day, no people.",
+      "need": "the palm oasis of Yathrib from a hill"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "مدینہ کا سفر",
+   "beats": [
+    {
+     "text": "قبا سے مدینہ کا فاصلہ تھوڑا سا ہی تھا۔",
+     "visual": {
+      "type": "map",
+      "places": [
+       [
+        "قبا",
+        24.44,
+        39.62
+       ],
+       [
+        "مدینہ",
+        24.47,
+        39.61
+       ]
+      ],
+      "route": [
+       "قبا",
+       "مدینہ"
+      ],
+      "bg_prompt": "Top-down hand-drawn ink map on aged parchment: the oasis of Yathrib with palm groves, a small village to its south, black lava fields on both sides, a dotted route line, empty spaces for labels, no letters, no words."
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "استقبال",
+   "beats": [
+    {
+     "text": "صحیح بخاری میں حضرت براء کہتے ہیں: میں نے مدینہ والوں کو کبھی کسی چیز پر اتنا خوش نہیں دیکھا جتنا آپ کے آنے پر۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A crowd of men and boys in cloaks on flat mud-brick rooftops and along a palm-lined street, waving their arms in joy, seen from behind, bright sunlight.",
+      "need": "a crowd on rooftops waving in joy"
+     }
+    },
+    {
+     "text": "چھوٹے بچے اور خادم گلیوں میں دوڑ رہے تھے اور پکار رہے تھے: اللہ کے رسول آ گئے، اللہ کے رسول آ گئے!",
+     "visual": {
+      "type": "ai",
+      "prompt": "Small boys in simple tunics and head cloths running happily down a dusty lane between mud-brick houses, seen from behind, dust in the sunlight.",
+      "need": "boys running happily down a lane"
+     }
+    },
+    {
+     "text": "ہر انصاری چاہتا تھا کہ مہمان اسی کے گھر اترے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Several men in cloaks standing at the open doors of their mud-brick houses, arms open in welcome, seen from behind, looking down the street.",
+      "need": "men at their doors, arms open"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "اونٹنی بیٹھ گئی",
+   "beats": [
+    {
+     "text": "اونٹنی چلتی رہی، چلتی رہی، اور ایک کھلی جگہ پر جا کر بیٹھ گئی۔ یہ کھجوریں سکھانے کی جگہ تھی۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "An open sandy yard with dates drying on palm mats, a few palm trunks, a camel kneeling down in the middle with its saddle, no people.",
+      "need": "a camel kneeling in a date-drying yard"
+     }
+    },
+    {
+     "text": "آپ نے فرمایا: ان شاء اللہ، یہی ٹھکانا ہے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A soft pure white light beside a kneeling camel in a sunny open yard among palm trees, calm and peaceful.",
+      "need": "a white light beside a kneeling camel"
+     }
+    },
+    {
+     "text": "یہ زمین دو یتیم بچوں، سہل اور سہیل کی تھی۔ انہوں نے کہا: ہم یہ آپ کو تحفہ دیتے ہیں۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Two young boys in simple tunics and head cloths standing in the sunny yard, one offering with open hands, seen from behind, palm shadows.",
+      "need": "two boys offering the yard"
+     }
+    },
+    {
+     "text": "مگر آپ نے تحفے میں لینے سے انکار کیا، اور زمین کی پوری قیمت ادا کر کے خریدی۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Close-up: a small leather pouch of silver coins placed on a wooden board beside a palm-leaf mat, sunlight, no faces, no hands.",
+      "need": "a pouch of coins on a board"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "ابو ایوب انصاری کا گھر",
+   "beats": [
+    {
+     "text": "سب سے قریب گھر حضرت ابو ایوب انصاری کا تھا۔ وہ خوشی سے آپ کا سامان اٹھا کر اپنے گھر لے گئے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A man in a dark cloak carrying saddle bags joyfully toward a two-storey mud-brick house, seen from behind, afternoon light.",
+      "need": "a man carrying saddle bags to his house"
+     }
+    },
+    {
+     "text": "صحیح مسلم میں ہے کہ آپ نیچے کی منزل میں ٹھہرے، اور ابو ایوب اوپر۔ ابو ایوب کو یہ گوارا نہ تھا کہ وہ آپ کے اوپر چلیں۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Night inside an upper room of a mud-brick house: a man and a woman in cloaks moving quietly to one corner, the woman fully covered, seen from behind, a small lamp.",
+      "need": "a couple tiptoeing in an upper room"
+     }
+    },
+    {
+     "text": "ابنِ اسحاق لکھتے ہیں کہ ایک رات پانی کا گھڑا ٹوٹ گیا۔ میاں بیوی نے اپنی واحد چادر سے پانی سکھایا کہ کہیں ایک قطرہ بھی نیچے نہ ٹپکے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Close-up: a broken clay water jar on a wooden floor, a wool blanket pressed onto the spilled water, lamp light, no faces, no hands.",
+      "need": "a blanket soaking up spilled water"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "مسجدِ نبوی",
+   "beats": [
+    {
+     "text": "پھر اسی زمین پر مسجد بننے لگی۔ کچی اینٹوں کی دیواریں، کھجور کے تنوں کے ستون، اور کھجور کے پتوں کی چھت۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Men in cloaks building a simple mosque: low mud-brick walls, palm trunks standing as pillars, others laying palm-leaf roofing, seen from behind, warm sunlight.",
+      "need": "men building a mud-brick mosque"
+     }
+    },
+    {
+     "text": "آپ خود بھی صحابہ کے ساتھ اینٹیں اٹھاتے رہے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A soft pure white light among the workers carrying mud bricks, men in cloaks passing bricks hand to hand, seen from behind, dust in the light.",
+      "need": "a white light among men carrying bricks"
+     }
+    },
+    {
+     "text": "اور صحابہ کام کرتے ہوئے پڑھتے: اے اللہ، اصل اجر تو آخرت کا اجر ہے، انصار اور مہاجرین پر رحم فرما۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Rows of men in cloaks carrying mud bricks on their shoulders in a line, singing together, seen from behind, a sunny yard with palm trees.",
+      "need": "a line of men carrying bricks, singing"
+     }
+    },
+    {
+     "text": "صحیح بخاری میں ہے کہ اس وقت قبلہ بیت المقدس کی طرف تھا، اور بارش ہوتی تو مسجد کا فرش کیچڑ ہو جاتا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Inside the finished simple mosque: palm-trunk pillars, a palm-leaf roof with light coming through, a bare earth floor, rain drops at the open side, no people.",
+      "need": "inside a palm-roofed mosque"
+     }
+    },
+    {
+     "text": "ساتھ ہی آپ کے رہنے کے لیے چھوٹے چھوٹے کچے حجرے بنائے گئے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A row of small plain mud-brick rooms with palm-leaf roofs and cloth curtains at the doors beside the simple mosque, evening light, no people.",
+      "need": "small mud-brick rooms beside the mosque"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "عبداللہ بن سلام",
+   "beats": [
+    {
+     "text": "مدینہ میں یہودیوں کے ایک بڑے عالم عبداللہ بن سلام بھی آپ کو دیکھنے آئے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "An older scholar in a dark scholarly cloak and wrapped head cloth walking through a crowd toward the mosque, holding a scroll, seen from behind.",
+      "need": "a scholar walking through a crowd"
+     }
+    },
+    {
+     "text": "وہ کہتے ہیں: جیسے ہی میں نے دیکھا، میں جان گیا کہ یہ کسی جھوٹے کا چہرہ نہیں۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "The scholar standing still at the edge of a crowd before a soft pure white light, his scroll lowered, seen from behind, awe.",
+      "need": "a scholar standing still before a white light"
+     }
+    },
+    {
+     "text": "اور سب سے پہلی بات جو میں نے آپ سے سنی وہ یہ تھی:",
+     "visual": {
+      "type": "ai",
+      "prompt": "Evening light falling through palm fronds onto the bare floor of the simple mosque, peaceful, no people.",
+      "need": "evening light in the mosque"
+     }
+    },
+    {
+     "text": "لوگو! سلام پھیلاؤ، کھانا کھلاؤ، اور رات کو نماز پڑھو جب لوگ سو رہے ہوں، تو سلامتی سے جنت میں داخل ہو جاؤ گے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Night over the palm oasis town, a few lamps glowing in windows, a bowl of food set at an open door, stars above, no people.",
+      "need": "lamps glowing at night, food at a door"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "ہمارے لیے سبق",
+   "beats": [
+    {
+     "text": "مدینہ کی پہلی بنیاد کوئی محل نہیں تھا، ایک کچی مسجد تھی۔ اور پہلا پیغام تھا: سلام، کھانا، اور رات کی نماز۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A small plain mud-brick mosque with a palm-leaf roof at sunset, long shadows of palm trees, humble and peaceful, no people.",
+      "need": "the humble mosque at sunset"
+     }
+    },
+    {
+     "text": "اور ابو ایوب کا گھڑا ہمیں سکھاتا ہے کہ محبت چھوٹی چھوٹی باتوں سے ظاہر ہوتی ہے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Close-up: a clay water jar standing on a wooden floor in soft lamp light, a folded wool blanket beside it, no people.",
+      "need": "a clay jar and a folded blanket"
+     }
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "اگلی قسط میں: انصار نے مہاجرین کو اپنا آدھا مال کیسے دیا، اور پہلی اذان کیسے ہوئی۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Dawn over the palm oasis town, the first light touching the flat roofs, a quiet open rooftop, no people.",
+      "need": "dawn over the flat roofs"
+     }
+    },
+    {
+     "text": "اگر یہ ویڈیو آپ کو اچھی لگی تو لائک اور شیئر کریں، اور سیرت النبی کی اگلی قسط کے لیے Islami Waqiat کو Subscribe کریں۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "At sunset, warm golden light: the Kaaba as it was in the 6th century: a plain solid cube with a completely flat top and four flat walls, fully draped in plain black cloth, one small plain wooden door set high in one wall, no arches, no domes, no minarets, no modern mosque, low mud-brick houses around, bare brown mountains.",
+      "need": "the Kaaba at sunset"
+     }
+    }
+   ]
+  }
+ ],
+ "yt_title": "اونٹنی کہاں بیٹھے گی؟ مدینہ میں آمد | سیرت النبی ﷺ قسط 18",
+ "thumb_text": "اونٹنی کہاں بیٹھی؟|مدینہ میں آمد",
+ "short_title": "Untni Kahan Baithi?"
+}

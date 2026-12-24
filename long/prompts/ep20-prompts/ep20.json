@@ -1,0 +1,354 @@
+{
+ "title": "قبلہ کی تبدیلی، رمضان کے روزے اور بدر کی طرف | سیرت النبی ﷺ قسط 20 | Islami Waqiat",
+ "description": "سیرت النبی ﷺ سیریز کی بیسویں قسط: سولہ مہینے بیت المقدس کی طرف نماز، قبلہ کعبہ کی طرف بدلا، رکوع میں گھومنے والے صحابہ، بےوقوفوں کا اعتراض، رمضان کے روزوں کی فرضیت، عبداللہ بن ابی اور منافقین، اور قریش کے قافلے کی طرف روانگی۔\n\nحوالہ جات: قرآن مجید، سورۃ البقرہ؛ صحیح بخاری؛ سیرت ابنِ ہشام (ابنِ اسحاق)۔\n\nThe change of the Qiblah, the fasts of Ramadan and the road to Badr. Seerah series, episode 20.\n\n#Seerah #IslamicHistory #Qiblah #Ramadan #Badr #IslamiWaqiat",
+ "tags": [
+  "seerah",
+  "islamic history",
+  "qiblah",
+  "change of qibla",
+  "masjid qiblatain",
+  "ramadan",
+  "fasting",
+  "badr",
+  "munafiqeen",
+  "abu sufyan caravan",
+  "islami waqiat",
+  "urdu islamic story",
+  "سیرت النبی",
+  "قبلہ",
+  "رمضان",
+  "بدر"
+ ],
+ "scenes": [
+  {
+   "beats": [
+    {
+     "text": "مسجد میں لوگ نماز پڑھ رہے تھے، رکوع میں جھکے ہوئے تھے، کہ باہر سے ایک آدمی نے پکارا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Inside a simple mud-brick mosque with palm-trunk pillars: a row of men in cloaks bowing in prayer, hands on knees, seen from behind, a man standing at the open doorway calling in, afternoon light.",
+      "need": "men bowing in prayer, a man calling at the door"
+     }
+    },
+    {
+     "text": "میں گواہی دیتا ہوں کہ میں نے ابھی رسول اللہ کے ساتھ کعبہ کی طرف منہ کر کے نماز پڑھی ہے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Close-up from behind: a man in a dusty cloak at a mosque doorway, one arm stretched out pointing to the south, bright light outside.",
+      "need": "a man at a doorway pointing south"
+     }
+    },
+    {
+     "text": "اور وہ لوگ، رکوع ہی کی حالت میں، گھوم کر کعبہ کی طرف ہو گئے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "The same row of men in cloaks, still bowing, all turning together toward the opposite wall of the mosque, motion in their cloaks, seen from behind, dust in the light.",
+      "need": "bowing men turning together"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "سیرت النبی ﷺ  ·  قسط 20",
+   "beats": [
+    {
+     "text": "پچھلی قسط میں ہم نے انصار اور مہاجرین کا بھائی چارہ دیکھا، اور حضرت بلال کی پہلی اذان سنی۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Dawn over the palm oasis of Madinah, a high flat rooftop against a golden sky, palm fronds, no people.",
+      "need": "a rooftop at dawn over the palms"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "بیت المقدس کی طرف",
+   "beats": [
+    {
+     "text": "صحیح بخاری میں ہے کہ مدینہ آ کر سولہ یا سترہ مہینے مسلمان بیت المقدس کی طرف منہ کر کے نماز پڑھتے رہے۔",
+     "visual": {
+      "type": "map",
+      "places": [
+       [
+        "مدینہ",
+        24.47,
+        39.61
+       ],
+       [
+        "بیت المقدس",
+        31.78,
+        35.23
+       ],
+       [
+        "مکہ",
+        21.42,
+        39.83
+       ]
+      ],
+      "route": [
+       "مدینہ",
+       "بیت المقدس"
+      ],
+      "bg_prompt": "Top-down hand-drawn ink map on aged parchment: Arabia and the lands to its north, the oasis of Yathrib in the middle west, Mecca to the south, Jerusalem far to the north near the sea, a dotted line, empty spaces for labels, no letters, no words."
+     }
+    },
+    {
+     "text": "مگر آپ کا دل چاہتا تھا کہ قبلہ کعبہ ہو، جسے آپ کے جدِ امجد ابراہیم علیہ السلام نے بنایا تھا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Night: a soft pure white light in the open courtyard of the simple mosque under a vast sky full of stars, calm and longing.",
+      "need": "a white light under the stars"
+     }
+    },
+    {
+     "text": "آپ بار بار آسمان کی طرف دیکھتے، کہ شاید حکم آ جائے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A vast night sky full of stars over the palm oasis, a faint silver glow at the edge of the clouds, no people.",
+      "need": "a vast starry sky with a faint glow"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "سورۃ البقرہ",
+   "quran": "قَدْ نَرَىٰ تَقَلُّبَ وَجْهِكَ فِي السَّمَاءِ ۖ فَلَنُوَلِّيَنَّكَ قِبْلَةً تَرْضَاهَا ۚ فَوَلِّ وَجْهَكَ شَطْرَ الْمَسْجِدِ الْحَرَامِ",
+   "beats": [
+    {
+     "text": "ہم آپ کا بار بار آسمان کی طرف منہ اٹھانا دیکھ رہے ہیں، تو ہم ضرور آپ کو اس قبلے کی طرف پھیر دیں گے جو آپ کو پسند ہے۔ تو اپنا منہ مسجدِ حرام کی طرف کر لیجیے۔",
+     "visual": {
+      "type": "card",
+      "bg_prompt": "Clouds parting in a bright sky with soft golden rays falling toward the south over the desert, lots of empty space in the centre for text, no people."
+     }
+    },
+    {
+     "text": "صحیح بخاری میں ہے کہ کعبہ کی طرف پہلی پوری نماز عصر کی تھی۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Afternoon in the simple mosque: rows of men in cloaks standing in prayer behind a soft pure white light, all facing the opposite wall from before, seen from behind.",
+      "need": "rows of men praying behind a white light"
+     }
+    },
+    {
+     "text": "نماز کے بعد ایک صحابی نکلے، ایک دوسری مسجد کے پاس سے گزرے، اور وہی ہوا جو آپ نے شروع میں دیکھا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A man in a dusty cloak walking quickly along a palm-lined path toward another small mud-brick mosque, seen from behind, late afternoon light.",
+      "need": "a man hurrying to another mosque"
+     }
+    },
+    {
+     "text": "اور قبا والوں کو اگلے دن فجر کی نماز میں خبر ملی، اور وہ بھی نماز ہی میں کعبہ کی طرف گھوم گئے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Dawn inside the small Quba mosque: rows of men in cloaks turning during prayer, a man at the door, first light through the doorway, seen from behind.",
+      "need": "men turning in the dawn prayer at Quba"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "اعتراض",
+   "beats": [
+    {
+     "text": "کچھ لوگوں نے فوراً باتیں بنائیں۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A group of men in rich cloaks whispering together in the shade of a wall in a market lane, one pointing back toward the mosque, seen from behind.",
+      "need": "men whispering and pointing"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "سورۃ البقرہ",
+   "quran": "سَيَقُولُ السُّفَهَاءُ مِنَ النَّاسِ مَا وَلَّاهُمْ عَن قِبْلَتِهِمُ الَّتِي كَانُوا عَلَيْهَا ۚ قُل لِّلَّهِ الْمَشْرِقُ وَالْمَغْرِبُ",
+   "beats": [
+    {
+     "text": "بےوقوف لوگ کہیں گے: انہیں ان کے پرانے قبلے سے کس چیز نے پھیر دیا؟ کہہ دیجیے: مشرق اور مغرب سب اللہ ہی کے ہیں۔",
+     "visual": {
+      "type": "card",
+      "bg_prompt": "A wide desert horizon at sunrise with the sun on one side and the fading night on the other, lots of empty space in the centre for text, no people."
+     }
+    },
+    {
+     "text": "یہ ایک امتحان تھا۔ جو صرف اللہ کے حکم کے پیچھے چلتا ہے، اور جو اپنی مرضی کے پیچھے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A fork in a desert path at dawn, one path leading toward a bright horizon, the other into shadow, no people.",
+      "need": "a fork in a desert path"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "رمضان کے روزے",
+   "beats": [
+    {
+     "text": "اسی دوسرے سال رمضان کے روزے فرض ہوئے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A thin new crescent moon low in the evening sky over the palm oasis, the first stars appearing, peaceful, no people.",
+      "need": "a new crescent moon over the palms"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "سورۃ البقرہ",
+   "quran": "يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ",
+   "beats": [
+    {
+     "text": "اے ایمان والو! تم پر روزے فرض کیے گئے جیسے تم سے پہلے لوگوں پر فرض کیے گئے تھے، تاکہ تم پرہیزگار بنو۔",
+     "visual": {
+      "type": "card",
+      "bg_prompt": "A clay bowl of dates and a cup of water on a palm mat at sunset, soft golden light, lots of empty space in the centre for text, no people."
+     }
+    },
+    {
+     "text": "صحابہ دن بھر بھوکے پیاسے کام کرتے، اور شام کو چند کھجوروں اور پانی سے روزہ کھولتے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Sunset in the mosque courtyard: men in cloaks sitting in rows on palm mats with small plates of dates and cups of water before them, seen from behind, golden light.",
+      "need": "men breaking their fast with dates"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "ایک چھپا دشمن",
+   "beats": [
+    {
+     "text": "مگر مدینہ میں سب خوش نہیں تھے۔ صحیح بخاری میں ہے کہ آپ کے آنے سے پہلے مدینہ والے عبداللہ بن اُبَی کو اپنا بادشاہ بنانے والے تھے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A proud man in a rich embroidered cloak standing alone in a fine courtyard, a simple gold circlet on a cushion before him, seen from behind, dark mood.",
+      "need": "a proud man before an unused crown"
+     }
+    },
+    {
+     "text": "اس کا تاج دھرا رہ گیا۔ اس نے اوپر سے اسلام قبول کیا، مگر دل میں حسد پلتا رہا۔ ایسے لوگوں کو منافق کہا گیا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Close-up: a simple gold circlet lying forgotten on a dusty cushion in a dim room, a thin beam of light, no people.",
+      "need": "a forgotten crown on a dusty cushion"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "قریش کا قافلہ",
+   "beats": [
+    {
+     "text": "ادھر مکہ میں مہاجرین کے چھوڑے ہوئے گھر اور مال قریش کے قبضے میں تھے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Empty abandoned mud-brick houses in a lane of old Mecca, doors broken open, belongings scattered, bare brown mountains behind, no people.",
+      "need": "abandoned houses in Mecca"
+     }
+    },
+    {
+     "text": "ابنِ اسحاق لکھتے ہیں کہ ابو سفیان کی قیادت میں قریش کا ایک بہت بڑا تجارتی قافلہ شام سے واپس آ رہا تھا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A huge caravan of heavily loaded camels winding through a desert valley, riders in rich cloaks, dust rising, seen from far behind, afternoon light.",
+      "need": "a huge loaded caravan in a desert valley"
+     }
+    },
+    {
+     "text": "صحیح بخاری میں ہے کہ آپ صرف اس قافلے کو روکنے نکلے تھے، جنگ کا کوئی ارادہ نہیں تھا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A small group of riders and men on foot leaving the palm oasis at dawn with only a few camels and two horses, a soft pure white light among them, seen from behind.",
+      "need": "a small group leaving the oasis at dawn"
+     }
+    },
+    {
+     "text": "ساتھ صرف تین سو دس سے کچھ زیادہ لوگ تھے، دو گھوڑے اور ستر اونٹ، جن پر باری باری سوار ہوتے تھے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Men in cloaks taking turns riding a camel, two walking beside it, a long thin line of travellers stretching across the desert, seen from behind.",
+      "need": "men taking turns riding a camel"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "بدر کی طرف",
+   "beats": [
+    {
+     "text": "اور یہ قافلہ بدر کی طرف بڑھا۔",
+     "visual": {
+      "type": "map",
+      "places": [
+       [
+        "مدینہ",
+        24.47,
+        39.61
+       ],
+       [
+        "بدر",
+        23.78,
+        38.79
+       ],
+       [
+        "مکہ",
+        21.42,
+        39.83
+       ]
+      ],
+      "route": [
+       "مدینہ",
+       "بدر"
+      ],
+      "bg_prompt": "Top-down hand-drawn ink map on aged parchment: western Arabia, the oasis of Yathrib in the north, Mecca in the south, a well-place near the coast between them, mountains as small hatched peaks, a dotted route line, empty spaces for labels, no letters, no words."
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "ہمارے لیے سبق",
+   "beats": [
+    {
+     "text": "قبلے کی تبدیلی پر صحابہ نے یہ نہیں پوچھا کیوں۔ حکم آیا، اور وہ نماز ہی میں گھوم گئے۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "Empty prayer rows on the earth floor of the simple mosque, sunlight falling across them toward the opposite wall, peaceful, no people.",
+      "need": "empty prayer rows in sunlight"
+     }
+    },
+    {
+     "text": "سچا ایمان یہی ہے: اللہ کا حکم سنا، اور فوراً مان لیا۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "A bright desert path leading toward a clear golden horizon at sunrise, footprints on it, no people.",
+      "need": "a bright path toward sunrise"
+     }
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "اگلی قسط میں: قافلہ بچ کر نکل گیا، اور مکہ سے ایک ہزار کا لشکر آ گیا۔ بدر کی وادی میں اب کیا ہو گا؟",
+     "visual": {
+      "type": "ai",
+      "prompt": "A wide desert valley with wells at dusk, dark dunes, a distant cloud of dust on the horizon, tense mood, no people.",
+      "need": "a desert valley with wells at dusk"
+     }
+    },
+    {
+     "text": "اگر یہ ویڈیو آپ کو اچھی لگی تو لائک اور شیئر کریں، اور سیرت النبی کی اگلی قسط کے لیے Islami Waqiat کو Subscribe کریں۔",
+     "visual": {
+      "type": "ai",
+      "prompt": "At sunset, warm golden light: the Kaaba as it was in the 6th century: a plain solid cube with a completely flat top and four flat walls, fully draped in plain black cloth, one small plain wooden door set high in one wall, no arches, no domes, no minarets, no modern mosque, low mud-brick houses around, bare brown mountains.",
+      "need": "the Kaaba at sunset"
+     }
+    }
+   ]
+  }
+ ],
+ "yt_title": "رکوع میں گھوم گئے! قبلہ کی تبدیلی | سیرت النبی ﷺ قسط 20",
+ "thumb_text": "رکوع میں گھوم گئے|قبلہ بدل گیا",
+ "short_title": "Ruku Mein Ghoom Gaye!"
+}
