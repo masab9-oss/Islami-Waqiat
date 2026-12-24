@@ -33,7 +33,7 @@
    ],
    "prompts": [
     "{sana} sitting on a flower-decorated wedding stage in a warmly lit Pakistani wedding hall with marigold flowers and fairy lights, raising one hand to stop everyone, serious determined face, closed mouth",
-    "seen from behind: a thin old waiter with grey hair, white shirt and black waistcoat carrying a tall stack of dirty plates between tables in a warmly lit Pakistani wedding hall with marigold flowers and fairy lights"
+    "seen from behind: a thin old waiter with grey hair, white shirt and black waistcoat walking between tables, holding a short stack of ten dirty dinner plates with both hands at chest height, a warmly lit Pakistani wedding hall with marigold flowers and fairy lights"
    ]
   },
   {
@@ -63,7 +63,7 @@
   {
    "text": "کوئی ویٹر، دلہن کو سلامی کیوں دے گا؟ لوگ ایک دوسرے کا منہ دیکھنے لگے۔",
    "sfx": [],
-   "prompt": "Pakistani wedding guests at a table in a warmly lit Pakistani wedding hall with marigold flowers and fairy lights, two uncles and an aunty with covered head looking at each other with puzzled raised eyebrows, funny confused moment"
+   "prompt": "three wedding guests at a round table in a warmly lit Pakistani wedding hall with marigold flowers and fairy lights: on the left a bald Pakistani uncle with a big black moustache in a grey waistcoat and white shalwar kameez, in the middle a fat Pakistani uncle with glasses and short grey hair in a brown coat, on the right an aunty with a green headscarf; the men wear nothing on their heads; they look at each other with raised eyebrows, funny puzzled faces, closed mouths"
   },
   {
    "text": "اور جاتے جاتے کہہ گئے، بیٹی، دولہے کی چائے میں چینی کم رکھنا۔ اس کے دانت بچپن سے کمزور ہیں۔",
@@ -108,8 +108,8 @@
     ]
    ],
    "prompts": [
-    "extreme close-up of the wet loving eyes of {abbu} looking up, closed mouth, soft golden light",
-    "{kamran} standing up from a wedding sofa in shock, one hand gripping the armrest, mouth slightly open, dramatic light"
+    "extreme close-up of only the face of {abbu}: eyes full of tears looking up at the viewer, one tear on his cheek, eyebrows raised with love and pain, closed mouth without a smile, the expression must be completely different from the reference image, soft golden light",
+    "{kamran} standing up from a red wedding sofa in shock, one hand gripping the armrest, mouth slightly open, behind him only a dark empty stage curtain with soft lights and no other people, dramatic light"
    ]
   },
   {
@@ -122,7 +122,7 @@
    ],
    "prompts": [
     "an old empty wooden chair with a folded shawl on it beside a dark window at night, a single candle, lonely mood, no people",
-    "{kamran} looking down with a guilty face, half of his face in shadow, closed mouth"
+    "{kamran} alone, looking down with a guilty face, half of his face in deep shadow, closed mouth, plain dark background with no other people"
    ]
   },
   {
