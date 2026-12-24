@@ -92,7 +92,7 @@ jobs:
               --form-string "caption=Seerah Ep${{ steps.gen.outputs.ep }} beat $n (4 checks pass)" -F "photo=@${f}" | python3 -c "import json,sys;print('telegram ok:',json.load(sys.stdin).get('ok'))"
           done
       - name: Build the episode (all pictures placed)
-        if: inputs.test != '1' && inputs.build != '0' && steps.gen.outputs.complete == '1'
+        if: github.event_name != 'schedule' && inputs.test != '1' && inputs.build != '0' && steps.gen.outputs.complete == '1'   # nightly runs only make pictures: voice is built and checked by hand (Masab 24 Dec voice rule)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
