@@ -31,20 +31,25 @@ def log(*a):
 
 
 # ------------------------------------------------------------------ prompts (same text Masab pasted into Flow)
-ORB = ("a soft radiant glow of pure white light resting on the ground, about as tall as a standing person, misty glowing edges "
-       "and gentle rays spreading around it, brighter than everything else, like the holy light in a sacred scene; it is NOT a "
-       "ball, NOT the sun or moon, and has no head, no shoulders, no body, no robe, no silhouette inside it")
-LIGHT_RULE = " STRICT RULES: the holy white light is one soft misty glow on the ground among the people, never a ball in the sky, never a person, never a head-and-body shape."
-NO_LIGHT = " STRICT RULES: there is NO glowing ball or orb of light anywhere in this picture."
+# 24 Dec test (branch agnes-test, judged by eye): klein-4b without references + "glare through an opening" wording drew the
+# light best; positive words only (naming "head/ball" made models draw them).
+ORB = ("a brilliant soft white glare of holy light pouring in through an opening and spilling low over the ground, "
+       "its misty edges dissolving into the air")
+LIGHT_RULE = (" The glare is only light and mist. Any person stands at the far side of the frame, well away from the light,"
+              " and there are only the people named in this description.")
+NO_LIGHT = " Natural light only, from the sky, lamps or fires."
 RULES = (" No person in the picture wears all-white clothes: everyone wears brown, grey, dark or coloured cloaks."
          " Every person's head, hair and face are fully wrapped in cloth: no hair visible, no face visible."
-         " No text, no letters, no writing, no signature, no watermark anywhere.")
+         " No text, no letters, no writing, no signature, no watermark anywhere."
+         " Hand-drawn graphic novel illustration, fine black ink line art with dense cross-hatching on every surface,"
+         " muted palette of sand, warm brown and faded teal, paper grain.")
 
 
 def strong(p, lit):
     """Masab 23 Dec: Agnes drew the light as a person, a white-robed man from behind and visible hair. Say it so plainly
     that the wrong picture is not made at all (every rejected picture wastes the free limit)."""
     p = re.sub(r"\ba soft pure white light\b", ORB, p, flags=re.I)
+    p = re.sub(r" ?The white light has no shape[^.]*\.", "", p)
     p = re.sub(r"\bsimple white cloak\b", "simple grey-brown cloak", p, flags=re.I)
     return p + (LIGHT_RULE if lit else NO_LIGHT) + RULES
 
@@ -63,8 +68,6 @@ def beats_of(ep):
         p = full.get(i) or ("16:9 wide landscape image. " + v.get("prompt", "") + " Hand-drawn graphic novel illustration, "
              "fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured "
              "paper grain, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark.")
-        if "white light" in v.get("prompt", "").lower() and "no figure" not in p:
-            p += " The white light has no shape, no figure, no person inside it."
         p = strong(p, "white light" in v.get("prompt", "").lower())
         out.append({"n": i, "text": b["text"], "type": v.get("type"), "need": v.get("need") or v.get("prompt", "")[:80],
                     "scene": v.get("prompt", ""), "prompt": p})
@@ -111,12 +114,12 @@ def agnes(prompt):
     return None
 
 
-def make_picture(prompt, no_agnes=False):
+def make_picture(prompt, no_agnes=False, lit=False):
     if AGNES and "agnes" not in DEAD and not no_agnes:
         jpg = agnes(prompt)
         if jpg:
             return jpg, "agnes-image-2.5-flash"
-    for model in GEN_MODELS:
+    for model in (GEN_MODELS[::-1] if lit else GEN_MODELS):
         if model in DEAD:
             continue
         try:
@@ -296,7 +299,7 @@ def check2_adab(jpg, beat):
         return False, "checker gave no answer", None
     bad = [k for k in ("face", "hair", "white_robed", "figure_in_light", "text", "modern", "haram") if r.get(k) is True]
     if not bad and "white light" in beat["scene"].lower():   # the Prophet's light must really be there, and only as a glow
-        r2 = ask_eye(EYE_A, jpg, 'Is there a clearly visible soft glow of white light standing on the ground near the people (not the sun or moon in the sky), and is it only a glow '
+        r2 = ask_eye(EYE_A, jpg, 'Is there a clearly visible soft glare or glow of white light in the scene (not just the sun or moon in the sky), and is it only light '
                      '(no human shape, head, shoulders or body inside it, not two stacked balls)? {"glow": true/false, "human_shape": true/false}')
         if r2 is None or r2.get("glow") is not True or r2.get("human_shape") is True:
             bad.append("light_missing_or_human_shaped")
@@ -364,7 +367,7 @@ def main():
         for t in range(1, TRIES + 1):
             pr = b["prompt"] if t <= 1 else b["prompt"] + (" Simple clear composition, the main subject large in the centre, "
                                                             "fewer people, any people small and seen from behind.")
-            jpg, model = make_picture(pr, no_agnes=t >= 3)   # Agnes often draws the holy light as a figure: tries 3-4 use the other makers
+            jpg, model = make_picture(pr, no_agnes=t >= 3 or "white light" in b["scene"].lower(), lit="white light" in b["scene"].lower())   # Agnes often draws the holy light as a figure: tries 3-4 use the other makers
             if not jpg:
                 res["tries"].append("no picture made (free limit?)"); break
             steps = []
