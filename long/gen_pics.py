@@ -143,17 +143,12 @@ def hf_klein(prompt):
 
 
 def make_picture(prompt, no_agnes=False, lit=False):
-    if lit:
-        no_agnes = True   # Masab 24 Dec: Agnes's pictures of the Prophet's light are "bilkul betuki": light beats wait for Cloudflare FLUX
-    if AGNES and "agnes" not in DEAD and not no_agnes:
-        jpg = agnes(prompt)
-        if jpg:
-            return jpg, "agnes-image-2.5-flash"
-    if lit:   # Hugging Face first: Cloudflare's allowance also pays for the picture checks and other channels
-        jpg = hf_klein(prompt)
-        if jpg:
-            return jpg, "hf-flux-2-klein-4b"
-    for model in (GEN_MODELS[::-1] if lit else GEN_MODELS):
+    # Masab 24 Dec 15:27: Agnes spoils the pictures; make ALL beats with FLUX.2 klein (its own HF Space first, then
+    # Cloudflare). Agnes is only a last resort for beats without the Prophet's light, never for light beats.
+    jpg = hf_klein(prompt)
+    if jpg:
+        return jpg, "hf-flux-2-klein-4b"
+    for model in ["@cf/black-forest-labs/flux-2-klein-4b"] + [m for m in GEN_MODELS if "klein" not in m]:
         if model in DEAD:
             continue
         try:
@@ -171,6 +166,10 @@ def make_picture(prompt, no_agnes=False, lit=False):
             log("   gen", model, str(e)[:150])
     if lit:
         return None, None   # no other maker for the Prophet's light: wait until one of the two FLUX.2 klein limits is back
+    if AGNES and "agnes" not in DEAD and not no_agnes:
+        jpg = agnes(prompt)
+        if jpg:
+            return jpg, "agnes-image-2.5-flash"
     if "pollinations" not in DEAD:  # backup 1: Pollinations (free, no key)
 
         for _ in range(10):
