@@ -27,7 +27,7 @@ def agnes(prompt, refs, ratio="1:1"):
         except Exception as e:  # noqa: BLE001
             print("  ", str(e)[:200], flush=True); time.sleep(10)
 looks, bad, first = {}, 0, None
-for i, s in enumerate(st["shots"]):
+for i, s in enumerate([] if "page" in again else st["shots"]):
     for j, p in enumerate(s["prompts"]):
         name = f"p{i:02d}_{j}"; path = f"{D}/pics/{name}.jpg"
         who = [k for k in st["cast"] if "{" + k + "}" in p]
