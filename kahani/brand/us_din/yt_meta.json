@@ -54,6 +54,14 @@
     "title": "चूहे की चाबी | सभी पार्ट",
     "description": "एक चोर जो हर महीने पैसे रख कर जाता था, और अब्बू की वो चाबी जिसका राज़ किसी को मालूम न था। सभी पार्ट तरतीब से।"
    }
+  },
+  "waiter": {
+   "title": "ویٹر کی سلامی | Waiter Ki Salami (All Parts)",
+   "desc": "ایک شادی، ایک بوڑھا ویٹر، اور بارہ سو روپے کی وہ سلامی جس نے نکاح رکوا دیا۔ Urdu / Hindi emotional kahani, sab parts tarteeb se.",
+   "hi": {
+    "title": "वेटर की सलामी | सभी पार्ट",
+    "description": "एक शादी, एक बूढ़ा वेटर, और बारह सौ रुपये की वो सलामी जिसने निकाह रुकवा दिया। सभी पार्ट तरतीब से।"
+   }
   }
  },
  "ammi2": {
@@ -149,6 +157,63 @@
   "en": {
    "title": "Abbu Ne Chor Ko Chaabi Kyun Di? 😭 | Last Part | Urdu Hindi Kahani #shorts",
    "desc": "Paanch saal pehle ek larka khirki tor kar andar aaya. Abbu ne shor nahi machaya, khana khilaya, aur ghar ki chaabi de di.\n\nKahani kaisi lagi? Comment mein zaroor batayein."
+  }
+ },
+ "waiter1": {
+  "title": "دلہن نے نکاح روک کر ویٹر کو کیوں بلایا؟ 😳 | Waiter Ki Salami | Part 1 | Urdu Kahani",
+  "desc": "مولوی صاحب کا قلم ہوا میں رک گیا۔ دلہن نے کہا، نکاح بعد میں ہوگا، پہلے اس بوڑھے ویٹر کو بلائیں جس نے مجھے بارہ سو روپے سلامی دی ہے۔\nDulhan ne apna nikah rok kar ek boorhe waiter ko stage par bulaya. Aur dulha darr gaya. Kyun?\n\nPart 2 ke liye comment mein likhein: ابو",
+  "tags": [
+   "waiter ki salami",
+   "baap beta kahani",
+   "shadi ki kahani",
+   "abbu ki kahani"
+  ],
+  "playlist": "waiter",
+  "hi": {
+   "title": "दुल्हन ने निकाह रोक कर वेटर को क्यों बुलाया? 😳 | Part 1 | Emotional Hindi Kahani #shorts",
+   "desc": "मौलवी साहब का क़लम हवा में रुक गया। दुल्हन ने कहा, निकाह बाद में होगा, पहले उस बूढ़े वेटर को बुलाएँ जिसने मुझे बारह सौ रुपये सलामी दी है।\n\nपार्ट 2 के लिए कमेंट में लिखें: अब्बू"
+  },
+  "en": {
+   "title": "Dulhan Ne Nikah Rok Kar Waiter Ko Kyun Bulaya? 😳 | Part 1 | Urdu Hindi Kahani #shorts",
+   "desc": "Molvi sahab ka qalam hawa mein ruk gaya. Dulhan ne kaha, nikah baad mein hoga, pehle us boorhe waiter ko bulayein jis ne mujhe baarah sau rupay salami di hai.\n\nPart 2 ke liye comment mein likhein: Abbu"
+  }
+ },
+ "waiter2": {
+  "title": "ابو نے کہا، میں انہیں نہیں جانتا 💔 | Waiter Ki Salami | Part 2 | Urdu Kahani",
+  "desc": "بیٹے نے سب کو بتا رکھا تھا کہ اس کے ابو اس دنیا میں نہیں۔ اور ابو نے تین سو لوگوں کے سامنے وہی جھوٹ بچا لیا۔ مگر دلہن نہیں مانی۔\nAbbu ne bete ka jhoot bacha liya, magar dulhan ne nikah naame par likha naam parhwa liya.\n\nPart 3 ke liye comment mein likhein: شرط",
+  "tags": [
+   "waiter ki salami",
+   "baap beta kahani",
+   "shadi ki kahani",
+   "abbu ki kahani"
+  ],
+  "playlist": "waiter",
+  "hi": {
+   "title": "अब्बू ने कहा, मैं इन्हें नहीं जानता 💔 | Part 2 | Emotional Hindi Kahani #shorts",
+   "desc": "बेटे ने सब को बता रखा था कि उसके अब्बू इस दुनिया में नहीं। और अब्बू ने तीन सौ लोगों के सामने वही झूठ बचा लिया। मगर दुल्हन नहीं मानी।\n\nपार्ट 3 के लिए कमेंट में लिखें: शर्त"
+  },
+  "en": {
+   "title": "Abbu Ne Kaha, Main Inhein Nahi Jaanta 💔 | Part 2 | Urdu Hindi Kahani #shorts",
+   "desc": "Bete ne sab ko bata rakha tha ke us ke abbu is duniya mein nahi. Aur abbu ne teen sau logon ke saamne wahi jhoot bacha liya. Magar dulhan nahi maani.\n\nPart 3 ke liye comment mein likhein: Shart"
+  }
+ },
+ "waiter3": {
+  "title": "دولہے کو اپنی ہی شادی میں ویٹر بننا پڑا 😭 | Waiter Ki Salami | Last Part | Urdu Kahani",
+  "desc": "دلہن کی شرط تھی کہ نکاح کا جواب ابو دیں گے۔ ابو نے اپنا ایپرن اتارا، بیٹے کو باندھ دیا، اور خود اسٹیج پر جا بیٹھے۔\nAbbu stage par, aur dulha raita baant raha tha. Phir molvi sahab ne dobara pucha: dulhe ke walid ka naam?\n\nKahani kaisi lagi? Comment mein zaroor batayein.",
+  "tags": [
+   "waiter ki salami",
+   "baap beta kahani",
+   "shadi ki kahani",
+   "abbu ki kahani"
+  ],
+  "playlist": "waiter",
+  "hi": {
+   "title": "दूल्हे को अपनी ही शादी में वेटर बनना पड़ा 😭 | Last Part | Emotional Hindi Kahani #shorts",
+   "desc": "दुल्हन की शर्त थी कि निकाह का जवाब अब्बू देंगे। अब्बू ने अपना एप्रन उतारा, बेटे को बाँध दिया, और ख़ुद स्टेज पर जा बैठे।\n\nकहानी कैसी लगी? कमेंट में ज़रूर बताएँ।"
+  },
+  "en": {
+   "title": "Dulhe Ko Apni Hi Shadi Mein Waiter Banna Para 😭 | Last Part | Urdu Hindi Kahani #shorts",
+   "desc": "Dulhan ki shart thi ke nikah ka jawab abbu denge. Abbu ne apna apron utaara, bete ko baandh diya, aur khud stage par ja baithe.\n\nKahani kaisi lagi? Comment mein zaroor batayein."
   }
  }
 }
