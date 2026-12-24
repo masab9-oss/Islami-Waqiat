@@ -1,0 +1,241 @@
+{
+ "title": "Janwaron ki Adalat 3: Billi banam Insaan",
+ "case": "بلی بنام انسان",
+ "case_no": 3,
+ "look": "funny expressive 3D animated movie style, warm wood courtroom, cinematic lighting, rich detail, vertical composition, main character large in the frame, no text, no letters, no watermark",
+ "cast": {
+  "judge": "a majestic lion judge with a big golden mane wearing a black judge robe and small round glasses",
+  "man": "a sleepy angry young Pakistani man with messy black hair, dark circles under his eyes and a light blue shalwar kameez",
+  "cat": "a fluffy arrogant ginger cat with half-closed green eyes, a tiny golden crown and a small red velvet cape",
+  "dog": "a skinny honest brown street dog with one floppy ear and a small watchman cap"
+ },
+ "voices": {
+  "judge": {
+   "name": "Charon",
+   "pitch": 0.94,
+   "speed": 1.2,
+   "color": "#FFD34D",
+   "label": "جج صاحب",
+   "style": "You are a grand, booming, self-important lion judge in a very funny Urdu cartoon courtroom. Commanding, dramatic, brisk pace, comic timing. When shocked, sound really shocked. The word میاؤں is a tiny, cute, accidental cat meow that slips out of the mighty lion."
+  },
+  "cat": {
+   "name": "Leda",
+   "pitch": 1.08,
+   "speed": 1.1,
+   "color": "#FF9EC7",
+   "label": "بلی",
+   "style": "You are a spoiled, arrogant, royal cat who treats humans as servants, in a very funny Urdu cartoon courtroom. Slow, silky, sarcastic, natural Pakistani Urdu."
+  },
+  "man": {
+   "name": "Fenrir",
+   "pitch": 1.0,
+   "speed": 1.12,
+   "color": "#7FD6FF",
+   "label": "انسان",
+   "style": "You are a sleepless, furious, sarcastic young Pakistani man in a very funny Urdu cartoon courtroom. Fast, exasperated, natural Pakistani Urdu."
+  },
+  "dog": {
+   "name": "Puck",
+   "pitch": 1.12,
+   "speed": 1.1,
+   "color": "#FFB066",
+   "label": "کتا",
+   "style": "You are an honest, hurt street dog who works all night and gets nothing, in a very funny Urdu cartoon courtroom. Whiny, fast, almost crying. Natural Pakistani Urdu."
+  }
+ },
+ "options": [
+  "1 انسان",
+  "2 بلی",
+  "3 کتا"
+ ],
+ "lines": [
+  {
+   "who": "cat",
+   "text": "جج صاحب! یہ آدمی میرا نوکر ہے، اور آج کھانا پورے پانچ منٹ دیر سے لایا!",
+   "pics": [
+    "cat_throne"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "judge",
+   "text": "آرڈر! آرڈر! مقدمہ نمبر تین، بلی بنام انسان!",
+   "pics": [
+    "judge_gavel",
+    "court_wide"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.9
+    ]
+   ],
+   "stamp": true
+  },
+  {
+   "who": "man",
+   "text": "نوکر؟ جناب! یہ میرے گھر میں رہتی ہے، میرے بستر پر سوتی ہے، اور میں زمین پر!",
+   "pics": [
+    "man_angry",
+    "man_floor"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "cat",
+   "text": "تو کیا کرایہ بھی میں دوں؟ روز میاؤں کر کے تمہیں حکم دیتی ہوں، یہ کم ہے؟",
+   "pics": [
+    "cat_order"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "judge",
+   "text": "کتاب کہتی ہے، بالغ بلیاں آپس میں کم ہی میاؤں کرتی ہیں، زیادہ تر انسانوں سے کرتی ہیں!",
+   "pics": [
+    "judge_book"
+   ],
+   "sfx": [
+    [
+     "page",
+     -0.3,
+     0.6
+    ]
+   ],
+   "fact": true
+  },
+  {
+   "who": "man",
+   "text": "کیا؟ یعنی یہ پوری زبان صرف ہم سے کام کروانے کے لیے ہے؟",
+   "pics": [
+    "man_shock",
+    "crowd_gasp"
+   ],
+   "sfx": [
+    [
+     "boom",
+     -0.1,
+     0.6
+    ],
+    [
+     "gasp",
+     -0.1,
+     0.7,
+     "end"
+    ]
+   ]
+  },
+  {
+   "who": "dog",
+   "text": "جناب! ساری رات چوکیداری میں کروں، اور دودھ ملائی یہ کھائے؟",
+   "pics": [
+    "dog_cry"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "cat",
+   "text": "جج صاحب، بھول گئے؟ بلی تو شیر کی خالہ ہوتی ہے! چلو بھانجے، انصاف کرو!",
+   "pics": [
+    "cat_judge"
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "who": "judge",
+   "text": "خاموش! میں جنگل کا بادشاہ ہوں، کوئی بلی نہیں! میاؤں!",
+   "pics": [
+    "judge_meow"
+   ],
+   "sfx": [
+    [
+     "gasp",
+     0.0,
+     0.7,
+     "end"
+    ]
+   ]
+  },
+  {
+   "who": "judge",
+   "text": "یہ کسی نے نہیں سنا! مجرم کون ہے؟ انسان، بلی، یا کتا؟ کمنٹس میں فیصلہ سنائیں، اور اگلی پیشی کے لیے چینل سبسکرائب کریں!",
+   "pics": [
+    "judge_point",
+    "trio"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.8
+    ]
+   ],
+   "vote": true
+  }
+ ],
+ "pics": {
+  "cat_throne": [
+   "{cat} sitting like a queen on a velvet cushion in a wooden courtroom witness box, one paw pointing down with contempt, very funny",
+   null
+  ],
+  "man_floor": [
+   "{man} sleeping uncomfortably on the bare bedroom floor with no blanket, while {cat} is stretched out in the middle of his big soft bed, night light, very funny",
+   "../machhar/ref_man"
+  ],
+  "cat_order": [
+   "{cat} on a kitchen counter with mouth wide open giving an order, pointing one paw at an empty food bowl, very funny",
+   "cat_throne"
+  ],
+  "man_shock": [
+   "{man} standing in a wooden courtroom in total shock, both hands on his head, mouth and eyes wide open, very funny",
+   "../machhar/ref_man"
+  ],
+  "dog_cry": [
+   "{dog} standing in a wooden courtroom, holding an empty bowl, big tears in his eyes, very funny",
+   null
+  ],
+  "cat_judge": [
+   "{cat} sitting on top of the judge's tall wooden bench, patting the cheek of {judge} like a loving aunt, the lion looks embarrassed, very funny",
+   "../machhar/judge_gavel"
+  ],
+  "judge_meow": [
+   "{judge} behind the wooden bench covering his own mouth with one paw, embarrassed wide eyes, very funny",
+   "../machhar/judge_gavel"
+  ],
+  "trio": [
+   "{man}, {cat} and {dog} standing side by side in a wooden courtroom glaring at each other, very funny",
+   "../machhar/ref_man"
+  ],
+  "judge_gavel": [
+   "{judge} sitting behind a tall wooden bench, slamming a big wooden gavel down, roaring with open mouth",
+   null
+  ],
+  "court_wide": [
+   "wide view of a grand wooden courtroom full of animals sitting on benches, a monkey, a donkey, a hen, a goat and a cat, {judge} sitting high behind the bench in the center",
+   "judge_gavel"
+  ],
+  "man_angry": [
+   "{man} standing in a wooden courtroom, shouting angrily and pointing his index finger straight at the viewer, mouth wide open, very funny",
+   "ref_man"
+  ],
+  "judge_book": [
+   "{judge} behind the wooden bench reading a huge old dusty open book, one paw raised as if making an important point",
+   "judge_gavel"
+  ],
+  "crowd_gasp": [
+   "a crowd of animals on wooden courtroom benches gasping in shock with wide open mouths and huge eyes, a monkey, a donkey, a hen and a goat, very funny",
+   "court_wide"
+  ],
+  "judge_point": [
+   "{judge} behind the wooden bench pointing one paw straight at the viewer, serious dramatic face",
+   "judge_gavel"
+  ]
+ }
+}
