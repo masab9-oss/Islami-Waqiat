@@ -74,8 +74,8 @@ def grab(vo, i, wav):
 
 
 def lifted(x, wav):
-    """the peak of the long video in its own voice: x["cut"] = [[paragraph, first words, last words], ...], closed by the last sentence of the spoken invitation"""
-    full = script(SRC); fv = json.load(open(f"{V}/{SRC}.json")); inv = SC[x["par"]][2]; jobs = [(fv, i, full[i][2], a, b) for i, a, b in x["cut"]] + [([VO], x["par"], inv, inv[inv.rindex("Veja"):], "")]; cmd, fl, said = [], "", []
+    """the peak of the long video in its own voice: x["cut"] = [[paragraph, first words, last words], ...], closed by the spoken invitation s/cta.txt (full video on the channel + subscribe)"""
+    full = script(SRC); fv = json.load(open(f"{V}/{SRC}.json")); inv = script("cta")[0][2]; jobs = [(fv, i, full[i][2], a, b) for i, a, b in x["cut"]] + [(json.load(open(V + "/cta.json")), 0, inv, "", "")]; cmd, fl, said = [], "", []
     for n, (vo, i, tx, a, b) in enumerate(jobs):
         w = f"{O}/part{n}.wav"; grab(vo, i, w); i0 = tx.index(a) if a else 0; i1 = tx.index(b, i0) + len(b) if b else len(tx); said.append(tx[i0:i1]); ws = words(tx, w); k0, k1 = len(tx[:i0].split()), len(tx[:i1].split())
         t0 = max(0, ws[k0][1] - .07) if k0 else 0; t1 = f":end={ws[k1][1] - .09:.3f}" if k1 < len(ws) else ""; cmd += ["-i", w]
@@ -83,18 +83,23 @@ def lifted(x, wav):
     subprocess.run(["ffmpeg", "-y", "-v", "error"] + cmd + ["-filter_complex", fl + "".join(f"[p{n}]" for n in range(len(jobs))) + f"concat=n={len(jobs)}:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=8,aresample=48000[o]", "-map", "[o]", wav], check=True); return " ".join(said)
 
 
-sheet = []
+def button():
+    im = Image.new("RGBA", (W, 170), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f = font("text", 84, 900); w = d.textlength("SUBSCREVA", font=f) / 2 + 60
+    d.rounded_rectangle((W / 2 - w, 8, W / 2 + w, 158), 34, fill=(214, 30, 30, 255), outline=(255, 255, 255, 255), width=5); d.text((W / 2, 80), "SUBSCREVA", font=f, fill="white", anchor="mm"); return np.asarray(im), 930
+
+
+SUB = button(); sheet = []
 for key, x in CFG.items():
-    i = x["par"]; wav = f"{O}/{key}.wav"; said = SC[i][2]
+    wav = f"{O}/{key}.wav"
     if "cut" in x:
         said = lifted(x, wav)
         print("SAID ", said, "\nHEARD", " ".join(w for w, _, _ in hear(wav)), flush=True)      # the joins must not eat a word
     else:
-        a = max(0, VO["starts"][i] - .08); b = VO["starts"][i + 1] - .12 if i + 1 < len(VO["starts"]) else VO["sec"]
+        i = x["par"]; said = SC[i][2]; a = max(0, VO["starts"][i] - .08); b = VO["starts"][i + 1] - .12 if i + 1 < len(VO["starts"]) else VO["sec"]
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", f"{V}/{VO['file']}", "-af", "areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-14:TP=-1.5:LRA=8,aresample=48000", wav], check=True)
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav], capture_output=True, text=True).stdout) + .7
     ws = words(said, wav); sent = [0.0] + [ws[n + 1][1] for n in range(len(ws) - 1) if ws[n][0][-1] in ".?!"]
-    vis = x["v"]; assert len(vis) == len(sent), (key, len(vis), len(sent)); keep = [n for n in range(len(vis)) if not n or vis[n] != vis[n - 1]]; vis = [vis[n] for n in keep]; cuts = [sent[n] for n in keep] + [dur]
+    vis = x["v"]; assert len(vis) == len(sent), (key, len(vis), len(sent)); assert len(vis) == len(sent); keep = [n for n in range(len(vis)) if not n or vis[n] != vis[n - 1]]; vis = [vis[n] for n in keep]; cuts = [sent[n] for n in keep] + [dur]
     groups, cur = [], []                                      # captions: up to 4 words, never across a sentence
     for n, (w, t) in enumerate(ws):
         cur.append((w, t))
@@ -119,7 +124,7 @@ for key, x in CFG.items():
         put(f, hook); last = t >= cuts[-2]
         put(f, logo)
         if last:
-            put(f, endc, min(1, (t - cuts[-2]) / .25))
+            put(f, endc, min(1, (t - cuts[-2]) / .25)); put(f, SUB, min(1, max(0, (t - cuts[-2] - .5) / .25)))
         c = next((c for c in caps if c[0] <= t < c[1]), None)
         if c:
             put(f, c[2])

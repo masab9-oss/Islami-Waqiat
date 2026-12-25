@@ -93,7 +93,6 @@
   "at": "2026-12-26T12:00:00Z"
  },
  "coa1": {
-  "par": 0,
   "from": "coa",
   "cut": [
    [
@@ -112,13 +111,13 @@
    "ai_radio2",
    "ai_presidente2",
    "ai_peticao2",
+   "coarte_10",
    "coarte_10"
   ],
   "title": "O rap que ajudou a parar uma barragem em Portugal",
   "at": "2026-12-28T19:00:00Z"
  },
  "coa2": {
-  "par": 1,
   "from": "coa",
   "cut": [
    [
@@ -128,7 +127,7 @@
    ],
    [
     38,
-    "",
+    "Tinham",
     ""
    ]
   ],
@@ -137,9 +136,9 @@
    "ai_fariseu",
    "ibex_12",
    "ai_estratos",
-   "ai_estratos",
    "ai_mao",
    "coarte_30",
+   "coarte_17",
    "coarte_17",
    "coarte_17"
   ],
@@ -147,11 +146,15 @@
   "at": "2026-12-29T12:00:00Z"
  },
  "vilarinho3": {
-  "par": 0,
   "cut": [
    [
     28,
     "",
+    "as ferramentas."
+   ],
+   [
+    28,
+    "Levaram até",
     ""
    ],
    [
@@ -163,13 +166,12 @@
   "v": [
    "ai_telhas",
    "ai_telhas",
-   "ai_telhas",
-   "ai_camiao",
    "vilarinho_5",
    "ai_despedida",
    "ai_agua",
    "ai_agua",
    "vilarinho_18",
+   "vilarinho_11",
    "vilarinho_11"
   ],
   "hook": "O dia em que a água\nengoliu a aldeia",
@@ -178,7 +180,6 @@
   "at": "2026-12-26T20:30:00Z"
  },
  "vilarinho4": {
-  "par": 1,
   "cut": [
    [
     23,
@@ -188,6 +189,11 @@
    [
     25,
     "",
+    "nova Vilarinho."
+   ],
+   [
+    25,
+    "O povo",
     ""
    ]
   ],
@@ -195,8 +201,8 @@
    "ai_indemniza",
    "ai_meia2",
    "ai_despedida",
-   "ai_despedida",
    "vilarinho_11",
+   "vilarinho_5",
    "vilarinho_5"
   ],
   "hook": "Uma terra ao preço\nde meia sardinha",
@@ -205,7 +211,6 @@
   "at": "2026-12-27T12:00:00Z"
  },
  "couto3": {
-  "par": 2,
   "cut": [
    [
     20,
@@ -232,6 +237,7 @@
    "ai_arca",
    "couto_32",
    "ai_tresmaos",
+   "couto_17",
    "couto_17"
   ],
   "hook": "A arca das três chaves",
@@ -240,7 +246,6 @@
   "at": "2026-12-27T19:00:00Z"
  },
  "couto4": {
-  "par": 3,
   "cut": [
    [
     31,
@@ -265,6 +270,7 @@
    "ai_marco",
    "ai_marco",
    "ai_folha",
+   "couto_17",
    "couto_17"
   ],
   "hook": "O país que acabou\nnuma folha de papel",
@@ -274,12 +280,11 @@
  },
  "cinco3": {
   "from": "cinco",
-  "par": 4,
   "cut": [
    [
     22,
     "",
-    ""
+    "pode garantir."
    ]
   ],
   "v": [
@@ -288,7 +293,7 @@
    "ai_fuga",
    "piodao_10",
    "piodao_27",
-   "piodao_27",
+   "ai_presepio",
    "ai_presepio"
   ],
   "hook": "O fugitivo que o rei\nnunca apanhou",
