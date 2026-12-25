@@ -1,0 +1,54 @@
+name: Veredicto Portugal build
+on:
+  push:
+    branches: [veredicto-portugal]
+    paths: [veredicto/plan/**]
+  workflow_dispatch:
+    inputs:
+      name: {description: "vilarinho, couto, cinco...", required: true}
+      mode: {description: "stills | video | telegram RUN_ID", default: video}
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs: {names: "${{ steps.n.outputs.names }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: veredicto-portugal, fetch-depth: 2}
+      - id: n
+        env: {N: "${{ inputs.name }}"}
+        run: |
+          [ -n "$N" ] || N=$(git diff --name-only HEAD~1 HEAD -- veredicto/plan | xargs -r -n1 basename | sed 's/.json//' | tr '\n' ' ')
+          echo "names=$(python3 -c 'import json,sys;print(json.dumps(sys.argv[1:]))' $N)" >> $GITHUB_OUTPUT
+  b:
+    needs: pick
+    if: needs.pick.outputs.names != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: {contents: write}
+    strategy:
+      fail-fast: false
+      matrix: {name: "${{ fromJSON(needs.pick.outputs.names) }}"}
+    env: {NAME: "${{ matrix.name }}", MODE: "${{ inputs.mode || 'stills' }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: veredicto-portugal}
+      - uses: actions/cache@v4
+        with: {path: veredicto/assets, key: "vp-${{ matrix.name }}-${{ github.run_id }}", restore-keys: "vp-${{ matrix.name }}-"}
+      - run: |
+          (sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null 2>&1
+          pip install --quiet pillow numpy opencv-python-headless onnxruntime
+      - env:
+          AGNES_KEY: ${{ secrets.AGNES_KEY }}
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+        run: |
+          [ "$MODE" = video ] && F= || F=--stills
+          python3 veredicto/build.py "$NAME" $F
+          [ -f veredicto/thumb.py ] && python3 veredicto/thumb.py "$NAME" || true
+      - run: |
+          mkdir -p veredicto/check; cp veredicto/out/*_sheet.jpg veredicto/out/*_info.json veredicto/check/; cp veredicto/out/*_thumb.jpg veredicto/check/ || true
+          git config user.name "portugal-bot"; git config user.email "actions@github.com"
+          git add veredicto/check; git commit -qm "veredicto: check sheet $NAME ($MODE)" || exit 0
+          for i in 1 2 3 4; do git push -q && break; git pull -q --rebase; done
+      - if: inputs.mode == 'video'
+        uses: actions/upload-artifact@v4
+        with: {name: "veredicto-${{ matrix.name }}", path: "veredicto/out/${{ matrix.name }}*", retention-days: 5}

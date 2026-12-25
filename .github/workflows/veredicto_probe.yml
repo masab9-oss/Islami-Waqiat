@@ -1,0 +1,21 @@
+name: Veredicto photos (search only)
+on:
+  push:
+    branches: [veredicto-portugal]
+    paths: [veredicto/probe_wants.json, veredicto/probe.py]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions: {contents: write}
+    strategy:
+      fail-fast: false
+      matrix: {set: [serra, arouca, vreal, justica]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install --quiet pillow
+          python3 veredicto/probe.py ${{ matrix.set }}
+          git config user.name "portugal-bot"; git config user.email "actions@github.com"
+          git add veredicto/probe && git commit -qm "veredicto: photo candidates ${{ matrix.set }}"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 6 + 2)); done

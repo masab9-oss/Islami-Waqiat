@@ -1,0 +1,26 @@
+name: Veredicto Portugal final check
+on:
+  push:
+    branches: [veredicto-portugal]
+    paths: [veredicto/check/request.txt]
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {contents: write, actions: read}
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          (sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null 2>&1
+          read N RUN < veredicto/check/request.txt
+          gh run download $RUN -n veredicto-$N -D /tmp/v; cd /tmp/v; V=$(find . -name "$N.mp4"); O=$GITHUB_WORKSPACE/veredicto/check
+          { ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,r_frame_rate,duration,bit_rate -of csv=p=0 $V
+            ffmpeg -hide_banner -nostats -i $V -vn -af ebur128=peak=true,silencedetect=n=-45dB:d=2 -f null - 2>&1 | grep -E "silence_(start|end)|^ +(I|LRA|Peak):"
+            ffmpeg -hide_banner -nostats -i $V -an -vf scale=320:-2,blackdetect=d=0.4:pix_th=0.08 -f null - 2>&1 | grep black_start || true
+          } | tee $O/${N}_final.txt
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $V)
+          for i in $(seq 0 11); do t=$(python3 -c "print(round($D*($i+.35)/12,2))"); ffmpeg -y -v error -ss $t -i $V -frames:v 1 -vf scale=800:-2 f_$(printf %02d $i).jpg; done
+          ffmpeg -y -v error -i f_%02d.jpg -vf tile=3x4 -frames:v 1 -q:v 4 $O/${N}_final.jpg
+          cd $GITHUB_WORKSPACE; git config user.name "portugal-bot"; git config user.email "actions@github.com"
+          git add veredicto/check; git commit -qm "veredicto: final check $N"; for i in 1 2 3 4; do git push -q && break; git pull -q --rebase; done
