@@ -49,7 +49,7 @@
    "sfx": [],
    "prompts": [
     "{murgi} sitting proudly on a shining golden egg in a straw nest, magical glow",
-    "{biwi} whispering seriously to {kisan} in a small mud house"
+    "{biwi} sitting a little apart from {kisan} on a charpai in a small mud house, speaking seriously with one finger raised, he listens carefully"
    ]
   },
   {
@@ -57,7 +57,7 @@
    "sfx": [],
    "prompts": [
     "{kisan} walking proudly in shiny new shoes through the village, people staring, funny",
-    "village women and men whispering and pointing at the new shoes, funny gossip scene"
+    "Pakistani village street, village men in shalwar kameez and women fully covered in dupattas whispering and pointing at a pair of shiny new shoes, funny gossip scene"
    ]
   },
   {
@@ -106,8 +106,8 @@
     ]
    ],
    "prompts": [
-    "villagers happily drawing water from a new well in a sunny village",
-    "children running into a new small village school, happy"
+    "Pakistani villagers in shalwar kameez and turbans happily drawing water from a new brick well in a sunny Pakistani village",
+    "Pakistani children in shalwar kameez with school bags running happily into a new small brick village school in rural Pakistan"
    ]
   },
   {
