@@ -1,0 +1,200 @@
+{
+"ai_style": "Cinematic photorealistic historical documentary film still, natural light, muted earthy colours, rural northern Portugal, granite village houses, accurate period clothing, wide 16:9 frame, no text, no letters, no watermark. ",
+"ai": {
+"trilho": "Present day, two hikers with small backpacks walking along a narrow path on a steep slope of heather and schist in the mountains of central Portugal, wide view, no houses.",
+"cargas": "Around 1940, a farming family climbing a steep stony mountain path carrying heavy bundles on their backs, with a loaded donkey, terraced hillside.",
+"forno": "Around 1940, village women in headscarves baking large round loaves together in a big communal stone oven with a wood fire inside a dark stone building.",
+"touro": "Around 1940, a strong brown bull standing at the door of a simple schist stable while two villagers bring it hay.",
+"vara": "Close-up around 1940, the hands of an old villager cutting small notches with a knife into a long wooden stick, a jug of red wine and cups on the table beside.",
+"tinta": "Around 1930, a small old village shop counter with one open tin of bright blue paint and a brush, a shopkeeper handing it to a farmer.",
+"fuga": "14th century, a Portuguese nobleman in a dark cloak riding a horse at night through a misty mountain forest, looking back over his shoulder.",
+"presepio": "A dark schist village built in steps on a steep mountainside at nightfall, dozens of warm windows and lamps lit, looks like a nativity scene.",
+"inverno": "A granite mountain village in northern Portugal under heavy snow, smoke from chimneys, a farmer leading long-horned brown cows through a narrow street.",
+"monges": "12th century, monks in white and dark robes building a small Romanesque stone church beside a stream in an empty mountain valley.",
+"duende": "Huge ancient mossy oak tree beside a mountain stream at twilight, a tiny mischievous bearded goblin half hidden among its roots, folk tale mood.",
+"templarios": "12th century, knights with white cloaks and red crosses on a rocky hilltop full of giant boulders watching masons build a castle wall.",
+"cerco": "Medieval siege, a large army camp with tents and fires around a steep rocky hill with a castle on top, seen from afar, dusk.",
+"fome": "Medieval, hungry villagers sitting inside castle walls around one single calf and one small sack of wheat, worried faces.",
+"vitela": "Medieval, villagers on top of a high castle wall bringing a plump healthy calf to the edge of the battlements, an old woman giving it wheat from her hands, valley far below.",
+"espanto": "Medieval soldiers in helmets below a rocky castle hill looking up in amazement, a commander giving the sign to leave, tents being taken down.",
+"potes": "Village women in traditional dress on top of old castle walls throwing white clay pots full of flowers into the air, spring sunshine."
+},
+"thumb": {
+"v": "c:monsanto:24",
+"text": [
+"5 ALDEIAS NO FIM",
+"DA ESTRADA"
+],
+"x": 0.5,
+"y": 0.45,
+"side": "l",
+"zoom": 1,
+"gold": 1
+},
+"shots": [
+[
+"c:drave:1",
+"c:drave:7"
+],
+[
+"c:onor:38",
+"c:onor:31"
+],
+[
+"c:monsanto:23"
+],
+[
+"c:piodao:27",
+"c:pitoes:3"
+],
+[
+"c:monsanto:0",
+"c:monsanto:9"
+],
+[
+"m:40.861,-8.117,Drave",
+"c:drave:10"
+],
+[
+"a:trilho",
+"c:drave:4"
+],
+[
+"c:drave:6",
+"c:drave:2"
+],
+[
+"a:cargas",
+"c:drave:8"
+],
+[
+"c:drave:9"
+],
+[
+"c:drave:5",
+"c:drave:12"
+],
+[
+"c:drave:3"
+],
+[
+"m:41.94,-6.62,Rio de Onor"
+],
+[
+"c:onor:31",
+"c:onor:36",
+"c:onor:46"
+],
+[
+"c:onor:35"
+],
+[
+"a:forno",
+"a:touro",
+"c:onor:33"
+],
+[
+"a:vara",
+"c:onor:37"
+],
+[
+"c:onor:34",
+"c:onor:32",
+"c:onor:47"
+],
+[
+"m:40.23,-7.825,Piódão"
+],
+[
+"c:piodao:1",
+"c:piodao:24"
+],
+[
+"c:piodao:4",
+"a:tinta"
+],
+[
+"c:piodao:2"
+],
+[
+"a:fuga",
+"c:piodao:7",
+"c:piodao:10"
+],
+[
+"c:piodao:27",
+"a:presepio"
+],
+[
+"m:41.84,-7.95,Pitões das Júnias"
+],
+[
+"c:pitoes:16",
+"a:inverno"
+],
+[
+"c:pitoes:1",
+"c:pitoes:17"
+],
+[
+"c:mosteiro:2"
+],
+[
+"c:mosteiro:0",
+"a:monges"
+],
+[
+"c:mosteiro:3",
+"c:mosteiro:24",
+"c:pitoes:43",
+"a:duende"
+],
+[
+"c:mosteiro:36"
+],
+[
+"m:40.04,-7.115,Monsanto"
+],
+[
+"c:monsanto:7",
+"c:monsanto:24",
+"c:monsanto:28"
+],
+[
+"a:templarios"
+],
+[
+"c:monsanto:16",
+"c:monsanto:46"
+],
+[
+"c:monsanto:36"
+],
+[
+"a:cerco",
+"a:fome"
+],
+[
+"a:vitela"
+],
+[
+"a:espanto",
+"c:monsanto:39"
+],
+[
+"c:monsanto:38",
+"a:potes"
+],
+[
+"c:drave:1",
+"c:onor:38",
+"c:piodao:13",
+"c:mosteiro:19",
+"c:monsanto:12"
+],
+[
+"c:monsanto:0",
+"c:pitoes:15"
+]
+]
+}
