@@ -51,7 +51,7 @@ if cmd == "meta":
 elif cmd == "verify":
     own(); v = call("GET", "/youtube/v3/videos", part="snippet,status,contentDetails", id=a[0])["items"][0]; s, t = v["snippet"], v["status"]
     print("VERIFY", s["channelTitle"], "|", s["title"], "|", s.get("defaultLanguage"), s.get("defaultAudioLanguage"), "|", t["privacyStatus"], t.get("publishAt"), t.get("uploadStatus"),
-          "| kids", t.get("madeForKids"), "| thumb", "maxres" in s["thumbnails"])
+          "| kids", t.get("madeForKids"), "| AI label", t.get("containsSyntheticMedia"), "| thumb", "maxres" in s["thumbnails"])
 elif cmd == "thumb":
     own(); upload("thumbnails/set", f"{D}/out/{a[0]}_thumb.jpg", "image/jpeg", videoId=a[1])
 elif cmd == "brand":

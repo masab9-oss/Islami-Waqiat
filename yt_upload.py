@@ -328,7 +328,7 @@ def main():
     lang, cat = LANG.get(a.channel, ("ur", "27"))
     body = {"snippet": {"title": title, "description": desc, "tags": keep, "categoryId": cat,
                         "defaultLanguage": lang, "defaultAudioLanguage": lang},
-            "status": {"privacyStatus": a.privacy, "selfDeclaredMadeForKids": False}}
+            "status": dict({"privacyStatus": a.privacy, "selfDeclaredMadeForKids": False}, **({"containsSyntheticMedia": True} if a.channel == "portugal" else {}))}
     if a.publish_at:
         from datetime import datetime, timezone, timedelta
         t = datetime.fromisoformat(a.publish_at.replace("Z", "+00:00"))
