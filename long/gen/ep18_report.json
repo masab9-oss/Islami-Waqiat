@@ -1,91 +1,66 @@
 {
  "ep": "18",
  "test": false,
- "made": 4,
- "checks": 8,
+ "made": 3,
+ "checks": 11,
  "placed": [
-  17,
-  27
- ],
- "failed": [
   5,
   19,
   28
  ],
- "still_missing": [
-  5,
-  19,
-  28
- ],
+ "failed": [],
+ "still_missing": [],
  "report": {
   "5": {
-   "placed": false,
-   "tries": [
-    "no picture made (free limit?)"
-   ]
-  },
-  "17": {
    "placed": true,
    "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Two figures from behind with turbans in a desert village.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in robes sitting before an archway with palm trees",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked C, right C (Two young boys in simple tunics with head cloths seen from b)",
+      "3 blind: picked C, right C (The image shows a courtyard with men in cloaks sitting in re)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
      "pass": true
     }
    ],
-   "file": "library/gen/ep18/b17.jpg"
+   "file": "library/gen/ep18/b05.jpg"
   },
   "19": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A veiled figure with glowing eyes stands near ancient desert mud houses.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A person with a glowing face wearing a turban and backpack in a village.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "27": {
    "placed": true,
    "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Several figures in traditional clothing walking through an ancient desert town.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a person in traditional clothing walking towards old buildings",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked A, right A (Shows figures in cloaks and head cloths walking, one holding)",
+      "3 blind: picked D, right D (Single man in cloak, two-storey mud-brick house, afternoon l)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
      "pass": true
     }
    ],
-   "file": "library/gen/ep18/b27.jpg"
+   "file": "library/gen/ep18/b19.jpg"
   },
   "28": {
-   "placed": false,
+   "placed": true,
    "tries": [
-    "no picture made (free limit?)"
-   ]
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a person in dark robes standing before a bright doorway",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (Scholar in robe, scroll, light, awe)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep18/b28.jpg"
   }
  }
 }
