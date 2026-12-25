@@ -167,10 +167,12 @@ for c in items:
               f"Write ONE reply to this viewer comment, in {lang}. Max 2 short sentences, under 200 characters. "
               "Sound like a real, friendly human creator. Never say or hint that you are AI, a bot or an assistant. "
               "Only state facts you are completely sure of. If the comment is rude, reply kindly and briefly. "
-              "No hashtags, no links, no quotes around the reply.\n"
+              "No hashtags, no links, no quotes around the reply. "
+              "If the comment is a quiz answer (a letter or number), compare it with the options and facts in the video text below; "
+              "if you can't tell whether it is right, just thank them for playing and never call it wrong.\n"
               + (f"This viewer left {rep} comments: make this the warmest, most special reply (true fan / legend). " if rep >= 3 and seen[c["author"]] == 1 else "")
               + (f"This is comment {seen[c['author']]} of {rep} from the same viewer: say something different, e.g. one extra related fact. " if rep >= 2 and seen[c["author"]] > 1 else "")
-              + f"\nVideo: {c['title']}\nComment by {c['author'] or 'a viewer'}: {c['text'][:500]}\nReply:")
+              + f"\nVideo: {titles.get(c['video'], '')}\nComment by {c['author'] or 'a viewer'}: {c['text'][:500]}\nReply:")
     c["draft"] = re.sub(r"^(Reply|Answer)\s*:\s*", "", llm(prompt).strip().strip('"').strip(), flags=re.I)
     print("   ->", c["draft"])
 allp[sys.argv[1]] = items
