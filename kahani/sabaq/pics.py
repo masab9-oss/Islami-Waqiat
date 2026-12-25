@@ -4,7 +4,7 @@ import base64, io, json, os, re, sys, time, urllib.error, urllib.request
 from PIL import Image
 D = os.path.dirname(os.path.abspath(__file__)); STORY = os.environ["STORY"]; D += "/" + STORY
 st = json.load(open(D + "/story.json"))
-again = set(filter(None, (sys.argv[1] if len(sys.argv) > 1 else "").split(",")))
+again = {n.split("/")[-1] for n in (sys.argv[1] if len(sys.argv) > 1 else "").split(",") if n and ("/" not in n or n.startswith(STORY + "/"))}   # "p02_1" or "sona/p02_1"
 os.makedirs(D + "/pics", exist_ok=True)
 KEY = os.environ["AGNES_KEY"].strip()
 def agnes(prompt, refs, ratio="1:1"):
