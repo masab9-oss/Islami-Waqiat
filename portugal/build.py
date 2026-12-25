@@ -103,7 +103,7 @@ def chapter(n, t):
     def dr(d, im):
         for y in range(H - 420, H):
             d.line((0, y, W, y), fill=(0, 0, 0, int(190 * (y - H + 420) / 420)))
-        d.rectangle((110, H - 262, 118, H - 128), fill=(214, 176, 98, 255)); d.text((146, H - 272), f"CAPÍTULO {n}", font=font("text", 34, 700), fill=(226, 192, 120, 255))
+        d.rectangle((110, H - 262, 118, H - 128), fill=(214, 176, 98, 255)); d.text((146, H - 272), f"CAPÍTULO {n}", font=font("text", 34, 700), fill=(226, 192, 120, 255), stroke_width=4, stroke_fill=(16, 22, 26, 255))
         s = 84
         while d.textlength(t, font=font("title", s, 700)) > W - 300:
             s -= 4
