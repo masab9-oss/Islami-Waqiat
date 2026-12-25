@@ -1,0 +1,12 @@
+{"vilarinho1": {"par": 0, "from": "vilarinho", "hook": "A aldeia que só aparece\nquando a água desce", "v": ["vilarinho_8", "vilarinho_15", "vilarinho_5", "ai_aldeia", "ai_despedida", "vilarinho_11"],
+  "title": "A aldeia portuguesa que só aparece quando a água desce"},
+ "vilarinho2": {"par": 1, "from": "vilarinho", "hook": "Uma terra ao preço\nde meia sardinha", "v": ["ai_ruas", "ai_indemniza", "ai_meia2", "ai_telhas", "ai_agua", "vilarinho_5"],
+  "title": "Pagaram a terra ao preço de meia sardinha"},
+ "couto1": {"par": 2, "from": "couto", "hook": "A arca das três chaves", "v": ["raia_4", "ai_chaves", "ai_arca", "ai_pergaminhos", "ai_tresmaos", "ai_tratado", "couto_17"],
+  "title": "A arca que só se abria com três chaves"},
+ "couto2": {"par": 3, "from": "couto", "hook": "O caminho onde ninguém\npodia ser preso", "v": ["ai_mulas", "raia_1", "couto_36", "ai_guardas", "couto_40", "ai_senhores"],
+  "title": "O caminho onde ninguém podia ser preso"},
+ "cinco1": {"par": 4, "from": "cinco", "hook": "A vitela que venceu\num exército", "v": ["ai_vitela", "ai_cerco", "ai_fome", "ai_vitela", "ai_espanto", "monsanto_24"],
+  "title": "A vitela que venceu um exército (lenda de Monsanto)"},
+ "cinco2": {"par": 5, "from": "cinco", "hook": "A aldeia onde não\nchega a estrada", "v": ["drave_7", "drave_8", "drave_9", "ai_trilho", "drave_1", "drave_4", "drave_5", "drave_6"],
+  "title": "A aldeia portuguesa onde não chega nenhuma estrada"}}
