@@ -30,19 +30,19 @@
 "NEM PORTUGAL,",
 "NEM ESPANHA"
 ],
-"x": 0.5,
-"y": 0.5,
+"x": 0,
+"y": 0.8,
 "side": "l",
-"zoom": 1,
+"zoom": 1.3,
 "gold": 1
 },
 "shots": [
 [
 "a:lavradores",
-"c:raia:40"
+"c:raia:2"
 ],
 [
-"c:couto:41"
+"c:raia:5"
 ],
 [
 "m:41.88,-7.80,Couto Misto",
@@ -56,7 +56,7 @@
 "c:raia:17"
 ],
 [
-"c:couto:46",
+"c:raia:3",
 "c:raia:42"
 ],
 [
