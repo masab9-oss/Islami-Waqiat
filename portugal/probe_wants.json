@@ -1,9 +1,82 @@
-{"vilarinho":["Category:Vilarinho da Furna","Category:Vilarinho das Furnas","Vilarinho da Furna","Vilarinho das Furnas aldeia","Vilarinho das Furnas barragem","albufeira de Vilarinho das Furnas"],
-"geres":["Campo do Gerês","Museu Etnográfico Vilarinho da Furna","Serra Amarela Gerês","Geira romana Gerês","Rio Homem Gerês","Terras de Bouro espigueiros","vacas barrosãs"],
-"couto":["Category:Couto Mixto","Category:Couto Misto","Couto Mixto","Couto Misto","Santiago de Rubiás","Rubiás dos Mixtos","Meaus Baltar","arca das tres chaves","Delfín Modesto Brandón"],
-"raia":["Tourém Montalegre","Castelo da Piconha","Calvos de Randín","Baltar Ourense","Montalegre castelo","marco de fronteira Portugal Espanha","encoro de Salas"],
-"drave":["Category:Drave","Drave aldeia","Drave Arouca","Regoufe Arouca","Serra da Freita"],
-"onor":["Category:Rio de Onor","Rio de Onor","Rihonor de Castilla","Montesinho aldeia"],
-"piodao":["Category:Piódão","Piódão","Piódão aldeia","Serra do Açor"],
-"monsanto":["Category:Monsanto (Idanha-a-Nova)","Monsanto Idanha-a-Nova","Monsanto castelo Idanha","adufe Monsanto","marafona"],
-"pitoes":["Category:Pitões das Júnias","Pitões das Júnias","Mosteiro de Santa Maria das Júnias","Barroso Montalegre aldeia"]}
+{
+"vilarinho": [
+"Category:Vilarinho da Furna",
+"Category:Vilarinho das Furnas",
+"Vilarinho da Furna",
+"Vilarinho das Furnas aldeia",
+"Vilarinho das Furnas barragem",
+"albufeira de Vilarinho das Furnas"
+],
+"geres": [
+"Campo do Gerês",
+"Museu Etnográfico Vilarinho da Furna",
+"Serra Amarela Gerês",
+"Geira romana Gerês",
+"Rio Homem Gerês",
+"Terras de Bouro espigueiros",
+"vacas barrosãs"
+],
+"couto": [
+"Category:Couto Mixto",
+"Category:Couto Misto",
+"Couto Mixto",
+"Couto Misto",
+"Santiago de Rubiás",
+"Rubiás dos Mixtos",
+"Meaus Baltar",
+"arca das tres chaves",
+"Delfín Modesto Brandón"
+],
+"raia": [
+"Tourém Montalegre",
+"Castelo da Piconha",
+"Calvos de Randín",
+"Baltar Ourense",
+"Montalegre castelo",
+"marco de fronteira Portugal Espanha",
+"encoro de Salas"
+],
+"drave": [
+"Category:Drave",
+"Drave aldeia",
+"Drave Arouca",
+"Regoufe Arouca",
+"Serra da Freita"
+],
+"onor": [
+"Category:Rio de Onor",
+"Rio de Onor",
+"Rihonor de Castilla",
+"Montesinho aldeia"
+],
+"piodao": [
+"Category:Piódão",
+"Piódão",
+"Piódão aldeia",
+"Serra do Açor"
+],
+"monsanto": [
+"Category:Monsanto (Idanha-a-Nova)",
+"Monsanto Idanha-a-Nova",
+"Monsanto castelo Idanha",
+"adufe Monsanto",
+"marafona"
+],
+"pitoes": [
+"Category:Pitões das Júnias",
+"Pitões das Júnias",
+"Mosteiro de Santa Maria das Júnias",
+"Barroso Montalegre aldeia"
+],
+"mosteiro": [
+"Category:Mosteiro de Santa Maria das Júnias",
+"Mosteiro de Pitões das Júnias",
+"Santa Maria das Júnias"
+],
+"geira": [
+"Geira romana",
+"miliários Geira Portela do Homem",
+"Via Nova romana Terras de Bouro",
+"miliário Gerês"
+]
+}
