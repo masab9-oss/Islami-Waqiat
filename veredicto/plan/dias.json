@@ -58,7 +58,9 @@
    "28 DIAS",
    "O HOMEM MAIS PROCURADO"
   ],
-  "style": "top"
+  "style": "top",
+  "gamma": 0.6,
+  "ty": -40
  },
  "txt": {
   "1": [
@@ -269,7 +271,7 @@
   ],
   [
    "a:estrada",
-   "a:estrada@.5,.6"
+   "a:parabrisas@.4,.6"
   ],
   [
    "a:flores"
@@ -295,7 +297,7 @@
    "c:justica:38"
   ],
   [
-   "c:arouca:19",
+   "c:arouca:26",
    "m:40.93,-8.25,Arouca"
   ],
   [

@@ -8,7 +8,7 @@ if T.get("pad"):                                          # room above the subje
     q = round(T["pad"] * im.height / 720); b = Image.new("RGB", (im.width, im.height)); b.paste(im.crop((0, 0, im.width, q)).transpose(Image.FLIP_TOP_BOTTOM).filter(ImageFilter.GaussianBlur(im.height / 45)), (0, 0)); b.paste(im, (0, q)); im = b
 r = max(1280 / im.width, 720 / im.height) * T.get("zoom", 1); im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
 x, y = int((im.width - 1280) * T.get("x", .5)), int((im.height - 720) * T.get("y", .45)); im = im.crop((x, y, x + 1280, y + 720))
-im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.25)).enhance(1.12); left = T.get("side", "l") == "l"
+im = im.point([int(255 * (i / 255) ** T.get("gamma", 1)) for i in range(256)] * 3); im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.25)).enhance(1.12); left = T.get("side", "l") == "l"
 top = T.get("style") == "top"          # winning look: huge name at the top, red strip under it
 if top:
     left = True
@@ -23,7 +23,7 @@ if top:
     s = 260
     while d.textlength(T["text"][0], font=font(s)) > 1200:
         s -= 4
-    f = font(s); d.text((640, 24), T["text"][0], font=f, fill="white", anchor="ma", stroke_width=9, stroke_fill=(6, 14, 18)); y = 24 + int(s * 1.12); g = font(62); w = d.textlength(T["text"][1], font=g)
+    f = font(s); d.text((640, T.get("ty", 24)), T["text"][0], font=f, fill="white", anchor="ma", stroke_width=9, stroke_fill=(6, 14, 18)); y = T.get("ty", 24) + int(s * 1.12); g = font(62); w = d.textlength(T["text"][1], font=g)
     d.rectangle((640 - w / 2 - 34, y, 640 + w / 2 + 34, y + 88), fill=(200, 30, 26)); d.text((640, y + 44), T["text"][1], font=g, fill="white", anchor="mm")
     im.save(f"{D}/out/{N}_thumb.jpg", quality=90); sys.exit()
 y = T.get("ty", max(40, 360 - 75 * len(T["text"])))
