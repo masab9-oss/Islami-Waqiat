@@ -93,4 +93,5 @@ def main(name):
             print("accent check not possible", str(e)[:120])
 
 
-main(sys.argv[1])
+if __name__ == "__main__":
+    main(sys.argv[1])
