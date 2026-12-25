@@ -20,5 +20,5 @@ jobs:
           git config user.name "portugal-bot"; git config user.email "actions@github.com"
           for f in portugal/s/*.txt; do n=$(basename $f .txt)
             [ -f portugal/voice/$n.json ] && [ -z "$(find portugal/s/$n.txt -newer portugal/voice/$n.json)" ] || python3 portugal/voice.py $n || true
-            git add portugal/voice; git commit -qm "portugal: voice $n" && (git push -q || (git pull -q --rebase && git push -q)) || true
+            git add portugal/voice; git commit -qm "portugal: voice $n" && { for i in 1 2 3 4; do git push -q && break; git checkout -q -- . ; git pull -q --rebase; done; } || true
           done
