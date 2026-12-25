@@ -1,0 +1,22 @@
+name: Reach diagnosis (read-only)
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_ANIMAL: ${{ secrets.YT_REFRESH_ANIMAL }}
+          YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
+          YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
+          YT_REFRESH_HAIRAT: ${{ secrets.YT_REFRESH_HAIRAT }}
+          YT_REFRESH_ADALAT: ${{ secrets.YT_REFRESH_ADALAT }}
+          YT_REFRESH_USDIN: ${{ secrets.YT_REFRESH_USDIN }}
+          YT_REFRESH_KAHANI: ${{ secrets.YT_REFRESH_KAHANI }}
+        run: |
+          pip install --quiet requests
+          python3 reach_diag.py
