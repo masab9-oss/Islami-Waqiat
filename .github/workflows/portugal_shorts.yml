@@ -9,6 +9,7 @@ jobs:
     outputs: {names: "${{ steps.n.outputs.names }}"}
     steps:
       - uses: actions/checkout@v4
+        with: {ref: portugal-adormecido}
       - id: n
         run: echo "names=$(python3 -c 'import json;print(json.dumps(open("portugal/shorts_request.txt").read().split()))')" >> $GITHUB_OUTPUT
   s:
@@ -19,6 +20,7 @@ jobs:
     strategy: {fail-fast: false, matrix: {name: "${{ fromJSON(needs.pick.outputs.names) }}"}}
     steps:
       - uses: actions/checkout@v4
+        with: {ref: portugal-adormecido}
       - uses: actions/cache/restore@v4
         with: {path: portugal/assets, key: "pt-${{ matrix.name }}-x", restore-keys: "pt-${{ matrix.name }}-"}
       - run: |

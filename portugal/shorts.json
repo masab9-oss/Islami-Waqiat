@@ -1,8 +1,275 @@
-{"vilarinho1": {"par": 0, "from": "vilarinho", "hook": "A aldeia que só aparece\nquando a água desce", "v": ["vilarinho_8", "vilarinho_15", "vilarinho_5", "ai_aldeia", "ai_despedida", "vilarinho_11"], "title": "A aldeia portuguesa que só aparece quando a água desce", "at": "2026-12-26T19:00:00Z"},
- "vilarinho2": {"par": 1, "from": "vilarinho", "hook": "Uma terra ao preço\nde meia sardinha", "v": ["ai_ruas", "ai_indemniza", "ai_meia2", "ai_telhas", "ai_agua", "vilarinho_5"], "title": "Pagaram a terra ao preço de meia sardinha", "at": "2026-12-27T12:00:00Z"},
- "couto1": {"par": 2, "from": "couto", "hook": "A arca das três chaves", "v": ["raia_4", "ai_chaves", "ai_arca", "ai_pergaminhos", "ai_tresmaos", "ai_tratado", "couto_17"], "title": "A arca que só se abria com três chaves", "at": "2026-12-27T19:00:00Z"},
- "couto2": {"par": 3, "from": "couto", "hook": "O caminho onde ninguém\npodia ser preso", "v": ["ai_mulas", "raia_1", "couto_36", "ai_guardas", "couto_40", "ai_senhores"], "title": "O caminho onde ninguém podia ser preso", "at": "2026-12-28T12:00:00Z"},
- "cinco1": {"par": 4, "from": "cinco", "hook": "A vitela que venceu\num exército", "v": ["ai_vitela", "ai_cerco", "ai_fome", "ai_vitela", "ai_espanto", "monsanto_24"], "title": "A vitela que venceu um exército (lenda de Monsanto)", "at": "2026-12-25T20:30:00Z"},
- "cinco2": {"par": 5, "from": "cinco", "hook": "A aldeia onde não\nchega a estrada", "v": ["drave_7", "drave_8", "drave_9", "ai_trilho", "drave_1", "drave_4", "drave_5", "drave_6"], "title": "A aldeia portuguesa onde não chega nenhuma estrada", "at": "2026-12-26T12:00:00Z"},
- "coa1": {"par": 0, "from": "coa", "hook": "O rap que parou\numa barragem", "v": ["ai_radio2", "ai_submersa", "ai_manif", "ai_presidente2", "coarte_10"], "title": "O rap que ajudou a parar uma barragem em Portugal", "at": "2026-12-28T19:00:00Z"},
- "coa2": {"par": 1, "from": "coa", "hook": "A rocha que acabou\ncom a dúvida", "v": ["ibex_12", "ai_moleiro", "ai_fariseu", "ai_estratos", "coarte_30", "coarte_17"], "title": "A rocha que provou a idade destes desenhos", "at": "2026-12-29T12:00:00Z"}}
+{
+ "vilarinho1": {
+  "par": 0,
+  "from": "vilarinho",
+  "hook": "A aldeia que só aparece\nquando a água desce",
+  "v": [
+   "vilarinho_8",
+   "vilarinho_15",
+   "vilarinho_5",
+   "ai_aldeia",
+   "ai_despedida",
+   "vilarinho_11"
+  ],
+  "title": "A aldeia portuguesa que só aparece quando a água desce",
+  "at": "2026-12-26T19:00:00Z"
+ },
+ "vilarinho2": {
+  "par": 1,
+  "from": "vilarinho",
+  "hook": "Uma terra ao preço\nde meia sardinha",
+  "v": [
+   "ai_ruas",
+   "ai_indemniza",
+   "ai_meia2",
+   "ai_telhas",
+   "ai_agua",
+   "vilarinho_5"
+  ],
+  "title": "Pagaram a terra ao preço de meia sardinha",
+  "at": "2026-12-27T12:00:00Z"
+ },
+ "couto1": {
+  "par": 2,
+  "from": "couto",
+  "hook": "A arca das três chaves",
+  "v": [
+   "raia_4",
+   "ai_chaves",
+   "ai_arca",
+   "ai_pergaminhos",
+   "ai_tresmaos",
+   "ai_tratado",
+   "couto_17"
+  ],
+  "title": "A arca que só se abria com três chaves",
+  "at": "2026-12-27T19:00:00Z"
+ },
+ "couto2": {
+  "par": 3,
+  "from": "couto",
+  "hook": "O caminho onde ninguém\npodia ser preso",
+  "v": [
+   "ai_mulas",
+   "raia_1",
+   "couto_36",
+   "ai_guardas",
+   "couto_40",
+   "ai_senhores"
+  ],
+  "title": "O caminho onde ninguém podia ser preso",
+  "at": "2026-12-28T12:00:00Z"
+ },
+ "cinco1": {
+  "par": 4,
+  "from": "cinco",
+  "hook": "A vitela que venceu\num exército",
+  "v": [
+   "ai_vitela",
+   "ai_cerco",
+   "ai_fome",
+   "ai_vitela",
+   "ai_espanto",
+   "monsanto_24"
+  ],
+  "title": "A vitela que venceu um exército (lenda de Monsanto)",
+  "at": "2026-12-25T20:30:00Z"
+ },
+ "cinco2": {
+  "par": 5,
+  "from": "cinco",
+  "hook": "A aldeia onde não\nchega a estrada",
+  "v": [
+   "drave_7",
+   "drave_8",
+   "drave_9",
+   "ai_trilho",
+   "drave_1",
+   "drave_4",
+   "drave_5",
+   "drave_6"
+  ],
+  "title": "A aldeia portuguesa onde não chega nenhuma estrada",
+  "at": "2026-12-26T12:00:00Z"
+ },
+ "coa1": {
+  "par": 0,
+  "from": "coa",
+  "cut": [
+   [
+    30,
+    "",
+    ""
+   ],
+   [
+    31,
+    "",
+    "todo o país."
+   ]
+  ],
+  "hook": "O rap que parou\numa barragem",
+  "v": [
+   "ai_radio2",
+   "ai_presidente2",
+   "ai_peticao2",
+   "coarte_10"
+  ],
+  "title": "O rap que ajudou a parar uma barragem em Portugal",
+  "at": "2026-12-28T19:00:00Z"
+ },
+ "coa2": {
+  "par": 1,
+  "from": "coa",
+  "cut": [
+   [
+    37,
+    "O nível",
+    ""
+   ],
+   [
+    38,
+    "",
+    ""
+   ]
+  ],
+  "hook": "A rocha que acabou\ncom a dúvida",
+  "v": [
+   "ai_fariseu",
+   "ibex_12",
+   "ai_estratos",
+   "ai_estratos",
+   "ai_mao",
+   "coarte_30",
+   "coarte_17",
+   "coarte_17"
+  ],
+  "title": "A rocha que provou a idade destes desenhos",
+  "at": "2026-12-29T12:00:00Z"
+ },
+ "vilarinho3": {
+  "par": 0,
+  "cut": [
+   [
+    28,
+    "",
+    ""
+   ],
+   [
+    30,
+    "",
+    "soleiras das portas."
+   ]
+  ],
+  "v": [
+   "ai_telhas",
+   "ai_telhas",
+   "ai_telhas",
+   "ai_camiao",
+   "vilarinho_25",
+   "ai_despedida",
+   "ai_agua",
+   "ai_agua",
+   "vilarinho_18",
+   "vilarinho_5"
+  ],
+  "hook": "O dia em que a água\nengoliu a aldeia",
+  "title": "O dia em que a água engoliu uma aldeia portuguesa",
+  "from": "vilarinho",
+  "at": "2026-12-26T20:30:00Z"
+ },
+ "vilarinho4": {
+  "par": 1,
+  "cut": [
+   [
+    23,
+    "A terra foi",
+    ""
+   ],
+   [
+    25,
+    "",
+    ""
+   ]
+  ],
+  "v": [
+   "ai_indemniza",
+   "ai_meia2",
+   "ai_despedida",
+   "ai_despedida",
+   "vilarinho_11",
+   "vilarinho_5"
+  ],
+  "hook": "Uma terra ao preço\nde meia sardinha",
+  "title": "Pagaram a terra ao preço de meia sardinha",
+  "from": "vilarinho",
+  "at": "2026-12-27T12:00:00Z"
+ },
+ "couto3": {
+  "par": 2,
+  "cut": [
+   [
+    20,
+    "",
+    ""
+   ],
+   [
+    22,
+    "",
+    ""
+   ],
+   [
+    23,
+    "",
+    ""
+   ]
+  ],
+  "v": [
+   "ai_arca",
+   "couto_17",
+   "ai_chaves",
+   "ai_chaves",
+   "couto_32",
+   "ai_arca",
+   "couto_32",
+   "ai_tresmaos",
+   "couto_17"
+  ],
+  "hook": "A arca das três chaves",
+  "title": "A arca que só se abria com três chaves",
+  "from": "couto",
+  "at": "2026-12-27T19:00:00Z"
+ },
+ "couto4": {
+  "par": 3,
+  "cut": [
+   [
+    31,
+    "",
+    ""
+   ],
+   [
+    34,
+    "Acabou o juiz.",
+    "Acabou o Caminho Privilegiado."
+   ],
+   [
+    35,
+    "",
+    ""
+   ]
+  ],
+  "v": [
+   "ai_tratado",
+   "couto_39",
+   "couto_36",
+   "ai_marco",
+   "ai_marco",
+   "ai_folha",
+   "couto_17"
+  ],
+  "hook": "O país que acabou\nnuma folha de papel",
+  "title": "O pequeno país que acabou numa folha de papel",
+  "from": "couto",
+  "at": "2026-12-28T12:00:00Z"
+ }
+}

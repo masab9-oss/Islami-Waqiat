@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 from voice import D, V, hear, norm, script
 W, H, FPS, PH = 1080, 1920, 30, 1330                          # PH = height of the clear picture; the rest is a dark blurred copy
 TOP = 270; SRC = sys.argv[1]; O = D + "/out"; os.makedirs(O, exist_ok=True)
-CFG = {k: x for k, x in json.load(open(D + "/shorts.json")).items() if x["from"] == SRC}; SET = "shorts_" + SRC if os.path.exists(f"{D}/s/shorts_{SRC}.txt") else "shorts"; SC = script(SET); VO = json.load(open(f"{V}/{SET}.json"))[0]
+CFG = {k: x for k, x in json.load(open(D + "/shorts.json")).items() if x["from"] == SRC and k not in json.load(open(D + "/uploaded.json"))}; SET = "shorts_" + SRC if os.path.exists(f"{D}/s/shorts_{SRC}.txt") else "shorts"; SC = script(SET); VO = json.load(open(f"{V}/{SET}.json"))[0]
 
 
 def font(n, s, w):
@@ -63,14 +63,37 @@ def put(fr, L, o=1.0):
     a, y = L; k = (a[..., 3:].astype(np.float32) / 255 * o); r = fr[y:y + a.shape[0]]; r[:] = (r * (1 - k) + a[..., :3] * k).astype(np.uint8)
 
 
+def grab(vo, i, wav):
+    """sound of paragraph i of a script whose takes are listed in vo"""
+    for r in vo:
+        n = len(r["starts"])
+        if i < n:
+            a = max(0, r["starts"][i] - .08); b = r["starts"][i + 1] - .12 if i + 1 < n else r["sec"]
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", f"{V}/{r['file']}", "-ar", "48000", "-ac", "1", wav], check=True); return
+        i -= n
+
+
+def lifted(x, wav):
+    """the peak of the long video in its own voice: x["cut"] = [[paragraph, first words, last words], ...], closed by the last sentence of the spoken invitation"""
+    full = script(SRC); fv = json.load(open(f"{V}/{SRC}.json")); inv = SC[x["par"]][2]; jobs = [(fv, i, full[i][2], a, b) for i, a, b in x["cut"]] + [([VO], x["par"], inv, inv[inv.rindex("Veja"):], "")]; cmd, fl, said = [], "", []
+    for n, (vo, i, tx, a, b) in enumerate(jobs):
+        w = f"{O}/part{n}.wav"; grab(vo, i, w); i0 = tx.index(a) if a else 0; i1 = tx.index(b, i0) + len(b) if b else len(tx); said.append(tx[i0:i1]); ws = words(tx, w); k0, k1 = len(tx[:i0].split()), len(tx[:i1].split())
+        t0 = max(0, ws[k0][1] - .07) if k0 else 0; t1 = f":end={ws[k1][1] - .09:.3f}" if k1 < len(ws) else ""; cmd += ["-i", w]
+        fl += f"[{n}:a]atrim=start={t0:.3f}{t1},asetpts=PTS-STARTPTS,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,afade=t=in:d=0.02,apad=pad_dur={.45 if n < len(jobs) - 1 else 0}[p{n}];"
+    subprocess.run(["ffmpeg", "-y", "-v", "error"] + cmd + ["-filter_complex", fl + "".join(f"[p{n}]" for n in range(len(jobs))) + f"concat=n={len(jobs)}:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=8,aresample=48000[o]", "-map", "[o]", wav], check=True); return " ".join(said)
+
+
 sheet = []
 for key, x in CFG.items():
-    i = x["par"]; a = max(0, VO["starts"][i] - .08); b = VO["starts"][i + 1] - .12 if i + 1 < len(VO["starts"]) else VO["sec"]
-    wav = f"{O}/{key}.wav"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", f"{V}/{VO['file']}", "-af", "areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-14:TP=-1.5:LRA=8,aresample=48000", wav], check=True)
+    i = x["par"]; wav = f"{O}/{key}.wav"; said = SC[i][2]
+    if "cut" in x:
+        said = lifted(x, wav)
+    else:
+        a = max(0, VO["starts"][i] - .08); b = VO["starts"][i + 1] - .12 if i + 1 < len(VO["starts"]) else VO["sec"]
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", f"{V}/{VO['file']}", "-af", "areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-14:TP=-1.5:LRA=8,aresample=48000", wav], check=True)
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav], capture_output=True, text=True).stdout) + .7
-    ws = words(SC[i][2], wav); sent = [0.0] + [ws[n + 1][1] for n in range(len(ws) - 1) if ws[n][0][-1] in ".?!"]
-    vis = x["v"]; assert len(vis) == len(sent), (key, len(vis), len(sent)); cuts = sent + [dur]
+    ws = words(said, wav); sent = [0.0] + [ws[n + 1][1] for n in range(len(ws) - 1) if ws[n][0][-1] in ".?!"]
+    vis = x["v"]; assert len(vis) == len(sent), (key, len(vis), len(sent)); keep = [n for n in range(len(vis)) if not n or vis[n] != vis[n - 1]]; vis = [vis[n] for n in keep]; cuts = [sent[n] for n in keep] + [dur]
     groups, cur = [], []                                      # captions: up to 4 words, never across a sentence
     for n, (w, t) in enumerate(ws):
         cur.append((w, t))
