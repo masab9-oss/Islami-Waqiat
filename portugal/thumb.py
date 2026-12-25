@@ -1,0 +1,23 @@
+"""Thumbnail: plan["thumb"] = {"v": visual, "text": [line, big line], "x": 0..1 crop, "side": "l"|"r"}"""
+import json, sys
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont
+sys.argv = [sys.argv[0], sys.argv[1]]
+D = __file__.rsplit("/", 1)[0]; N = sys.argv[1]; P = json.load(open(f"{D}/plan/{N}.json")); T = P["thumb"]; v = T["v"]
+p = f"{D}/assets/{N}/" + (f"ai_{v[2:]}.jpg" if v[0] == "a" else v[2:].replace(":", "_") + ".jpg"); im = Image.open(p).convert("RGB")
+r = max(1280 / im.width, 720 / im.height) * T.get("zoom", 1); im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+x, y = int((im.width - 1280) * T.get("x", .5)), int((im.height - 720) * T.get("y", .45)); im = im.crop((x, y, x + 1280, y + 720))
+im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.25)).enhance(1.12); left = T.get("side", "l") == "l"
+g = Image.new("L", (1280, 1)); g.putdata([int(225 * max(0, 1 - (i if left else 1279 - i) / 820) ** .8) for i in range(1280)]); im.paste((8, 18, 24), mask=g.resize((1280, 720))); d = ImageDraw.Draw(im)
+
+
+def font(s):
+    f = ImageFont.truetype(f"{D}/brand/text.ttf", s); f.set_variation_by_axes([900]); return f
+
+
+y = 360 - 75 * len(T["text"]); y = max(40, y)
+for i, t in enumerate(T["text"]):
+    s = 150
+    while d.textlength(t, font=font(s)) > 720:
+        s -= 4
+    f = font(s); w = d.textlength(t, font=f); d.text((50 if left else 1230 - w, y), t, font=f, fill=(255, 205, 70) if i == T.get("gold", 1) else "white", stroke_width=6, stroke_fill=(6, 14, 18)); y += int(s * 1.02)
+im.save(f"{D}/out/{N}_thumb.jpg", quality=90)
