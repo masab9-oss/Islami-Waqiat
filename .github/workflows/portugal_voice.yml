@@ -1,0 +1,24 @@
+name: Portugal Adormecido voice
+on:
+  push:
+    branches: [portugal-adormecido]
+    paths: [portugal/s/**, portugal/voice.py]
+concurrency: {group: portugal-voice}
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          (sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null 2>&1
+          pip install --quiet faster-whisper
+      - env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+        run: |
+          git config user.name "portugal-bot"; git config user.email "actions@github.com"
+          for f in portugal/s/*.txt; do n=$(basename $f .txt)
+            [ -f portugal/voice/$n.json ] && [ -z "$(find portugal/s/$n.txt -newer portugal/voice/$n.json)" ] || python3 portugal/voice.py $n || true
+            git add portugal/voice; git commit -qm "portugal: voice $n" && (git push -q || (git pull -q --rebase && git push -q)) || true
+          done
