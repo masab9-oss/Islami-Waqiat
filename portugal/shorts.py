@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 from voice import D, V, hear, norm, script
 W, H, FPS, PH = 1080, 1920, 30, 1330                          # PH = height of the clear picture; the rest is a dark blurred copy
 TOP = 270; SRC = sys.argv[1]; O = D + "/out"; os.makedirs(O, exist_ok=True)
-CFG = {k: x for k, x in json.load(open(D + "/shorts.json")).items() if x["from"] == SRC}; SC = script("shorts"); VO = json.load(open(V + "/shorts.json"))[0]
+CFG = {k: x for k, x in json.load(open(D + "/shorts.json")).items() if x["from"] == SRC}; SET = "shorts_" + SRC if os.path.exists(f"{D}/s/shorts_{SRC}.txt") else "shorts"; SC = script(SET); VO = json.load(open(f"{V}/{SET}.json"))[0]
 
 
 def font(n, s, w):

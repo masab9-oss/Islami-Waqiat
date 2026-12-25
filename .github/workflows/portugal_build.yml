@@ -36,7 +36,7 @@ jobs:
         with: {path: portugal/assets, key: "pt-${{ matrix.name }}-${{ github.run_id }}", restore-keys: "pt-${{ matrix.name }}-"}
       - run: |
           (sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null 2>&1
-          pip install --quiet pillow numpy opencv-python-headless
+          pip install --quiet pillow numpy opencv-python-headless onnxruntime
       - env:
           AGNES_KEY: ${{ secrets.AGNES_KEY }}
           PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}

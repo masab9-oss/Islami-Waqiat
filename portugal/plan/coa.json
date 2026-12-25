@@ -1,0 +1,388 @@
+{
+"ai_style": "Cinematic photorealistic historical documentary film still, natural light, muted earthy colours, dry rocky river valley with dark schist cliffs in north-eastern Portugal, realistic people, accurate clothing for the period, wide 16:9 frame, no text, no letters, no watermark. ",
+"ai": {
+"tocha": "Around 20,000 years ago, a man in fur clothing seen from behind kneels at a tall smooth dark schist rock face beside a river at golden sunset, scratching the rock with a pointed stone; the rock shows only faint thin lines.",
+"submersa": "Underwater view in clear green river water: a smooth tall schist rock wall standing on the river bed, rays of sunlight from the surface above, small fish, silent mood.",
+"pastor": "A Portuguese shepherd of the 1960s in a dark coat and flat cap with a small flock of sheep walks past tall smooth schist rock walls beside a river.",
+"moleiro": "An old stone watermill beside a narrow river around 1920, a miller carrying a flour sack on his shoulder at the door, schist rocks around.",
+"barragem": "Early 1990s: big dam construction site at the bottom of a deep dry river valley, yellow excavators and cranes, raw concrete foundations across the river, dust, seen from high above.",
+"obras": "Early 1990s: a yellow excavator digging at the edge of a dark schist cliff beside a river, dust in backlight, one worker with a helmet watching.",
+"auroques": "Three huge dark wild aurochs bulls with long forward curved horns drink at a shallow river in a cold open Ice Age valley with sparse grass, misty morning.",
+"alunos": "1995: Portuguese secondary school teenagers in jeans and wool sweaters sit around tables pushed together in a plain classroom, talking seriously, one girl points at a photo of a rock.",
+"manif": "1995: a large crowd of teenagers in 1990s jackets walks down the street of a small Portuguese town with white houses, holding completely blank white banners, seen from behind at street level.",
+"arqueologo": "1991: a male archaeologist in a khaki vest, seen from the side at a distance, kneels before a tall dark schist rock beside a river and cleans it with a small brush.",
+"arqueologa": "1994: a woman archaeologist with short dark hair, seen from behind, holds a lamp sideways against a dark rock wall at dusk; the low light reveals fine shallow lines.",
+"reporter": "Mid 1990s: television cameramen with big shoulder cameras and reporters with notebooks climb down a dusty path in a dry river valley, no logos.",
+"mao": "Close-up of a weathered hand holding a rough quartz stone striking a dark schist surface, tiny dust and chips flying, sunlight from the side, a line of small pecked dots.",
+"familia": "An Ice Age camp beside a river: a small group of men, women and children in fur clothing around a fire at evening, hide tents behind them, steep rocky slopes.",
+"guerreiro": "An Iron Age warrior on a small horse with a long spear and small round shield, simple wool cloak, on a rocky ridge above a river at dawn.",
+"escritorio": "Mid 1990s office meeting: engineers in shirts and ties seen from behind stand around a white scale model of a dam on a table, blinds, warm lamp light.",
+"catalogo": "Mid 1990s: an open ring binder on a wooden desk with small colour photographs of dark rocks fixed on the pages, a magnifying glass and a desk lamp at night, no writing.",
+"arquivo": "A dim 1990s archive room with grey metal filing cabinets, one drawer half open, a single lamp, closed cardboard folders on a table.",
+"perito": "1994: an elderly specialist with a hat and walking stick, seen from behind, walks with three other people along a river path below dark schist rock walls in winter light.",
+"gruta": "Deep inside a dark cave an Ice Age man in fur clothing holds a small fat lamp and paints with his hand on the wall, warm flickering light, black darkness around.",
+"margem": "In bright daylight an Ice Age man in fur clothing engraves a tall smooth schist rock at the edge of a river while a child watches and other people pass with a catch of fish.",
+"ocre": "Close-up of a hand rubbing red ochre pigment with a fingertip on a dark schist rock, a small stone bowl of red powder beside it, sunlight.",
+"carta": "Mid 1990s: a wooden desk with a pile of opened airmail envelopes and folded letters beside a black telephone, window light, writing blurred and unreadable.",
+"escola": "Mid 1990s: the corridor of a plain Portuguese secondary school, teenagers with backpacks walk toward bright doors, seen from behind.",
+"trabalhadores": "Early 1990s: construction workers with yellow helmets and dusty clothes sit on concrete blocks eating lunch at a dam site in a dry valley.",
+"cortar": "A crane with steel cables lifts a large flat block of dark schist rock at the bottom of a river valley, two workers guide it with ropes.",
+"radio": "Mid 1990s: a silver portable cassette radio on a school wall, three teenagers in baggy 1990s clothes laugh and clap around it.",
+"presidente": "1995: a line of black official cars stopped in a small Portuguese town square, surrounded by hundreds of teenagers in 1990s clothes, high view from a balcony.",
+"peticao": "Mid 1990s: tall piles of paper sheets full of blurred handwritten signatures on a school table, a teenager's hand adds one more sheet.",
+"votar": "Mid 1990s: close-up of a hand putting a folded white paper into a ballot box in a school room in Portugal, people waiting blurred behind.",
+"parada": "An abandoned dam construction site at dusk at the bottom of a river valley, a silent crane, unfinished concrete, no people, quiet water.",
+"fariseu": "1999: a small archaeology team digs a neat square trench at the foot of a large dark schist rock on the muddy bank of a river with very low water.",
+"estratos": "Close-up of the side wall of an archaeological trench with clear horizontal layers of brown, grey and ochre earth against a dark rock, a trowel and a small brush.",
+"cavalos": "Four small wild dun horses with short dark standing manes run through shallow river water in an open Ice Age valley, spray in golden backlight.",
+"jovens": "Mid 1990s: a group of teenagers seen from behind sit together on a hilltop above a deep river valley at sunset, quiet and proud mood."
+},
+"thumb": {
+"v": "a:tocha",
+"style": "top",
+"text": [
+"20 000 ANOS",
+"QUASE DEBAIXO DE ÁGUA"
+]
+},
+"shots": [
+[
+"c:ibex:12",
+"c:coarte:10@.35,.4",
+"a:tocha",
+"a:submersa"
+],
+[
+"c:coarte:30",
+"c:ibex:10@.5,.45",
+"a:pastor",
+"a:moleiro"
+],
+[
+"a:barragem",
+"a:obras",
+"c:coarte:17@.8,.3",
+"a:auroques"
+],
+[
+"a:alunos",
+"a:manif"
+],
+[
+"c:coavale:11"
+],
+[
+"m:41.08,-7.11,Vale do Côa",
+"c:coavale:5@.5,.5"
+],
+[
+"c:coarte:1",
+"c:ibex:12@.7,.4"
+],
+[
+"a:pastor@.5,.6",
+"c:ibex:18@.6,.3"
+],
+[
+"a:arqueologo@.5,.6",
+"c:coarte:30@.5,.4"
+],
+[
+"a:arqueologa",
+"c:coarte:14@.35,.4"
+],
+[
+"a:reporter"
+],
+[
+"c:coarte:15"
+],
+[
+"c:coarte:17@.8,.3",
+"c:coarte:8@.8,.3",
+"c:ibex:4@.4,.4",
+"c:sverde:3"
+],
+[
+"a:mao",
+"c:ibex:23@.6,.35"
+],
+[
+"c:coarte:9@.2,.5",
+"c:sverde:6"
+],
+[
+"a:familia",
+"a:tocha@.5,.5"
+],
+[
+"g:time:Um livro de pedra|30000;primeiras gravuras;há 30 000 anos|12000;fim da Idade do Gelo;há 12 000 anos|2300;guerreiros da Idade do Ferro;há 2 300 anos|0;barcos, comboios, aviões;séc. XX",
+"a:guerreiro"
+],
+[
+"c:coarte:19@.3,.5"
+],
+[
+"c:coarte:25",
+"a:submersa@.5,.6"
+],
+[
+"a:escritorio",
+"a:catalogo@.5,.6"
+],
+[
+"a:arquivo",
+"c:coarte:14@.4,.4"
+],
+[
+"a:perito",
+"c:coavale:13",
+"c:coarte:12"
+],
+[
+"a:gruta",
+"a:margem"
+],
+[
+"a:ocre@.5,.5",
+"c:coarte:0"
+],
+[
+"a:carta@.5,.6",
+"c:coavale:12"
+],
+[
+"g:bars:O que fariam os portugueses?|Sondagem do jornal Público, fevereiro de 1995|42;Salvar as gravuras|32;Construir a barragem"
+],
+[
+"a:escola"
+],
+[
+"a:barragem@.5,.6",
+"a:trabalhadores"
+],
+[
+"a:cortar",
+"a:moleiro@.5,.5"
+],
+[
+"c:coarte:6",
+"a:alunos@.5,.4"
+],
+[
+"a:radio",
+"a:manif@.5,.5"
+],
+[
+"a:presidente",
+"a:peticao@.5,.6"
+],
+[
+"a:carta@.4,.6",
+"a:reporter@.5,.5"
+],
+[
+"a:votar@.5,.6",
+"a:parada"
+],
+[
+"c:coavale:10",
+"a:mao@.5,.5"
+],
+[
+"c:coarte:21",
+"c:coarte:22"
+],
+[
+"c:coarte:30@.5,.6"
+],
+[
+"a:fariseu",
+"c:coavale:0",
+"a:estratos@.5,.5"
+],
+[
+"g:earth:A prova estava na terra|terra mais recente;hoje|camada datada;12 000 anos|camada datada;18 000 anos|as gravuras já lá estavam;mais antigas"
+],
+[
+"c:coarte:4",
+"c:coarte:10@.35,.4"
+],
+[
+"c:coavale:20",
+"c:coarte:5@.45,.4",
+"c:coarte:12"
+],
+[
+"c:coarte:24",
+"c:coavale:39"
+],
+[
+"c:vilarinho:8",
+"c:coavale:11@.4,.4"
+],
+[
+"a:tocha@.5,.4",
+"a:cavalos",
+"a:jovens"
+],
+[
+"c:coavale:33",
+"c:coarte:9@.2,.5",
+"c:coavale:44"
+]
+],
+"txt": {
+"0": [
+[
+"vinte mil anos",
+"20 000 ANOS",
+"desenhos mais antigos do que as pirâmides"
+]
+],
+"2": [
+[
+"centenas de milhões",
+"CENTENAS DE MILHÕES",
+"o preço da barragem"
+]
+],
+"8": [
+[
+"mil novecentos e noventa e um",
+"1991",
+"primeira rocha encontrada na Canada do Inferno"
+]
+],
+"9": [
+[
+"novembro",
+"NOV. 1994",
+"o país descobre o segredo"
+]
+],
+"12": [
+[
+"auroques",
+"AUROQUE",
+"o boi selvagem que desapareceu em 1627"
+]
+],
+"14": [
+[
+"três metros e meio",
+"3,5 METROS",
+"o auroque gigante do Fariseu"
+]
+],
+"18": [
+[
+"submersos",
+"DEBAIXO DE ÁGUA",
+"painéis que ainda hoje não se podem ver"
+]
+],
+"19": [
+[
+"três anos",
+"QUEM SABIA?",
+"o catálogo já mostrava fotografias"
+]
+],
+"21": [
+[
+"dezembro",
+"DEZ. 1994",
+"a UNESCO vem ver o vale"
+]
+],
+"30": [
+[
+"as gravuras não",
+"NÃO SABEM NADAR",
+"a frase que ficou na história"
+]
+],
+"31": [
+[
+"três mil",
+"3 000 ESTUDANTES",
+"à espera do Presidente"
+],
+[
+"setenta mil",
+"70 000",
+"assinaturas recolhidas em escolas"
+]
+],
+"33": [
+[
+"suspender",
+"SUSPENSA",
+"novembro de 1995"
+]
+],
+"35": [
+[
+"dois de dezembro",
+"PATRIMÓNIO MUNDIAL",
+"2 de dezembro de 1998"
+]
+],
+"37": [
+[
+"mil novecentos e noventa e nove",
+"1999",
+"a prova aparece no Fariseu"
+]
+],
+"39": [
+[
+"quinhentas",
+"500 ROCHAS",
+"gravadas ao longo de 17 km de rio"
+]
+],
+"41": [
+[
+"emprego",
+"O OUTRO LADO",
+"o emprego que não chegou"
+]
+]
+},
+"amb": {
+"0": "rio",
+"1": "aves",
+"2": "obra",
+"3": "gente",
+"5": "rio",
+"6": "vento",
+"7": "aves",
+"8": "rio",
+"10": "gente",
+"12": "vento",
+"13": "pedra",
+"15": "rio",
+"16": "vento",
+"17": "rio",
+"18": "rio",
+"21": "vento",
+"22": "rio",
+"23": "pedra",
+"26": "gente",
+"27": "obra",
+"29": "gente",
+"30": "gente",
+"31": "gente",
+"33": "vento",
+"34": "vento",
+"35": "aves",
+"37": "rio",
+"39": "rio",
+"40": "aves",
+"42": "rio",
+"43": "pedra",
+"44": "aves"
+}
+}

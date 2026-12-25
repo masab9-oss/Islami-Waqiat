@@ -7,13 +7,23 @@ p = f"{D}/assets/{N}/" + (f"ai_{v[2:]}.jpg" if v[0] == "a" else v[2:].replace(":
 r = max(1280 / im.width, 720 / im.height) * T.get("zoom", 1); im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
 x, y = int((im.width - 1280) * T.get("x", .5)), int((im.height - 720) * T.get("y", .45)); im = im.crop((x, y, x + 1280, y + 720))
 im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.25)).enhance(1.12); left = T.get("side", "l") == "l"
-g = Image.new("L", (1280, 1)); g.putdata([int(240 * max(0, 1 - (i if left else 1279 - i) / 820) ** 1.4) for i in range(1280)]); im.paste((8, 18, 24), mask=g.resize((1280, 720))); d = ImageDraw.Draw(im)
+top = T.get("style") == "top"          # winning look: huge name at the top, red strip under it
+if top:
+    left = True
+g = Image.new("L", (1280, 1)); g.putdata([int(240 * max(0, 1 - (i if left else 1279 - i) / 820) ** 1.4) for i in range(1280)]); im.paste((8, 18, 24), mask=g.resize((1280, 720)) if not top else Image.linear_gradient("L").rotate(180).resize((1280, 420)).point(lambda v: int(v * .8)).crop((0, 0, 1280, 720))); d = ImageDraw.Draw(im)
 
 
 def font(s):
     f = ImageFont.truetype(f"{D}/brand/text.ttf", s); f.set_variation_by_axes([900]); return f
 
 
+if top:
+    s = 260
+    while d.textlength(T["text"][0], font=font(s)) > 1200:
+        s -= 4
+    f = font(s); d.text((640, 24), T["text"][0], font=f, fill="white", anchor="ma", stroke_width=9, stroke_fill=(6, 14, 18)); y = 24 + int(s * 1.12); g = font(62); w = d.textlength(T["text"][1], font=g)
+    d.rectangle((640 - w / 2 - 34, y, 640 + w / 2 + 34, y + 88), fill=(200, 30, 26)); d.text((640, y + 44), T["text"][1], font=g, fill="white", anchor="mm")
+    im.save(f"{D}/out/{N}_thumb.jpg", quality=90); sys.exit()
 y = T.get("ty", max(40, 360 - 75 * len(T["text"])))
 for i, t in enumerate(T["text"]):
     s = 150

@@ -1,10 +1,12 @@
 """Builds one Portugal Adormecido documentary: python build.py NAME   (needs voice/NAME.json, plan/NAME.json)
 plan = {"shots": [[visual, ...] for every paragraph]}; visual = "c:SET:N" (photo N of probe/SET.json, credited on screen),
-"a:KEY" (AI picture, prompt in plan["ai"], marked on screen), "p:QUERY" or "p:QUERY#N" (Pixabay clip), "m:LAT,LON,LABEL" (map)."""
+"a:KEY" (AI picture, prompt in plan["ai"], marked on screen), "p:QUERY" or "p:QUERY#N" (Pixabay clip), "m:LAT,LON,LABEL" (map), "g:..." (graphic, see fx.py).
+"@x,y" after a photo or AI picture = where the close second half looks. plan["txt"] = {paragraph: [[words of the text where it appears, BIG, small]]}, plan["amb"] = {paragraph: sound of the place}."""
 import base64, io, json, math, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from voice import script, D
+import fx, sound
 W, H, FPS, FADE = 1920, 1080, 25, 0.7
 NAME = sys.argv[1]; PLAN = json.load(open(f"{D}/plan/{NAME}.json")); VO = json.load(open(f"{D}/voice/{NAME}.json")); SC = script(NAME)
 A = f"{D}/assets/{NAME}"; O = f"{D}/out"; os.makedirs(A, exist_ok=True); os.makedirs(O, exist_ok=True)
@@ -32,17 +34,18 @@ def font(n, s, w=600):
 
 
 def photo(v):
-    s, n = v[2:].split(":")
+    v = v.split("@")[0]; s, n = v[2:].split(":")
     PROBE.setdefault(s, json.load(open(f"{D}/probe/{s}.json")))
     x = PROBE[s][int(n)]; p = f"{A}/{s}_{n}.jpg"
     if not os.path.exists(p):
         im = Image.open(io.BytesIO(get(x["url"]))).convert("RGB"); im.thumbnail((2400, 2400)); im.save(p, quality=92); time.sleep(1)
     by = re.sub(r"\s+", " ", x["by"])[:42] or "autor desconhecido"
-    return p, f"Foto: {by} · Wikimedia Commons · {x['lic']}", x
+    pre = "Siega Verde, sítio irmão em Espanha · " if x["title"].startswith("Siega Verde") else ""
+    return p, f"{pre}Foto: {by} · Wikimedia Commons · {x['lic']}", x
 
 
 def ai(v):
-    k = v[2:]; p = f"{A}/ai_{k}.jpg"
+    k = v[2:].split("@")[0]; p = f"{A}/ai_{k}.jpg"
     if not os.path.exists(p):
         body = {"model": "agnes-image-2.5-flash", "size": "1K", "ratio": "16:9", "return_base64": True, "prompt": PLAN["ai_style"] + PLAN["ai"][k]}
         d = json.loads(get("https://apihub.agnes-ai.com/v1/images/generations", {"Authorization": "Bearer " + os.environ["AGNES_KEY"].strip(),
@@ -58,41 +61,26 @@ def clip(v, sec):
         h = json.loads(get("https://pixabay.com/api/videos/?" + urllib.parse.urlencode({"key": os.environ["PIXABAY_KEY"].strip(), "q": q, "safesearch": "true", "per_page": 20})))["hits"]
         h = [x for x in h if x["duration"] >= 8][int(n or 0)]; u = h["videos"]["large"]["url"] or h["videos"]["medium"]["url"]
         open(p, "wb").write(get(u, t=300)); log("clip", v, h["pageURL"])
-    return p, ""
+    return p, "Imagem ilustrativa"
 
 
-def cover(im, w, h):
+def cover(im, w, h, foc=(.5, .42)):
     r = max(w / im.width, h / im.height); im = im.resize((math.ceil(im.width * r), math.ceil(im.height * r)), Image.LANCZOS)
-    x, y = (im.width - w) // 2, int((im.height - h) * .42); return im.crop((x, y, x + w, y + h))
+    x, y = int((im.width - w) * foc[0]), int((im.height - h) * foc[1]); return im.crop((x, y, x + w, y + h))
 
 
-def still(path):
-    """whole picture a little larger than the frame; tall pictures sit on a blurred copy of themselves"""
+def still(path, z=1.0, foc=(.5, .42)):
+    """picture a little larger than the frame; z > 1 = closer, looking at foc; tall pictures first sit on a blurred copy of themselves"""
     im = Image.open(path).convert("RGB"); w, h = int(W * 1.15), int(H * 1.15)
-    if im.width / im.height >= 1.25:
-        return np.asarray(cover(im, w, h))
+    if im.width / im.height >= 1.25 or z > 1:
+        if im.width / im.height >= 1.25 and z > 1:
+            cw, ch = min(im.width, im.height * W / H) / z, min(im.height, im.width * H / W) / z; x, y = (im.width - cw) * foc[0], (im.height - ch) * foc[1]; im = im.crop((int(x), int(y), int(x + cw), int(y + ch)))
+        return np.asarray(cover(im, w, h, foc)), True
     bg = np.asarray(cover(im.resize((im.width // 4, im.height // 4)), w // 4, h // 4)); bg = cv2.GaussianBlur(bg, (0, 0), 14)
     bg = Image.fromarray((cv2.resize(bg, (w, h)) * .42).astype(np.uint8)); im = im.resize((int(im.width * h * .9 / im.height), int(h * .9)), Image.LANCZOS)
     if im.width > w:
         im = im.resize((w, im.height * w // im.width), Image.LANCZOS)
-    bg.paste(im, ((w - im.width) // 2, (h - im.height) // 2)); return np.asarray(bg)
-
-
-def mapimg(v):
-    la, lo, label = v[2:].split(",", 2); la, lo = float(la), float(lo); g = json.load(open(D + "/brand/map.json"))
-    w, h = int(W * 1.15), int(H * 1.15); S = 2; k = h * S / 6.4; cx, cy = -8.0 + 1.7, 39.55
-    xy = lambda x, y: ((x - cx) * math.cos(math.radians(39.6)) * k + w * S / 2, (cy - y) * k + h * S / 2)
-    im = Image.new("RGB", (w * S, h * S), (24, 44, 54)); d = ImageDraw.Draw(im)
-    for c, col in (("Morocco", (52, 62, 58)), ("France", (52, 62, 58)), ("Spain", (62, 72, 66)), ("Portugal", (196, 168, 112))):
-        for p in g[c]:
-            d.polygon([xy(*q) for q in p], fill=col, outline=(20, 32, 38), width=5)
-    im = im.resize((w, h), Image.LANCZOS); d = ImageDraw.Draw(im); x, y = (t / S for t in xy(lo, la))
-    for r, c in ((30, (150, 44, 36)), (20, (255, 246, 226)), (12, (176, 40, 32))):
-        d.ellipse((x - r, y - r, x + r, y + r), fill=c)
-    f = font("title", 64, 700); tw = d.textlength(label, font=f)
-    d.text((x + 48, y - 46), label, font=f, fill=(255, 246, 226), stroke_width=5, stroke_fill=(24, 34, 40))
-    d.text((xy(-9.0, 39.4)[0] / S - 620, h * .5), "PORTUGAL", font=font("title", 76, 500), fill=(120, 146, 152))
-    d.text((xy(-5.6, 39.6)[0] / S, h * .55), "ESPANHA", font=font("title", 60, 500), fill=(104, 118, 112)); return np.asarray(im)
+    bg.paste(im, ((w - im.width) // 2, (h - im.height) // 2)); return np.asarray(bg), False
 
 
 def layer(draw):
@@ -144,7 +132,15 @@ for i, vs in enumerate(PLAN["shots"]):
         n += 1; marks.append((par[i], SC[i][1]))
     for j, v in enumerate(vs):
         a = par[i] + (ends[i] - par[i]) * j / len(vs); b = par[i] + (ends[i] - par[i]) * (j + 1) / len(vs)
-        shots.append({"v": v, "a": a, "b": b, "chap": (n, SC[i][1]) if SC[i][1] and j == 0 else None, "par": i})
+        v, _, fo = v.partition("@") if v[0] in "ca" else (v, "", ""); fo = tuple(map(float, fo.split(","))) if fo else (.5, .45)
+        parts = [(a, b, 1.0)] if b - a < 6.4 or v[0] not in "ca" else [(a, a + (b - a) * .55, 1.0), (a + (b - a) * .55, b, 1.42)]      # wide, then a cut closer
+        for q, (a, b, z) in enumerate(parts):
+            shots.append({"v": v, "a": a, "b": b, "z": z, "foc": fo, "cut": q > 0, "chap": (n, SC[i][1]) if SC[i][1] and j == q == 0 else None, "par": i})
+words = []
+for i, x in PLAN.get("txt", {}).items():
+    i = int(i); tx = SC[i][2]; busy = par[i] + 5.4 if SC[i][1] else 0
+    for w_, big, small in x:
+        assert w_ in tx, (i, w_); at = max(busy, par[i] + .25 + (ends[i] - par[i] - 1) * tx.index(w_) / len(tx) - .15); words.append(fx.Words(at, at + 3.6, big, small)); busy = at + 3.7
 for s in shots:
     v = s["v"]; s["cr"] = None
     if v[0] == "c":
@@ -153,7 +149,7 @@ for s in shots:
     elif v[0] == "a":
         s["img"], s["cr"] = ai(v)
     elif v[0] == "p":
-        s["clip"], _ = clip(v, s["b"] - s["a"])
+        s["clip"], s["cr"] = clip(v, s["b"] - s["a"])
 json.dump({"total": TOTAL, "chapters": marks, "credits": credits}, open(f"{O}/{NAME}_info.json", "w"), ensure_ascii=False, indent=1)
 long = [(round(s["b"] - s["a"], 1), s["v"]) for s in shots if s["b"] - s["a"] > 12]
 log("total", round(TOTAL), "s, shots", len(shots), "longer than 12 s:", long)
@@ -164,20 +160,25 @@ VIG8 = np.repeat((VIG * 255).astype(np.uint8)[..., None], 3, 2)
 
 class Shot:
     def __init__(s, d, k):
-        s.d, s.k = d, k; s.L = credit(d["cr"]) if d["cr"] else None; s.C = chapter(*d["chap"]) if d["chap"] else None; s.cap = None
-        s.im = mapimg(d["v"]) if d["v"][0] == "m" else still(d["img"]) if "img" in d else None
-        if s.im is None:
+        s.d, s.k = d, k; s.G = None; s.dep = None; s.L = credit(d["cr"]) if d["cr"] else None; s.C = chapter(*d["chap"]) if d["chap"] else None; s.cap = None
+        if d["v"][0] == "m":
+            s.G = fx.Map(d["v"])
+        elif d["v"][0] == "g":
+            b = next((x["img"] for x in reversed(shots[:shots.index(d)]) if "img" in x), None); s.G = fx.Graphic(d["v"], still(b)[0] if b else None)
+        elif "img" in d:
+            s.im, full = still(d["img"], d["z"], d["foc"]); s.dep = fx.depth(s.im, A) if full else None
+        else:
             s.cap = subprocess.Popen(["ffmpeg", "-v", "error", "-stream_loop", "-1", "-i", d["clip"], "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}",
                                       "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
 
     def frame(s, t):
-        a, b = s.d["a"] - FADE / 2, s.d["b"] + FADE / 2; u = min(1, max(0, (t - a) / (b - a)))
-        if s.cap:
+        a, b = s.d["a"] - .3, s.d["b"] + .3; u = min(1, max(0, (t - a) / (b - a)))
+        if s.G:
+            f = s.G.frame(u, t - s.d["a"])
+        elif s.cap:
             f = np.frombuffer(s.cap.stdout.read(W * H * 3), np.uint8).reshape(H, W, 3)
         else:
-            h, w = s.im.shape[:2]; z0, z1 = ((1.0, 1.13), (1.13, 1.0), (1.09, 1.09), (1.09, 1.09))[s.k % 4]; z = z0 + (z1 - z0) * u; q = W * z / w
-            q = max(q, W / w, H / h); mx, my = w * q - W, h * q - H; fx = (.5, .5, u, 1 - u)[s.k % 4]
-            f = cv2.warpAffine(s.im, np.float32([[q, 0, -mx * fx], [0, q, -my * .45]]), (W, H), flags=cv2.INTER_LINEAR)
+            f = fx.camera(s.im, s.dep, s.k, u)
         f = cv2.multiply(f, VIG8, scale=1 / 255)
         if s.L:
             put(f, s.L, min(1, max(0, (t - s.d["a"]) / .6)))
@@ -195,7 +196,7 @@ if "--stills" not in sys.argv:
                             "-pix_fmt", "yuv420p", "-color_range", "tv", raw], stdin=subprocess.PIPE)
     cur, k, nxt = Shot(shots[0], 0), 0, None
     for i in range(int(TOTAL * FPS)):
-        t = i / FPS
+        t = i / FPS; FADE = .08 if k + 1 < len(shots) and shots[k + 1]["cut"] else .3 if t < 20 else .6
         if k + 1 < len(shots) and t >= shots[k]["b"] - FADE / 2:
             nxt = nxt or Shot(shots[k + 1], k + 1); o = (t - shots[k]["b"] + FADE / 2) / FADE
             f = nxt.frame(t) if o >= 1 else cv2.addWeighted(cur.frame(t), 1 - o, nxt.frame(t), o, 0)
@@ -207,6 +208,8 @@ if "--stills" not in sys.argv:
             f = cur.frame(t)
         if lt < t < lt + 4:
             put(f, LOGO, min(1, (t - lt) / .8) * min(1, (lt + 4 - t) / .8))
+        for w_ in words:
+            w_.put(f, t)
         if t > TOTAL - 1.5:
             f = (f * max(0, (TOTAL - t) / 1.5)).astype(np.uint8)
         enc.stdin.write(f.tobytes())
@@ -216,14 +219,17 @@ if "--stills" not in sys.argv:
     cmd = ["ffmpeg", "-y", "-v", "error", "-i", raw]; fl = ""
     for n_, (f_, at) in enumerate(files):
         cmd += ["-i", f"{D}/voice/{f_}"]; fl += f"[{n_ + 1}:a]aresample=48000,adelay={int(at * 1000)}:all=1[v{n_}];"
-    fl += "".join(f"[v{i}]" for i in range(len(files))) + f"amix={len(files)}:normalize=0,highpass=70,loudnorm=I=-15:TP=-1.5:LRA=9,apad,atrim=0:{TOTAL}[vo];"
-    fl += f"anoisesrc=color=brown:r=48000:d={TOTAL}:a=0.5,lowpass=520,tremolo=f=0.11:d=0.5,volume=-31dB,afade=t=in:d=3,afade=t=out:st={TOTAL - 3}:d=3[w];[vo][w]amix=2:normalize=0:duration=first[a]"
-    subprocess.run(cmd + ["-filter_complex", fl, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", f"{O}/{NAME}.mp4"], check=True); os.remove(raw)
+    fl += "".join(f"[v{i}]" for i in range(len(files))) + f"amix={len(files)}:normalize=0,highpass=70,loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{TOTAL},asplit[vo][sc];"
+    amb = [(par[int(i)], ends[int(i)], k_) for i, k_ in PLAN.get("amb", {}).items()]
+    hits = [(m_[0] + .3, "boom") for m_ in marks[1:]] + [(lt, "boom")] + [(m_[0] - .7, "whoosh") for m_ in marks[1:]] + [(w_.a, "tick") for w_ in words] + [(x["a"] - .5, "whoosh") for x in shots if x["v"][0] in "mg"]
+    bw = f"{O}/{NAME}_bed.f32"; sound.bed(TOTAL, amb, hits).tofile(bw); cmd += ["-f", "f32le", "-ar", "48000", "-ac", "2", "-i", bw]
+    fl += f"[{len(files) + 1}:a][sc]sidechaincompress=threshold=0.03:ratio=2.2:attack=60:release=700[w];[vo][w]amix=2:normalize=0:duration=first,alimiter=limit=0.85:level=0[a]"        # the bed goes down under the voice
+    subprocess.run(cmd + ["-filter_complex", fl, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", f"{O}/{NAME}.mp4"], check=True); os.remove(raw); os.remove(bw)
 # ---- check sheet: middle of every shot, with the paragraph number
 S = Image.new("RGB", (6 * 320, math.ceil(len(shots) / 6) * 206), "white"); d = ImageDraw.Draw(S)
 for i, s in enumerate(shots):
     if "--stills" in sys.argv:
-        o = Shot(s, i); fr = o.frame((s["a"] + s["b"]) / 2)
+        o = Shot(s, i); t = (s["a"] * .3 + s["b"] * .7); fr = o.frame(t).copy(); [w_.put(fr, t) for w_ in words]
         if o.cap:
             o.cap.kill()
         im = Image.fromarray(fr)
