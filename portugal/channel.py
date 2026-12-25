@@ -65,6 +65,13 @@ def short(key):
 cmd, a = (sys.argv + ["check"])[1], sys.argv[2:]
 if cmd == "meta":
     meta(a[0])
+elif cmd == "move":                                       # move NAME UTC-time: another publish time for a scheduled video
+    own(); u = J("uploaded.json"); x = u[a[0]]; t = call("GET", "/youtube/v3/videos", part="status", id=x["id"])["items"][0]["status"]
+    if t["privacyStatus"] != "private":
+        raise SystemExit("already public: nothing changed")
+    b = {k: t[k] for k in ("license", "embeddable", "publicStatsViewable") if k in t}
+    call("PUT", "/youtube/v3/videos", part="status", body={"id": x["id"], "status": dict(b, privacyStatus="private", publishAt=a[1], selfDeclaredMadeForKids=False, containsSyntheticMedia=True)})
+    x["at"] = a[1]; json.dump(u, open(D + "/uploaded.json", "w"), indent=1); print("MOVED", a)
 elif cmd == "short":
     short(a[0])
 elif cmd == "verify":

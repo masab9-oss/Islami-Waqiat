@@ -26,7 +26,12 @@ jobs:
         with: {ref: portugal-adormecido}
       - run: pip install --quiet requests
       - if: inputs.mode != 'upload' && inputs.mode != 'shorts'
-        run: python3 portugal/channel.py $MODE
+        run: |
+          IFS=';' read -ra L <<< "$MODE"                       # several commands: "move cinco TIME; thumb cinco ID; verify ID"
+          mkdir -p portugal/out; cp portugal/check/*_thumb.jpg portugal/out/ || true
+          for c in "${L[@]}"; do python3 portugal/channel.py $c; done
+          git config user.name "portugal-bot"; git config user.email "actions@github.com"
+          git diff --quiet portugal/uploaded.json || { git add portugal/uploaded.json; git commit -qm "portugal: schedule changed"; git push -q || (git pull -q --rebase && git push -q); }
       - if: inputs.mode == 'upload'
         run: |
           set -o pipefail
