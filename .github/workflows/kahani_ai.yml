@@ -22,7 +22,7 @@ jobs:
           AGAIN: ${{ inputs.send }}
         run: |
           pip install --quiet pillow
-          python kahani/sabaq/pics.py "$AGAIN"
+          for s in $STORY; do STORY=$s python kahani/sabaq/pics.py "$AGAIN" || true; done   # name may list several stories
       - if: inputs.story == 'voice'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
