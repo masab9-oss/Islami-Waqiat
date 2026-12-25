@@ -3,7 +3,8 @@ fetch(ch) -> (unanswered items, {post id: caption}); post(ch, comment_id, text).
 import json
 import yt_upload as Y
 
-PAGES = {"fb": "1560061957181011", "fbadalat": "1491929814007980", "fbusdin": "1589723437550167"}   # Islamic Waqiat, Sher Ki Adalat, Us Din Kya Hua Tha
+PAGES = {"fb": "1560061957181011", "fbadalat": "1491929814007980", "fbusdin": "1589723437550167",
+         "fbsocho": "1598469720011874"}   # Islamic Waqiat, Sher Ki Adalat, Us Din Kya Hua Tha, Zara Socho (first named Dimag Lagao)
 IG_USER = "islamiwaqiat9"
 
 

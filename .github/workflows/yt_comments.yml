@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: "space / animal / islami / hairat / kahani / adalat / usdin / fb / fbadalat / fbusdin (Facebook pages) / ig (Instagram), or all"
+        description: "space / animal / islami / hairat / kahani / adalat / usdin / fb / fbadalat / fbusdin / fbsocho (Facebook pages) / ig (Instagram), or all"
         default: "all"
       replies:
         description: 'Empty = list. "draft" = drafts into comments_drafts.json (nothing posted). JSON {"commentId": "text"} = post these'
@@ -44,7 +44,7 @@ jobs:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           GROQ_KEY: ${{ secrets.GROQ_KEY }}
           REPLIES: ${{ github.event_name == 'schedule' && 'draft' || inputs.replies }}
-          CHS: ${{ (github.event_name == 'schedule' || inputs.channel == 'all') && 'space animal islami hairat kahani adalat usdin fb fbadalat fbusdin ig' || inputs.channel }}
+          CHS: ${{ (github.event_name == 'schedule' || inputs.channel == 'all') && 'space animal islami hairat kahani adalat usdin fb fbadalat fbusdin fbsocho ig' || inputs.channel }}
         run: |
           pip install --quiet requests
           for c in $CHS; do echo "===== $c"

@@ -27,7 +27,9 @@ STYLE = {
 }
 STYLE["fb"] = STYLE["ig"] = ("Islamic Waqiat",) + STYLE["islami"][1:]
 STYLE["fbadalat"], STYLE["fbusdin"] = STYLE["adalat"], STYLE["usdin"]
-SOCIAL = {"fb": "Facebook page", "fbadalat": "Facebook page", "fbusdin": "Facebook page", "ig": "Instagram account"}   # Masab 23 Dec: Facebook + Instagram too
+STYLE["fbsocho"] = ("Zara Socho", "Urdu (Urdu script)", "a page of short stories that end with a lesson, some from hadith. Warm, "
+                    "humble. NEVER give a religious ruling or new religious claims.")
+SOCIAL = {"fb": "Facebook page", "fbadalat": "Facebook page", "fbusdin": "Facebook page", "fbsocho": "Facebook page", "ig": "Instagram account"}   # Masab 23 Dec: Facebook + Instagram too
 MODE = sys.argv[2] if len(sys.argv) > 2 else ""
 yt_upload.CUR[0] = sys.argv[1]
 if MODE and MODE != "draft":
