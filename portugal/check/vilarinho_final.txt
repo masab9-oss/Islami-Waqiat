@@ -1,0 +1,7 @@
+h264,1920,1080,yuv420p,25/1,451.880000,4827602
+aac,0/0,451.913000,179997
+[silencedetect @ 0x7f425c002680] silence_start: 447.675
+    I:         -17.0 LUFS
+    LRA:         4.0 LU
+    Peak:       -1.4 dBFS
+[silencedetect @ 0x7f425c002680] silence_end: 451.927333 | silence_duration: 4.252333
