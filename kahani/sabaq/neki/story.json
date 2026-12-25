@@ -115,7 +115,7 @@
    "text": "Phir ek din, taajir duniya se chala gaya.",
    "hi": "फिर एक दिन, ताजिर दुनिया से चला गया.",
    "prompts": [
-    "an old market shop with closed wooden shutters at dusk, one unlit oil lamp in front, empty lane, nobody around"
+    "an old arched wooden double door of a mud-brick shop, closed and barred, in an empty ancient desert town lane at dusk, one small clay oil lamp gone out on the step, nobody around"
    ],
    "sfx": [
     [
@@ -168,7 +168,7 @@
    "hi": "अब ये सुनो. आज, तुम्हारा एक दोस्त. तीन महीने पहले उस ने उधार लिया था.",
    "prompts": [
     "{larka} handing a few plain folded banknotes to {dost} at a roadside tea stall in a modern Pakistani street, no signs",
-    "{larka} sitting alone at a small tea stall table with two glasses of tea, the chair opposite empty"
+    "[ref=sona/p20_0] {larka} sitting completely alone at a small table outside a tea stall in a modern street, two full glasses of tea on the table, the chair opposite him is empty, no other people, he looks disappointed"
    ],
    "sfx": [
     [
@@ -181,7 +181,7 @@
    "text": "Ab woh tumhara phone nahin uthata.",
    "hi": "अब वो तुम्हारा फ़ोन नहीं उठाता.",
    "prompts": [
-    "{larka} in his room with a phone at his ear, annoyed frown, waiting"
+    "[ref=sona/p20_0] {larka} alone in his room, close-up from the chest up, a phone at his ear, annoyed frown, no other people"
    ],
    "sfx": [
     [
@@ -194,7 +194,7 @@
    "text": "Tum sochte ho, bhaag raha hai.",
    "hi": "तुम सोचते हो, भाग रहा है.",
    "prompts": [
-    "{larka} sitting on his bed with crossed arms, angry face, phone lying beside him"
+    "[ref=sona/p20_0] {larka} alone, sitting on his bed with crossed arms, angry face, a phone lying beside him, evening, no other people"
    ],
    "sfx": []
   },
@@ -215,7 +215,7 @@
    "text": "Us ki naukri ja chuki hai. Us ne kisi ko bataya nahin.",
    "hi": "उस की नौकरी जा चुकी है. उस ने किसी को बताया नहीं.",
    "prompts": [
-    "{dost} sitting at night on the steps outside his small house, an empty wallet open in his hands, very sad"
+    "[ref=] {dost} alone, sitting at night on the steps outside his small modern house, an empty wallet open in his hands, very sad face, no other people"
    ],
    "sfx": [
     [
@@ -228,7 +228,7 @@
    "text": "Paise nahin chhod sakte? Koi baat nahin. Waqt to de sakte ho.",
    "hi": "पैसे नहीं छोड़ सकते? कोई बात नहीं. वक़्त तो दे सकते हो.",
    "prompts": [
-    "{larka} standing on his balcony in the evening, phone in his hand, his angry face turning soft and thoughtful"
+    "[ref=sona/p20_0] {larka} alone on his balcony in the evening, phone in his hand, soft thoughtful face, city behind, no other people"
    ],
    "sfx": []
   },
@@ -250,7 +250,7 @@
    "text": "To aaj ek message likho. Jab aasani ho, de dena. Fikar mat karo.",
    "hi": "तो आज एक मैसेज लिखो. जब आसानी हो, दे देना. फ़िक्र मत करो.",
    "prompts": [
-    "{larka} typing on his phone with both thumbs, gentle smile, sitting at a window in evening light, the back of the phone towards us"
+    "[ref=sona/p20_0] {larka} alone, typing on a phone that he holds in both hands, gentle smile, sitting at a window in evening light, the back of the phone towards us, no other people"
    ],
    "sfx": []
   },
@@ -258,8 +258,8 @@
    "text": "Das second lagenge. Aur kisi ko raat ki neend mil jayegi.",
    "hi": "दस सेकंड लगेंगे. और किसी को रात की नींद मिल जाएगी.",
    "prompts": [
-    "{dost} looking at his phone at night with tears in his eyes and a relieved smile, soft phone light on his face",
-    "{dost} asleep peacefully in his bed, phone beside him, moonlight"
+    "[ref=p16_0] {dost} alone at home at night, looking at a phone in his hand, tears in his eyes and a relieved smile, soft phone light on his face, no other people",
+    "[ref=p16_0] {dost} asleep peacefully in his bed inside a small bedroom, blanket up to his chest, moonlight through a window, no other people"
    ],
    "sfx": [
     [
@@ -285,7 +285,7 @@
    "text": "shayad tumhare saath bhi narmi ho.",
    "hi": "शायद तुम्हारे साथ भी नरमी हो.",
    "prompts": [
-    "{larka} and {dost} laughing together with two glasses of tea at a roadside tea stall, golden evening, no signs"
+    "[ref=p12_0] {larka} and {dost} sitting together at a small table and laughing, one glass of tea in front of each of them, roadside tea stall, golden evening, no signs"
    ],
    "sfx": []
   },

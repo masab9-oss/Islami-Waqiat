@@ -35,7 +35,7 @@
    "text": "Teen aadmi safar mein the. Baarish aayi, to ek ghaar mein chale gaye.",
    "hi": "तीन आदमी सफ़र में थे. बारिश आई, तो एक ग़ार में चले गए.",
    "prompts": [
-    "{charwaha}, {dost1} and {dost2} walking together quickly on a rocky mountain path in heavy rain, dark clouds",
+    "[ref=p02_1] exactly three men, {charwaha}, {dost1} and {dost2}, walking side by side quickly on an open rocky mountain path in heavy rain, dark clouds, no cave",
     "{charwaha}, {dost1} and {dost2} entering a large dark cave in a rocky mountain, rain outside"
    ],
    "sfx": [
@@ -65,7 +65,7 @@
    "text": "Ek bola, apni koi neki yaad karo, aur Allah se dua maango.",
    "hi": "एक बोला, अपनी कोई नेकी याद करो, और अल्लाह से दुआ माँगो.",
    "prompts": [
-    "{charwaha}, {dost1} and {dost2} sitting on the ground in a dark cave, their open palms raised in prayer, thin light on their faces"
+    "[ref=p02_1] exactly three men, {charwaha}, {dost1} and {dost2}, sitting on the ground side by side in a dark cave, their open palms raised in prayer, thin light on their faces"
    ],
    "sfx": [],
    "ref": "Sahih Bukhari 5974"
@@ -88,8 +88,8 @@
    "text": "Us ke maa baap boodhe the. Woh pehle unhein doodh pilata, phir apne bachchon ko.",
    "hi": "उस के माँ बाप बूढ़े थे. वो पहले उन्हें दूध पिलाता, फिर अपने बच्चों को.",
    "prompts": [
-    "{charwaha} kneeling and giving a wooden bowl of milk to his very old father with a white beard who sits on a floor mattress, beside his very old mother whose hair is fully covered by a big grey shawl, cosy mud-brick room",
-    "two small children, a boy and a girl of five with a headscarf, sitting on a mat in a mud-brick room and drinking milk from small wooden bowls, happy"
+    "[ref=p08_0] three people: {charwaha} kneeling and holding out a wooden bowl of milk to his old father, who has a white beard and a white turban and sits awake on a floor mattress; next to the father sits his old mother, a woman without any beard, wrinkled kind face, hair fully covered by a white headscarf; cosy mud-brick room",
+    "[ref=p09_0] only two small children, a boy with short black hair and a girl with a white headscarf, smiling faces with small dot eyes, noses and milk on their lips, sitting on a mat in a mud-brick room in daylight, each holding a small wooden bowl of milk, no adults"
    ],
    "sfx": [],
    "ref": "Sahih Bukhari 5974"
@@ -135,7 +135,7 @@
    "text": "Woh sirhane khada raha. Pyala haath mein. Yahan tak ke subah ho gayi.",
    "hi": "वो सिरहाने खड़ा रहा. प्याला हाथ में. यहाँ तक कि सुबह हो गई.",
    "prompts": [
-    "{charwaha} standing beside two sleeping old people under blankets, very tired eyes, still holding a wooden bowl of milk, night, moon in the small window",
+    "[ref=p08_0] {charwaha} seen closer, from the chest up, very tired half-closed eyes, still holding a wooden bowl of milk; behind him his old white-bearded father and his old mother in a white headscarf asleep under blankets, night, moon in the small window",
     "{charwaha} in the same mud-brick room still standing with a wooden bowl of milk, first orange sunrise light falling through the window on his tired gentle face"
    ],
    "sfx": [
@@ -165,7 +165,7 @@
    "text": "Phir baaqi do ne bhi dua ki, aur poora raasta khul gaya.",
    "hi": "फिर बाक़ी दो ने भी दुआ की, और पूरा रास्ता खुल गया.",
    "prompts": [
-    "{charwaha}, {dost1} and {dost2} walking out of a mountain cave into bright sunlight, relieved and smiling, green valley after rain"
+    "[ref=p02_1] exactly three men, {charwaha}, {dost1} and {dost2}, walking side by side out of a mountain cave into bright sunlight, relieved and smiling, green valley after rain"
    ],
    "sfx": [
     [
@@ -243,7 +243,7 @@
    "text": "Tum se poori raat nahin maangi gayi. Sirf do minute.",
    "hi": "तुम से पूरी रात नहीं माँगी गई. सिर्फ़ दो मिनट.",
    "prompts": [
-    "{larka} standing at his window at night, looking thoughtfully at the phone in his hand"
+    "[ref=sona/p20_0] {larka} standing at a dark window at night, looking thoughtfully at one phone in his hand, only one phone in the picture, empty table"
    ],
    "sfx": []
   },
@@ -251,7 +251,7 @@
    "text": "Abhi call karo. Kuch kaam na ho, tab bhi.",
    "hi": "अभी कॉल करो. कुछ काम न हो, तब भी.",
    "prompts": [
-    "{larka} smiling warmly with a phone at his ear, sitting on his sofa",
+    "[ref=sona/p20_0] {larka} smiling warmly with a phone at his ear, sitting on a sofa at night, lamp light, only one phone in the picture, no laptop",
     "{ammi} with a phone at her ear, laughing with happy tears in her eyes, warm lamp light"
    ],
    "sfx": [
@@ -265,7 +265,7 @@
    "text": "Aur agar woh is duniya mein nahin, to unke liye dua kar do.",
    "hi": "और अगर वो इस दुनिया में नहीं, तो उनके लिए दुआ कर दो.",
    "prompts": [
-    "{larka} sitting on a prayer rug at dawn, open palms raised in prayer, soft light through the window"
+    "[ref=sona/p20_0] {larka} sitting on a plain green prayer rug on the floor at dawn, both open palms raised together before his chest in prayer, eyes lowered, empty quiet room, soft light through the window, no phone"
    ],
    "sfx": []
   },

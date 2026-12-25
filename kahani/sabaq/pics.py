@@ -1,6 +1,6 @@
 """Pictures for a sabaq video, Agnes only (no Cloudflare or HF, so no other channel's daily allowance is used).
 STORY=name pics.py [names to remake, comma separated]. Existing pictures are kept."""
-import base64, io, json, os, sys, time, urllib.error, urllib.request
+import base64, io, json, os, re, sys, time, urllib.error, urllib.request
 from PIL import Image
 D = os.path.dirname(os.path.abspath(__file__)); STORY = os.environ["STORY"]; D += "/" + STORY
 st = json.load(open(D + "/story.json"))
@@ -32,13 +32,14 @@ for i, s in enumerate(st["shots"]):
         name = f"p{i:02d}_{j}"; path = f"{D}/pics/{name}.jpg"
         who = [k for k in st["cast"] if "{" + k + "}" in p]
         if not os.path.exists(path) or name in again:
-            refs = [looks[k] for k in who if k in looks]
-            t = p
+            refs = [looks[k] for k in who if k in looks]; t = p
+            m = re.match(r"\[ref=([^\]]*)\] ?", p)              # "[ref=p02_1,sona/p20_0] ..." names the reference pictures; "[ref=]" = none
+            if m: t = p[m.end():]; refs = [f"{D}/pics/{r}.jpg" if "/" not in r else f"{os.path.dirname(D)}/{r.replace('/', '/pics/')}.jpg" for r in filter(None, m[1].split(","))]
             look = st["look"] if who else st["look"].replace("people have simple friendly round faces with small dot eyes, objects and buildings are ordinary lifeless things without any eyes or faces, ", "realistic ordinary lifeless objects, no eyes, no faces, no smiles on anything, ")
             for k, v in st["cast"].items(): t = t.replace("{" + k + "}", v)
             im = agnes(t + ". " + look, list(dict.fromkeys(refs))[:3])
             if im is None:
                 bad += 1; print("FAILED", name, flush=True); continue
             im.resize((1080, 1080), Image.LANCZOS).save(path, quality=92); print("made", name, im.size, flush=True); time.sleep(4)
-        for k in who: looks.setdefault(k, path)
+        if len(who) == 1: looks.setdefault(who[0], path)   # a picture of two people as reference puts both into every next one
 print("RESULT failed:", bad)

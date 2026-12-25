@@ -161,7 +161,7 @@
    "prompts": [
     "an old village courtyard decorated for a wedding with marigold garlands, oil lamps, plates of dates and carpets, evening, nobody around",
     "{khareedar} and {malik} laughing and embracing each other like brothers in a courtyard with marigold garlands",
-    "close-up of a man's brown hand putting plain gold coins into the open hands of an old poor man, warm light"
+    "[ref=p02_0] {malik} giving a few gold coins to a thin old poor man with a white beard and a patched grey robe, both smiling warmly, faces with small dot eyes and mouths, village courtyard"
    ],
    "sfx": [
     [
@@ -188,7 +188,7 @@
    "text": "Kisi anjaan ne bhej diye. Bhool se.",
    "hi": "किसी अनजान ने भेज दिए. भूल से.",
    "prompts": [
-    "close-up of a brown-skinned young man's hand holding a smartphone with an empty softly glowing plain green screen, dark room"
+    "a black smartphone lying on a wooden bedside table in a dark bedroom at night, its screen shining soft white light upwards, a glass of water beside it, nobody around"
    ],
    "sfx": []
   },
@@ -267,7 +267,7 @@
    "text": "Kitaab, udhaar, ya khaane ka dabba. Aaj hi wapas kar do.",
    "hi": "किताब, उधार, या खाने का डब्बा. आज ही वापस कर दो.",
    "prompts": [
-    "close-up of a plain blue book, a few plain banknotes under a rubber band and a round steel food box, lying together on a wooden table in sunlight"
+    "close-up of a plain blue book, a small brown leather wallet and a round steel food box, lying together on a wooden table in sunlight"
    ],
    "sfx": []
   },
@@ -275,7 +275,7 @@
    "text": "Aur bas itna kaho, yeh tumhara hai.",
    "hi": "और बस इतना कहो, ये तुम्हारा है.",
    "prompts": [
-    "{larka} at a neighbour's open door in a sunny lane, handing a round steel food box to {baap}, who smiles"
+    "[ref=p20_0,p16_0] {larka} at a neighbour's open door in a sunny lane, handing a round steel food box to {baap}; both have big happy smiles, teeth showing, cheerful"
    ],
    "sfx": [
     [
