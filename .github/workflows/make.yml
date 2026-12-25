@@ -6,6 +6,12 @@ on:
       anbiya:
         description: "1 = Anbiya qissa Short, next free 15:43 UTC slot (buffer)"
         default: ""
+      fb_story:
+        description: "Story number (as in 'Story N/47'): rebuild ONLY for Facebook (YouTube already has it), e.g. when the FB step timed out"
+        default: ""
+      fb_at:
+        description: "with fb_story: Facebook time, UTC 'YYYY-MM-DDTHH:MM:00Z'"
+        default: ""
   schedule:
     # 16 Dec Masab: doosri Short = Anbiya ka qissa (make.py). 17 Dec: Anbiya Shorts pehle se bana kar 15:43 UTC slot par
     # schedule (2 din ka buffer); yeh runs sirf tab banate hain jab buffer poora na ho. Max 2/day (15:43 + 16:13) wahi.
@@ -26,7 +32,7 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 32
+    timeout-minutes: 50   # 25 Dec: FB step got cancelled at 32 min
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,7 +40,8 @@ jobs:
 
       - name: Which Short / buffer full?
         run: |
-          if [ "${{ github.event.schedule }}" = "15 8 * * *" ]; then echo "MODE=seerah" >> $GITHUB_ENV; echo "CH=islami" >> $GITHUB_ENV
+          if [ -n "${{ inputs.fb_story }}" ]; then echo "MODE=fbonly" >> $GITHUB_ENV; echo "AT=${{ inputs.fb_at }}" >> $GITHUB_ENV; echo "CH=islami" >> $GITHUB_ENV
+          elif [ "${{ github.event.schedule }}" = "15 8 * * *" ]; then echo "MODE=seerah" >> $GITHUB_ENV; echo "CH=islami" >> $GITHUB_ENV
           elif [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.anbiya }}" = "1" ]; then
             echo "MODE=anbiya" >> $GITHUB_ENV; echo "CH=islami_anbiya" >> $GITHUB_ENV
             [ "$(python3 next_slot.py --ch islami_anbiya --ahead 110)" = "FULL" ] && echo "SKIP=1" >> $GITHUB_ENV && echo "Anbiya buffer full: skipping"
@@ -60,7 +67,9 @@ jobs:
         run: |
           # Shaam wala Short: nayi lambi qist ho to usi ka hook kaat kar (Gemini nahi), warna normal.
           # 12 Dec Masab: Islami Waqiat par roz sirf 2: Seerah qist + uska Short. Doosri Shorts band.
-          if [ "$MODE" = "anbiya" ]; then
+          if [ "$MODE" = "fbonly" ]; then
+            python make.py ${{ inputs.fb_story }}   # same story again (new voice take), only for Facebook
+          elif [ "$MODE" = "anbiya" ]; then
             python make.py   # Anbiya qissa Short
           elif python long/ep_short.py; then
             echo "Short lambi qist se bana"
@@ -71,7 +80,7 @@ jobs:
           fi
 
       - name: Schedule on YouTube (Urdu; next free daily slot 8:43 PM / 11:43 PM PKT)
-        if: env.SKIP != '1'
+        if: env.SKIP != '1' && env.MODE != 'fbonly'
         id: yt
         continue-on-error: true   # na ho saka to yt_pending.yml baad mein artifact se daal dega
         env:
