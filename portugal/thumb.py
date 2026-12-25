@@ -14,7 +14,7 @@ def font(s):
     f = ImageFont.truetype(f"{D}/brand/text.ttf", s); f.set_variation_by_axes([900]); return f
 
 
-y = 360 - 75 * len(T["text"]); y = max(40, y)
+y = T.get("ty", max(40, 360 - 75 * len(T["text"])))
 for i, t in enumerate(T["text"]):
     s = 150
     while d.textlength(t, font=font(s)) > 720:

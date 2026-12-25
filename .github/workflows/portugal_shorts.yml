@@ -1,0 +1,33 @@
+name: Portugal Adormecido shorts
+on:
+  push:
+    branches: [portugal-adormecido]
+    paths: [portugal/shorts.json, portugal/shorts.py, portugal/shorts_request.txt]
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs: {names: "${{ steps.n.outputs.names }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: n
+        run: echo "names=$(python3 -c 'import json;print(json.dumps(open("portugal/shorts_request.txt").read().split()))')" >> $GITHUB_OUTPUT
+  s:
+    needs: pick
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: {contents: write}
+    strategy: {fail-fast: false, matrix: {name: "${{ fromJSON(needs.pick.outputs.names) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: portugal/assets, key: "pt-${{ matrix.name }}-x", restore-keys: "pt-${{ matrix.name }}-"}
+      - run: |
+          (sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null 2>&1
+          pip install --quiet pillow numpy opencv-python-headless faster-whisper
+          python3 portugal/shorts.py ${{ matrix.name }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "portugal-shorts-${{ matrix.name }}", path: "portugal/out/*.mp4", retention-days: 5}
+      - run: |
+          mkdir -p portugal/check; cp portugal/out/*_shorts_sheet.jpg portugal/check/; git config user.name "portugal-bot"; git config user.email "actions@github.com"
+          git add portugal/check; git commit -qm "portugal: shorts sheet ${{ matrix.name }}" || exit 0
+          for i in 1 2 3 4; do git push -q && break; git pull -q --rebase; done

@@ -34,7 +34,7 @@ jobs:
           [ "$(date -ud "$AT" +%s)" -gt "$(date -ud '+20 minutes' +%s)" ] || { echo "::error::publish_at must be in the future"; exit 1; }
           python3 portugal/channel.py check
           gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n "portugal-$NAME" -D dl; find dl -type f | xargs ls -l
-          mkdir -p portugal/out; cp dl/*_info.json portugal/out/; cp dl/*_thumb.jpg portugal/out/ || true
+          mkdir -p portugal/out; cp dl/*_info.json portugal/out/; cp portugal/check/${NAME}_thumb.jpg portugal/out/ || true
           python3 portugal/channel.py meta "$NAME"
           python3 yt_upload.py --channel portugal --video "dl/$NAME.mp4" --meta "/tmp/meta_$NAME.json" --privacy private --publish-at "$AT" 2>&1 | tee up.log
           VID=$(tail -1 up.log)
