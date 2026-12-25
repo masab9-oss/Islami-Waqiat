@@ -37,7 +37,9 @@ def hear(path):
     from faster_whisper import WhisperModel
     global W
     W = globals().get("W") or WhisperModel("small", device="cpu", compute_type="int8")
-    return [(w.word, w.start, w.end) for s in W.transcribe(path, language="pt", word_timestamps=True)[0] for w in s.words or []]
+    import numpy as np                                        # decoded here: faster-whisper's own reader breaks with new PyAV
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ar", "16000", "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return [(w.word, w.start, w.end) for s in W.transcribe(np.frombuffer(pcm, np.float32), language="pt", word_timestamps=True)[0] for w in s.words or []]
 
 
 def place(words, texts):
