@@ -1,0 +1,19 @@
+name: Portugal Adormecido artwork
+on:
+  push:
+    branches: [portugal-adormecido]
+    paths: [portugal/brand/art.json]
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - env: {AGNES_KEY: "${{ secrets.AGNES_KEY }}"}
+        run: python3 portugal/brand/art.py
+      - run: |
+          git config user.name "portugal-bot"; git config user.email "actions@github.com"
+          git add portugal/brand/ai; git commit -qm "portugal: artwork candidates" || exit 0
+          for i in 1 2 3 4; do git push -q && break; git pull -q --rebase; done
