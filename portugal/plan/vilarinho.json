@@ -3,7 +3,7 @@
 "ai": {
 "aldeia": "A living Portuguese mountain village around 1940 seen from a slope: about eighty dark granite houses with clay tile roofs tightly packed near a small river, smoke from chimneys, green maize fields, mountains behind.",
 "gado": "Around 1940, a large mixed herd of long-horned brown cows and goats climbing a mountain track out of a granite village at dawn, two villagers with staffs walking behind.",
-"meia": "Close-up: a knife has just cut one single sardine into two separate halves lying apart on a worn wooden board, a few old small silver coins beside it, window light, dark background.",
+"meia2": "Close-up still life: the front half of one single small silver sardine, only the head end with its eye, cut off cleanly in the middle, lying alone on a rustic clay plate on a dark wooden table, three old small silver coins beside the plate, window light. Only one piece of fish, no tail, no second fish, no hands.",
 "ruas": "Narrow stone street between granite houses in a Portuguese mountain village around 1940, a woman in a black shawl carrying a basket on her head, chickens on the paving.",
 "milho": "Around 1940, a farming family harvesting maize by hand on a small stone-walled terrace beside a granite village in a deep green valley.",
 "setehomens": "Roman era, seven labourers in simple rough tunics laying big stones of a Roman road through an oak forest in the mountains, morning mist.",
@@ -57,7 +57,7 @@
 ],
 [
 "c:vilarinho:22",
-"a:meia"
+"a:meia2"
 ],
 [
 "c:vilarinho:11"
@@ -134,7 +134,7 @@
 [
 "a:indemniza",
 "c:geres:20",
-"a:meia"
+"a:meia2"
 ],
 [
 "c:vilarinho:25"
