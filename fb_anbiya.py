@@ -213,7 +213,7 @@ Dialogue: 2,{make.ts(max(cur - 4, 0))},{make.ts(cur)},End,,0,0,0,,{{\\fad(200,0)
     from logo import make_logo
     logo = make_logo("islami", os.path.join(src, "logo.png"))
     filt = ";".join(vf + af) + ";" + "".join(f"[v{k}][a{k}]" for k in range(n)) + \
-        f"concat=n={n}:v=1:a=1[cv][ca];[cv]ass={ass}[sv];[2:v]format=rgba[lg];[sv][lg]overlay=40:60[v]"
+        f"concat=n={n}:v=1:a=1[cv][ca];[cv]ass={ass}[sv];[2:v]format=rgba[lg];[sv][lg]overlay=40:60,eq=brightness='0.16*max(0\\,1-t/1.5)':eval=frame[v]"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", os.path.join(src, "bg.mp4"), "-i", os.path.join(src, "voice.mp3"),
                     "-i", logo,
                     "-filter_complex", filt, "-map", "[v]", "-map", "[ca]", "-c:v", "libx264", "-preset", "veryfast",

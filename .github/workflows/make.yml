@@ -202,7 +202,7 @@ jobs:
           # 23 Dec (Masab OK): Anbiya qisse ka FB reel alag: 45-55 s, dramatic lamha pehle, upar peela sawal,
           # wahi awaz (koi nayi awaz nahi). Na ban sake to purani poori video hi jati hai. YouTube Short wahi.
           if [ -z "$EP" ] && [ -f /tmp/fb_src/info.json ]; then
-            if PYTHONUNBUFFERED=1 timeout 420 python3 fb_anbiya.py /tmp/fb_src /tmp/fb_anbiya.mp4; then V=/tmp/fb_anbiya.mp4; else echo "FB naya cut nahi bana: poori video"; fi
+            if PYTHONUNBUFFERED=1 timeout 420 python3 fb_anbiya.py /tmp/fb_src /tmp/fb_anbiya.mp4; then V=/tmp/fb_anbiya.mp4; else echo "FB naya cut nahi bana: poori video"; ffmpeg -y -v error -i "$V" -vf "eq=brightness='0.16*max(0\\,1-t/1.5)':eval=frame" -c:v libx264 -preset veryfast -crf 21 -c:a copy -movflags +faststart /tmp/fb_full.mp4 && V=/tmp/fb_full.mp4; fi
           fi
           # Reel usi waqt public ho jab YouTube Short (AT), warna abhi
           FB_AT="${AT:-}" bash fb_send.sh "$V" fb_caption.txt

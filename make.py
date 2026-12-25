@@ -595,8 +595,13 @@ def make_video(story: dict, idx: int) -> str:
         fs = os.environ.get("FB_SRC", "/tmp/fb_src")
         os.makedirs(fs, exist_ok=True)
         open(os.path.join(fs, "list.txt"), "w").write("".join(f"file '{os.path.abspath(s_)}'\n" for s_ in segs))
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(fs, "list.txt"),
-                        "-c", "copy", os.path.join(fs, "bg.mp4")], check=True)
+        # 25 Dec: -c copy se clip+tasveer wale tukde jod kar bg toot gaya (FB reel 7 s bana); ab dobara encode
+        bc = ["ffmpeg", "-y", "-v", "error"]
+        for s_ in segs:
+            bc += ["-i", s_]
+        bc += ["-filter_complex", "".join(f"[{i}:v]" for i in range(k)) + f"concat=n={k}:v=1:a=0,fps=30,format=yuv420p[b]",
+               "-map", "[b]", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18", os.path.join(fs, "bg.mp4")]
+        subprocess.run(bc, check=True)
         shutil.copy(audio, os.path.join(fs, "voice.mp3"))
         json.dump({"title": story["title"], "en": story["en"], "script": story["script"], "hook": HOOK["line"],
                    "cta": CTA, "per": per}, open(os.path.join(fs, "info.json"), "w", encoding="utf-8"), ensure_ascii=False)
