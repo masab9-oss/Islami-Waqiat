@@ -1,0 +1,446 @@
+{
+ "ai_style": "Cinematic photorealistic true-crime documentary still, northern Portugal, 2016, muted cold colours with small warm lights, quiet tension, no faces visible, no blood, no weapons, no text, no letters, no logos, no watermark, wide 16:9 frame. ",
+ "ai": {
+  "camera": "Dim living room at night, a professional television camera on a tripod with a tiny red light, pointing at an empty wooden chair, seen from behind the camera.",
+  "silhueta": "Dim living room at night, back view of a man in a dark jacket sitting on a chair in front of a bright television light and a camera, only his dark silhouette, face not visible.",
+  "buscas": "A long line of searchers with flashlights crossing a misty mountain pine forest at night, seen from far away, tiny silhouettes, beams of light in the fog.",
+  "patrulha": "A single patrol car with blue lights driving on a narrow winding mountain road at night, seen from far behind and above, pine forest on both sides.",
+  "hotel": "An unfinished concrete hotel building with empty window holes at the edge of a forest at night, faint moonlight, fog.",
+  "carrinha": "An old plain light-coloured van parked alone on a gravel clearing beside a dark forest at night, lit by the headlights of another car, seen from far, nobody visible.",
+  "radio": "Close-up of a gloved hand holding a car radio handset, green dashboard lights, dark night outside the windshield.",
+  "posto": "Small rural police station office at night, empty desk with a radio base station, a desk lamp and paper folders, nobody.",
+  "lanterna": "A flashlight beam on the misted side window of a parked van at night, only reflections, no person visible.",
+  "luzazul": "Blue emergency light reflected on wet asphalt and fallen pine needles at night, empty road, nobody.",
+  "vela": "A single candle burning in a glass on an old granite wall at blue dawn, misty hills behind.",
+  "parabrisas": "View through the windshield of a car on a dark winding mountain road at night, headlights on pine trunks, nobody visible.",
+  "pinhal": "Dense pine forest at night with the headlights of a car shining between the trunks, long shadows, fog, nobody.",
+  "acordar": "Low view from the forest floor up to tall pine tops and the first blue light of dawn.",
+  "casaluz": "A lone granite village house with one lit window at blue dawn, a dirt path leading to the door.",
+  "estrada": "An empty two-lane national road through pine forest before dawn, thin fog, the small headlights of one single car far away.",
+  "flores": "Two white roses resting on a roadside stone wall at dawn, empty road blurred behind.",
+  "mapas": "A police operations table with paper maps, a flashlight and a radio, several hands pointing at the map, no faces, warm lamp.",
+  "barreira": "A police roadblock at night on a rural road, blue lights, traffic cones, dark silhouettes of two officers seen from behind.",
+  "carteira": "A worn leather wallet and a plain dark red passport without any writing lying on a car seat in a flashlight beam.",
+  "bomba": "An empty rural petrol station at night seen from a high corner like a security camera, grainy, one dark car leaving.",
+  "casavazia": "An empty rural house in northern Portugal with closed shutters and an overgrown garden under a grey sky, front door slightly open.",
+  "porta": "Inside a dark empty house, an old wooden door opening and daylight falling on the floor boards, nobody visible.",
+  "corda": "An empty old kitchen in a rural house, an overturned wooden chair on the stone floor, grey daylight from a small window, nobody.",
+  "astra": "A small white estate car driving fast on a winding mountain road, seen from far above, dust, evening light.",
+  "abandonado": "A small white estate car abandoned on a dirt track beside tall brambles, grey morning, a strip of plain police tape.",
+  "mato": "View from inside dense brambles and leaves, looking out to a misty forest track where distant tiny figures with flashlights search.",
+  "cerco": "Dawn over a tiny granite village on a hill, a line of distant dark silhouettes of officers standing along the forest edge.",
+  "rua": "Empty village street in northern Portugal at night, all wooden shutters closed, one street lamp, fog.",
+  "cafe": "Small Portuguese village cafe at night, chairs turned up on the tables, the owner seen from behind pulling down the metal shutter.",
+  "chave": "Close-up of an old hand turning a big key in the lock of a wooden door from inside, warm hallway light.",
+  "quarto": "A quiet child's bedroom at night, small lamp on, the door ajar with light from the corridor, empty bed, nobody.",
+  "celeiro": "Open empty wooden barn of a wine estate at morning, fresh tyre tracks in the mud in front, vineyards behind.",
+  "ruina": "Inside an abandoned stone house at night, an old blanket on the floor, moonlight through a broken roof, nobody.",
+  "moedas": "A few coins on a rough wooden table beside a piece of bread, light of one candle.",
+  "rio": "A wide dark river at night between steep terraced hills, moonlight on the water, small ripples in the middle.",
+  "janela": "One warm lit window of a house in a small town at night, seen from the dark wet street, curtain closed.",
+  "carta": "Close-up of a hand writing a letter with a pen under a desk lamp, writing not readable.",
+  "telefone": "A mobile phone with a glowing blank screen on a wooden table in a dark room, a hand reaching for it.",
+  "inspetores": "Two dark unmarked cars stopping in front of a house in a narrow street at night, silhouettes of four people in coats walking to the door, seen from behind.",
+  "sala": "An empty courtroom with wooden benches and a high judges bench, cold winter light from tall windows, nobody.",
+  "testemunha": "An empty witness chair with a microphone in the middle of a wooden courtroom, soft light, nobody.",
+  "cadeiras": "Three empty high-backed leather chairs behind a long wooden judges bench, piles of paper folders on it.",
+  "balanca": "Old brass scales on a dark wooden desk with one paper folder on each side, a single lamp.",
+  "processo": "A very thick stack of old court folders tied with string on a dark wooden desk, lamp light.",
+  "assinar": "Close-up of a hand in a black robe sleeve signing a document with a fountain pen, writing not readable.",
+  "prisao": "A long empty prison corridor with closed doors, cold light at the end, nobody.",
+  "parque": "A quiet village park in the hills at sunset, an empty bench under a tree, nobody.",
+  "cadeira": "An empty chair at a small family dining table beside a window at dusk, one plate not set, warm lamp.",
+  "aldeiadia": "A granite village in northern Portugal in the morning sun, open windows, smoke from one chimney."
+ },
+ "thumb": {
+  "v": "a:buscas",
+  "text": [
+   "28 DIAS",
+   "O HOMEM MAIS PROCURADO"
+  ],
+  "style": "top"
+ },
+ "txt": {
+  "1": [
+   [
+    "vinte e oito dias",
+    "28 DIAS",
+    "de fuga"
+   ]
+  ],
+  "5": [
+   [
+    "onze de outubro",
+    "11 OUT 2016",
+    "madrugada"
+   ]
+  ],
+  "9": [
+   [
+    "um aviso",
+    "AVISO",
+    "posto de Fornos de Algodres"
+   ]
+  ],
+  "14": [
+   [
+    "nunca me deu",
+    "“SEMPRE COM A ARMA APONTADA”",
+    "António Ferreira, em tribunal"
+   ]
+  ],
+  "22": [
+   [
+    "Centenas",
+    "CENTENAS",
+    "de elementos nas buscas"
+   ]
+  ],
+  "24": [
+   [
+    "Nunca se confirmou",
+    "NÃO CONFIRMADO",
+    "jornais espanhóis"
+   ]
+  ],
+  "26": [
+   [
+    "dezasseis de outubro",
+    "16 OUT 2016",
+    "domingo"
+   ]
+  ],
+  "31": [
+   [
+    "Carro Queimado",
+    "CARRO QUEIMADO",
+    "concelho de Vila Real"
+   ]
+  ],
+  "35": [
+   [
+    "trinta quilómetros",
+    "30 KM²",
+    "de mato e grutas"
+   ]
+  ],
+  "36": [
+   [
+    "às nove",
+    "21:00",
+    "a hora a que o café fechava"
+   ]
+  ],
+  "42": [
+   [
+    "sessenta euros",
+    "60 EUROS",
+    "segundo ele"
+   ]
+  ],
+  "46": [
+   [
+    "caçado como",
+    "“CAÇADO COMO UM ANIMAL”",
+    "Pedro Dias, à RTP"
+   ]
+  ],
+  "50": [
+   [
+    "três de novembro",
+    "3 NOV 2017",
+    "começa o julgamento"
+   ]
+  ],
+  "52": [
+   [
+    "não era matar",
+    "A VERSÃO DELE",
+    "“não era matar, era assustar”"
+   ]
+  ],
+  "55": [
+   [
+    "Oito de março",
+    "8 MAR 2018",
+    "Tribunal da Guarda"
+   ]
+  ],
+  "57": [
+   [
+    "Não ficou provado",
+    "NÃO SE SABE",
+    "segundo o tribunal"
+   ]
+  ],
+  "59": [
+   [
+    "Vinte e cinco anos. A",
+    "25 ANOS",
+    "a pena máxima"
+   ]
+  ],
+  "60": [
+   [
+    "Caso julgado",
+    "CASO JULGADO",
+    "Supremo, 27 nov 2019"
+   ]
+  ]
+ },
+ "amb": {
+  "6": "vento",
+  "7": "vento",
+  "15": "vento",
+  "16": "aves",
+  "18": "vento",
+  "22": "vento",
+  "26": "aves",
+  "31": "vento",
+  "33": "vento",
+  "35": "vento",
+  "49": "aves",
+  "61": "aves"
+ },
+ "shots": [
+  [
+   "a:camera",
+   "a:silhueta"
+  ],
+  [
+   "a:buscas",
+   "c:arouca:20"
+  ],
+  [
+   "a:silhueta@.5,.4",
+   "a:rua",
+   "a:luzazul"
+  ],
+  [
+   "a:processo"
+  ],
+  [
+   "c:arouca:23"
+  ],
+  [
+   "m:40.82,-7.54,Aguiar da Beira",
+   "c:serra:5"
+  ],
+  [
+   "a:patrulha",
+   "c:serra:9",
+   "a:hotel"
+  ],
+  [
+   "a:carrinha"
+  ],
+  [
+   "a:lanterna"
+  ],
+  [
+   "a:posto",
+   "a:radio"
+  ],
+  [
+   "a:carrinha@.5,.5"
+  ],
+  [
+   "a:luzazul"
+  ],
+  [
+   "a:vela"
+  ],
+  [
+   "a:pinhal"
+  ],
+  [
+   "a:parabrisas",
+   "a:patrulha@.5,.6"
+  ],
+  [
+   "a:pinhal@.5,.6"
+  ],
+  [
+   "a:acordar"
+  ],
+  [
+   "a:casaluz",
+   "c:arouca:21"
+  ],
+  [
+   "a:estrada",
+   "a:estrada@.5,.6"
+  ],
+  [
+   "a:flores"
+  ],
+  [
+   "c:arouca:17",
+   "a:radio@.5,.5"
+  ],
+  [
+   "m:40.85,-8.13,Candal",
+   "c:serra:32"
+  ],
+  [
+   "a:mapas",
+   "a:barreira",
+   "a:buscas"
+  ],
+  [
+   "a:carteira"
+  ],
+  [
+   "a:bomba",
+   "c:justica:38"
+  ],
+  [
+   "c:arouca:19",
+   "m:40.93,-8.25,Arouca"
+  ],
+  [
+   "c:arouca:22"
+  ],
+  [
+   "a:casavazia",
+   "a:porta"
+  ],
+  [
+   "a:corda",
+   "a:casavazia@.5,.6"
+  ],
+  [
+   "c:arouca:16"
+  ],
+  [
+   "a:astra",
+   "a:barreira@.5,.5",
+   "g:rota:O caminho da fuga|40.82;-7.54;Aguiar da Beira;11 out|40.85;-8.13;Candal;11 out|40.90;-8.28;Moldes;16 out|41.30;-7.62;Carro Queimado;17 out"
+  ],
+  [
+   "a:abandonado"
+  ],
+  [
+   "a:abandonado@.5,.5",
+   "a:mato"
+  ],
+  [
+   "c:vreal:8",
+   "a:rua"
+  ],
+  [
+   "a:cerco",
+   "a:buscas@.5,.6"
+  ],
+  [
+   "c:vreal:9",
+   "a:mato@.5,.5"
+  ],
+  [
+   "a:cafe",
+   "a:chave",
+   "a:quarto"
+  ],
+  [
+   "c:vreal:3"
+  ],
+  [
+   "a:rua@.5,.5"
+  ],
+  [
+   "a:celeiro",
+   "c:vreal:12"
+  ],
+  [
+   "g:dias:28 dias em fuga|1;11 out;Aguiar da Beira|6;16 out;Moldes|8;18 out;Assento|12;22 out;Sabrosa (jipe?)|29;8 nov;Arouca",
+   "a:barreira"
+  ],
+  [
+   "c:vreal:0"
+  ],
+  [
+   "c:arouca:13",
+   "a:ruina",
+   "a:moedas",
+   "a:rio",
+   "a:janela"
+  ],
+  [
+   "a:janela@.5,.5"
+  ],
+  [
+   "a:carta"
+  ],
+  [
+   "a:telefone",
+   "a:camera@.5,.5"
+  ],
+  [
+   "a:silhueta",
+   "a:camera"
+  ],
+  [
+   "a:telefone@.5,.5",
+   "a:inspetores"
+  ],
+  [
+   "m:40.54,-7.27,Guarda",
+   "a:prisao"
+  ],
+  [
+   "a:aldeiadia",
+   "a:luzazul"
+  ],
+  [
+   "a:sala"
+  ],
+  [
+   "a:testemunha"
+  ],
+  [
+   "a:cadeiras",
+   "a:testemunha@.5,.5"
+  ],
+  [
+   "a:estrada"
+  ],
+  [
+   "a:balanca"
+  ],
+  [
+   "a:sala@.5,.5"
+  ],
+  [
+   "a:cadeiras@.5,.6"
+  ],
+  [
+   "a:processo",
+   "a:vela"
+  ],
+  [
+   "g:anos:Penas do Tribunal da Guarda|21;Morte de Carlos Caetano|22;Morte de Luís Pinto|22;Morte de Liliane Pinto|11.5;Tentativa de homicídio de António Ferreira"
+  ],
+  [
+   "a:prisao"
+  ],
+  [
+   "c:justica:6",
+   "a:assinar"
+  ],
+  [
+   "c:serra:3",
+   "a:parque"
+  ],
+  [
+   "a:cadeira",
+   "a:flores"
+  ],
+  [
+   "c:arouca:26",
+   "a:aldeiadia@.5,.5"
+  ],
+  [
+   "c:arouca:23"
+  ]
+ ]
+}
