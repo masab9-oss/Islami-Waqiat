@@ -165,12 +165,12 @@
    "ai_telhas",
    "ai_telhas",
    "ai_camiao",
-   "vilarinho_25",
+   "vilarinho_5",
    "ai_despedida",
    "ai_agua",
    "ai_agua",
    "vilarinho_18",
-   "vilarinho_5"
+   "vilarinho_11"
   ],
   "hook": "O dia em que a água\nengoliu a aldeia",
   "title": "O dia em que a água engoliu uma aldeia portuguesa",
@@ -271,5 +271,28 @@
   "title": "O pequeno país que acabou numa folha de papel",
   "from": "couto",
   "at": "2026-12-28T12:00:00Z"
+ },
+ "cinco3": {
+  "from": "cinco",
+  "par": 4,
+  "cut": [
+   [
+    22,
+    "",
+    ""
+   ]
+  ],
+  "v": [
+   "piodao_13",
+   "ai_fuga",
+   "ai_fuga",
+   "piodao_10",
+   "piodao_27",
+   "piodao_27",
+   "ai_presepio"
+  ],
+  "hook": "O fugitivo que o rei\nnunca apanhou",
+  "title": "O fugitivo de Inês de Castro escondido numa aldeia portuguesa? (tradição de Piódão)",
+  "at": "2026-12-26T21:30:00Z"
  }
 }
