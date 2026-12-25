@@ -130,7 +130,7 @@
    "who": "fly",
    "text": "اصل مجرم تو یہ چھپکلی ہے! دیوار پر بیٹھ کر سارا دن میرا انتظار کرتی ہے!",
    "pics": [
-    "fly_point_lizard"
+    "fly_hands"
    ],
    "sfx": []
   },
@@ -228,10 +228,6 @@
   "man_shock": [
    "{man} standing in a wooden courtroom in total shock, both hands on his head, mouth and eyes wide open, very funny",
    "ref_man"
-  ],
-  "fly_point_lizard": [
-   "{fly} in a wooden courtroom pointing one leg at {lizard} who is lying on the wall, very funny",
-   "fly_hands"
   ],
   "lizard_wall": [
    "{lizard} lying lazily on a house wall next to a tube light, looking proud and bored, very funny",
