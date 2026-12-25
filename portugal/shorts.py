@@ -56,7 +56,7 @@ def text(lines, size, y, col, stroke, fnt="text", wt=900, maxw=980):
         size -= 2; f = font(fnt, size, wt)
     for i, t in enumerate(lines):
         d.text((W / 2, 20 + i * size * 1.14), t, font=f, fill=col, anchor="ma", stroke_width=stroke, stroke_fill=(8, 14, 20))
-    return np.asarray(im), y
+    a = np.asarray(im)[:H - y]; r = np.where(a[..., 3].any(1))[0]; return a[r[0]:r[-1] + 1], y + int(r[0])
 
 
 def put(fr, L, o=1.0):
@@ -77,8 +77,8 @@ for key, x in CFG.items():
         if len(cur) == 4 or w[-1] in ".?!," or n == len(ws) - 1:
             groups.append(cur); cur = []
     caps = [(g[0][1], groups[n + 1][0][1] if n + 1 < len(groups) else dur, text([" ".join(w for w, _ in g)], 92, 1290, (255, 255, 255, 255), 9)) for n, g in enumerate(groups)]
-    hook = text(x["hook"].split("\n"), 78, 82 if "\n" in x["hook"] else 120, (255, 208, 84, 255), 8); logo = text(["Portugal Adormecido"], 50, 1660, (255, 255, 255, 235), 4, "title", 700)
-    endc = text(["VÍDEO COMPLETO", "NO CANAL"], 104, 1560, (255, 208, 84, 255), 9); ims = [base(v) for v in vis]; crs = [text([credit(v)], 27, 1510, (255, 255, 255, 210), 2, wt=500) for v in vis]
+    hook = text(x["hook"].split("\n"), 78, 82 if "\n" in x["hook"] else 120, (255, 208, 84, 255), 8); logo = text(["Portugal Adormecido"], 50, 1580, (255, 255, 255, 235), 4, "title", 700)
+    endc = text(["VÍDEO COMPLETO", "NO CANAL"], 112, 640, (255, 208, 84, 255), 9); ims = [base(v) for v in vis]; crs = [text([credit(v)], 27, 1510, (255, 255, 255, 210), 2, wt=500) for v in vis]
     enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p",
                             "-af", "apad", "-t", f"{dur:.2f}", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", f"{O}/{key}.mp4"], stdin=subprocess.PIPE)
 
@@ -93,7 +93,9 @@ for key, x in CFG.items():
         if n and t - cuts[n] < .22:
             o = (t - cuts[n]) / .22; f = cv2.addWeighted(shot(n - 1, t), 1 - o, f, o, 0)
         put(f, hook); last = t >= cuts[-2]
-        put(f, endc if last else logo, min(1, (t - cuts[-2]) / .25) if last else 1)
+        put(f, logo)
+        if last:
+            put(f, endc, min(1, (t - cuts[-2]) / .25))
         c = next((c for c in caps if c[0] <= t < c[1]), None)
         if c:
             put(f, c[2])
