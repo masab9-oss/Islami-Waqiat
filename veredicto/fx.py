@@ -1,5 +1,5 @@
 """Moving pictures for build.py: depth camera (2.5D), animated maps, graphics (bars, timeline, earth layers) and big on-screen words."""
-import json, math, os, urllib.request
+import json, math, os, re, urllib.request
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 D = os.path.dirname(os.path.abspath(__file__)); W, H = 1920, 1080
@@ -182,12 +182,12 @@ class Words:
     """big words bottom left: [start, end, BIG, small]; numbers count up"""
 
     def __init__(s, a, b, big, small):
-        s.a, s.b = a, b; m = "".join(c for c in big if c.isdigit()); s.L = {}; s.big, s.small = big, small; s.n = int(m) if m and "," not in big and not (len(m) == 4 and 1000 < int(m) < 2100) else None; s.m = big
+        s.a, s.b = a, b; m = re.findall("[0-9]+", big); s.L = {}; s.big, s.small = big, small; s.n = int(m[0]) if len(m) == 1 and "," not in big and not (len(m[0]) == 4 and 1000 < int(m[0]) < 2100) else None
 
     def text(s, o):
         if s.n is None or o >= 1:
             return s.big
-        v = f"{round(s.n * o):,}".replace(",", " "); i = [k for k, c in enumerate(s.big) if c.isdigit()]; return s.big[:i[0]] + (v if len(str(s.n)) > 3 else v.replace(" ", "")) + s.big[i[-1] + 1:]
+        v = f"{round(s.n * o):,}".replace(",", " "); i = [k for k, c in enumerate(s.big) if c in "0123456789"]; return s.big[:i[0]] + (v if len(str(s.n)) > 3 else v.replace(" ", "")) + s.big[i[-1] + 1:]
 
     def layer(s, tx):
         if tx not in s.L:
