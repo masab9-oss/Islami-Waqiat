@@ -44,7 +44,7 @@ def main():
     done = json.load(open(DONE)) if os.path.exists(DONE) else []
     # 16 Dec: do Reels ke beech kam az kam 2 ghante (burst nahi); IG_FORCE=1 (haath se) chhod deta hai
     last = float(open("long/ig_last.txt").read().strip() or 0) if os.path.exists("long/ig_last.txt") else 0
-    if time.time() - last < 2 * 3600 and os.environ.get("IG_FORCE") != "1":
+    if time.time() - last < 100 * 60 and os.environ.get("IG_FORCE") != "1":   # 25 Dec: 100 min so the 2-hourly run is never skipped
         print("Instagram: pichli Reel ko 2 ghante nahi hue"); return
     # 15 Dec: FB ka 'source' URL (dash, bina awaz) Instagram par ERROR deta tha. Ab fb_composio.py
     # har Reel ki apni file ka URL long/ig_queue.json mein rakhta hai; jis ka waqt aa gaya, us mein se ek.
