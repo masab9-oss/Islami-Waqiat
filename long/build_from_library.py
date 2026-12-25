@@ -138,10 +138,97 @@ def _speak_split(texts, path, model, depth=0):
     return True
 
 
+ONE_MODELS = ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"]   # Masab 24 Dec: whole episode in ONE voice take (no tone change)
+ONE_STYLE = ("Read this Urdu script like a warm, natural human storyteller with real emotion: soft and calm, sad or tense "
+             "in hard moments, hopeful at good moments, Pakistani Urdu accent. Keep exactly the same voice, pitch, pace "
+             "and warmth from the first line to the last. Short calm pauses between paragraphs, never long silences.")
+
+
+def _one_take():
+    """Whole episode voice in ONE request on the Gemini 3.8 voice models (style goes in speech_metadata, never in
+    the text, or it is read aloud). Whisper checks every line; the take is then cut into the usual parts so the
+    rest of the build is unchanged. Returns the part files, or None (then the old part-by-part way is used)."""
+    import base64, hashlib, time, urllib.error, urllib.request
+    alltexts = [t for g in GROUPS for t in g]
+    text = "\n\n".join(alltexts)
+    for model in ONE_MODELS:
+        cp = os.path.join(CACHE, "one_" + hashlib.sha1("|".join([model, ONE_STYLE, text]).encode()).hexdigest()[:16] + ".flac")
+        p = os.path.join(M.OUT, "voice_all.wav")
+        for attempt in range(2):
+            if os.path.exists(cp):
+                M.run(["ffmpeg", "-y", "-v", "error", "-i", cp, p]); print("one take from cache", os.path.basename(cp), flush=True)
+            else:
+                body = {"contents": [{"role": "user", "parts": [{"text": text, "speech_metadata": {"style": ONE_STYLE}}]}],
+                        "generationConfig": {"responseModalities": ["AUDIO"],
+                                             "speechConfig": {"voiceConfig": {"voice": "Charon"}}}}
+                pcm, day = None, False
+                for key in _keys():
+                    try:
+                        req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                                     data=json.dumps(body).encode(),
+                                                     headers={"Content-Type": "application/json", "x-goog-api-key": key})
+                        r = json.loads(urllib.request.urlopen(req, timeout=900).read())
+                        c0 = (r.get("candidates") or [{}])[0]
+                        if "content" not in c0:
+                            print("one take", model, "no audio:", c0.get("finishReason"), flush=True); continue
+                        pcm = base64.b64decode(c0["content"]["parts"][0]["inlineData"]["data"]); break
+                    except urllib.error.HTTPError as e:
+                        msg = e.read().decode(errors="replace")
+                        day = day or "PerDay" in msg
+                        print("one take", model, "key", _keys().index(key) + 1, e.code, msg[:150].replace("\n", " "), flush=True)
+                    except Exception as e:  # noqa: BLE001
+                        print("one take", model, "key", _keys().index(key) + 1, str(e)[:150], flush=True)
+                if not pcm or len(pcm) < 48000:
+                    if day:
+                        break
+                    time.sleep(30); continue
+                open(p + ".pcm", "wb").write(pcm)
+                M.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", p + ".pcm", p])
+                os.remove(p + ".pcm")
+            sec, letters = M.dur(p), sum(len(t) for t in alltexts)
+            bad = [] if 0.045 * letters <= sec <= 0.12 * letters else [f"length {sec:.0f}s for {letters} letters"]
+            bad = bad or heard_problems(alltexts, p)
+            if bad:
+                print("one take", model, "not complete:", "; ".join(bad[:5]), flush=True)
+                if os.path.exists(cp):
+                    os.remove(cp)
+                continue
+            os.makedirs(CACHE, exist_ok=True)
+            if not os.path.exists(cp):
+                M.run(["ffmpeg", "-y", "-v", "error", "-i", p, cp])
+            full = tighten(p, alltexts)
+            c = CUTS[full]
+            import numpy as np
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-i", full, "-ac", "1", "-ar", "24000", "-f", "s16le", "-"],
+                                 capture_output=True, check=True).stdout
+            v = np.frombuffer(raw, np.int16)
+            out, i0 = [], 0
+            for g, texts in enumerate(GROUPS):      # cut the one take into the usual parts, at the pause between beats
+                i1 = i0 + len(texts)
+                a, b = c[i0], c[i1]
+                f = os.path.join(M.OUT, f"voice{g}_one.wav"); tmp = f + ".raw"
+                v[int(a * 24000):int(b * 24000)].tofile(tmp)
+                M.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", tmp, f]); os.remove(tmp)
+                CUTS[f] = [min(x - a, M.dur(f)) for x in c[i0:i1 + 1]]
+                out.append(f); i0 = i1
+            print("voice: ONE take,", model, f"{M.dur(full):.0f}s, cut into", len(out), "parts", flush=True)
+            sync_report(out)
+            return out
+    print("one take not possible now; old part-by-part way", flush=True)
+    return None
+
+
 def tts_charon_only(groups_text):
     """Only Gemini Charon, and the SAME model for every part (so the voice never changes).
     A model that already has saved parts is tried first, so rebuilds cost no Gemini calls."""
     order = sorted(CHARON_MODELS, key=lambda m: -sum(os.path.exists(_cache_path("\n\n".join(t), m)) for t in GROUPS))
+    if not any(all(os.path.exists(_cache_path("\n\n".join(t), m)) for t in GROUPS) for m in CHARON_MODELS) \
+            and os.environ.get("ONE_TAKE", "1") == "1":
+        out = _one_take()
+        if out:
+            return out
+        raise SystemExit("ONE-TAKE voice not possible now (daily free limit?). Not using the old part-by-part voice "
+                         "(Masab 24 Dec: the voice must not change mid-episode). The build retries after the limit resets.")
     for model in order:
         files = []
         for g, texts in enumerate(GROUPS):
