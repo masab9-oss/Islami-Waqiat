@@ -7,7 +7,7 @@ p = f"{D}/assets/{N}/" + (f"ai_{v[2:]}.jpg" if v[0] == "a" else v[2:].replace(":
 r = max(1280 / im.width, 720 / im.height) * T.get("zoom", 1); im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
 x, y = int((im.width - 1280) * T.get("x", .5)), int((im.height - 720) * T.get("y", .45)); im = im.crop((x, y, x + 1280, y + 720))
 im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.25)).enhance(1.12); left = T.get("side", "l") == "l"
-g = Image.new("L", (1280, 1)); g.putdata([int(225 * max(0, 1 - (i if left else 1279 - i) / 820) ** .8) for i in range(1280)]); im.paste((8, 18, 24), mask=g.resize((1280, 720))); d = ImageDraw.Draw(im)
+g = Image.new("L", (1280, 1)); g.putdata([int(240 * max(0, 1 - (i if left else 1279 - i) / 820) ** 1.4) for i in range(1280)]); im.paste((8, 18, 24), mask=g.resize((1280, 720))); d = ImageDraw.Draw(im)
 
 
 def font(s):
