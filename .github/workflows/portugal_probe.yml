@@ -10,7 +10,7 @@ jobs:
     permissions: {contents: write}
     strategy:
       fail-fast: false
-      matrix: {set: [onor, piodao, mosteiro, geira]}
+      matrix: {set: [coa, coavale, sverde]}
     steps:
       - uses: actions/checkout@v4
       - run: |
