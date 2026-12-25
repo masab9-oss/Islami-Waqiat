@@ -1,0 +1,9 @@
+{
+ "dias1": {
+  "from": "dias",
+  "cut": [[0, "", ""], [1, "", ""]],
+  "v": ["ai_camera", "ai_rua", "ai_silhueta", "ai_camera", "ai_barreira", "ai_mapas", "ai_silhueta", "ai_estrada", "ai_estrada"],
+  "hook": "Escondeu-se 28 dias.\nDepois chamou a televisão.",
+  "title": "Fugiu 28 dias. Depois chamou a televisão | Caso Pedro Dias"
+ }
+}
