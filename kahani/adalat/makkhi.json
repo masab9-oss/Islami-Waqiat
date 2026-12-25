@@ -13,7 +13,7 @@
   "judge": {
    "name": "Charon",
    "pitch": 0.94,
-   "speed": 1.2,
+   "speed": 1.272,
    "color": "#FFD34D",
    "label": "جج صاحب",
    "style": "You are a grand, booming, self-important lion judge in a very funny Urdu cartoon courtroom. Commanding, dramatic, brisk pace, comic timing. When shocked, sound really shocked. The word میاؤں is a tiny, cute, accidental cat meow that slips out of the mighty lion."
@@ -21,7 +21,7 @@
   "man": {
    "name": "Fenrir",
    "pitch": 1.0,
-   "speed": 1.12,
+   "speed": 1.187,
    "color": "#7FD6FF",
    "label": "انسان",
    "style": "You are a sleepless, furious, sarcastic young Pakistani man in a very funny Urdu cartoon courtroom. Fast, exasperated, natural Pakistani Urdu."
@@ -29,7 +29,7 @@
   "fly": {
    "name": "Leda",
    "pitch": 1.2,
-   "speed": 1.15,
+   "speed": 1.219,
    "color": "#FF9EC7",
    "label": "مکھی",
    "style": "You are a dramatic, innocent-acting house fly who always pretends to be the victim, in a very funny Urdu cartoon courtroom. Quick, whiny, over the top. Natural Pakistani Urdu."
@@ -37,7 +37,7 @@
   "lizard": {
    "name": "Puck",
    "pitch": 0.98,
-   "speed": 1.05,
+   "speed": 1.113,
    "color": "#9EFFB0",
    "label": "چھپکلی",
    "style": "You are a calm, lazy, proud house lizard who guards the house for free, in a very funny Urdu cartoon courtroom. Slow, deadpan, funny. Natural Pakistani Urdu."
@@ -106,27 +106,6 @@
    "fact": true
   },
   {
-   "who": "man",
-   "text": "کیا؟ یعنی یہ ساری عمر میری پلیٹ کو پاؤں سے چکھتی رہی، اور ہم سمجھتے رہے بیچاری معافی مانگ رہی ہے؟",
-   "pics": [
-    "man_shock",
-    "crowd_gasp"
-   ],
-   "sfx": [
-    [
-     "boom",
-     -0.1,
-     0.6
-    ],
-    [
-     "gasp",
-     -0.1,
-     0.7,
-     "end"
-    ]
-   ]
-  },
-  {
    "who": "fly",
    "text": "اصل مجرم تو یہ چھپکلی ہے! دیوار پر بیٹھ کر سارا دن میرا انتظار کرتی ہے!",
    "pics": [
@@ -149,27 +128,19 @@
    ]
   },
   {
-   "who": "judge",
-   "text": "یہ کیا؟ مکھی میری بریانی پر؟",
+   "who": "fly",
+   "text": "گھبرائیں نہیں جج صاحب، چکھ کر بتا رہی ہوں، نمک بالکل ٹھیک ہے!",
    "pics": [
-    "fly_biryani"
+    "fly_biryani",
+    "fly_biryani_close"
    ],
    "sfx": [
     [
      "gasp",
      0.0,
-     0.7,
-     "end"
+     0.5
     ]
    ]
-  },
-  {
-   "who": "fly",
-   "text": "گھبرائیں نہیں جج صاحب، چکھ کر بتا رہی ہوں، نمک بالکل ٹھیک ہے!",
-   "pics": [
-    "fly_biryani_close"
-   ],
-   "sfx": []
   },
   {
    "who": "judge",
@@ -245,5 +216,6 @@
    "{man}, {fly} and {lizard} standing side by side in a wooden courtroom glaring at each other, very funny",
    "ref_man"
   ]
- }
+ },
+ "max_seconds": 58
 }
