@@ -11,7 +11,7 @@ on:
       channel:
         description: "Kis channel ka login"
         type: choice
-        options: [islami, hairat, animal, space, kahani, adalat, usdin, portugal]
+        options: [islami, hairat, animal, space, kahani, adalat, usdin, portugal, veredicto]
         default: islami
 jobs:
   save:
