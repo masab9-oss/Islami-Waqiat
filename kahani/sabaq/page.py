@@ -60,3 +60,6 @@ if sys.argv[1] == "look":     # reads the scheduled/published video back
     import glob
     for f in sorted(glob.glob(os.path.dirname(D[:-1]) + "/*/posted.json")):
         i = json.load(open(f))["id"]; print("RESULT video", f.split("/")[-2], requests.get(G + str(i), params={"access_token": tok, "fields": "published,scheduled_publish_time,status,length,permalink_url,views"}, timeout=60).json())
+    for e in ("scheduled_posts?fields=id,scheduled_publish_time,message", "video_reels?fields=id,description,status,scheduled_publish_time"):   # everything the page holds, so a failed try is not posted twice
+        for x in requests.get(G + PAGE + "/" + e, params={"access_token": tok, "limit": 25}, timeout=60).json().get("data", [])[:25]:
+            print("RESULT", e.split("?")[0], x.get("id"), x.get("scheduled_publish_time"), (x.get("status") or {}).get("video_status"), ((x.get("status") or {}).get("publishing_phase") or {}).get("publish_status"), (x.get("message") or x.get("description") or "")[:40].replace("\n", " "))
