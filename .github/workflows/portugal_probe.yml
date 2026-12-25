@@ -1,0 +1,17 @@
+name: Portugal photos (search only)
+on:
+  push:
+    branches: [portugal-adormecido]
+    paths: [portugal/probe_wants.json]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install --quiet pillow
+          python3 portugal/probe.py
+          git config user.name "portugal-bot"; git config user.email "actions@github.com"
+          git add portugal/probe && git commit -qm "portugal: photo candidates" && git push -q
