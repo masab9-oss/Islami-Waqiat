@@ -16,7 +16,7 @@ jobs:
           read N RUN < portugal/check/request.txt
           gh run download $RUN -n portugal-$N -D /tmp/v; cd /tmp/v; V=$(find . -name "$N.mp4"); O=$GITHUB_WORKSPACE/portugal/check
           { ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,r_frame_rate,duration,bit_rate -of csv=p=0 $V
-            ffmpeg -hide_banner -nostats -i $V -vn -af ebur128=peak=true,silencedetect=n=-45dB:d=2 -f null - 2>&1 | grep -E "silence_(start|end)|  I:|LRA:|Peak:" | tail -30
+            ffmpeg -hide_banner -nostats -i $V -vn -af ebur128=peak=true,silencedetect=n=-45dB:d=2 -f null - 2>&1 | grep -E "silence_(start|end)|^ +(I|LRA|Peak):"
             ffmpeg -hide_banner -nostats -i $V -an -vf scale=320:-2,blackdetect=d=0.4:pix_th=0.08 -f null - 2>&1 | grep black_start || true
           } | tee $O/${N}_final.txt
           D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $V)
