@@ -1,0 +1,602 @@
+{
+ "ep": "19",
+ "test": false,
+ "made": 36,
+ "checks": 108,
+ "placed": [
+  1,
+  3,
+  4,
+  5,
+  7,
+  8,
+  11,
+  12,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  21,
+  22,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31
+ ],
+ "failed": [
+  2,
+  6,
+  9,
+  10,
+  23
+ ],
+ "still_missing": [
+  2,
+  6,
+  9,
+  10,
+  23
+ ],
+ "report": {
+  "1": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "hf-flux-2-klein-4b",
+     "seen": "Two men in robes talking outside a building with palm trees",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (The image shows two men inside a mud-brick house, with one g)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b01.jpg"
+  },
+  "2": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "hf-flux-2-klein-4b",
+     "seen": "Two robed figures standing behind clay pots on a table in a desert alleyway",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (Two clay pots on a table, no people.)",
+      "4 second: {\"shows\": false, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": false
+    },
+    {
+     "model": "hf-flux-2-klein-4b",
+     "seen": "Ancient courtyard scene with people in robes and bowls on a table",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (No people, two clay cups, palm garden visible.)",
+      "4 second: {\"shows\": false, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "3": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "hf-flux-2-klein-4b",
+     "seen": "a person in brown robe and black headscarf greeting people in a street",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (matches the scene and details)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b03.jpg"
+  },
+  "4": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "hf-flux-2-klein-4b",
+     "seen": "a desert house with palm trees and thatched roof",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (The image shows a simple mud-brick building with a palm-leaf)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b04.jpg"
+  },
+  "5": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "hf-flux-2-klein-4b",
+     "seen": "two people sitting on ground with bags, looking at old buildings",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (matches the scene and details)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b05.jpg"
+  },
+  "6": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "hf-flux-2-klein-4b",
+     "seen": "Ancient village scene with two robed figures, palm trees, and buildings",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (palm oasis, mist, hazy sun, wet fields, heavy air, no people)",
+      "4 second: prompt says no people, but a person is in the picture"
+     ],
+     "pass": false
+    },
+    {
+     "model": "hf-flux-2-klein-4b",
+     "seen": "Ancient desert village with palm trees and people in robes",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked D, right D (hazy vision, palm oasis, mist, no people)",
+      "4 second: prompt says no people, but a person is in the picture"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "7": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "two people in robes sitting and prostrating in a simple room",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (shows two men in a dim room on mats with blankets and bowls.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b07.jpg"
+  },
+  "8": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a desert village with mountains and a pond",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked D, right D (Nighttime scene with mountains, valley, and a small spring.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b08.jpg"
+  },
+  "9": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a stone room with people in robes and a bright light",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: figure_in_light"
+     ],
+     "pass": false
+    },
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in robes standing in ancient courtyard with light",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: figure_in_light"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "10": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in robes walking in a desert village with palm trees",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked D, right C (Men in cloaks walking in a palm garden.)"
+     ],
+     "pass": false
+    },
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "Ancient desert village with palm trees and people in robes",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (Palm trees, birds, clear sky, no people.)",
+      "4 second: prompt says no people, but a person is in the picture"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "11": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "four people in robes standing in a stone room",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (matches the scene and details)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b11.jpg"
+  },
+  "12": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "two people in robes sitting with a candle",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (men sharing food, lamp light, warm mood)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b12.jpg"
+  },
+  "14": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "Two robed figures by a desert house",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (Two people in cloaks at a door.)",
+      "4 second: {\"shows\": false, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": false
+    },
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "Two people in robes hugging outside a desert building",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (matches the visual elements)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b14.jpg"
+  },
+  "15": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in robes around a table in a courtyard",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (people, market stall, clay pots, buyers)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b15.jpg"
+  },
+  "16": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "two dates on a cloth in a desert village",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (Focus on date stone and gold piece.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b16.jpg"
+  },
+  "17": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "camels and people in traditional robes walking in a desert town",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (Camels, caravan, oasis, sunset, no faces.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b17.jpg"
+  },
+  "18": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in robes standing in a palm grove",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (matches scene, light, and attire)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b18.jpg"
+  },
+  "19": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in traditional clothes picking dates from a palm tree",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (Shows men working in a palm garden.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b19.jpg"
+  },
+  "21": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people sitting around a fire in a simple room",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (Group in cloaks, circle, bell, horn, indoors.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b21.jpg"
+  },
+  "22": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a rooftop with a wrapped figure under the moon",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (Man sleeping on rooftop at night with starry sky and glowing)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b22.jpg"
+  },
+  "23": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a person in robe walking towards light in ancient architecture",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: figure_in_light"
+     ],
+     "pass": false
+    },
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a person in a robe walking towards a bright light",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: figure_in_light"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "24": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a man walking in a courtyard surrounded by people in robes",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (matches the scene)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b24.jpg"
+  },
+  "25": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a man in brown robe looking over a desert town",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked D, right D (The scene shows a man on a rooftop at dawn, with palm trees )",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b25.jpg"
+  },
+  "26": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "desert village with buildings, dry ground, and palm trees",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (The image shows a split mood with a heavy stone in the foreg)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b26.jpg"
+  },
+  "27": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a wooden table with a scroll, inkwell, and quill",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: text"
+     ],
+     "pass": false
+    },
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a wooden table with a rolled parchment, a quill, and an oil lamp",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (The image shows a scroll, ink pot, and reed pen on a wooden )",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b27.jpg"
+  },
+  "28": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a basket of dates and a scale on a table in a desert village",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (No people, basket of dates, scales, palm trees.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b28.jpg"
+  },
+  "29": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "Ancient desert town with palm trees and buildings at sunset",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (matches the scene, time of day, and lack of people)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b29.jpg"
+  },
+  "30": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "An empty room with earthen walls and thatched roof",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (Empty room with light through roof.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b30.jpg"
+  },
+  "31": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in robes around a large black cube structure",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (matches the black cube, flat top, and people in traditional )",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep19/b31.jpg"
+  }
+ }
+}
