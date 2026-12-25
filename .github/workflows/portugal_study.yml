@@ -1,0 +1,17 @@
+name: Portugal reference study (read only)
+on:
+  push:
+    branches: [portugal-adormecido]
+    paths: [portugal/study/study.py]
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - env: {YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", YT_REFRESH_PORTUGAL: "${{ secrets.YT_REFRESH_PORTUGAL }}"}
+        run: |
+          pip install --quiet requests pillow yt-dlp; python3 portugal/study/study.py
+          git config user.name "portugal-bot"; git config user.email "actions@github.com"
+          git add portugal/study; git commit -qm "portugal: reference study"; for i in 1 2 3 4; do git push -q && break; git pull -q --rebase; done
