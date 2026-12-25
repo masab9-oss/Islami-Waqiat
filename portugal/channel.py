@@ -51,9 +51,22 @@ def meta(name):
     print("META", v["title"], len(text))
 
 
+def short(key):
+    """meta of a Short: what it tells, the link of the whole video, credits of its photos"""
+    x, m = J("shorts.json")[key], J("yt_meta.json"); full = m[x["from"]]; vid = J("uploaded.json")[x["from"]]["id"]; cr = []
+    for v in x["v"]:
+        if not v.startswith("ai_"):
+            s, n = v.rsplit("_", 1); p = J(f"probe/{s}.json")[int(n)]; c = f"{p['title']}, {p['by'] or 'autor desconhecido'}, {p['lic']}"; cr += [c] if c not in cr else []
+    text = (f"{x['title']}.\n\n▶ Vídeo completo no canal: https://youtu.be/{vid}\n🇵🇹 Subscreva: https://www.youtube.com/@portugaladormecido\n\n#Portugal #História #Aldeias #Shorts\n\n"
+            f"A narração usa voz sintética. As imagens criadas com IA estão assinaladas no ecrã.\nFotografias (Wikimedia Commons, recortadas): " + "; ".join(cr))
+    json.dump({"yt_title": x["title"], "yt_description": text.replace("<", "").replace(">", ""), "yt_tags": full["tags"] + m["_tags"]}, open(f"/tmp/meta_{key}.json", "w"), ensure_ascii=False); print(x["at"])
+
+
 cmd, a = (sys.argv + ["check"])[1], sys.argv[2:]
 if cmd == "meta":
     meta(a[0])
+elif cmd == "short":
+    short(a[0])
 elif cmd == "verify":
     own(); v = call("GET", "/youtube/v3/videos", part="snippet,status,contentDetails", id=a[0])["items"][0]; s, t = v["snippet"], v["status"]
     print("VERIFY", s["channelTitle"], "|", s["title"], "|", s.get("defaultLanguage"), s.get("defaultAudioLanguage"), "|", t["privacyStatus"], t.get("publishAt"), t.get("uploadStatus"),

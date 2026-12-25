@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
         with: {ref: portugal-adormecido}
       - run: pip install --quiet requests
-      - if: inputs.mode != 'upload'
+      - if: inputs.mode != 'upload' && inputs.mode != 'shorts'
         run: python3 portugal/channel.py $MODE
       - if: inputs.mode == 'upload'
         run: |
@@ -48,3 +48,19 @@ jobs:
           git push -q || (git pull -q --rebase && git push -q)
           python3 portugal/channel.py thumb "$NAME" "$VID" || echo "::warning::thumbnail not set"
           python3 portugal/channel.py verify "$VID"
+      - if: inputs.mode == 'shorts'                            # name = the long video, run_id = portugal_shorts run
+        run: |
+          set -o pipefail
+          python3 portugal/channel.py check
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n "portugal-shorts-$NAME" -D dl
+          git config user.name "portugal-bot"; git config user.email "actions@github.com"
+          for f in $(find dl -name '*.mp4' | sort); do
+            K=$(basename $f .mp4); if grep -q "\"$K\"" portugal/uploaded.json; then echo "$K already uploaded"; continue; fi
+            T=$(python3 portugal/channel.py short $K | tail -1)
+            [ "$(date -ud "$T" +%s)" -gt "$(date -ud '+20 minutes' +%s)" ] || { echo "::error::$K: time is over"; exit 1; }
+            python3 yt_upload.py --channel portugal --video $f --meta /tmp/meta_$K.json --privacy private --publish-at "$T" 2>&1 | tee up.log
+            VID=$(tail -1 up.log)
+            python3 -c 'import json,sys;p="portugal/uploaded.json";d=json.load(open(p));d[sys.argv[1]]={"id":sys.argv[2],"at":sys.argv[3]};json.dump(d,open(p,"w"),indent=1)' $K "$VID" "$T"
+            git add portugal/uploaded.json; git commit -qm "portugal: short $K scheduled $T ($VID)"; for i in 1 2 3; do git push -q && break; git pull -q --rebase; done
+            python3 portugal/channel.py verify "$VID"
+          done
