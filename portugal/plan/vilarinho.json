@@ -1,0 +1,199 @@
+{
+"ai_style": "Cinematic photorealistic historical documentary film still, natural light, muted earthy colours, rural northern Portugal, granite village houses, accurate period clothing, wide 16:9 frame, no text, no letters, no watermark. ",
+"ai": {
+"aldeia": "A living Portuguese mountain village around 1940 seen from a slope: about eighty dark granite houses with clay tile roofs tightly packed near a small river, smoke from chimneys, green maize fields, mountains behind.",
+"gado": "Around 1940, a large mixed herd of long-horned brown cows and goats climbing a mountain track out of a granite village at dawn, two villagers with staffs walking behind.",
+"sardinha": "Close-up still life: one single sardine cut in half lying on a worn wooden table beside a few old small silver coins and a handful of dark soil, window light.",
+"ruas": "Narrow stone street between granite houses in a Portuguese mountain village around 1940, a woman in a black shawl carrying a basket on her head, chickens on the paving.",
+"milho": "Around 1940, a farming family harvesting maize by hand on a small stone-walled terrace beside a granite village in a deep green valley.",
+"setehomens": "Roman era, seven labourers in simple rough tunics laying big stones of a Roman road through an oak forest in the mountains, morning mist.",
+"geira": "An old Roman road paved with worn stones crossing a mossy oak forest in the mountains, several tall plain cylindrical granite milestones standing at the side, nobody there, present day.",
+"viajante": "Late 18th century, a German gentleman traveller in a dark coat sitting at a plentiful wooden table with bread, ham, soup and wine in a granite farmhouse, a welcoming farming family around him, firelight.",
+"cama": "Late 18th century, simple bedroom of a granite farmhouse, wooden bed made with spotless white linen, candle on a stool, small window with moonlight.",
+"junta": "Around 1930, an assembly of about twenty village men in hats and dark woollen jackets standing in a circle in a small stone square between granite houses, one of them speaking, early morning.",
+"zelador": "Around 1930, portrait of a serious middle-aged Portuguese village leader with moustache, dark hat and woollen jacket, standing on granite steps, neighbours blurred behind him.",
+"papeis": "Close-up around 1930: the rough hand of a farmer discreetly passing a small folded blank paper into the hand of another farmer, dark woollen sleeves, stone wall behind.",
+"chicote": "Long ago, inside a small stone chapel lit by candles, an old village man solemnly hands a coiled leather whip to a younger man who rests his other hand on a big closed old book.",
+"caminhos": "Around 1930, a group of village men and women repairing a stone path and a small stone bridge together in a green mountain valley, carrying stones.",
+"lobos": "An old wolf trap in the Portuguese mountains: two long converging dry-stone walls on a bare foggy hillside, a lone grey wolf in the far distance.",
+"pastor": "Around 1930, a lone herder in a straw rain cape with a staff searching on a misty mountain slope, a cow standing far away between boulders.",
+"vizinho": "Around 1930, a lonely farmer standing at the door of his granite house, while in the background neighbours walk past together with tools and look away from him.",
+"etnologo": "1940s, a Portuguese scholar in a suit and round glasses writing in a notebook, sitting on a stone bench and listening to two old villagers in a granite village.",
+"medir": "1950s, two engineers in coats and hats with a surveying theodolite on a tripod above a deep narrow mountain valley with a river, a small granite village far below.",
+"indemniza": "1969, an elderly farming couple in dark clothes sitting at an office table while an official in a suit counts out a small pile of banknotes, sad faces.",
+"despedida": "1970, two village families embracing goodbye on a stone street, bundles and suitcases on the ground, autumn light.",
+"abrir": "1970, village men with pickaxes and shovels opening a rough dirt track on a hillside towards a granite village in the valley, no machines.",
+"telhas": "1970, men on top of a granite house removing clay roof tiles by hand and passing them down, bare wooden beams visible, grey sky.",
+"camiao": "1970, an old truck loaded with wooden chests, bed frames, doors and beams parked on a dirt track beside roofless granite houses, a family standing next to it.",
+"filmar": "1970, a film-maker with a 16 mm film camera on a tripod filming an old woman in black in the stone street of a granite village.",
+"agua": "1971, still dark water entering the empty street of an abandoned roofless granite village and reaching the doorsteps, nobody there, overcast sky.",
+"alfaias": "Old wooden farm tools, a wooden yoke, a spinning wheel and folded wool and linen clothes arranged against a granite wall, soft light, present day.",
+"regresso": "Present day, an elderly man seen from behind with cap and walking stick standing still in front of a ruined roofless granite wall on a dry lake bed, mountains behind."
+},
+"thumb": {
+"v": "c:vilarinho:11",
+"text": [
+"A ALDEIA",
+"DEBAIXO DE ÁGUA"
+],
+"x": 0.5,
+"y": 0.45,
+"side": "l",
+"zoom": 1,
+"gold": 1
+},
+"shots": [
+[
+"c:vilarinho:7"
+],
+[
+"c:vilarinho:8",
+"c:vilarinho:1",
+"c:vilarinho:5"
+],
+[
+"a:aldeia",
+"a:gado"
+],
+[
+"c:vilarinho:22",
+"a:sardinha"
+],
+[
+"c:vilarinho:11"
+],
+[
+"m:41.78,-8.19,Vilarinho da Furna",
+"a:ruas",
+"a:milho"
+],
+[
+"c:vilarinho:10",
+"c:vilarinho:13"
+],
+[
+"a:setehomens",
+"c:vilarinho:15"
+],
+[
+"a:geira",
+"c:vilarinho:9"
+],
+[
+"a:viajante",
+"a:cama"
+],
+[
+"c:geres:12"
+],
+[
+"a:junta"
+],
+[
+"a:zelador",
+"c:geres:27"
+],
+[
+"a:papeis",
+"c:geres:28"
+],
+[
+"a:chicote"
+],
+[
+"a:caminhos",
+"c:geres:31",
+"a:lobos"
+],
+[
+"a:pastor",
+"c:geres:35"
+],
+[
+"c:geres:25"
+],
+[
+"a:vizinho",
+"c:geres:18",
+"c:geres:9"
+],
+[
+"a:etnologo",
+"c:geres:16"
+],
+[
+"c:vilarinho:16"
+],
+[
+"a:medir",
+"c:vilarinho:17"
+],
+[
+"c:vilarinho:2"
+],
+[
+"a:indemniza",
+"c:geres:20",
+"a:sardinha"
+],
+[
+"c:vilarinho:25"
+],
+[
+"a:despedida",
+"c:geres:14"
+],
+[
+"c:vilarinho:3"
+],
+[
+"a:abrir"
+],
+[
+"a:telhas",
+"a:camiao"
+],
+[
+"a:filmar",
+"c:vilarinho:20"
+],
+[
+"a:agua",
+"c:vilarinho:18"
+],
+[
+"c:vilarinho:4"
+],
+[
+"c:vilarinho:26"
+],
+[
+"c:geres:29",
+"c:vilarinho:27"
+],
+[
+"c:geres:0",
+"c:geres:28",
+"a:alfaias"
+],
+[
+"c:vilarinho:29"
+],
+[
+"c:vilarinho:1",
+"c:vilarinho:5"
+],
+[
+"c:vilarinho:11",
+"a:regresso"
+],
+[
+"c:vilarinho:2",
+"c:vilarinho:23"
+],
+[
+"c:vilarinho:19",
+"c:geres:24"
+]
+]
+}

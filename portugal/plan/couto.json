@@ -1,0 +1,190 @@
+{
+"ai_style": "Cinematic photorealistic historical documentary film still, natural light, muted earthy colours, rural northern Portugal, granite village houses, accurate period clothing, wide 16:9 frame, no text, no letters, no watermark. ",
+"ai": {
+"lavradores": "Around 1800, a proud farming family standing in front of their granite house in a mountain border village between Portugal and Galicia, morning light.",
+"senhores": "Medieval scene, two noblemen in long cloaks on horseback meeting with their small escorts on a hill above a green valley with a tiny stone village.",
+"princesa": "Medieval winter, a pregnant noblewoman in a blue hooded cloak walking with difficulty through deep snow in the mountains at dusk, one servant supporting her, distant lights of a tiny village.",
+"acolher": "Medieval interior, villagers in rough wool clothes wrapping a noblewoman in blankets beside a large hearth fire in a stone house, a newborn baby in her arms, warm light.",
+"soldados": "Early 19th century, a column of soldiers with muskets marching past in the distance while three young farmers of a granite village calmly watch from a stone wall.",
+"feira": "Early 19th century country fair in a granite village square, farmers selling cows, baskets, bread and cloth, busy crowd.",
+"tabaco": "Early 19th century, vegetable garden beside a granite house, large broad-leaved tobacco plants growing next to rows of cabbages, a farmer woman watering them.",
+"pesar": "Early 19th century, a farmer hanging bunches of drying tobacco leaves from the beams of a dark granite barn, sun rays through the door.",
+"fuga": "18th century night, an exhausted man in a torn cloak arriving at the door of a granite house where an old villager with a lantern opens to him.",
+"assembleia": "18th century, open-air assembly of villagers, men and women in woollen clothes, gathered in front of a small Galician granite church, an older man with a wooden staff speaking.",
+"arca": "An ancient heavy dark oak chest with iron bands and exactly three iron keyholes in a row on its front, standing on the stone floor of a small dim church, a ray of light.",
+"pergaminhos": "Open old oak chest full of rolled parchments with red wax seals, inside a dim stone church, candlelight.",
+"chaves": "Close-up of three large old bronze keys, each different, lying side by side on dark oak wood, candlelight.",
+"tresmaos": "18th century, three village men in woollen jackets standing side by side and each putting an old key into one of three locks of a heavy oak chest, dim church.",
+"guardas": "Early 19th century, two border guards with muskets waiting at the side of a mountain path, while a farmer with a loaded mule walks calmly past them on the path.",
+"mulas": "Early 19th century night with moonlight, a line of three loaded mules and two men in cloaks walking on a mountain path between low stone walls.",
+"tabacofim": "1850s, uniformed guards pulling out broad-leaved tobacco plants from a field beside a granite village while villagers watch in silence.",
+"tratado": "1864, elegant diplomats in dark frock coats signing a document at a large table in a palace hall, inkwell and candelabra.",
+"marco": "1860s, surveyors and workers placing a square plain granite boundary stone on a bare hill with a wide valley behind.",
+"recrutas": "1870s, young men with small bundles leaving a granite village on foot, led by a soldier, mothers in black shawls waving goodbye.",
+"folha": "Close-up, 19th century, a feather pen resting on a folded official paper with a red wax seal, dark wooden desk, a single candle just blown out with smoke.",
+"lareira": "1930s, an old grandmother in black telling a story to three children beside an open hearth in a granite kitchen, warm firelight."
+},
+"thumb": {
+"v": "a:arca",
+"text": [
+"NEM PORTUGAL,",
+"NEM ESPANHA"
+],
+"x": 0.5,
+"y": 0.5,
+"side": "l",
+"zoom": 1,
+"gold": 1
+},
+"shots": [
+[
+"a:lavradores",
+"c:raia:40"
+],
+[
+"c:couto:41"
+],
+[
+"m:41.88,-7.80,Couto Misto",
+"c:couto:45"
+],
+[
+"c:raia:8",
+"c:raia:24"
+],
+[
+"c:raia:17"
+],
+[
+"c:couto:46",
+"c:raia:42"
+],
+[
+"c:couto:43"
+],
+[
+"c:raia:25",
+"a:senhores",
+"c:raia:26"
+],
+[
+"c:raia:18"
+],
+[
+"a:princesa",
+"a:acolher"
+],
+[
+"c:couto:10"
+],
+[
+"c:raia:31"
+],
+[
+"a:soldados",
+"c:raia:30"
+],
+[
+"a:feira"
+],
+[
+"a:tabaco",
+"a:pesar"
+],
+[
+"a:fuga",
+"c:couto:42"
+],
+[
+"c:raia:9"
+],
+[
+"c:couto:44"
+],
+[
+"c:raia:29"
+],
+[
+"a:assembleia",
+"c:raia:43"
+],
+[
+"a:arca"
+],
+[
+"c:couto:17",
+"a:pergaminhos"
+],
+[
+"a:chaves"
+],
+[
+"c:couto:32",
+"a:tresmaos"
+],
+[
+"c:couto:33"
+],
+[
+"c:couto:35"
+],
+[
+"c:couto:36"
+],
+[
+"a:guardas",
+"c:couto:40"
+],
+[
+"a:mulas"
+],
+[
+"c:couto:38"
+],
+[
+"a:tabacofim",
+"c:raia:45"
+],
+[
+"a:tratado",
+"c:raia:19"
+],
+[
+"a:marco",
+"c:raia:1"
+],
+[
+"m:41.87,-7.45,Soutelinho · Cambedo",
+"c:raia:35"
+],
+[
+"a:recrutas",
+"c:couto:39"
+],
+[
+"a:folha"
+],
+[
+"a:lareira"
+],
+[
+"c:couto:6",
+"c:couto:8"
+],
+[
+"c:couto:0"
+],
+[
+"c:couto:12",
+"c:couto:15"
+],
+[
+"c:raia:4",
+"c:couto:16"
+],
+[
+"c:raia:10",
+"c:raia:0"
+]
+]
+}
