@@ -72,6 +72,13 @@ elif cmd == "move":                                       # move NAME UTC-time: 
     b = {k: t[k] for k in ("license", "embeddable", "publicStatsViewable") if k in t}
     call("PUT", "/youtube/v3/videos", part="status", body={"id": x["id"], "status": dict(b, privacyStatus="private", publishAt=a[1], selfDeclaredMadeForKids=False, containsSyntheticMedia=True)})
     x["at"] = a[1]; json.dump(u, open(D + "/uploaded.json", "w"), indent=1); print("MOVED", a)
+elif cmd == "replace":                                    # replace OLD NEW: removes a scheduled Short after Masab's yes, only once its successor is on YouTube
+    own(); u = J("uploaded.json"); old, new = u[a[0]], u[a[1]]; st = {v["id"]: v["status"] for v in call("GET", "/youtube/v3/videos", part="status", id=old["id"] + "," + new["id"])["items"]}
+    if new["id"] not in st or not st[new["id"]].get("publishAt") and st[new["id"]]["privacyStatus"] != "public":
+        raise SystemExit("the new one is not ready: nothing removed")
+    if st[old["id"]]["privacyStatus"] != "private":
+        raise SystemExit("the old one is already public: nothing removed")
+    call("DELETE", "/youtube/v3/videos", id=old["id"]); u["removed_" + a[0]] = u.pop(a[0]); json.dump(u, open(D + "/uploaded.json", "w"), indent=1); print("REMOVED", a[0], old["id"], "replaced by", a[1])
 elif cmd == "short":
     short(a[0])
 elif cmd == "verify":
