@@ -125,6 +125,41 @@ class Graphic:
             d.line((x, y, x, y - L * o if up else y + L * o), fill=GOLD + (a,), width=4); d.ellipse((x - 15, y - 15, x + 15, y + 15), fill=RED + (a,), outline=WHITE + (a,), width=4)
             an = "la" if i == 0 else "ra" if x > 1450 else "ma"; Y = y - L - 128 if up else y + L + 8; d.text((x, Y), q[0] if q else "", font=font("text", 56, 900), fill=GOLD + (a,), anchor=an); d.text((x, Y + 66), l, font=font("text", 38, 600), fill=WHITE + (a,), anchor=an)
 
+    def anos(s, d, t):
+        """sentences in years, limit of 25 marked"""
+        n = 0; X = lambda v: 130 + 1500 * v / 25; o = out3((t - .4) / .6); d.line((X(25), 270, X(25), 1000), fill=RED + (int(255 * o),), width=6); d.text((X(25) - 16, 262), "máximo: 25 anos", font=font("text", 36, 700), fill=(255, 120, 104, int(255 * o)), anchor="rs")
+        for x in s.a[1:]:
+            v, l = x.split(";"); v = float(v); o = out3((t - .7 - n * 1.5) / 1.2); y = 300 + n * 172
+            if o > 0:
+                d.text((130, y - 4), l, font=font("text", 40, 700), fill=WHITE + (int(255 * min(1, o * 3)),)); d.rounded_rectangle((130, y + 54, X(max(1, v * o)), y + 134), 8, fill=GOLD + (255,)); d.text((X(max(4.6, v * o)) - 24, y + 94), f"{v:g} anos".replace(".", ","), font=font("text", 54, 900), fill=INK + (255,), anchor="rm")
+            n += 1
+
+    def dias(s, d, t):
+        """days of the hunt from left to right: day;date;place"""
+        X = lambda v: 190 + 1540 * (v - 1) / 28; y = 610; g = ease((t - .4) / 4); e = 190 + 1540 * g; d.rectangle((190, y - 5, 1730, y + 5), fill=(255, 255, 255, 50)); d.rectangle((190, y - 5, e, y + 5), fill=RED + (255,))
+        for v in range(1, 30):
+            d.line((X(v), y - 14, X(v), y + 14), fill=(255, 255, 255, 90), width=2)
+        for i, q in enumerate(s.a[1:]):
+            v, w, l = q.split(";"); x = X(float(v)); o = out3((e - x + 10) / 80); a = int(255 * o)
+            if o <= 0:
+                continue
+            up = i % 2 == 0; Y = y - 270 if up else y + 150; d.line((x, y, x, y - 140 * o if up else y + 140 * o), fill=GOLD + (a,), width=4); d.ellipse((x - 14, y - 14, x + 14, y + 14), fill=RED + (a,), outline=WHITE + (a,), width=4)
+            an = "la" if x < 300 else "ra" if x > 1600 else "ma"; d.text((x, Y), w, font=font("text", 60, 900), fill=GOLD + (a,), anchor=an); d.text((x, Y + 70), l, font=font("text", 38, 600), fill=WHITE + (a,), anchor=an)
+
+    def rota(s, d, t):
+        """route between places on a close map: lat;lon;place;date"""
+        pts = [q.split(";") for q in s.a[1:]]; la, lo = [float(p[0]) for p in pts], [float(p[1]) for p in pts]; k = min(620 / (max(la) - min(la) + .12), 1100 / ((max(lo) - min(lo) + .2) * .757)); cy, cx = (max(la) + min(la)) / 2, (max(lo) + min(lo)) / 2
+        P = [(W / 2 - 60 + (b - cx) * .757 * k, 600 - (a - cy) * k) for a, b in zip(la, lo)]
+        for i in range(1, len(P)):
+            o = ease((t - .5 - i * 1.1) / 1); (x0, y0), (x1, y1) = P[i - 1], P[i]; n = int(26 * o)
+            for q in range(n):
+                if q % 2 == 0:
+                    d.line((x0 + (x1 - x0) * q / 26, y0 + (y1 - y0) * q / 26, x0 + (x1 - x0) * (q + 1) / 26, y0 + (y1 - y0) * (q + 1) / 26), fill=(255, 96, 76, 255), width=8)
+        for i, ((x, y), p) in enumerate(zip(P, pts)):
+            o = out3((t - .5 - i * 1.1) / .5); a = int(255 * o)
+            if o > 0:
+                d.ellipse((x - 20, y - 20, x + 20, y + 20), fill=RED + (a,), outline=WHITE + (a,), width=5); r = x < W / 2 and i % 2 == 1 and i != len(P) - 1; Y = y + 26 if i % 2 else y - 116; Y = y + 30 if i == 0 else Y; d.text((x, Y), p[2], font=font("text", 46, 800), fill=WHITE + (a,), anchor="ma", stroke_width=4, stroke_fill=INK + (a,)); d.text((x, Y + 50), p[3], font=font("text", 36, 700), fill=GOLD + (a,), anchor="ma", stroke_width=3, stroke_fill=INK + (a,))
+
     def earth(s, d, t):
         cols = [(126, 98, 66), (150, 116, 78), (104, 84, 62), (134, 106, 80), (92, 74, 58)]; rows = s.a[1:-1]; n = len(rows); y0, y1 = 270, 960; h = (y1 - y0 - 170) / n
         d.polygon([(130, y0), (560, y0 - 20), (640, y1), (130, y1)], fill=(84, 92, 100, 255))
