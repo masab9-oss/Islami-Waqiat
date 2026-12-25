@@ -5,9 +5,9 @@ import numpy as np, soundfile as sf, torch
 from voxcpm import VoxCPM
 from faster_whisper import WhisperModel
 P, T = int(sys.argv[1][0]), int(sys.argv[1][1])
-D = os.path.dirname(os.path.abspath(__file__)); V = D + "/voice_parts"; os.makedirs(V, exist_ok=True)
-lines = [s["hi"] for s in json.load(open(D + "/joota.json"))["shots"]][P * 6:P * 6 + 6]
-subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", D + "/voice_ref.mp3", "-ac", "1", "ref.wav"])
+D = os.path.dirname(os.path.abspath(__file__)); R = D; D += "/" + os.environ["STORY"]; V = D + "/voice_parts"; os.makedirs(V, exist_ok=True)
+lines = [s["hi"] for s in json.load(open(D + "/story.json"))["shots"]][P * 6:P * 6 + 6]
+subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", R + "/voice_ref.mp3", "-ac", "1", "ref.wav"])
 torch.manual_seed(11 + T); t0 = time.time()
 m = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False); sr = m.tts_model.sample_rate
 a = np.asarray(m.generate(text=" ".join(lines), cfg_value=2.0, inference_timesteps=10, reference_wav_path="ref.wav"), np.float32)

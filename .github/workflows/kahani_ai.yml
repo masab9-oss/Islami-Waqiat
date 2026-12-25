@@ -1,15 +1,17 @@
 name: Kahani AI story test (build only, no upload)
-# branch sabaq-namuna: "story" = pics | voice | send (sends kahani/sabaq/namuna.mp4 to Telegram); "send" = pictures to remake
+# branch sabaq-namuna: "name" = folder kahani/sabaq/NAME (made by stories.py); "story" = pics | voice | send (sends kahani/sabaq/namuna.mp4 to Telegram); "send" = pictures to remake
 on:
   workflow_dispatch:
     inputs:
       story: {default: pics}
       send: {default: ""}
+      name: {default: "sona"}
 jobs:
   k:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions: {contents: write}
+    env: {STORY: "${{ inputs.name }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -47,7 +49,7 @@ jobs:
           git config user.name "kahani-bot"; git config user.email "actions@github.com"
           git add kahani/sabaq && git diff --cached --quiet && exit 0
           git commit -qm "sabaq: save ${{ inputs.story }}"
-          for n in 1 2 3; do git push -q && break; git pull -q --rebase -X theirs; done
+          for n in 1 2 3 4 5 6 7 8; do git push -q && break; sleep $((RANDOM % 9)); git pull -q --rebase -X theirs; done
       - if: inputs.story == 'send'
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -55,7 +57,7 @@ jobs:
         run: |
           curl -s --max-time 600 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
             --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
-            --form-string "caption=$(cat kahani/sabaq/caption.txt)" -F "video=@kahani/sabaq/namuna.mp4" \
+            --form-string "caption=$(cat kahani/sabaq/$STORY/caption.txt)" -F "video=@kahani/sabaq/$STORY/video.mp4" \
             | python3 -c "import json,sys;r=json.load(sys.stdin);print('RESULT sent',r.get('ok'),r.get('description'));sys.exit(0 if r.get('ok') else 1)"
       - uses: actions/upload-artifact@v4
         if: always() && (inputs.story == 'pics' || inputs.story == 'voice')

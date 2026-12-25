@@ -36,15 +36,16 @@ if sys.argv[1] == "pic":
     open(D + "live_picture.jpg", "wb").write(requests.get(u["url"], timeout=60).content)   # read back what the page shows now
 if sys.argv[1] == "post":     # schedules the approved video; only after Masab's yes. POST_AT = 2026-12-25T15:00:00Z
     import datetime as dt, json, subprocess, fb_gate, yt_upload as Y
-    vid = os.path.dirname(D[:-1]) + "/namuna.mp4"; cap = open(os.path.dirname(D[:-1]) + "/fb_caption.txt", encoding="utf-8").read().strip()
+    ST = os.environ["STORY"]; B = os.path.dirname(D[:-1]) + "/" + ST; log = B + "/posted.json"
+    vid = B + "/video.mp4"; cap = open(B + "/fb_caption.txt", encoding="utf-8").read().strip()
     at = dt.datetime.fromisoformat(os.environ["POST_AT"].replace("Z", "+00:00"))
     bad = fb_gate.check(vid, cap)
     if at.timestamp() < time.time() + 20 * 60: bad.append("time is too soon")
-    if os.path.exists(D + "posted.json"): bad.append("already scheduled")
+    if os.path.exists(log): bad.append("already scheduled")
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", vid]))
     print("RESULT check", f"{dur:.1f}s", at.isoformat(), bad or "OK", flush=True)
     if bad: sys.exit(1)
-    a = {"page_id": PAGE, "file_url": f"https://raw.githubusercontent.com/masab9-oss/Islami-Waqiat/{os.environ['GITHUB_SHA']}/kahani/sabaq/namuna.mp4",
+    a = {"page_id": PAGE, "file_url": f"https://raw.githubusercontent.com/masab9-oss/Islami-Waqiat/{os.environ['GITHUB_SHA']}/kahani/sabaq/{ST}/video.mp4",
          "description": cap, "title": cap.split("\n")[0], "scheduled_publish_time": int(at.timestamp())}
     slug, a = ("FACEBOOK_PUBLISH_PAGE_REEL", {**a, "video_state": "SCHEDULED"}) if dur <= 90 else ("FACEBOOK_CREATE_VIDEO_POST", {**a, "published": False})
     out = Y.tool("COMPOSIO_MULTI_EXECUTE_TOOL", {"tools": [{"tool_slug": slug, "arguments": a}], "sync_response_to_workbench": False, "thought": "Schedule the video on its page"})
@@ -52,9 +53,10 @@ if sys.argv[1] == "post":     # schedules the approved video; only after Masab's
     print("RESULT post", json.dumps(r)[:400], flush=True)
     d = r.get("data") or {}; i = d.get("id") or d.get("video_id") or (d.get("data") or {}).get("id")
     if not i: sys.exit(1)
-    json.dump({"id": i, "at": os.environ["POST_AT"]}, open(D + "posted.json", "w")); time.sleep(20)
+    json.dump({"id": i, "at": os.environ["POST_AT"]}, open(log, "w")); time.sleep(20)
     print("RESULT now", requests.get(G + str(i), params={"access_token": tok, "fields": "published,scheduled_publish_time,status,length"}, timeout=60).json())
 if sys.argv[1] == "look":     # reads the scheduled/published video back
     import json
-    i = json.load(open(D + "posted.json"))["id"]
-    print("RESULT video", requests.get(G + str(i), params={"access_token": tok, "fields": "published,scheduled_publish_time,status,length,permalink_url,views"}, timeout=60).json())
+    import glob
+    for f in sorted(glob.glob(os.path.dirname(D[:-1]) + "/*/posted.json")):
+        i = json.load(open(f))["id"]; print("RESULT video", f.split("/")[-2], requests.get(G + str(i), params={"access_token": tok, "fields": "published,scheduled_publish_time,status,length,permalink_url,views"}, timeout=60).json())

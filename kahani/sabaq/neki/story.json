@@ -1,0 +1,306 @@
+{
+ "title": "Neki nikli, sirf ek?",
+ "look": "warm 2D storybook cartoon illustration, clean dark outlines, people have simple friendly round faces with small dot eyes, objects and buildings are ordinary lifeless things without any eyes or faces, soft painted light and shadow, rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark",
+ "cast": {
+  "tajir": "a well-dressed 50-year-old trader man with a neat grey-black beard, brown skin, plain old-Arabian desert clothes: deep maroon robe with a wide golden-yellow belt, cream cloth turban",
+  "naukar": "a young 20-year-old servant man without a beard, brown skin, plain old-Arabian desert clothes: simple grey robe, small brown cloth turban",
+  "gareeb": "a very thin 45-year-old poor man with a short messy beard, brown skin, plain old-Arabian desert clothes: patched light-brown robe, no shoes, bare head with short hair",
+  "larka": "a clean-shaven 22-year-old Pakistani young man with short black hair, plain teal t-shirt and grey trousers",
+  "dost": "a thin 23-year-old Pakistani young man with curly black hair and a light stubble beard, faded mustard-yellow shirt and brown trousers"
+ },
+ "shots": [
+  {
+   "text": "Hisaab hua. Neki nikli, sirf ek.",
+   "hi": "हिसाब हुआ. नेकी निकली, सिर्फ़ एक.",
+   "prompts": [
+    "an old brass balance scale on a stone table, one small golden glowing seed in one pan, the other pan empty, dark background, one ray of light"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.35
+    ]
+   ],
+   "ref": "Sahih Muslim 1561, Bukhari 2078"
+  },
+  {
+   "text": "Sirf ek? To phir kya hua?",
+   "hi": "सिर्फ़ एक? तो फिर क्या हुआ?",
+   "prompts": [
+    "extreme close-up of one tiny golden glowing seed lying in the pan of an old brass balance scale, dark background"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Woh ek ameer taajir tha. Logon ko udhaar deta tha.",
+   "hi": "वो एक अमीर ताजिर था. लोगों को उधार देता था.",
+   "prompts": [
+    "{tajir} standing in his old market shop full of cloth rolls, sacks of grain and brass pots",
+    "{tajir} putting a small leather pouch of coins into the hands of {gareeb} in an old market shop"
+   ],
+   "sfx": [
+    [
+     "walk",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Muslim 1561, Bukhari 2078"
+  },
+  {
+   "text": "Us ke naukar wasooli ke liye jaate.",
+   "hi": "उस के नौकर वसूली के लिए जाते.",
+   "prompts": [
+    "{naukar} walking through a narrow old desert town lane with an empty leather bag over his shoulder"
+   ],
+   "sfx": [
+    [
+     "walk",
+     0.35
+    ]
+   ],
+   "ref": "Sahih Muslim 1561, Bukhari 2078"
+  },
+  {
+   "text": "Kabhi darwaze par aisa aadmi milta, jis ki jeb khaali hoti.",
+   "hi": "कभी दरवाज़े पर ऐसा आदमी मिलता, जिस की जेब ख़ाली होती.",
+   "prompts": [
+    "{gareeb} standing at the broken wooden door of his small mud-brick house, eyes lowered in shame, showing his two empty palms to {naukar}"
+   ],
+   "sfx": [
+    [
+     "door",
+     0.3
+    ]
+   ],
+   "ref": "Sahih Muslim 1561, Bukhari 2078"
+  },
+  {
+   "text": "Taajir ne keh rakha tha, tangdast mile, to use chhod dena.",
+   "hi": "ताजिर ने कह रखा था, तंगदस्त मिले, तो उसे छोड़ देना.",
+   "prompts": [
+    "{tajir} in his shop, one hand on the shoulder of {naukar}, speaking to him kindly"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 1561, Bukhari 2078"
+  },
+  {
+   "text": "Shayad Allah hamein bhi chhod de.",
+   "hi": "शायद अल्लाह हमें भी छोड़ दे.",
+   "prompts": [
+    "{tajir} alone at the window of his shop in the evening, looking up at the sky, hopeful humble face"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 1561, Bukhari 2078"
+  },
+  {
+   "text": "Bas. Itni si baat thi.",
+   "hi": "बस. इतनी सी बात थी.",
+   "prompts": [
+    "{gareeb} sitting on his doorstep, a hand on his heart, crying and smiling with relief, evening light"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Muslim 1561, Bukhari 2078"
+  },
+  {
+   "text": "Phir ek din, taajir duniya se chala gaya.",
+   "hi": "फिर एक दिन, ताजिर दुनिया से चला गया.",
+   "prompts": [
+    "an old market shop with closed wooden shutters at dusk, one unlit oil lamp in front, empty lane, nobody around"
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Muslim 1561, Bukhari 2078"
+  },
+  {
+   "text": "Us ka hisaab hua. Aur koi bhalai na mili. Bas yahi naram dili.",
+   "hi": "उस का हिसाब हुआ. और कोई भलाई न मिली. बस यही नरम दिली.",
+   "prompts": [
+    "a big old closed plain leather book on a stone table, dark empty background, one soft ray of light on it, nobody around",
+    "an old brass balance scale tipping down on one side where one small golden glowing seed lies, soft light growing, nobody around"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.25
+    ]
+   ],
+   "ref": "Sahih Muslim 1561, Bukhari 2078"
+  },
+  {
+   "text": "Allah ne farmaya, narmi ke haqdaar to hum us se zyada hain. Ise chhod do.",
+   "hi": "अल्लाह ने फ़रमाया, नरमी के हक़दार तो हम उस से ज़्यादा हैं. इसे छोड़ दो.",
+   "prompts": [
+    "vast night sky over a calm desert slowly turning into golden sunrise, soft clouds opening, wide peaceful view, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 1561, Bukhari 2078"
+  },
+  {
+   "text": "Aur Allah ne use maaf kar diya.",
+   "hi": "और अल्लाह ने उसे माफ़ कर दिया.",
+   "prompts": [
+    "a wide green peaceful garden valley with a clear stream and flowering trees in golden morning light, no people, no buildings"
+   ],
+   "sfx": [
+    [
+     "win",
+     0.25
+    ]
+   ],
+   "ref": "Sahih Muslim 1561, Bukhari 2078"
+  },
+  {
+   "text": "Ab yeh suno. Aaj, tumhara ek dost. Teen mahine pehle us ne udhaar liya tha.",
+   "hi": "अब ये सुनो. आज, तुम्हारा एक दोस्त. तीन महीने पहले उस ने उधार लिया था.",
+   "prompts": [
+    "{larka} handing a few plain folded banknotes to {dost} at a roadside tea stall in a modern Pakistani street, no signs",
+    "{larka} sitting alone at a small tea stall table with two glasses of tea, the chair opposite empty"
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Ab woh tumhara phone nahin uthata.",
+   "hi": "अब वो तुम्हारा फ़ोन नहीं उठाता.",
+   "prompts": [
+    "{larka} in his room with a phone at his ear, annoyed frown, waiting"
+   ],
+   "sfx": [
+    [
+     "bell",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Tum sochte ho, bhaag raha hai.",
+   "hi": "तुम सोचते हो, भाग रहा है.",
+   "prompts": [
+    "{larka} sitting on his bed with crossed arms, angry face, phone lying beside him"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Woh bazaar mein tumhein dekh kar raasta badal leta hai. Sharam se.",
+   "hi": "वो बाज़ार में तुम्हें देख कर रास्ता बदल लेता है. शर्म से.",
+   "prompts": [
+    "{dost} hiding behind a fruit cart in a modern Pakistani market street, head low, ashamed, while {larka} walks past far behind, no signs"
+   ],
+   "sfx": [
+    [
+     "walk",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Us ki naukri ja chuki hai. Us ne kisi ko bataya nahin.",
+   "hi": "उस की नौकरी जा चुकी है. उस ने किसी को बताया नहीं.",
+   "prompts": [
+    "{dost} sitting at night on the steps outside his small house, an empty wallet open in his hands, very sad"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Paise nahin chhod sakte? Koi baat nahin. Waqt to de sakte ho.",
+   "hi": "पैसे नहीं छोड़ सकते? कोई बात नहीं. वक़्त तो दे सकते हो.",
+   "prompts": [
+    "{larka} standing on his balcony in the evening, phone in his hand, his angry face turning soft and thoughtful"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Yeh qissa Nabi ﷺ ne sunaya tha.",
+   "hi": "ये क़िस्सा नबी सल्लल्लाहु अलैहि वसल्लम ने सुनाया था.",
+   "prompts": [
+    "a peaceful old desert town with date palms at sunrise, soft golden sky, wide view, no people"
+   ],
+   "sfx": [
+    [
+     "birds",
+     0.15
+    ]
+   ],
+   "ref": "Sahih Muslim 1561, Bukhari 2078"
+  },
+  {
+   "text": "To aaj ek message likho. Jab aasani ho, de dena. Fikar mat karo.",
+   "hi": "तो आज एक मैसेज लिखो. जब आसानी हो, दे देना. फ़िक्र मत करो.",
+   "prompts": [
+    "{larka} typing on his phone with both thumbs, gentle smile, sitting at a window in evening light, the back of the phone towards us"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Das second lagenge. Aur kisi ko raat ki neend mil jayegi.",
+   "hi": "दस सेकंड लगेंगे. और किसी को रात की नींद मिल जाएगी.",
+   "prompts": [
+    "{dost} looking at his phone at night with tears in his eyes and a relieved smile, soft phone light on his face",
+    "{dost} asleep peacefully in his bed, phone beside him, moonlight"
+   ],
+   "sfx": [
+    [
+     "bell",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Aur kal, jab hisaab tumhara ho,",
+   "hi": "और कल, जब हिसाब तुम्हारा हो,",
+   "prompts": [
+    "an old brass balance scale on a stone table, both pans empty, soft morning light, nobody around"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "shayad tumhare saath bhi narmi ho.",
+   "hi": "शायद तुम्हारे साथ भी नरमी हो.",
+   "prompts": [
+    "{larka} and {dost} laughing together with two glasses of tea at a roadside tea stall, golden evening, no signs"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Ab batao. Neki nikli, sirf ek. Kya woh kam thi?",
+   "hi": "अब बताओ. नेकी निकली, सिर्फ़ एक. क्या वो कम थी?",
+   "prompts": [
+    "an old brass balance scale standing on a rock at golden sunrise, one small golden glowing seed in the lower pan, wide sky, nobody around"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.3
+    ]
+   ]
+  }
+ ]
+}

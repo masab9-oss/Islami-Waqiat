@@ -1,5 +1,5 @@
 """Joins pictures + voice + effects: square picture on black, title above, word-by-word Roman Urdu captions below.
-render.py OUT.mp4"""
+STORY=name render.py OUT.mp4"""
 import difflib, json, math, os, re, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -44,7 +44,8 @@ def word_starts(hi, n_out, heard, sec):
     return [float(np.interp(k / n_out, px, py)) for k in range(n_out)]
 
 def main(out):
-    st = json.load(open(D + "/joota.json")); meta = json.load(open(D + "/voice/words.json"))
+    D = os.path.join(globals()["D"], os.environ["STORY"])
+    st = json.load(open(D + "/story.json")); meta = json.load(open(D + "/voice/words.json"))
     t, segs, tr, words = .15, [], [], []
     for i, (s, m) in enumerate(zip(st["shots"], meta)):
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{D}/voice/{i:02d}.wav", "-af", "loudnorm=I=-17:TP=-2:LRA=7", "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
@@ -59,7 +60,7 @@ def main(out):
     fx = sfx.mix(n, segs, st["shots"], [["drone", .025]])
     env = np.convolve(np.abs(voice) > .02, np.ones(SR // 5) / (SR // 5), "same")
     mix = np.clip(voice + fx * (1 - .35 * np.clip(env * 3, 0, 1)) * .7, -1, 1)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "/tmp/mix.wav"], input=mix.astype(np.float32).tobytes(), check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", f"/tmp/mix_{os.environ['STORY']}.wav"], input=mix.astype(np.float32).tobytes(), check=True)
     # pictures over time
     cuts = []
     for i, s in enumerate(st["shots"]):
@@ -69,7 +70,8 @@ def main(out):
     big = {c[1]: Image.open(f"{D}/pics/{c[1]}.jpg").convert("RGB").resize((1260, 1260), Image.LANCZOS) for c in cuts}
     # fixed layer: title
     base = Image.new("RGB", (W, H)); d = ImageDraw.Draw(base)
-    parts, f = [("Jannat", YEL), (" ki qeemat?", WHT)], F(66)
+    one, rest = st["title"].split(" ", 1); parts, f = [(one, YEL), (" " + rest, WHT)], F(66)
+    while sum(d.textlength(p, font=f) for p, _ in parts) > 960: f = F(f.size - 2)
     x = (W - sum(d.textlength(p, font=f) for p, _ in parts)) / 2
     for p, c in parts: d.text((x, TOP - 110), p, font=f, fill=c); x += d.textlength(p, font=f)
     # caption strips, one per (phrase, active word)
@@ -102,7 +104,7 @@ def main(out):
     for i, s in enumerate(st["shots"]):
         if s.get("ref"):
             im = Image.new("RGB", (W, 60)); ImageDraw.Draw(im).text((W / 2, 30), s["ref"], font=F(30), fill=(165, 165, 165), anchor="mm"); tag[i] = im
-    ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", "/tmp/mix.wav", "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", f"/tmp/mix_{os.environ['STORY']}.wav", "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     for fr in range(int(total * FPS)):
         tt = fr / FPS; n = max(k for k, c in enumerate(cuts) if c[0] <= tt or k == 0)
         a, b = cuts[n][0], cuts[n + 1][0] if n + 1 < len(cuts) else total; p = min(1, max(0, (tt - a) / (b - a))); e = .5 - .5 * math.cos(math.pi * p) if b - a < 3 else p

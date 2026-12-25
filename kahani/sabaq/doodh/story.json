@@ -1,0 +1,299 @@
+{
+ "title": "Poori raat kyun khada raha?",
+ "look": "warm 2D storybook cartoon illustration, clean dark outlines, people have simple friendly round faces with small dot eyes, objects and buildings are ordinary lifeless things without any eyes or faces, soft painted light and shadow, rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark",
+ "cast": {
+  "charwaha": "a lean 35-year-old shepherd man with a short black beard, brown skin, plain old-Arabian desert clothes: brown robe, light sand-coloured cloth turban",
+  "dost1": "a tall 40-year-old man with a long black beard, brown skin, plain old-Arabian desert clothes: dark blue robe, white cloth turban",
+  "dost2": "a young 25-year-old man with a thin moustache and short beard, brown skin, plain old-Arabian desert clothes: rust-red robe, brown cloth turban",
+  "larka": "a clean-shaven 22-year-old Pakistani young man with short black hair, plain teal t-shirt and grey trousers",
+  "ammi": "a gentle 55-year-old Pakistani mother in a plain cream shalwar kameez, her hair fully covered by a large soft-pink dupatta"
+ },
+ "shots": [
+  {
+   "text": "Woh poori raat khada raha. Haath mein doodh.",
+   "hi": "वो पूरी रात खड़ा रहा. हाथ में दूध.",
+   "prompts": [
+    "{charwaha} standing still at night in a small mud-brick room lit by one oil lamp, holding a wooden bowl of white milk in both hands, moonlight through a small window"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.3
+    ]
+   ],
+   "ref": "Sahih Bukhari 5974"
+  },
+  {
+   "text": "Poori raat? Kyun?",
+   "hi": "पूरी रात? क्यों?",
+   "prompts": [
+    "close-up of two brown-skinned hands holding a plain wooden bowl full of white milk, dark room, soft oil lamp light"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Teen aadmi safar mein the. Baarish aayi, to ek ghaar mein chale gaye.",
+   "hi": "तीन आदमी सफ़र में थे. बारिश आई, तो एक ग़ार में चले गए.",
+   "prompts": [
+    "{charwaha}, {dost1} and {dost2} walking together quickly on a rocky mountain path in heavy rain, dark clouds",
+    "{charwaha}, {dost1} and {dost2} entering a large dark cave in a rocky mountain, rain outside"
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.25
+    ]
+   ],
+   "ref": "Sahih Bukhari 5974"
+  },
+  {
+   "text": "Upar se chattan giri. Raasta band.",
+   "hi": "ऊपर से चट्टान गिरी. रास्ता बंद.",
+   "prompts": [
+    "a huge grey boulder rolling down a rocky mountain in the rain, dust and small stones flying, nobody around",
+    "{charwaha}, {dost1} and {dost2} inside a dark cave, pushing with their hands against a huge grey boulder that blocks the entrance, only thin light at its edges"
+   ],
+   "sfx": [
+    [
+     "door",
+     0.7
+    ]
+   ],
+   "ref": "Sahih Bukhari 5974"
+  },
+  {
+   "text": "Ek bola, apni koi neki yaad karo, aur Allah se dua maango.",
+   "hi": "एक बोला, अपनी कोई नेकी याद करो, और अल्लाह से दुआ माँगो.",
+   "prompts": [
+    "{charwaha}, {dost1} and {dost2} sitting on the ground in a dark cave, their open palms raised in prayer, thin light on their faces"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 5974"
+  },
+  {
+   "text": "Pehle aadmi ko apni ek raat yaad aayi.",
+   "hi": "पहले आदमी को अपनी एक रात याद आई.",
+   "prompts": [
+    "close-up of {charwaha} in a dark cave, eyes closed, open palms raised in prayer, a thin ray of light on his face"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Bukhari 5974"
+  },
+  {
+   "text": "Us ke maa baap boodhe the. Woh pehle unhein doodh pilata, phir apne bachchon ko.",
+   "hi": "उस के माँ बाप बूढ़े थे. वो पहले उन्हें दूध पिलाता, फिर अपने बच्चों को.",
+   "prompts": [
+    "{charwaha} kneeling and giving a wooden bowl of milk to his very old father with a white beard who sits on a floor mattress, beside his very old mother whose hair is fully covered by a big grey shawl, cosy mud-brick room",
+    "two small children, a boy and a girl of five with a headscarf, sitting on a mat in a mud-brick room and drinking milk from small wooden bowls, happy"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 5974"
+  },
+  {
+   "text": "Ek din chaara bahut door mila. Woh der se ghar pahuncha.",
+   "hi": "एक दिन चारा बहुत दूर मिला. वो देर से घर पहुँचा.",
+   "prompts": [
+    "{charwaha} walking home with a small flock of white sheep on a hill path at night, big moon, a small village far away"
+   ],
+   "sfx": [
+    [
+     "walk",
+     0.3
+    ]
+   ],
+   "ref": "Sahih Bukhari 5974"
+  },
+  {
+   "text": "Doodh le kar aaya, to maa baap so chuke the.",
+   "hi": "दूध ले कर आया, तो माँ बाप सो चुके थे.",
+   "prompts": [
+    "{charwaha} standing in a doorway with a wooden bowl of milk, looking at his old father with a white beard and his old mother with a covered head, both asleep under blankets on floor mattresses, dim oil lamp"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 5974"
+  },
+  {
+   "text": "Us ne jagaya nahin. Bachche bhooke ro rahe the. Par pehle maa baap.",
+   "hi": "उस ने जगाया नहीं. बच्चे भूखे रो रहे थे. पर पहले माँ बाप.",
+   "prompts": [
+    "{charwaha} standing with a wooden bowl of milk held up at his chest, two small children in long simple clothes sitting at his feet and crying, dim mud-brick room at night"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Bukhari 5974"
+  },
+  {
+   "text": "Woh sirhane khada raha. Pyala haath mein. Yahan tak ke subah ho gayi.",
+   "hi": "वो सिरहाने खड़ा रहा. प्याला हाथ में. यहाँ तक कि सुबह हो गई.",
+   "prompts": [
+    "{charwaha} standing beside two sleeping old people under blankets, very tired eyes, still holding a wooden bowl of milk, night, moon in the small window",
+    "{charwaha} in the same mud-brick room still standing with a wooden bowl of milk, first orange sunrise light falling through the window on his tired gentle face"
+   ],
+   "sfx": [
+    [
+     "birds",
+     0.15
+    ]
+   ],
+   "ref": "Sahih Bukhari 5974"
+  },
+  {
+   "text": "Us ne kaha, ya Allah, yeh sirf tere liye tha. Aur chattan hil gayi. Aasmaan nazar aaya.",
+   "hi": "उस ने कहा, या अल्लाह, ये सिर्फ़ तेरे लिए था. और चट्टान हिल गई. आसमान नज़र आया.",
+   "prompts": [
+    "{charwaha} in a dark cave with open palms raised, tears in his eyes",
+    "view from inside a dark cave: a huge grey boulder at the entrance has moved a little, a gap shows bright blue sky, sunrays with dust, nobody around"
+   ],
+   "sfx": [
+    [
+     "win",
+     0.25
+    ]
+   ],
+   "ref": "Sahih Bukhari 5974"
+  },
+  {
+   "text": "Phir baaqi do ne bhi dua ki, aur poora raasta khul gaya.",
+   "hi": "फिर बाक़ी दो ने भी दुआ की, और पूरा रास्ता खुल गया.",
+   "prompts": [
+    "{charwaha}, {dost1} and {dost2} walking out of a mountain cave into bright sunlight, relieved and smiling, green valley after rain"
+   ],
+   "sfx": [
+    [
+     "birds",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Bukhari 5974"
+  },
+  {
+   "text": "Ab yeh suno. Raat ke das baje. Ammi ka phone aata hai.",
+   "hi": "अब ये सुनो. रात के दस बजे. अम्मी का फ़ोन आता है.",
+   "prompts": [
+    "{larka} sitting on a sofa at night in a modern room, laptop on his knees, looking sideways at a ringing smartphone with a plain glowing screen on the table"
+   ],
+   "sfx": [
+    [
+     "bell",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Tum screen dekhte ho. Baad mein kar loonga.",
+   "hi": "तुम स्क्रीन देखते हो. बाद में कर लूँगा.",
+   "prompts": [
+    "{larka} turning his smartphone face down on the table with one hand, his eyes already on his laptop, night"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Udhar woh phone haath mein liye baithi hai. Shayad ab kar le.",
+   "hi": "उधर वो फ़ोन हाथ में लिए बैठी है. शायद अब कर ले.",
+   "prompts": [
+    "{ammi} sitting alone on the edge of a bed in a simple room at night, holding a phone in both hands and looking at it, hopeful and a little sad"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Unhein kuch chahiye nahin tha. Bas tumhari awaaz.",
+   "hi": "उन्हें कुछ चाहिए नहीं था. बस तुम्हारी आवाज़.",
+   "prompts": [
+    "{ammi} at a small dining table with two plates and covered pots, one chair empty, soft lamp, looking towards the door"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Kabhi woh bhi poori raat jaagi thi. Jab tumhein bukhaar tha.",
+   "hi": "कभी वो भी पूरी रात जागी थी. जब तुम्हें बुख़ार था.",
+   "prompts": [
+    "a young Pakistani mother in a plain cream shalwar kameez, her hair fully covered by a soft-pink dupatta, sitting at night beside the bed of her sick sleeping six-year-old son, putting a wet white cloth on his forehead, small lamp"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Yeh qissa Nabi ﷺ ne sunaya. Ek raat ki khidmat, aur chattan hil gayi.",
+   "hi": "ये क़िस्सा नबी सल्लल्लाहु अलैहि वसल्लम ने सुनाया. एक रात की ख़िदमत, और चट्टान हिल गई.",
+   "prompts": [
+    "a huge grey boulder beside the open entrance of a mountain cave, morning sun, green grass and small flowers after rain, no people"
+   ],
+   "sfx": [
+    [
+     "birds",
+     0.15
+    ]
+   ],
+   "ref": "Sahih Bukhari 5974"
+  },
+  {
+   "text": "Tum se poori raat nahin maangi gayi. Sirf do minute.",
+   "hi": "तुम से पूरी रात नहीं माँगी गई. सिर्फ़ दो मिनट.",
+   "prompts": [
+    "{larka} standing at his window at night, looking thoughtfully at the phone in his hand"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Abhi call karo. Kuch kaam na ho, tab bhi.",
+   "hi": "अभी कॉल करो. कुछ काम न हो, तब भी.",
+   "prompts": [
+    "{larka} smiling warmly with a phone at his ear, sitting on his sofa",
+    "{ammi} with a phone at her ear, laughing with happy tears in her eyes, warm lamp light"
+   ],
+   "sfx": [
+    [
+     "bell",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Aur agar woh is duniya mein nahin, to unke liye dua kar do.",
+   "hi": "और अगर वो इस दुनिया में नहीं, तो उनके लिए दुआ कर दो.",
+   "prompts": [
+    "{larka} sitting on a prayer rug at dawn, open palms raised in prayer, soft light through the window"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Kyunke ek din phone to hoga, magar us taraf koi nahin.",
+   "hi": "क्योंकि एक दिन फ़ोन तो होगा, मगर उस तरफ़ कोई नहीं.",
+   "prompts": [
+    "an empty bed with a neatly folded soft-pink cloth on it and an old phone lying beside it, quiet room, evening light, nobody around"
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.15
+    ]
+   ]
+  },
+  {
+   "text": "Ab batao. Woh poori raat kyun khada raha?",
+   "hi": "अब बताओ. वो पूरी रात क्यों खड़ा रहा?",
+   "prompts": [
+    "a plain wooden bowl full of white milk on a small window sill of a mud-brick room at sunrise, golden light, nobody around"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.3
+    ]
+   ]
+  }
+ ]
+}

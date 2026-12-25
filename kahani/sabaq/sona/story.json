@@ -1,0 +1,301 @@
+{
+ "title": "Sona kis ka tha?",
+ "look": "warm 2D storybook cartoon illustration, clean dark outlines, people have simple friendly round faces with small dot eyes, objects and buildings are ordinary lifeless things without any eyes or faces, soft painted light and shadow, rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark",
+ "cast": {
+  "khareedar": "a lean 35-year-old man with a short black beard, brown skin, plain old-Arabian desert clothes: rust-orange robe, cream cloth turban",
+  "malik": "a stout 50-year-old man with a full grey beard, brown skin, plain old-Arabian desert clothes: dark green robe, brown cloth turban",
+  "larka": "a clean-shaven 22-year-old Pakistani young man with short black hair, plain teal t-shirt and grey trousers",
+  "baap": "a worried 40-year-old Pakistani father with a black moustache, plain light-blue shalwar kameez"
+ },
+ "shots": [
+  {
+   "text": "Zameen se sona nikla. Ab yeh kis ka hai?",
+   "hi": "ज़मीन से सोना निकला. अब ये किस का है?",
+   "prompts": [
+    "a round old clay jar full of shining gold coins, half buried in freshly dug brown earth, a wooden spade beside it, golden sunlight, nobody around"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.35
+    ]
+   ]
+  },
+  {
+   "text": "Kharidne wale ka?",
+   "hi": "ख़रीदने वाले का?",
+   "prompts": [
+    "{khareedar} standing on dry farm land, pointing at his own chest with a puzzled face, a round clay jar of gold at his feet"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Ya bechne wale ka?",
+   "hi": "या बेचने वाले का?",
+   "prompts": [
+    "{malik} standing in front of an old mud-brick house, raising both eyebrows, palms open"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Ek aadmi ne zameen khareedi. Khodi, to andar se ghara nikla.",
+   "hi": "एक आदमी ने ज़मीन ख़रीदी. खोदी, तो अंदर से घड़ा निकला.",
+   "prompts": [
+    "{khareedar} digging dry farm land with a wooden spade, date palms far behind, morning",
+    "{khareedar} kneeling in a dug hole and lifting out a big closed round clay jar covered with earth, astonished"
+   ],
+   "sfx": [
+    [
+     "walk",
+     0.3
+    ]
+   ],
+   "ref": "Sahih Bukhari 3472"
+  },
+  {
+   "text": "Ghara sone se bhara hua tha.",
+   "hi": "घड़ा सोने से भरा हुआ था.",
+   "prompts": [
+    "close-up looking down into the wide mouth of an old clay jar full of plain shining gold coins, warm golden glow"
+   ],
+   "sfx": [
+    [
+     "win",
+     0.25
+    ]
+   ],
+   "ref": "Sahih Bukhari 3472"
+  },
+  {
+   "text": "Woh chup rehta, to kisi ko pata na chalta.",
+   "hi": "वो चुप रहता, तो किसी को पता न चलता.",
+   "prompts": [
+    "{khareedar} alone in a wide empty field at dusk, holding the clay jar of gold close to him, looking around over his shoulder"
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.15
+    ]
+   ],
+   "ref": "Sahih Bukhari 3472"
+  },
+  {
+   "text": "Par woh seedha bechne wale ke paas gaya.",
+   "hi": "पर वो सीधा बेचने वाले के पास गया.",
+   "prompts": [
+    "{khareedar} walking on a village path between mud-brick houses, carrying a big round clay jar in both arms, determined face"
+   ],
+   "sfx": [
+    [
+     "walk",
+     0.35
+    ]
+   ],
+   "ref": "Sahih Bukhari 3472"
+  },
+  {
+   "text": "Yeh lo apna sona. Maine sirf zameen khareedi thi, sona nahin.",
+   "hi": "ये लो अपना सोना. मैंने सिर्फ़ ज़मीन ख़रीदी थी, सोना नहीं.",
+   "prompts": [
+    "{khareedar} at the wooden door of a mud-brick house, holding out a clay jar full of gold coins to {malik}, who looks very surprised"
+   ],
+   "sfx": [
+    [
+     "door",
+     0.3
+    ]
+   ],
+   "ref": "Sahih Bukhari 3472"
+  },
+  {
+   "text": "Bechne wala bola, nahin. Maine zameen us sab samet bechi thi, jo us mein hai.",
+   "hi": "बेचने वाला बोला, नहीं. मैंने ज़मीन उस सब समेत बेची थी, जो उस में है.",
+   "prompts": [
+    "{malik} refusing with both palms raised and head turned away, a clay jar full of gold coins standing on the ground in front of him, house door behind",
+    "{malik} pushing a clay jar of gold coins back into the arms of {khareedar}"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 3472"
+  },
+  {
+   "text": "Dono mein behas ho gayi. Magar ulti. Har koi keh raha tha, yeh tumhara hai.",
+   "hi": "दोनों में बहस हो गई. मगर उल्टी. हर कोई कह रहा था, ये तुम्हारा है.",
+   "prompts": [
+    "{khareedar} on the left and {malik} on the right, both pointing at each other at the same time, a clay jar full of gold coins on the ground between them, funny friendly argument"
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Bukhari 3472"
+  },
+  {
+   "text": "Baat faisle tak pahunchi. Poocha gaya, tumhari aulaad hai?",
+   "hi": "बात फ़ैसले तक पहुँची. पूछा गया, तुम्हारी औलाद है?",
+   "prompts": [
+    "{khareedar} and {malik} standing side by side in an old courtyard, seen from the front, listening respectfully, a clay jar full of gold coins on the ground before them, nobody else in the picture"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 3472"
+  },
+  {
+   "text": "Ek ka beta tha. Doosre ki beti.",
+   "hi": "एक का बेटा था. दूसरे की बेटी.",
+   "prompts": [
+    "two mud-brick houses facing each other across a small village lane at golden hour, a string of small marigold flowers hanging from one roof to the other, nobody around"
+   ],
+   "sfx": [
+    [
+     "birds",
+     0.15
+    ]
+   ],
+   "ref": "Sahih Bukhari 3472"
+  },
+  {
+   "text": "Faisla hua. Dono ka nikah kar do. Sona un par kharch karo, aur sadqa bhi do.",
+   "hi": "फ़ैसला हुआ. दोनों का निकाह कर दो. सोना उन पर ख़र्च करो, और सदक़ा भी दो.",
+   "prompts": [
+    "an old village courtyard decorated for a wedding with marigold garlands, oil lamps, plates of dates and carpets, evening, nobody around",
+    "{khareedar} and {malik} laughing and embracing each other like brothers in a courtyard with marigold garlands",
+    "close-up of a man's brown hand putting plain gold coins into the open hands of an old poor man, warm light"
+   ],
+   "sfx": [
+    [
+     "win",
+     0.22
+    ]
+   ],
+   "ref": "Sahih Bukhari 3472"
+  },
+  {
+   "text": "Ab yeh suno. Aaj, tumhare phone par paise aa gaye.",
+   "hi": "अब ये सुनो. आज, तुम्हारे फ़ोन पर पैसे आ गए.",
+   "prompts": [
+    "{larka} sitting on his sofa in a modern Pakistani living room, looking at his phone with wide surprised eyes, the back of the phone towards us"
+   ],
+   "sfx": [
+    [
+     "bell",
+     0.25
+    ]
+   ]
+  },
+  {
+   "text": "Kisi anjaan ne bhej diye. Bhool se.",
+   "hi": "किसी अनजान ने भेज दिए. भूल से.",
+   "prompts": [
+    "close-up of a brown-skinned young man's hand holding a smartphone with an empty softly glowing plain green screen, dark room"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Dil kehta hai, chup raho. Bhool us ki hai, tumhari nahin.",
+   "hi": "दिल कहता है, चुप रहो. भूल उस की है, तुम्हारी नहीं.",
+   "prompts": [
+    "{larka} lying on his bed at night, phone face down on his chest, looking at the ceiling, thinking"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Udhar ek baap baar baar apna phone dekh raha hai. Woh bachche ki fees thi.",
+   "hi": "उधर एक बाप बार बार अपना फ़ोन देख रहा है. वो बच्चे की फ़ीस थी.",
+   "prompts": [
+    "{baap} sitting at a small table under one lamp at night, holding his head with one hand and a phone in the other, very worried",
+    "a small school bag and polished black school shoes beside a closed wooden door in a simple home, dim evening light, nobody around"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Un dono ke paas poora ghara tha. Phir bhi dono ne kaha, mera nahin.",
+   "hi": "उन दोनों के पास पूरा घड़ा था. फिर भी दोनों ने कहा, मेरा नहीं.",
+   "prompts": [
+    "{khareedar} and {malik} both stepping back from a clay jar full of gold coins that stands alone between them in warm sunlight, both with raised palms"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 3472"
+  },
+  {
+   "text": "Yeh qissa Nabi ﷺ ne khud sunaya.",
+   "hi": "ये क़िस्सा नबी सल्लल्लाहु अलैहि वसल्लम ने ख़ुद सुनाया.",
+   "prompts": [
+    "a peaceful old desert town with date palms at sunrise, soft golden sky, wide view, no people"
+   ],
+   "sfx": [
+    [
+     "birds",
+     0.15
+    ]
+   ],
+   "ref": "Sahih Bukhari 3472"
+  },
+  {
+   "text": "Imaandari tab pata chalti hai, jab koi dekh na raha ho.",
+   "hi": "ईमानदारी तब पता चलती है, जब कोई देख न रहा हो.",
+   "prompts": [
+    "{larka} standing alone at his window at night, phone in his hand, city lights outside, calm decided face"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "To aaj ek kaam karo. Ghar mein dekho, kisi ki koi cheez reh gayi hai?",
+   "hi": "तो आज एक काम करो. घर में देखो, किसी की कोई चीज़ रह गई है?",
+   "prompts": [
+    "{larka} kneeling before an open wooden cupboard at home, searching through folded clothes, boxes and plain books"
+   ],
+   "sfx": [
+    [
+     "door",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Kitaab, udhaar, ya khaane ka dabba. Aaj hi wapas kar do.",
+   "hi": "किताब, उधार, या खाने का डब्बा. आज ही वापस कर दो.",
+   "prompts": [
+    "close-up of a plain blue book, a few plain banknotes under a rubber band and a round steel food box, lying together on a wooden table in sunlight"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Aur bas itna kaho, yeh tumhara hai.",
+   "hi": "और बस इतना कहो, ये तुम्हारा है.",
+   "prompts": [
+    "{larka} at a neighbour's open door in a sunny lane, handing a round steel food box to {baap}, who smiles"
+   ],
+   "sfx": [
+    [
+     "bell",
+     0.25
+    ]
+   ]
+  },
+  {
+   "text": "Ab batao. Sona kis ka tha?",
+   "hi": "अब बताओ. सोना किस का था?",
+   "prompts": [
+    "a round old clay jar full of shining gold coins standing alone in the middle of an empty field at sunset, long shadow, nobody around"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.3
+    ]
+   ]
+  }
+ ]
+}

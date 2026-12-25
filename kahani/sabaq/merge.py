@@ -1,8 +1,8 @@
-"""merge.py 00 10 21 30: chosen takes -> voice/NN.wav + voice/words.json. Cuts in the silence between lines, long pauses shortened."""
+"""STORY=name merge.py 00 10 21 30: chosen takes -> voice/NN.wav + voice/words.json. Cuts in the silence between lines, long pauses shortened."""
 import difflib, json, os, re, subprocess, sys
 import numpy as np, soundfile as sf
-D = os.path.dirname(os.path.abspath(__file__)); os.makedirs(D + "/voice", exist_ok=True); SR = 24000
-hi = [s["hi"] for s in json.load(open(D + "/joota.json"))["shots"]]
+D = os.path.dirname(os.path.abspath(__file__)) + "/" + os.environ["STORY"]; os.makedirs(D + "/voice", exist_ok=True); SR = 24000
+hi = [s["hi"] for s in json.load(open(D + "/story.json"))["shots"]]
 norm = lambda t: re.sub(r"[^\u0904-\u0939\u0958-\u0961\u093e-\u094c]", "", t.replace("\u093c", ""))
 def quiet(x):
     h = SR // 100; r = np.array([np.sqrt((x[k:k + h] ** 2).mean()) for k in range(0, len(x) - h, h)]); return r < max(.006, .06 * np.percentile(r, 95))
