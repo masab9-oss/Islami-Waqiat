@@ -1,6 +1,6 @@
 """Portugal Adormecido channel (own login YT_REFRESH_PORTUGAL).
     check | brand | meta NAME | upload NAME FILE PUBLISH_AT | verify VIDEO_ID"""
-import json, os, sys
+import json, os, re, sys
 import requests
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(D))
 import yt_upload as Y  # noqa: E402
@@ -36,10 +36,16 @@ def meta(name):
     ts = lambda s: f"{int(s) // 60:02d}:{int(s) % 60:02d}"
     ch = "\n".join(f"{ts(t)} {n}" for t, n in i["chapters"])
     head = f"{v['desc']}\n\n{m['_cta']}\n\nCAPÍTULOS\n{ch}\n\nFONTES\n{v['sources']}\n\n{m['_note']}\n\nFOTOGRAFIAS (Wikimedia Commons, recortadas e animadas)\n"
-    text = head + "\n".join(i["credits"])
-    if len(text) > 4850:                                      # YouTube allows 5000: shorter credits, never fewer
-        text = head + "\n".join(f"{c.split(' - ')[0][:46]} - {' - '.join(c.split(' - ')[1:]).rsplit(', https', 1)[0][-60:]}" for c in i["credits"])
-    if len(text) > 4850:
+    size = lambda t: len(t.encode())
+    for cut in (60, 40, 26, 0):                               # YouTube allows 5000: grouped by author, shorter file names if needed
+        by = {}
+        for c in i["credits"]:
+            title, rest = c.split(" - ")[0], c.split(" - ", 1)[1].rsplit(", https", 1)[0].split(" - ")[-1]; title = re.sub(r"\.(jpe?g|png)$", "", title, flags=re.I)
+            by.setdefault(rest, []).append(title if len(title) <= cut else title[:cut].strip() + "…")
+        text = head + "\n".join(f"{k}" + (": " + "; ".join(dict.fromkeys(v)) if cut else f" ({len(v)} fotos)") for k, v in by.items()) + "\nLicenças: creativecommons.org/licenses · Originais: commons.wikimedia.org"
+        if size(text) <= 4850:
+            break
+    if size(text) > 4850:
         raise SystemExit(f"description too long: {len(text)}")
     json.dump({"yt_title": v["title"], "yt_description": text.replace("<", "").replace(">", ""), "yt_tags": v["tags"] + m["_tags"]}, open(f"/tmp/meta_{name}.json", "w"), ensure_ascii=False)
     print("META", v["title"], len(text))
