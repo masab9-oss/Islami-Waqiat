@@ -1,0 +1,63 @@
+"""Portugal Adormecido channel (own login YT_REFRESH_PORTUGAL).
+    check | brand | meta NAME | upload NAME FILE PUBLISH_AT | verify VIDEO_ID"""
+import json, os, sys
+import requests
+D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(D))
+import yt_upload as Y  # noqa: E402
+J = lambda n: json.load(open(f"{D}/{n}", encoding="utf-8"))
+
+
+def call(m, ep, body=None, **q):
+    r = Y.proxy(m, ep, body=body, params=[(k, v, "query") for k, v in q.items()])
+    if r["status"] >= 300:
+        raise SystemExit(f"{m} {ep} {r['status']} {str(r['data'])[:400]}")
+    return r["data"]
+
+
+def own():
+    Y.CUR[0] = "portugal"
+    if not Y.direct("portugal"):
+        raise SystemExit("YT_REFRESH_PORTUGAL missing or not working")
+    c = call("GET", "/youtube/v3/channels", part="snippet,brandingSettings,status", mine="true")["items"][0]
+    print("CHANNEL", c["id"], c["snippet"]["title"], c["snippet"].get("customUrl"), c["status"].get("longUploadsStatus"))
+    if Y.CHANNELS["portugal"] and c["id"] != Y.CHANNELS["portugal"] or "portugal" not in c["snippet"]["title"].lower():
+        raise SystemExit("this is another channel: nothing changed")
+    return c
+
+
+def upload(url, path, ctype, **q):
+    r = requests.post("https://www.googleapis.com/upload/youtube/v3/" + url, params=dict(q, uploadType="media"), timeout=120,
+                      headers={"Authorization": "Bearer " + Y.google_token("portugal"), "Content-Type": ctype}, data=open(path, "rb").read())
+    print(url, r.status_code, "" if r.ok else r.text[:300]); return r
+
+
+def meta(name):
+    m, i = J("yt_meta.json"), J(f"out/{name}_info.json"); v = m[name]
+    ts = lambda s: f"{int(s) // 60:02d}:{int(s) % 60:02d}"
+    ch = "\n".join(f"{ts(t)} {n}" for t, n in i["chapters"])
+    head = f"{v['desc']}\n\n{m['_cta']}\n\nCAPÍTULOS\n{ch}\n\nFONTES\n{v['sources']}\n\n{m['_note']}\n\nFOTOGRAFIAS (Wikimedia Commons, recortadas e animadas)\n"
+    text = head + "\n".join(i["credits"])
+    if len(text) > 4850:                                      # YouTube allows 5000: shorter credits, never fewer
+        text = head + "\n".join(f"{c.split(' - ')[0][:46]} - {' - '.join(c.split(' - ')[1:]).rsplit(', https', 1)[0][-60:]}" for c in i["credits"])
+    if len(text) > 4850:
+        raise SystemExit(f"description too long: {len(text)}")
+    json.dump({"yt_title": v["title"], "yt_description": text.replace("<", "").replace(">", ""), "yt_tags": v["tags"] + m["_tags"]}, open(f"/tmp/meta_{name}.json", "w"), ensure_ascii=False)
+    print("META", v["title"], len(text))
+
+
+cmd, a = (sys.argv + ["check"])[1], sys.argv[2:]
+if cmd == "meta":
+    meta(a[0])
+elif cmd == "verify":
+    own(); v = call("GET", "/youtube/v3/videos", part="snippet,status,contentDetails", id=a[0])["items"][0]; s, t = v["snippet"], v["status"]
+    print("VERIFY", s["channelTitle"], "|", s["title"], "|", s.get("defaultLanguage"), s.get("defaultAudioLanguage"), "|", t["privacyStatus"], t.get("publishAt"), t.get("uploadStatus"),
+          "| kids", t.get("madeForKids"), "| thumb", "maxres" in s["thumbnails"])
+elif cmd == "thumb":
+    own(); upload("thumbnails/set", f"{D}/out/{a[0]}_thumb.jpg", "image/jpeg", videoId=a[1])
+elif cmd == "brand":
+    c = own(); r = upload("channelBanners/insert", D + "/brand/banner.jpg", "image/jpeg"); r.raise_for_status(); bs = c["brandingSettings"]
+    bs.setdefault("channel", {}).update(J("channel_meta.json")); bs["channel"].pop("title", None); bs.setdefault("image", {})["bannerExternalUrl"] = r.json()["url"]
+    call("PUT", "/youtube/v3/channels", part="brandingSettings", body={"id": c["id"], "brandingSettings": bs}); n = own()["brandingSettings"]["channel"]
+    print("NOW", n.get("country"), n.get("defaultLanguage"), n.get("description", "")[:80])
+else:
+    own()

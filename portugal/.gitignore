@@ -1,2 +1,4 @@
 __pycache__/
 *.bad
+assets/
+out/
