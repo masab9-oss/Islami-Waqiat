@@ -1,0 +1,253 @@
+{
+ "title": "Janwaron ki Adalat 5: Makkhi banam Insaan",
+ "case": "مکھی بنام انسان",
+ "case_no": 5,
+ "look": "funny expressive 3D animated movie style, warm wood courtroom, cinematic lighting, rich detail, vertical composition, main character large in the frame, no text, no letters, no watermark",
+ "cast": {
+  "judge": "a majestic lion judge with a big golden mane wearing a black judge robe and small round glasses",
+  "man": "a sleepy angry young Pakistani man with messy black hair, dark circles under his eyes and a light blue shalwar kameez",
+  "fly": "a cute cartoon house fly with huge shiny red eyes, transparent wings and a tiny pink scarf",
+  "lizard": "a calm green house lizard with big lazy eyes wearing a tiny security guard cap"
+ },
+ "voices": {
+  "judge": {
+   "name": "Charon",
+   "pitch": 0.94,
+   "speed": 1.2,
+   "color": "#FFD34D",
+   "label": "جج صاحب",
+   "style": "You are a grand, booming, self-important lion judge in a very funny Urdu cartoon courtroom. Commanding, dramatic, brisk pace, comic timing. When shocked, sound really shocked. The word میاؤں is a tiny, cute, accidental cat meow that slips out of the mighty lion."
+  },
+  "man": {
+   "name": "Fenrir",
+   "pitch": 1.0,
+   "speed": 1.12,
+   "color": "#7FD6FF",
+   "label": "انسان",
+   "style": "You are a sleepless, furious, sarcastic young Pakistani man in a very funny Urdu cartoon courtroom. Fast, exasperated, natural Pakistani Urdu."
+  },
+  "fly": {
+   "name": "Leda",
+   "pitch": 1.2,
+   "speed": 1.15,
+   "color": "#FF9EC7",
+   "label": "مکھی",
+   "style": "You are a dramatic, innocent-acting house fly who always pretends to be the victim, in a very funny Urdu cartoon courtroom. Quick, whiny, over the top. Natural Pakistani Urdu."
+  },
+  "lizard": {
+   "name": "Puck",
+   "pitch": 0.98,
+   "speed": 1.05,
+   "color": "#9EFFB0",
+   "label": "چھپکلی",
+   "style": "You are a calm, lazy, proud house lizard who guards the house for free, in a very funny Urdu cartoon courtroom. Slow, deadpan, funny. Natural Pakistani Urdu."
+  }
+ },
+ "options": [
+  "1 انسان",
+  "2 مکھی",
+  "3 چھپکلی"
+ ],
+ "lines": [
+  {
+   "who": "fly",
+   "text": "جج صاحب! میں ہاتھ جوڑ کر معافی مانگتی ہوں، پھر بھی یہ آدمی چپل اٹھا لیتا ہے!",
+   "pics": [
+    "fly_hands"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "judge",
+   "text": "آرڈر! آرڈر! مقدمہ نمبر پانچ، مکھی بنام انسان!",
+   "pics": [
+    "judge_gavel",
+    "court_wide"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.9
+    ]
+   ],
+   "stamp": true
+  },
+  {
+   "who": "man",
+   "text": "معافی؟ جناب! یہ پہلے میری چائے میں ڈبکی لگاتی ہے، پھر ہاتھ جوڑتی ہے!",
+   "pics": [
+    "man_angry",
+    "man_tea"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "fly",
+   "text": "ڈبکی نہیں لگائی! میں تو بس پاؤں سے چکھ رہی تھی کہ چینی کم تو نہیں!",
+   "pics": [
+    "fly_tea"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "judge",
+   "text": "کتاب کہتی ہے، مکھی واقعی پاؤں سے ذائقہ چکھتی ہے، اور یہ ہاتھ ملنا معافی نہیں، اپنے پاؤں صاف کرنا ہے!",
+   "pics": [
+    "judge_book"
+   ],
+   "sfx": [
+    [
+     "page",
+     -0.3,
+     0.6
+    ]
+   ],
+   "fact": true
+  },
+  {
+   "who": "man",
+   "text": "کیا؟ یعنی یہ ساری عمر میری پلیٹ کو پاؤں سے چکھتی رہی، اور ہم سمجھتے رہے بیچاری معافی مانگ رہی ہے؟",
+   "pics": [
+    "man_shock",
+    "crowd_gasp"
+   ],
+   "sfx": [
+    [
+     "boom",
+     -0.1,
+     0.6
+    ],
+    [
+     "gasp",
+     -0.1,
+     0.7,
+     "end"
+    ]
+   ]
+  },
+  {
+   "who": "fly",
+   "text": "اصل مجرم تو یہ چھپکلی ہے! دیوار پر بیٹھ کر سارا دن میرا انتظار کرتی ہے!",
+   "pics": [
+    "fly_point_lizard"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "lizard",
+   "text": "جناب، میں اس گھر کی مفت چوکیدار ہوں۔ مکھیاں پکڑتی ہوں، اور تنخواہ آج تک کسی نے نہیں دی!",
+   "pics": [
+    "lizard_wall"
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "who": "judge",
+   "text": "یہ کیا؟ مکھی میری بریانی پر؟",
+   "pics": [
+    "fly_biryani"
+   ],
+   "sfx": [
+    [
+     "gasp",
+     0.0,
+     0.7,
+     "end"
+    ]
+   ]
+  },
+  {
+   "who": "fly",
+   "text": "گھبرائیں نہیں جج صاحب، چکھ کر بتا رہی ہوں، نمک بالکل ٹھیک ہے!",
+   "pics": [
+    "fly_biryani_close"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "judge",
+   "text": "خاموش! مجرم کون ہے؟ انسان، مکھی، یا چھپکلی؟ کمنٹس میں فیصلہ سنائیں، اور اگلی پیشی کے لیے چینل سبسکرائب کریں!",
+   "pics": [
+    "judge_point",
+    "trio"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.8
+    ]
+   ],
+   "vote": true
+  }
+ ],
+ "pics": {
+  "judge_gavel": [
+   "{judge} sitting behind a tall wooden bench, slamming a big wooden gavel down, roaring with open mouth",
+   null
+  ],
+  "court_wide": [
+   "wide view of a grand wooden courtroom full of animals sitting on benches, a monkey, a donkey, a hen, a goat and a cat, {judge} sitting high behind the bench in the center",
+   "judge_gavel"
+  ],
+  "man_angry": [
+   "{man} standing in a wooden courtroom, shouting angrily and pointing his index finger straight at the viewer, mouth wide open, very funny",
+   "ref_man"
+  ],
+  "judge_book": [
+   "{judge} behind the wooden bench reading a huge old dusty open book, one paw raised as if making an important point",
+   "judge_gavel"
+  ],
+  "crowd_gasp": [
+   "a crowd of animals on wooden courtroom benches gasping in shock with wide open mouths and huge eyes, a monkey, a donkey, a hen and a goat, very funny",
+   "court_wide"
+  ],
+  "judge_point": [
+   "{judge} behind the wooden bench pointing one paw straight at the viewer, serious dramatic face",
+   "judge_gavel"
+  ],
+  "fly_hands": [
+   "{fly} standing on a wooden courtroom railing rubbing her two front legs together like begging for forgiveness, huge sad eyes, very funny",
+   null
+  ],
+  "man_tea": [
+   "{man} at a kitchen table staring in disgust at {fly} floating in his cup of milky tea, very funny",
+   "ref_man"
+  ],
+  "fly_tea": [
+   "close up of {fly} standing on the rim of a cup of milky tea, dipping one leg into the tea like a food critic, very funny",
+   "fly_hands"
+  ],
+  "man_shock": [
+   "{man} standing in a wooden courtroom in total shock, both hands on his head, mouth and eyes wide open, very funny",
+   "ref_man"
+  ],
+  "fly_point_lizard": [
+   "{fly} in a wooden courtroom pointing one leg at {lizard} who is lying on the wall, very funny",
+   "fly_hands"
+  ],
+  "lizard_wall": [
+   "{lizard} lying lazily on a house wall next to a tube light, looking proud and bored, very funny",
+   null
+  ],
+  "fly_biryani": [
+   "{judge} behind the wooden bench with a big plate of biryani in front of him, staring in shock at {fly} who has landed on the rice, very funny",
+   "judge_gavel"
+  ],
+  "fly_biryani_close": [
+   "close up of {fly} standing on a mound of biryani rice, tasting it with one leg and giving a thumbs up like a chef, very funny",
+   "fly_hands"
+  ],
+  "trio": [
+   "{man}, {fly} and {lizard} standing side by side in a wooden courtroom glaring at each other, very funny",
+   "ref_man"
+  ]
+ }
+}

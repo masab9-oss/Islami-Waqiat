@@ -1,0 +1,241 @@
+{
+ "title": "Janwaron ki Adalat 4: Kawwa banam Insaan",
+ "case": "کوا بنام انسان",
+ "case_no": 4,
+ "look": "funny expressive 3D animated movie style, warm wood courtroom, cinematic lighting, rich detail, vertical composition, main character large in the frame, no text, no letters, no watermark",
+ "cast": {
+  "judge": "a majestic lion judge with a big golden mane wearing a black judge robe and small round glasses",
+  "man": "a sleepy angry young Pakistani man with messy black hair, dark circles under his eyes and a light blue shalwar kameez",
+  "crow": "a clever glossy black crow with sharp shiny eyes, wearing a tiny detective hat and holding a small notebook",
+  "parrot": "a bright green talkative parrot with a red beak and a tiny bow tie"
+ },
+ "voices": {
+  "judge": {
+   "name": "Charon",
+   "pitch": 0.94,
+   "speed": 1.2,
+   "color": "#FFD34D",
+   "label": "جج صاحب",
+   "style": "You are a grand, booming, self-important lion judge in a very funny Urdu cartoon courtroom. Commanding, dramatic, brisk pace, comic timing. When shocked, sound really shocked. The word میاؤں is a tiny, cute, accidental cat meow that slips out of the mighty lion."
+  },
+  "man": {
+   "name": "Fenrir",
+   "pitch": 1.0,
+   "speed": 1.12,
+   "color": "#7FD6FF",
+   "label": "انسان",
+   "style": "You are a sleepless, furious, sarcastic young Pakistani man in a very funny Urdu cartoon courtroom. Fast, exasperated, natural Pakistani Urdu."
+  },
+  "crow": {
+   "name": "Puck",
+   "pitch": 1.05,
+   "speed": 1.12,
+   "color": "#B8B8FF",
+   "label": "کوا",
+   "style": "You are a sharp, proud, revengeful crow detective with a perfect memory, in a very funny Urdu cartoon courtroom. Fast, sure of himself, a little dramatic. Natural Pakistani Urdu."
+  },
+  "parrot": {
+   "name": "Leda",
+   "pitch": 1.18,
+   "speed": 1.15,
+   "color": "#7CFF9E",
+   "label": "طوطا",
+   "style": "You are a silly chatty parrot who only repeats what he hears, in a very funny Urdu cartoon courtroom. Quick, cheeky, innocent. Natural Pakistani Urdu."
+  }
+ },
+ "options": [
+  "1 انسان",
+  "2 کوا",
+  "3 طوطا"
+ ],
+ "lines": [
+  {
+   "who": "crow",
+   "text": "جج صاحب! اس آدمی نے دس سال پہلے مجھے پتھر مارا تھا، اور میں شکل نہیں بھولتا!",
+   "pics": [
+    "crow_notebook"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "judge",
+   "text": "آرڈر! آرڈر! مقدمہ نمبر چار، کوا بنام انسان!",
+   "pics": [
+    "judge_gavel",
+    "court_wide"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.9
+    ]
+   ],
+   "stamp": true
+  },
+  {
+   "who": "man",
+   "text": "دس سال پہلے؟ جناب! مجھے تو کل کا ناشتہ یاد نہیں، اور اسے میری شکل یاد ہے؟",
+   "pics": [
+    "man_angry",
+    "man_scratch"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "crow",
+   "text": "اور یہ روز چھت پر آ کر مجھے دیکھ کر سیٹی بجاتا ہے، جیسے کچھ ہوا ہی نہیں!",
+   "pics": [
+    "crow_roof"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "judge",
+   "text": "کتاب کہتی ہے، کوے خطرناک چہرہ سترہ سال تک یاد رکھتے ہیں، اور اپنے ساتھیوں کو بھی سکھا دیتے ہیں!",
+   "pics": [
+    "judge_book"
+   ],
+   "sfx": [
+    [
+     "page",
+     -0.3,
+     0.6
+    ]
+   ],
+   "fact": true
+  },
+  {
+   "who": "man",
+   "text": "کیا؟ یعنی پورے محلے کے کوے مجھے جانتے ہیں؟ اسی لیے میری گاڑی روز گندی ملتی ہے!",
+   "pics": [
+    "man_shock",
+    "crowd_gasp"
+   ],
+   "sfx": [
+    [
+     "boom",
+     -0.1,
+     0.6
+    ],
+    [
+     "gasp",
+     -0.1,
+     0.7,
+     "end"
+    ]
+   ]
+  },
+  {
+   "who": "crow",
+   "text": "اور اس دن یہ اکیلا نہیں تھا! یہ طوطا ساتھ کھڑا تالیاں بجا رہا تھا!",
+   "pics": [
+    "crow_point_parrot"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "parrot",
+   "text": "جناب، میں تو بس وہی بولتا ہوں جو سنتا ہوں! مارو! مارو! مارو!",
+   "pics": [
+    "parrot_shout"
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "who": "crow",
+   "text": "ایک منٹ... جج صاحب، آپ کو کہیں دیکھا ہے... چڑیا گھر میں! میری روٹی آپ نے کھائی تھی!",
+   "pics": [
+    "crow_judge"
+   ],
+   "sfx": [
+    [
+     "gasp",
+     0.0,
+     0.7,
+     "end"
+    ]
+   ]
+  },
+  {
+   "who": "judge",
+   "text": "خاموش! یہ عدالت ہے، چڑیا گھر نہیں! مجرم کون ہے؟ انسان، کوا، یا طوطا؟ کمنٹس میں فیصلہ سنائیں، اور اگلی پیشی کے لیے چینل سبسکرائب کریں!",
+   "pics": [
+    "judge_point",
+    "trio"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.8
+    ]
+   ],
+   "vote": true
+  }
+ ],
+ "pics": {
+  "judge_gavel": [
+   "{judge} sitting behind a tall wooden bench, slamming a big wooden gavel down, roaring with open mouth",
+   null
+  ],
+  "court_wide": [
+   "wide view of a grand wooden courtroom full of animals sitting on benches, a monkey, a donkey, a hen, a goat and a cat, {judge} sitting high behind the bench in the center",
+   "judge_gavel"
+  ],
+  "man_angry": [
+   "{man} standing in a wooden courtroom, shouting angrily and pointing his index finger straight at the viewer, mouth wide open, very funny",
+   "ref_man"
+  ],
+  "judge_book": [
+   "{judge} behind the wooden bench reading a huge old dusty open book, one paw raised as if making an important point",
+   "judge_gavel"
+  ],
+  "crowd_gasp": [
+   "a crowd of animals on wooden courtroom benches gasping in shock with wide open mouths and huge eyes, a monkey, a donkey, a hen and a goat, very funny",
+   "court_wide"
+  ],
+  "judge_point": [
+   "{judge} behind the wooden bench pointing one paw straight at the viewer, serious dramatic face",
+   "judge_gavel"
+  ],
+  "crow_notebook": [
+   "{crow} standing in a wooden courtroom witness box, angrily pointing one wing forward while holding his little notebook, very funny",
+   null
+  ],
+  "man_scratch": [
+   "{man} in a wooden courtroom scratching his head in total confusion, one eyebrow raised, very funny",
+   "ref_man"
+  ],
+  "crow_roof": [
+   "{man} on a sunny rooftop in a Pakistani town happily whistling with hands in pockets, while {crow} on the water tank behind him stares at him with narrow angry eyes, very funny",
+   "crow_notebook"
+  ],
+  "man_shock": [
+   "{man} standing in a wooden courtroom in total shock, both hands on his head, mouth and eyes wide open, very funny",
+   "ref_man"
+  ],
+  "crow_point_parrot": [
+   "{crow} in a wooden courtroom pointing one wing at {parrot}, who looks innocent and whistles, very funny",
+   "crow_notebook"
+  ],
+  "parrot_shout": [
+   "{parrot} on a wooden courtroom railing flapping his wings and shouting with beak wide open, very funny",
+   "crow_point_parrot"
+  ],
+  "crow_judge": [
+   "{crow} standing on the judge's tall wooden bench leaning very close to the face of {judge}, squinting suspiciously at him, the lion looks nervous, very funny",
+   "judge_gavel"
+  ],
+  "trio": [
+   "{man}, {crow} and {parrot} standing side by side in a wooden courtroom glaring at each other, very funny",
+   "ref_man"
+  ]
+ }
+}
