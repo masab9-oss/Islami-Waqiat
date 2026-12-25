@@ -3,7 +3,7 @@
 "ai": {
 "aldeia": "A living Portuguese mountain village around 1940 seen from a slope: about eighty dark granite houses with clay tile roofs tightly packed near a small river, smoke from chimneys, green maize fields, mountains behind.",
 "gado": "Around 1940, a large mixed herd of long-horned brown cows and goats climbing a mountain track out of a granite village at dawn, two villagers with staffs walking behind.",
-"sardinha": "Close-up still life: one single sardine cut in half lying on a worn wooden table beside a few old small silver coins and a handful of dark soil, window light.",
+"meia": "Close-up: a knife has just cut one single sardine into two separate halves lying apart on a worn wooden board, a few old small silver coins beside it, window light, dark background.",
 "ruas": "Narrow stone street between granite houses in a Portuguese mountain village around 1940, a woman in a black shawl carrying a basket on her head, chickens on the paving.",
 "milho": "Around 1940, a farming family harvesting maize by hand on a small stone-walled terrace beside a granite village in a deep green valley.",
 "setehomens": "Roman era, seven labourers in simple rough tunics laying big stones of a Roman road through an oak forest in the mountains, morning mist.",
@@ -31,7 +31,7 @@
 "regresso": "Present day, an elderly man seen from behind with cap and walking stick standing still in front of a ruined roofless granite wall on a dry lake bed, mountains behind."
 },
 "thumb": {
-"v": "c:vilarinho:11",
+"v": "c:vilarinho:5",
 "text": [
 "A ALDEIA",
 "DEBAIXO DE ÁGUA"
@@ -57,7 +57,7 @@
 ],
 [
 "c:vilarinho:22",
-"a:sardinha"
+"a:meia"
 ],
 [
 "c:vilarinho:11"
@@ -134,7 +134,7 @@
 [
 "a:indemniza",
 "c:geres:20",
-"a:sardinha"
+"a:meia"
 ],
 [
 "c:vilarinho:25"
