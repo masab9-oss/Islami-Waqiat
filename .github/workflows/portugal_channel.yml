@@ -17,6 +17,8 @@ jobs:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_PORTUGAL: ${{ secrets.YT_REFRESH_PORTUGAL }}
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       MODE: ${{ inputs.mode }}
       NAME: ${{ inputs.name }}
       RUN: ${{ inputs.run_id }}
@@ -68,4 +70,6 @@ jobs:
             python3 -c 'import json,sys;p="portugal/uploaded.json";d=json.load(open(p));d[sys.argv[1]]={"id":sys.argv[2],"at":sys.argv[3]};json.dump(d,open(p,"w"),indent=1)' $K "$VID" "$T"
             git add portugal/uploaded.json; git commit -qm "portugal: short $K scheduled $T ($VID)"; for i in 1 2 3; do git push -q && break; git pull -q --rebase; done
             python3 portugal/channel.py verify "$VID"
+            curl -s --max-time 300 --retry 2 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "supports_streaming=true" \
+              --form-string "caption=🇵🇹 Portugal Adormecido SHORT ($K), YouTube par: $T (UTC = Lisbon)" -F "video=@$f" | head -c 11; echo " telegram $K"
           done
