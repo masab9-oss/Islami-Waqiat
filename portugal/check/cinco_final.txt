@@ -1,0 +1,32 @@
+h264,1920,1080,yuv420p,25/1,444.000000,6836178
+aac,0/0,444.024000,182670
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 441.577021 TARGET:-23 LUFS    M: -60.5 S: -20.2     I: -16.5 LUFS       LRA:   4.1 LU  FTPK: -51.1 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 441.677021 TARGET:-23 LUFS    M: -60.9 S: -20.6     I: -16.5 LUFS       LRA:   4.1 LU  FTPK: -48.6 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 441.777021 TARGET:-23 LUFS    M: -61.4 S: -20.7     I: -16.5 LUFS       LRA:   4.1 LU  FTPK: -49.9 dBFS  TPK:  -0.9 dBFS
+[silencedetect @ 0x7fe364002680] silence_start: 439.700104
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 441.877021 TARGET:-23 LUFS    M: -62.2 S: -21.6     I: -16.5 LUFS       LRA:   4.1 LU  FTPK: -49.8 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 441.977021 TARGET:-23 LUFS    M: -62.3 S: -22.1     I: -16.5 LUFS       LRA:   4.1 LU  FTPK: -51.8 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 442.077021 TARGET:-23 LUFS    M: -63.0 S: -22.2     I: -16.5 LUFS       LRA:   4.1 LU  FTPK: -51.4 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 442.177021 TARGET:-23 LUFS    M: -63.3 S: -23.0     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -50.2 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 442.277021 TARGET:-23 LUFS    M: -63.2 S: -23.1     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -51.1 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 442.377021 TARGET:-23 LUFS    M: -63.0 S: -23.5     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -51.6 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 442.477021 TARGET:-23 LUFS    M: -63.1 S: -23.5     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -50.1 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 442.577021 TARGET:-23 LUFS    M: -63.5 S: -25.3     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -52.8 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 442.677021 TARGET:-23 LUFS    M: -64.1 S: -33.1     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -54.5 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 442.777021 TARGET:-23 LUFS    M: -64.5 S: -61.1     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -53.5 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 442.877021 TARGET:-23 LUFS    M: -64.6 S: -61.2     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -53.2 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 442.977021 TARGET:-23 LUFS    M: -64.8 S: -61.5     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -53.7 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 443.077021 TARGET:-23 LUFS    M: -65.1 S: -61.7     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -53.3 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 443.177021 TARGET:-23 LUFS    M: -65.7 S: -61.8     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -55.4 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 443.277021 TARGET:-23 LUFS    M: -66.6 S: -62.0     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -56.6 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 443.377021 TARGET:-23 LUFS    M: -67.1 S: -62.2     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -55.1 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 443.477021 TARGET:-23 LUFS    M: -68.3 S: -62.4     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -57.7 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 443.577021 TARGET:-23 LUFS    M: -69.1 S: -62.6     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -59.8 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 443.677021 TARGET:-23 LUFS    M: -69.8 S: -62.9     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -61.6 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 443.777021 TARGET:-23 LUFS    M: -71.3 S: -63.1     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -62.1 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 443.877021 TARGET:-23 LUFS    M: -72.6 S: -63.4     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -62.9 dBFS  TPK:  -0.9 dBFS
+[Parsed_ebur128_0 @ 0x7fe3640021c0] t: 443.977021 TARGET:-23 LUFS    M: -74.7 S: -63.7     I: -16.5 LUFS       LRA:   4.2 LU  FTPK: -70.5 dBFS  TPK:  -0.9 dBFS
+    I:         -16.5 LUFS
+    LRA:         4.2 LU
+    Peak:       -0.9 dBFS
+[silencedetect @ 0x7fe364002680] silence_end: 444.045042 | silence_duration: 4.344937
