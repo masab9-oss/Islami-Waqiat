@@ -81,7 +81,11 @@ def main(out):
         for w, a in ws:
             cur.append((w, a))
             if w[-1] in ",.?" or (w, a) == ws[-1]:            # one clause: split evenly, at most 5 words and one row a time
-                k = max(-(-len(cur) // 5), math.ceil((d.textlength(" ".join(w for w, _ in cur), font=f) + 6 * len(cur)) / 980)); e = [round(len(cur) * q / k) for q in range(k + 1)]
+                k = -(-len(cur) // 5)
+                while True:
+                    e = [round(len(cur) * q / k) for q in range(k + 1)]
+                    if k >= len(cur) or all(d.textlength(" ".join(w for w, _ in cur[x:y]), font=f) + 6 * (y - x) <= 980 for x, y in zip(e, e[1:])): break
+                    k += 1
                 ph += [cur[x:y] for x, y in zip(e, e[1:])]; cur = []
         flat = [a for p in ph for _, a in p] + [segs[i][1] + .25]; k = 0
         for p in ph:
