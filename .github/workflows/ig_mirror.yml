@@ -9,9 +9,7 @@ on:
         description: "1 = 2 ghante wala waqfa chhod do"
         default: "0"
   schedule:
-    - cron: "12 15 * * *"
-    - cron: "12 18 * * *"
-    - cron: "15 20 * * *"   # 17 Dec: 3rd Reel/day (Anbiya Short) so the queue never backs up
+    - cron: "12 */2 * * *"   # 25 Dec: IG was days behind FB (late/skipped runs); every 2 h, 1 Reel per run, 2 h gap kept by ig_mirror.py
 
 permissions:
   contents: write
