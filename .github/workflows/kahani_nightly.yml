@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "40 6 * * *"   # 06:40 UTC: uses only what is left of the day's free Gemini voice limit (resets 08:00 UTC)
   workflow_dispatch:
+    inputs:
+      soft:
+        description: "1 = if the checker AIs are out of quota, keep pictures (Claude then checks the sheet by eye)"
+        default: ""
 
 concurrency:
   group: kahani-nightly
@@ -34,6 +38,7 @@ jobs:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           AGNES_KEY: ${{ secrets.AGNES_KEY }}
+          AI_CHECK_SOFT: ${{ inputs.soft }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_TOKEN: ${{ secrets.CF_TOKEN }}
           PYTHONUNBUFFERED: "1"
