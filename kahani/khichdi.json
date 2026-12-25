@@ -29,7 +29,7 @@
     ]
    ],
    "prompts": [
-    "a thin man standing chest-deep in an icy lake at night, shivering, mist, dramatic",
+    "a thin poor Indian man standing chest-deep in a cold dark lake at night near a Mughal-era Indian city, shivering, mist on the water, dramatic",
     "{akbar} on his throne pointing sternly, the poor man kneeling, royal court"
    ]
   },
@@ -116,7 +116,7 @@
     ]
    ],
    "prompts": [
-    "royal servants carrying chests of gold coins to a poor house, villagers cheering",
+    "Mughal-era Indian royal servants in turbans and kurtas carrying chests of gold coins to a poor mud house, South Asian villagers in kurtas and dupattas cheering",
     "{garib} and {biwi} crying with joy at their door, their daughter smiling"
    ]
   },
