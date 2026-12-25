@@ -147,7 +147,7 @@ class Words:
     """big words bottom left: [start, end, BIG, small]; numbers count up"""
 
     def __init__(s, a, b, big, small):
-        s.a, s.b = a, b; m = "".join(c for c in big if c.isdigit()); s.L = {}; s.big, s.small = big, small; s.n = int(m) if m and not (len(m) == 4 and 1000 < int(m) < 2100) else None; s.m = big
+        s.a, s.b = a, b; m = "".join(c for c in big if c.isdigit()); s.L = {}; s.big, s.small = big, small; s.n = int(m) if m and "," not in big and not (len(m) == 4 and 1000 < int(m) < 2100) else None; s.m = big
 
     def text(s, o):
         if s.n is None or o >= 1:

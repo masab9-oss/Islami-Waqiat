@@ -1,9 +1,11 @@
 """Thumbnail: plan["thumb"] = {"v": visual, "text": [line, big line], "x": 0..1 crop, "side": "l"|"r"}"""
 import json, sys
-from PIL import Image, ImageDraw, ImageEnhance, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 sys.argv = [sys.argv[0], sys.argv[1]]
 D = __file__.rsplit("/", 1)[0]; N = sys.argv[1]; P = json.load(open(f"{D}/plan/{N}.json")); T = P["thumb"]; v = T["v"]
 p = f"{D}/assets/{N}/" + (f"ai_{v[2:]}.jpg" if v[0] == "a" else v[2:].replace(":", "_") + ".jpg"); im = Image.open(p).convert("RGB")
+if T.get("pad"):                                          # room above the subject for the big words
+    q = round(T["pad"] * im.height / 720); b = Image.new("RGB", (im.width, im.height)); b.paste(im.crop((0, 0, im.width, q)).transpose(Image.FLIP_TOP_BOTTOM).filter(ImageFilter.GaussianBlur(im.height / 45)), (0, 0)); b.paste(im, (0, q)); im = b
 r = max(1280 / im.width, 720 / im.height) * T.get("zoom", 1); im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
 x, y = int((im.width - 1280) * T.get("x", .5)), int((im.height - 720) * T.get("y", .45)); im = im.crop((x, y, x + 1280, y + 720))
 im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.25)).enhance(1.12); left = T.get("side", "l") == "l"

@@ -17,25 +17,25 @@
 "familia": "An Ice Age camp beside a river: a small group of men, women and children in fur clothing around a fire at evening, hide tents behind them, steep rocky slopes.",
 "guerreiro": "An Iron Age warrior on a small horse with a long spear and small round shield, simple wool cloak, on a rocky ridge above a river at dawn.",
 "escritorio": "Mid 1990s office meeting: engineers in shirts and ties seen from behind stand around a white scale model of a dam on a table, blinds, warm lamp light.",
-"catalogo": "Mid 1990s: an open ring binder on a wooden desk with small colour photographs of dark rocks fixed on the pages, a magnifying glass and a desk lamp at night, no writing.",
 "arquivo": "A dim 1990s archive room with grey metal filing cabinets, one drawer half open, a single lamp, closed cardboard folders on a table.",
 "perito": "1994: an elderly specialist with a hat and walking stick, seen from behind, walks with three other people along a river path below dark schist rock walls in winter light.",
-"gruta": "Deep inside a dark cave an Ice Age man in fur clothing holds a small fat lamp and paints with his hand on the wall, warm flickering light, black darkness around.",
 "margem": "In bright daylight an Ice Age man in fur clothing engraves a tall smooth schist rock at the edge of a river while a child watches and other people pass with a catch of fish.",
 "ocre": "Close-up of a hand rubbing red ochre pigment with a fingertip on a dark schist rock, a small stone bowl of red powder beside it, sunlight.",
-"carta": "Mid 1990s: a wooden desk with a pile of opened airmail envelopes and folded letters beside a black telephone, window light, writing blurred and unreadable.",
 "escola": "Mid 1990s: the corridor of a plain Portuguese secondary school, teenagers with backpacks walk toward bright doors, seen from behind.",
 "trabalhadores": "Early 1990s: construction workers with yellow helmets and dusty clothes sit on concrete blocks eating lunch at a dam site in a dry valley.",
 "cortar": "A crane with steel cables lifts a large flat block of dark schist rock at the bottom of a river valley, two workers guide it with ropes.",
-"radio": "Mid 1990s: a silver portable cassette radio on a school wall, three teenagers in baggy 1990s clothes laugh and clap around it.",
-"presidente": "1995: a line of black official cars stopped in a small Portuguese town square, surrounded by hundreds of teenagers in 1990s clothes, high view from a balcony.",
-"peticao": "Mid 1990s: tall piles of paper sheets full of blurred handwritten signatures on a school table, a teenager's hand adds one more sheet.",
-"votar": "Mid 1990s: close-up of a hand putting a folded white paper into a ballot box in a school room in Portugal, people waiting blurred behind.",
 "parada": "An abandoned dam construction site at dusk at the bottom of a river valley, a silent crane, unfinished concrete, no people, quiet water.",
 "fariseu": "1999: a small archaeology team digs a neat square trench at the foot of a large dark schist rock on the muddy bank of a river with very low water.",
 "estratos": "Close-up of the side wall of an archaeological trench with clear horizontal layers of brown, grey and ochre earth against a dark rock, a trowel and a small brush.",
 "cavalos": "Four small wild dun horses with short dark standing manes run through shallow river water in an open Ice Age valley, spray in golden backlight.",
-"jovens": "Mid 1990s: a group of teenagers seen from behind sit together on a hilltop above a deep river valley at sunset, quiet and proud mood."
+"jovens": "Mid 1990s: a group of teenagers seen from behind sit together on a hilltop above a deep river valley at sunset, quiet and proud mood.",
+"carta2": "!Indoors, close view of an office desk against a plain wall: a pile of opened airmail envelopes with red and blue edges and folded letters beside a black telephone, soft window light from the left, writing blurred and unreadable.",
+"catalogo2": "!Indoors at night, close view from above of a wooden office desk: an open ring binder with small colour photographs of dark rocks fixed on its pages, a magnifying glass beside it, warm desk lamp light, dark room.",
+"peticao2": "!Indoors in a school classroom: tall piles of paper sheets full of blurred handwritten signatures on a school table, a teenager's hand adds one more sheet, other students blurred behind.",
+"votar2": "!Indoors in a school room used for voting: close-up of a hand putting a folded white paper into a plain wooden ballot box on a table, people waiting blurred behind.",
+"radio2": "!The yard of a plain secondary school with white walls: a silver portable cassette radio on a low wall, four teenagers in baggy 1990s clothes laugh and clap around it.",
+"presidente2": "!The main street of a small town with white houses: a line of black official cars stopped by a crowd of hundreds of teenagers in 1990s clothes, high view from a balcony.",
+"gruta2": "Completely dark inside of a deep closed cave, no opening and no daylight: an Ice Age man in fur clothing holds a flat stone bowl with a tiny flame and paints on the cave wall with his fingers, warm flickering light."
 },
 "thumb": {
 "v": "a:tocha",
@@ -43,7 +43,8 @@
 "text": [
 "20 000 ANOS",
 "QUASE DEBAIXO DE ÁGUA"
-]
+],
+"pad": 215
 },
 "shots": [
 [
@@ -128,7 +129,7 @@
 ],
 [
 "a:escritorio",
-"a:catalogo@.5,.6"
+"a:catalogo2@.5,.6"
 ],
 [
 "a:arquivo",
@@ -140,7 +141,7 @@
 "c:coarte:12"
 ],
 [
-"a:gruta",
+"a:gruta2",
 "a:margem"
 ],
 [
@@ -148,7 +149,7 @@
 "c:coarte:0"
 ],
 [
-"a:carta@.5,.6",
+"a:carta2@.5,.6",
 "c:coavale:12"
 ],
 [
@@ -170,19 +171,19 @@
 "a:alunos@.5,.4"
 ],
 [
-"a:radio",
+"a:radio2",
 "a:manif@.5,.5"
 ],
 [
-"a:presidente",
-"a:peticao@.5,.6"
+"a:presidente2",
+"a:peticao2@.5,.6"
 ],
 [
-"a:carta@.4,.6",
+"a:carta2@.4,.6",
 "a:reporter@.5,.5"
 ],
 [
-"a:votar@.5,.6",
+"a:votar2@.5,.6",
 "a:parada"
 ],
 [
@@ -384,5 +385,6 @@
 "42": "rio",
 "43": "pedra",
 "44": "aves"
-}
+},
+"ai_style2": "Cinematic photorealistic historical documentary film still, natural light, muted warm colours, small town in rural Portugal in the mid 1990s, realistic people, accurate clothing for the period, wide 16:9 frame, no text, no letters, no watermark. "
 }

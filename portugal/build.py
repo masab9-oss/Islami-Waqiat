@@ -47,7 +47,7 @@ def photo(v):
 def ai(v):
     k = v[2:].split("@")[0]; p = f"{A}/ai_{k}.jpg"
     if not os.path.exists(p):
-        body = {"model": "agnes-image-2.5-flash", "size": "1K", "ratio": "16:9", "return_base64": True, "prompt": PLAN["ai_style"] + PLAN["ai"][k]}
+        body = {"model": "agnes-image-2.5-flash", "size": "1K", "ratio": "16:9", "return_base64": True, "prompt": (PLAN["ai_style2"] + PLAN["ai"][k][1:] if PLAN["ai"][k][0] == "!" else PLAN["ai_style"] + PLAN["ai"][k])}
         d = json.loads(get("https://apihub.agnes-ai.com/v1/images/generations", {"Authorization": "Bearer " + os.environ["AGNES_KEY"].strip(),
                        "Content-Type": "application/json", "User-Agent": "story-pictures/1.0"}, json.dumps(body).encode(), 300))["data"][0]
         raw = base64.b64decode(d["b64_json"].split(",")[-1]) if d.get("b64_json") else get(d["url"])
