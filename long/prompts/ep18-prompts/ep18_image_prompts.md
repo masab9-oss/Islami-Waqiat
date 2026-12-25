@@ -192,14 +192,14 @@ Har prompt ka box copy karo, Google Flow (ya Gemini) mein paste karo. Image ka n
 مدینہ میں یہودیوں کے ایک بڑے عالم عبداللہ بن سلام بھی آپ کو دیکھنے آئے۔
 
 ```
-16:9 wide landscape image. An older scholar in a dark scholarly cloak and wrapped head cloth walking through a crowd toward the mosque, holding a scroll, seen from behind. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible.
+16:9 wide landscape image. An older scholar in a dark brown cloak with his head fully wrapped in cloth, walking down a dusty lane between low flat-roofed mud houses and date palms, holding a scroll, a few people in dark cloaks at the sides, seen from behind. No towers, no domes, no minarets. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible.
 ```
 
 ## 28. Beat 11.2
 وہ کہتے ہیں: جیسے ہی میں نے دیکھا، میں جان گیا کہ یہ کسی جھوٹے کا چہرہ نہیں۔
 
 ```
-16:9 wide landscape image. The scholar standing still at the edge of a crowd before a soft pure white light, his scroll lowered, seen from behind, awe. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible. The white light has no shape, no figure, no child, no person inside it.
+16:9 wide landscape image. On the far left of the frame the scholar in a dark brown cloak and wrapped head cloth stands still in shadow, scroll lowered, seen from behind, looking right toward a soft glare of white light pouring in through a doorway on the far right; the light and the space inside it are empty. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible. The white light has no shape, no figure, no child, no person inside it.
 ```
 
 ## 29. Beat 11.3
