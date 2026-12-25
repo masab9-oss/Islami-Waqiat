@@ -1,4 +1,4 @@
-"""Veredicto Portugal channel (own login YT_REFRESH_PORTUGAL).
+"""Veredicto Portugal channel (own login YT_REFRESH_VEREDICTO).
     check | brand | meta NAME | upload NAME FILE PUBLISH_AT | verify VIDEO_ID"""
 import json, os, re, sys
 import requests
@@ -15,19 +15,19 @@ def call(m, ep, body=None, **q):
 
 
 def own():
-    Y.CUR[0] = "portugal"
-    if not Y.direct("portugal"):
-        raise SystemExit("YT_REFRESH_PORTUGAL missing or not working")
+    Y.CUR[0] = "veredicto"
+    if not Y.direct("veredicto"):
+        raise SystemExit("YT_REFRESH_VEREDICTO missing or not working")
     c = call("GET", "/youtube/v3/channels", part="snippet,brandingSettings,status", mine="true")["items"][0]
     print("CHANNEL", c["id"], c["snippet"]["title"], c["snippet"].get("customUrl"), c["status"].get("longUploadsStatus"))
-    if Y.CHANNELS["portugal"] and c["id"] != Y.CHANNELS["portugal"] or "portugal" not in c["snippet"]["title"].lower():
+    if Y.CHANNELS["veredicto"] and c["id"] != Y.CHANNELS["veredicto"] or "veredicto" not in c["snippet"]["title"].lower():
         raise SystemExit("this is another channel: nothing changed")
     return c
 
 
 def upload(url, path, ctype, **q):
     r = requests.post("https://www.googleapis.com/upload/youtube/v3/" + url, params=dict(q, uploadType="media"), timeout=120,
-                      headers={"Authorization": "Bearer " + Y.google_token("portugal"), "Content-Type": ctype}, data=open(path, "rb").read())
+                      headers={"Authorization": "Bearer " + Y.google_token("veredicto"), "Content-Type": ctype}, data=open(path, "rb").read())
     print(url, r.status_code, "" if r.ok else r.text[:300]); return r
 
 
@@ -57,7 +57,7 @@ def short(key):
     for v in x["v"]:
         if not v.startswith("ai_"):
             s, n = v.rsplit("_", 1); p = J(f"probe/{s}.json")[int(n)]; c = f"{p['title']}, {p['by'] or 'autor desconhecido'}, {p['lic']}"; cr += [c] if c not in cr else []
-    text = (f"{x['title']}.\n\n▶ Vídeo completo no canal: https://youtu.be/{vid}\n🇵🇹 Subscreva: https://www.youtube.com/@portugaladormecido\n\n#Portugal #História #Aldeias #Shorts\n\n"
+    text = (f"{x['title']}.\n\n▶ Vídeo completo no canal: https://youtu.be/{vid}\n🇵🇹 Subscreva: https://www.youtube.com/@veredictoportugal\n\n#Portugal #CrimesReais #Justiça #Shorts\n\n"
             f"A narração usa voz sintética. As imagens criadas com IA estão assinaladas no ecrã.\nFotografias (Wikimedia Commons, recortadas): " + "; ".join(cr))
     json.dump({"yt_title": x["title"], "yt_description": text.replace("<", "").replace(">", ""), "yt_tags": full["tags"] + m["_tags"]}, open(f"/tmp/meta_{key}.json", "w"), ensure_ascii=False); print(x["at"])
 
