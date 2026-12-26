@@ -24,6 +24,8 @@ STYLE = {
                "judge's court, built on true facts. Funny, playful, family-friendly."),
     "usdin": ("Us Din Kya Hua Tha", "Urdu (Urdu script)", "a channel of scripted suspense family stories told in parts. Warm, "
               "curious. Never reveal what happens in the next part."),
+    "portugal": ("Portugal Adormecido", "European Portuguese (Portugal, not Brazilian)", "a calm documentary channel about forgotten "
+                 "villages and true stories of Portugal. Warm, respectful, curious."),
 }
 STYLE["fb"] = STYLE["ig"] = ("Islamic Waqiat",) + STYLE["islami"][1:]
 STYLE["fbadalat"], STYLE["fbusdin"] = STYLE["adalat"], STYLE["usdin"]
