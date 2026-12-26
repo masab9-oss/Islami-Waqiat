@@ -35,7 +35,7 @@
    ],
    "prompts": [
     "{mina} standing in front of a big old wooden desk in a small Pakistani police station with green walls, an old wooden desk and a ceiling fan, warm afternoon light, very serious determined face, one finger pointing down at the desk, seen from the inspector's side; the expression and the background must be completely different from the reference image",
-    "seen from the side: {insp} sitting behind an old wooden desk in a small Pakistani police station with green walls, an old wooden desk and a ceiling fan, warm afternoon light, raising both eyebrows in surprise with a pen in his hand, a small girl with two braids standing on the left; the expression and the background must be completely different from the reference image"
+    "seen from the side: {insp} sitting behind an old wooden desk in a small Pakistani police station with green walls, an old wooden desk and a ceiling fan, warm afternoon light, raising both eyebrows in surprise with a pen in his hand, and {mina} standing on the left in front of the desk; the expression and the background must be completely different from the reference image"
    ]
   },
   {
@@ -84,7 +84,7 @@
   {
    "text": "پھر اس نے گلک، میری میز پر رکھ دیا۔ پنکھے کا بِل، میں دے دوں گی۔",
    "sfx": [],
-   "prompt": "close-up of two small hands of a girl with yellow sleeves placing a round brown clay money pot on an old wooden desk, a few coins beside it, warm light, no faces"
+   "prompt": "{mina} stretching up on her toes to put a round closed brown clay money pot with a coin slot on a high old wooden desk, seen from the side, hopeful face, in a small Pakistani police station with green walls, an old wooden desk and a ceiling fan, warm afternoon light; the expression and the background must be completely different from the reference image"
   },
   {
    "text": "میری ہنسی وہیں رک گئی۔ بیٹا، اپنے دادا کو جیل کیوں بھیجنا چاہتی ہو؟",
