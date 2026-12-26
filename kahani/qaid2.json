@@ -2,7 +2,7 @@
  "title": "Umar qaid (Part 2)",
  "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering the day that changed him: intimate, natural pace, never theatrical. The narrator is a police inspector. Light at the game and at the funny notes on the cupboard, then slowly more shaken; the old teacher's letter is read very softly; the last sentence of the story is firm and full of suspense. Short natural pauses.",
  "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
- "max_seconds": 94,
+ "max_seconds": 100,
  "cast": {
   "mina": "an 8-year-old Pakistani girl with two black braids tied with red ribbons, big brown eyes, a yellow shalwar kameez and a small white dupatta",
   "dada": "a gentle 74-year-old Pakistani grandfather, a retired teacher, with white hair, a short white beard, round glasses, a white shalwar kameez and a brown woollen waistcoat",
@@ -52,7 +52,7 @@
      0.5
     ]
    ],
-   "prompt": "{dada} clapping his hands with a big delighted laugh, {mina} in front of him with both arms raised in victory, in a modest warm Pakistani living room with a wooden cupboard and a lamp; the expression and the background must be completely different from the reference image"
+   "prompt": "wide view: {dada} on the left bending forward and clapping his hands with a big delighted laugh, {mina} on the right standing on a wooden stool with both arms raised in victory, both faces in the upper half of the picture, in a modest warm Pakistani living room with a wooden cupboard and a lamp; the expression and the background must be completely different from the reference image"
   },
   {
    "text": "میں اس کے ابو پر برس پڑا۔ شرم نہیں آتی؟ اپنے باپ کو، گھر سے نکال رہے ہو؟",
@@ -68,7 +68,7 @@
      0.7
     ]
    ],
-   "prompt": "seen from behind: {imran} slowly opening an old wooden door to a small bedroom, warm lamp light coming out; the expression and the background must be completely different from the reference image"
+   "prompt": "{imran} standing beside an old wooden door that he holds open with one hand, his sad face turned to the viewer and clearly lit by bright warm lamp light coming out of the small bedroom behind the door; the expression and the background must be completely different from the reference image"
   },
   {
    "text": "اندر، ہر چیز پر کاغذ چپکا ہوا تھا۔ یہ دوا ہے، صبح کھا چکے ہو۔ یہ الماری ہے، غسل خانہ ساتھ والا دروازہ ہے۔",
