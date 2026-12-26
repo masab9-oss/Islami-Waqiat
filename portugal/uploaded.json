@@ -11,10 +11,6 @@
   "id": "j-Jw7tcLSpY",
   "at": "2026-12-25T20:30:00Z"
  },
- "cinco2": {
-  "id": "dNod86GSQmo",
-  "at": "2027-01-05T12:00:00Z"
- },
  "vilarinho": {
   "id": "eKYl7OL8nt4",
   "at": "2026-12-26T18:00:00Z"
@@ -66,5 +62,9 @@
  "removed_couto2": {
   "id": "-16IPpuLK2w",
   "at": "2026-12-28T12:00:00Z"
+ },
+ "removed_cinco2": {
+  "id": "dNod86GSQmo",
+  "at": "2027-01-05T12:00:00Z"
  }
 }
