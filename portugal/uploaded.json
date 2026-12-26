@@ -19,22 +19,6 @@
   "id": "eKYl7OL8nt4",
   "at": "2026-12-26T18:00:00Z"
  },
- "couto1": {
-  "id": "QQNQWEMzV9s",
-  "at": "2026-12-27T19:00:00Z"
- },
- "couto2": {
-  "id": "-16IPpuLK2w",
-  "at": "2026-12-28T12:00:00Z"
- },
- "vilarinho1": {
-  "id": "bnvSQ_VwFBI",
-  "at": "2027-01-05T19:00:00Z"
- },
- "vilarinho2": {
-  "id": "KGDnMt_4Mlg",
-  "at": "2026-12-27T12:00:00Z"
- },
  "coa": {
   "id": "6Q14s_JlBaU",
   "at": "2026-12-28T18:00:00Z"
@@ -66,5 +50,21 @@
  "coa2": {
   "id": "XaruE6VBEoo",
   "at": "2026-12-29T12:00:00Z"
+ },
+ "removed_vilarinho1": {
+  "id": "bnvSQ_VwFBI",
+  "at": "2027-01-05T19:00:00Z"
+ },
+ "removed_vilarinho2": {
+  "id": "KGDnMt_4Mlg",
+  "at": "2026-12-27T12:00:00Z"
+ },
+ "removed_couto1": {
+  "id": "QQNQWEMzV9s",
+  "at": "2026-12-27T19:00:00Z"
+ },
+ "removed_couto2": {
+  "id": "-16IPpuLK2w",
+  "at": "2026-12-28T12:00:00Z"
  }
 }
