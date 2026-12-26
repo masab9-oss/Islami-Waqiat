@@ -109,7 +109,7 @@
    "sfx": [],
    "prompts": [
     "a memory in soft golden light: a 45-year-old Pakistani teacher with black hair, a short black beard and round glasses in a brown waistcoat, his hand on the head of a small smiling boy with a school bag, old classroom",
-    "a young Pakistani milkman holding the hand of {dada} and leading him home through an old street at golden sunset, both smiling; the expression and the background must be completely different from the reference image"
+    "golden sunset in an old street: on the left a strong 25-year-old Pakistani milkman with thick black hair, a black moustache and a blue shalwar kameez carries a steel milk can and holds the hand of the old man on the right, a gentle 74-year-old Pakistani grandfather, a retired teacher, with white hair, a short white beard, round glasses, a white shalwar kameez and a brown woollen waistcoat; both walk and smile at each other"
    ]
   },
   {
@@ -135,8 +135,8 @@
    "text": "پھر کڑے پر ہاتھ رکھا، اور مسکرا دیے۔ انسپکٹر صاحب، مجھے میری جیل چھوڑ آئیں۔ میری جیلر، انتظار کر رہی ہوگی۔",
    "sfx": [],
    "prompts": [
-    "close-up of {dada} touching a plain silver bracelet on his wrist, a bright peaceful smile, tears in his eyes, golden lamp light; the expression and the background must be completely different from the reference image",
-    "evening, warm light from an open house door: {mina} running with open arms to {dada}, who bends down laughing to hug her; the expression and the background must be completely different from the reference image"
+    "close-up of a gentle 74-year-old Pakistani grandfather, a retired teacher, with white hair, a short white beard, round glasses, a white shalwar kameez and a brown woollen waistcoat, holding up his wrist with a plain silver bracelet and touching it with his other hand, a bright wide happy smile, wet shining eyes looking at the viewer, golden lamp light, dark room behind",
+    "evening in front of an open house door with warm light: a gentle 74-year-old Pakistani grandfather, a retired teacher, with white hair, a short white beard, round glasses, a white shalwar kameez and a brown woollen waistcoat, kneeling on the ground with closed happy eyes and a big smile, hugging his granddaughter; an 8-year-old Pakistani girl with two black braids tied with red ribbons, big brown eyes, a yellow shalwar kameez and a small white dupatta, standing with both arms around his neck and her cheek on his shoulder, laughing with closed eyes, seen from the side"
    ]
   },
   {
