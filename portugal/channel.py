@@ -43,9 +43,9 @@ def meta(name):
             title, rest = c.split(" - ")[0], c.split(" - ", 1)[1].rsplit(", https", 1)[0].split(" - ")[-1]; title = re.sub(r"\.(jpe?g|png)$", "", title, flags=re.I)
             by.setdefault(rest, []).append(title if len(title) <= cut else title[:cut].strip() + "…")
         text = head + "\n".join(f"{k}" + (": " + "; ".join(dict.fromkeys(v)) if cut else f" ({len(v)} fotos)") for k, v in by.items()) + "\nLicenças: creativecommons.org/licenses · Originais: commons.wikimedia.org"
-        if size(text) <= 4850:
+        if size(text) <= 4700:
             break
-    if size(text) > 4850:
+    if size(text) > 4700:
         raise SystemExit(f"description too long: {len(text)}")
     json.dump({"yt_title": v["title"], "yt_description": text.replace("<", "").replace(">", ""), "yt_tags": v["tags"] + m["_tags"]}, open(f"/tmp/meta_{name}.json", "w"), ensure_ascii=False)
     print("META", v["title"], len(text))
