@@ -1,0 +1,46 @@
+{
+ "title": "cards",
+ "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering the day that changed him: intimate, natural pace, never theatrical. The narrator is a police inspector.  Short natural pauses.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 94,
+ "cast": {
+  "mina": "an 8-year-old Pakistani girl with two black braids tied with red ribbons, big brown eyes, a yellow shalwar kameez and a small white dupatta",
+  "dada": "a gentle 74-year-old Pakistani grandfather, a retired teacher, with white hair, a short white beard, round glasses, a white shalwar kameez and a brown woollen waistcoat",
+  "insp": "a 38-year-old Pakistani police inspector with short black hair, a black moustache, a plain olive-green police uniform shirt with a black belt and no badges",
+  "imran": "a tired 40-year-old Pakistani man with short black hair, light stubble, no moustache, a grey shalwar kameez",
+  "sipahi": "a chubby 45-year-old Pakistani police constable with a big moustache, a plain olive-green police uniform and an olive cap"
+ },
+ "ambient": [
+  [
+   "drone",
+   0.03
+  ]
+ ],
+ "shots": [
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {mina}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {dada}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {insp}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {imran}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {sipahi}, only one person"
+  }
+ ]
+}

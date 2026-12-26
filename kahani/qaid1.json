@@ -1,0 +1,165 @@
+{
+ "title": "Umar qaid (Part 1)",
+ "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering the day that changed him: intimate, natural pace, never theatrical. The narrator is a police inspector. Amused and warm at the girl's odd complaint and the constable's question; quieter when she speaks of the place nobody returns from; hushed at the old teacher's question. Short natural pauses.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 94,
+ "cast": {
+  "mina": "an 8-year-old Pakistani girl with two black braids tied with red ribbons, big brown eyes, a yellow shalwar kameez and a small white dupatta",
+  "dada": "a gentle 74-year-old Pakistani grandfather, a retired teacher, with white hair, a short white beard, round glasses, a white shalwar kameez and a brown woollen waistcoat",
+  "insp": "a 38-year-old Pakistani police inspector with short black hair, a black moustache, a plain olive-green police uniform shirt with a black belt and no badges",
+  "imran": "a tired 40-year-old Pakistani man with short black hair, light stubble, no moustache, a grey shalwar kameez",
+  "sipahi": "a chubby 45-year-old Pakistani police constable with a big moustache, a plain olive-green police uniform and an olive cap"
+ },
+ "refs": {
+  "mina": "qaid0/p00",
+  "dada": "qaid0/p01",
+  "insp": "qaid0/p02",
+  "imran": "qaid0/p03",
+  "sipahi": "qaid0/p04"
+ },
+ "ambient": [
+  [
+   "drone",
+   0.03
+  ]
+ ],
+ "shots": [
+  {
+   "text": "انسپکٹر صاحب، میرے دادا کو جیل میں ڈال دیں۔ مگر آج ہی۔",
+   "sfx": [
+    [
+     "boom",
+     0.3,
+     0.2
+    ]
+   ],
+   "prompts": [
+    "{mina} standing in front of a big old wooden desk in a small Pakistani police station with green walls, an old wooden desk and a ceiling fan, warm afternoon light, very serious determined face, one finger pointing down at the desk, seen from the inspector's side; the expression and the background must be completely different from the reference image",
+    "seen from the side: {insp} sitting behind an old wooden desk in a small Pakistani police station with green walls, an old wooden desk and a ceiling fan, warm afternoon light, raising both eyebrows in surprise with a pen in his hand, a small girl with two braids standing on the left; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "تھانے میں سب ہنس پڑے۔ میری میز کے سامنے، آٹھ سال کی ایک بچی کھڑی تھی، اور اس کے ہاتھ میں مٹی کا گلک تھا۔",
+   "sfx": [],
+   "prompts": [
+    "three Pakistani policemen in plain olive-green uniforms laughing out loud together in a small Pakistani police station with green walls, an old wooden desk and a ceiling fan, warm afternoon light, each man looks different, one holds a cup of tea",
+    "{mina} holding a round brown clay money pot tightly against her chest with both arms, serious face, closed mouth, in a small Pakistani police station with green walls, an old wooden desk and a ceiling fan, warm afternoon light; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "میں نے بھی سنجیدہ منہ بنا لیا۔ جی میڈم، ان کا جرم کیا ہے؟",
+   "sfx": [],
+   "prompt": "{insp} leaning forward over his desk with a playful very serious face, hands joined, one eyebrow raised, closed mouth, in a small Pakistani police station with green walls, an old wooden desk and a ceiling fan, warm afternoon light; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "روز رات کو گلاب جامن چراتے ہیں۔ ڈاکٹر نے منع کیا ہے۔ اور لڈو میں، ایک ساتھ دو دو باریاں لے لیتے ہیں۔",
+   "sfx": [
+    [
+     "plop",
+     0.25,
+     0.3
+    ]
+   ],
+   "prompts": [
+    "funny night scene in a dark kitchen: {dada} caught with a round brown gulab jamun sweet in his hand and full cheeks beside an open pot, wide guilty eyes, moonlight; the expression and the background must be completely different from the reference image",
+    "{dada} on the left and {mina} on the right sitting on a carpet playing a colourful ludo board game, he throws the dice with a happy laugh, she looks at him with crossed arms; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "سپاہی نے رجسٹر کھول لیا۔ سر، لڈو میں بے ایمانی کی سزا، کتنے سال ہے؟",
+   "sfx": [
+    [
+     "plop",
+     0.25,
+     0.6
+    ]
+   ],
+   "prompt": "{sipahi} holding a big open register and a pen, asking with a completely serious puzzled face, in a small Pakistani police station with green walls, an old wooden desk and a ceiling fan, warm afternoon light; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "بچی نے پوچھا، جیل میں پنکھا ہوتا ہے؟ کھانا ملتا ہے؟ اور میں روز ملنے آ سکتی ہوں؟",
+   "sfx": [],
+   "prompt": "{mina} counting on her fingers while asking a question, worried curious face, a ceiling fan above, in a small Pakistani police station with green walls, an old wooden desk and a ceiling fan, warm afternoon light; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "پھر اس نے گلک، میری میز پر رکھ دیا۔ پنکھے کا بِل، میں دے دوں گی۔",
+   "sfx": [],
+   "prompt": "close-up of two small hands of a girl with yellow sleeves placing a round brown clay money pot on an old wooden desk, a few coins beside it, warm light, no faces"
+  },
+  {
+   "text": "میری ہنسی وہیں رک گئی۔ بیٹا، اپنے دادا کو جیل کیوں بھیجنا چاہتی ہو؟",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3,
+     0.3
+    ]
+   ],
+   "prompt": "close-up of {insp}, his smile has gone, soft worried eyes, closed mouth, leaning down, in a small Pakistani police station with green walls, an old wooden desk and a ceiling fan, warm afternoon light; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "بولی، کل ابو انہیں، بوڑھے لوگوں والے گھر چھوڑ آئیں گے۔ اور وہاں سے، کوئی واپس نہیں آتا۔",
+   "sfx": [
+    [
+     "drone",
+     0.12
+    ]
+   ],
+   "prompts": [
+    "an old brown suitcase standing beside a door at dusk with a wooden walking stick and a folded white shawl on it, lonely mood, long shadows, no people",
+    "close-up of {mina} looking down, eyes full of tears, trembling lips closed, soft light; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "جیل سے تو، لوگ واپس آ جاتے ہیں نا؟",
+   "sfx": [
+    [
+     "heartbeat",
+     0.35
+    ]
+   ],
+   "prompt": "extreme close-up of {mina} looking up at the viewer, one tear on her cheek, a small hopeful look, mouth slightly open; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "میں اسی وقت اس کے ساتھ چل پڑا۔ دروازہ کھلا، تو سامنے ماسٹر رشید کھڑے تھے۔ میرے اپنے استاد۔",
+   "sfx": [],
+   "prompts": [
+    "seen from behind: a Pakistani police inspector in olive-green uniform walking hand in hand with a small girl with two braids and a yellow shalwar kameez through a narrow old Pakistani street at golden sunset",
+    "{dada} standing in an open old wooden doorway, soft welcoming smile, one hand on the door, golden evening light; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "وہ استاد، جنہیں چالیس سال تک، ہر بچے کا نام یاد رہا تھا۔",
+   "sfx": [
+    [
+     "birds",
+     0.12
+    ]
+   ],
+   "prompt": "a memory in soft golden light: a 45-year-old Pakistani teacher with black hair, a short black beard and round glasses in a brown waistcoat standing in an old classroom, smiling at rows of boys who raise their hands, blank blackboard"
+  },
+  {
+   "text": "انہوں نے مجھے دیکھا۔ پھر اپنی پوتی کو دیکھا، اور بڑے پیار سے پوچھا، بیٹی، آپ کس کی بچی ہیں؟ پارٹ ٹو کے لیے، کمنٹ میں لکھیں، دادا۔",
+   "sfx": [
+    [
+     "boom",
+     0.35,
+     0.35
+    ]
+   ],
+   "prompts": [
+    "close-up of {dada} looking down with a polite, lost, slightly confused smile, head tilted, evening light; the expression and the background must be completely different from the reference image",
+    "side view: {dada} on the left bending down politely to {mina} on the right, who looks up at him, in an old doorway, evening light; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
+   "prompt": "a brown clay money pot and a colourful ludo board with dice on an old wooden desk, warm evening light, no people",
+   "sfx": [],
+   "say": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
+   "f_words": [
+    "follow"
+   ]
+  }
+ ]
+}

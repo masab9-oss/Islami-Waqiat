@@ -1,0 +1,167 @@
+{
+ "title": "Umar qaid (Part 2)",
+ "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering the day that changed him: intimate, natural pace, never theatrical. The narrator is a police inspector. Light at the game and at the funny notes on the cupboard, then slowly more shaken; the old teacher's letter is read very softly; the last sentence of the story is firm and full of suspense. Short natural pauses.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 94,
+ "cast": {
+  "mina": "an 8-year-old Pakistani girl with two black braids tied with red ribbons, big brown eyes, a yellow shalwar kameez and a small white dupatta",
+  "dada": "a gentle 74-year-old Pakistani grandfather, a retired teacher, with white hair, a short white beard, round glasses, a white shalwar kameez and a brown woollen waistcoat",
+  "insp": "a 38-year-old Pakistani police inspector with short black hair, a black moustache, a plain olive-green police uniform shirt with a black belt and no badges",
+  "imran": "a tired 40-year-old Pakistani man with short black hair, light stubble, no moustache, a grey shalwar kameez",
+  "sipahi": "a chubby 45-year-old Pakistani police constable with a big moustache, a plain olive-green police uniform and an olive cap"
+ },
+ "refs": {
+  "mina": "qaid0/p00",
+  "dada": "qaid0/p01",
+  "insp": "qaid0/p02",
+  "imran": "qaid0/p03",
+  "sipahi": "qaid0/p04"
+ },
+ "ambient": [
+  [
+   "drone",
+   0.03
+  ]
+ ],
+ "shots": [
+  {
+   "text": "بیٹی، آپ کس کی بچی ہیں؟ ماسٹر صاحب، اپنی ہی پوتی سے پوچھ رہے تھے۔",
+   "sfx": [
+    [
+     "boom",
+     0.3,
+     0.2
+    ]
+   ],
+   "prompt": "side view: {dada} on the left bending down with a polite lost smile to {mina} on the right, in a modest warm Pakistani living room with a wooden cupboard and a lamp; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "میں سُن ہو گیا۔ مگر مینا ہنس رہی تھی۔ انکل، یہ ہمارا کھیل ہے۔ دادا روز پوچھتے ہیں، میں روز بتاتی ہوں۔",
+   "sfx": [],
+   "prompts": [
+    "{insp} standing frozen in a doorway, shocked wide eyes, closed mouth, evening light; the expression and the background must be completely different from the reference image",
+    "{mina} laughing happily with one hand over her mouth, playful eyes, in a modest warm Pakistani living room with a wooden cupboard and a lamp; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "میں آپ کی مینا ہوں! دادا نے تالی بجائی۔ ارے واہ! آج پھر آپ جیت گئیں۔",
+   "sfx": [
+    [
+     "win",
+     0.2,
+     0.5
+    ]
+   ],
+   "prompt": "{dada} clapping his hands with a big delighted laugh, {mina} in front of him with both arms raised in victory, in a modest warm Pakistani living room with a wooden cupboard and a lamp; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "میں اس کے ابو پر برس پڑا۔ شرم نہیں آتی؟ اپنے باپ کو، گھر سے نکال رہے ہو؟",
+   "sfx": [],
+   "prompt": "side view: {insp} on the left speaking angrily with a raised hand, {imran} on the right looking down silently, in a modest warm Pakistani living room with a wooden cupboard and a lamp; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "عمران نے کوئی جواب نہیں دیا۔ بس، ماسٹر صاحب کے کمرے کا دروازہ کھول دیا۔",
+   "sfx": [
+    [
+     "lock",
+     0.2,
+     0.7
+    ]
+   ],
+   "prompt": "seen from behind: {imran} slowly opening an old wooden door to a small bedroom, warm lamp light coming out; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "اندر، ہر چیز پر کاغذ چپکا ہوا تھا۔ یہ دوا ہے، صبح کھا چکے ہو۔ یہ الماری ہے، غسل خانہ ساتھ والا دروازہ ہے۔",
+   "sfx": [
+    [
+     "plop",
+     0.25,
+     0.75
+    ]
+   ],
+   "prompts": [
+    "a small old bedroom where many small blank yellow paper notes are stuck on everything: cupboard, mirror, lamp, medicine bottles, bed, warm lamp light, no people, no writing on the notes",
+    "funny close-up of a big old wooden cupboard with one blank yellow paper note stuck on it, right beside a door, a pair of slippers in front, warm light, no writing, no people"
+   ]
+  },
+  {
+   "text": "عمران بولا، لڈو میں، وہ بے ایمانی نہیں کرتے۔ بھول جاتے ہیں، کہ باری لے چکے ہیں۔ اور گلاب جامن، اس لیے، کہ یاد نہیں رہتا، ابھی کھایا تھا۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.25,
+     0.5
+    ]
+   ],
+   "prompts": [
+    "close-up of a wrinkled old hand holding a dice over a colourful ludo board, hesitating, soft sad light, no faces",
+    "close-up of {imran} speaking quietly with wet eyes, in a modest warm Pakistani living room with a wooden cupboard and a lamp; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "پچھلے مہینے، وہ مینا کو سکول سے لینے گئے۔ اور اسے، بازار میں بھول آئے۔ وہ دو گھنٹے بعد ملی۔",
+   "sfx": [
+    [
+     "drone",
+     0.12
+    ]
+   ],
+   "prompts": [
+    "{mina} standing alone and frightened with a school bag in the middle of a crowded Pakistani bazaar at dusk, tall blurred people walking past her; the expression and the background must be completely different from the reference image",
+    "{dada} sitting alone on a bench outside a shop, looking at his empty hand in panic, dusk; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "میں نے کہا، تو تم نے، انہیں سزا سنا دی؟ اس نے تکیے کے نیچے سے، ایک خط نکالا۔ لکھائی، ماسٹر صاحب کی تھی۔",
+   "sfx": [],
+   "prompt": "close-up of a man's hand in a grey sleeve pulling a folded old paper out from under a white pillow, warm lamp light, no writing visible"
+  },
+  {
+   "text": "عمران، مجھے چھوڑ آؤ۔ اس سے پہلے، کہ میں مینا کو دوبارہ کھو دوں۔",
+   "sfx": [
+    [
+     "crickets",
+     0.1
+    ]
+   ],
+   "prompt": "night: {dada} writing a letter at a small table under a lamp, tears behind his round glasses, a sleeping girl in a bed behind him; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "اور بچی پوچھے، تو کہنا، یہ تم نے کیا ہے۔ تم سے روٹھے گی، تو تم منا لو گے۔ مجھ سے روٹھی، تو میں کیسے مناؤں گا؟ مجھے تو یاد بھی نہیں رہے گا۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3,
+     0.4
+    ]
+   ],
+   "prompts": [
+    "close-up of {dada} looking lovingly at the small hand of a sleeping girl which he holds in both his hands, tears on his cheeks, a gentle smile, night lamp light; the expression and the background must be completely different from the reference image",
+    "close-up of {insp} holding a folded paper, tears in his eyes, lips pressed together, warm lamp light; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "میں نے خط تہہ کیا، اور جیب سے ہتھکڑی نکال لی۔ ماسٹر صاحب، آپ کو ابھی، میرے ساتھ تھانے چلنا ہوگا۔ پارٹ تھری کے لیے، کمنٹ میں لکھیں، ہتھکڑی۔",
+   "sfx": [
+    [
+     "boom",
+     0.35,
+     0.2
+    ]
+   ],
+   "prompts": [
+    "close-up of a policeman's hand in an olive-green sleeve holding shiny steel handcuffs, dramatic light, blurred warm room behind, no face",
+    "{insp} standing very serious in a warm living room, {dada} in front of him looking up calmly with a soft smile; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
+   "prompt": "shiny steel handcuffs lying on a folded old paper beside round glasses on a small table, warm lamp light, no people, no writing",
+   "sfx": [],
+   "say": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
+   "f_words": [
+    "follow"
+   ]
+  }
+ ]
+}
