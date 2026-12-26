@@ -12,7 +12,7 @@ python yt_upload.py --channel islami|hairat --video out/video.mp4 --meta out/met
        [--short] [--playlist PLxxxx] [--privacy public]
 Prints the new video id on the last line, and writes it to $GITHUB_OUTPUT as video_id.
 """
-import argparse, json, os, sys, time
+import argparse, json, os, re, sys, time
 import requests
 
 CHANNELS = {"islami": "UCvNQEsBcww9tXC_z4ypXRrg", "hairat": "UCGVJPhwxU-UnWlUMui3mXVQ", "animal": "UC0fvTtwj2KAQI5dQEuZODMw", "space": "UCMyPZ_yEPXSec2jYXZwiokA", "kahani": "UCylZAl1hsPXepJABFsSmvQw", "adalat": "UCbD7aNQhMRZK4n4YdPfTmfw", "usdin": "UCKKsYoEn0usfhBUqLIfoK2w"}
@@ -243,6 +243,46 @@ def put_file(url, path):
             start = int(rng.split("-")[1]) + 1 if (q.status_code == 308 and rng) else 0
 
 
+
+HASH = re.compile(r"#[^\s#]+")
+
+
+def seo_fix(title, desc, tags):
+    """26 Dec (Masab): har video mein keywords lazmi. Har channel, har upload:
+    - title ka asal jumla (| ya # se pehle, emoji ke baghair) description ki pehli line mein ho (search ke liye);
+    - hashtags title + description mila kar 3 se zyada nahi (YouTube 3 se zyada hon to faida nahi, 15+ par sab nazar-andaz);
+    - tags mein title ka asal jumla bhi ho."""
+    clean = lambda x: re.sub(r"\s{2,}", " ", re.sub(r"[^\w\s'?!.,:\-\u0600-\u06FF\u0900-\u097F]", "", x)).strip(" -:")
+    segs = [clean(x) for x in re.split(r"\|", re.split(r"#", title)[0]) if clean(x)]
+    main = segs[0] if segs else ""
+    line1 = " | ".join(segs[:2])                      # Urdu + Roman dono (search dono mein)
+    th = HASH.findall(title)
+    if len(th) > 2:                                   # title mein sirf #shorts aur ek aur
+        for x in th[2:]:
+            title = title.replace(" " + x, "").replace(x, "")
+        th = th[:2]
+    room = max(0, 3 - len(th))
+    seen = {x.lower() for x in th}
+    out = []
+    for line in desc.split("\n"):
+        for x in HASH.findall(line):
+            if x.lower() in seen or room == 0:
+                line = line.replace(x, "")
+            else:
+                seen.add(x.lower()); room -= 1
+        line = re.sub(r"[ \t]{2,}", " ", line).strip()
+        out.append(line)
+    desc = "\n".join(out).strip("\n")
+    desc = re.sub(r"\n{3,}", "\n\n", desc)
+    core = re.sub(r"\W+", " ", main).strip().lower()
+    if main and core[:30] not in re.sub(r"\W+", " ", desc[:250]).lower():
+        desc = line1 + "\n\n" + desc
+    tags = list(tags)
+    if main and main.lower() not in [t.lower() for t in tags] and len(main) <= 60:
+        tags.insert(0, main)
+    return title, desc[:4900], tags
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--channel", choices=CHANNELS)
@@ -302,6 +342,7 @@ def main():
     tags = meta.get("yt_tags") or meta.get("tags") or []
     if isinstance(tags, str):
         tags = [t.strip() for t in tags.split(",") if t.strip()]
+    title, desc, tags = seo_fix(title, desc, tags)
     total, keep = 0, []
     for t in tags:  # YouTube limit ~500 chars for all tags
         total += len(t) + 3
