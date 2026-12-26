@@ -39,7 +39,7 @@
    "text": "میں سُن ہو گیا۔ مگر مینا ہنس رہی تھی۔ انکل، یہ ہمارا کھیل ہے۔ دادا روز پوچھتے ہیں، میں روز بتاتی ہوں۔",
    "sfx": [],
    "prompts": [
-    "{insp} standing frozen in a doorway, shocked wide eyes, closed mouth, evening light; the expression and the background must be completely different from the reference image",
+    "close-up of {insp} in shock, wide open eyes, raised eyebrows, mouth slightly open, one hand on his chest, golden evening light on his face; the expression and the background must be completely different from the reference image",
     "{mina} laughing happily with one hand over her mouth, playful eyes, in a modest warm Pakistani living room with a wooden cupboard and a lamp; the expression and the background must be completely different from the reference image"
    ]
   },
@@ -150,7 +150,7 @@
     ]
    ],
    "prompts": [
-    "close-up of a policeman's hand in an olive-green sleeve holding shiny steel handcuffs, dramatic light, blurred warm room behind, no face",
+    "{insp} standing in a warm living room, holding up a pair of closed steel handcuffs that hang from his fingers in front of him, nothing on his own wrists, serious face, closed mouth, dramatic lamp light; the expression and the background must be completely different from the reference image",
     "{insp} standing very serious in a warm living room, {dada} in front of him looking up calmly with a soft smile; the expression and the background must be completely different from the reference image"
    ]
   },
