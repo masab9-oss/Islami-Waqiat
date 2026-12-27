@@ -1,0 +1,66 @@
+name: Veredicto Portugal channel
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "check | brand | verify VIDEO_ID | upload | shorts", default: check}
+      name: {description: "upload: dias...", default: ""}
+      run_id: {description: "upload: veredicto_build run", default: ""}
+      publish_at: {description: "upload: UTC, 2026-12-26T18:00:00Z", default: ""}
+concurrency: {group: veredicto-channel, cancel-in-progress: false}
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {contents: write, actions: read}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_VEREDICTO: ${{ secrets.YT_REFRESH_VEREDICTO }}
+      MODE: ${{ inputs.mode }}
+      NAME: ${{ inputs.name }}
+      RUN: ${{ inputs.run_id }}
+      AT: ${{ inputs.publish_at }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: veredicto-portugal}
+      - run: pip install --quiet requests
+      - if: inputs.mode != 'upload' && inputs.mode != 'shorts'
+        run: python3 veredicto/channel.py $MODE
+      - if: inputs.mode == 'upload'
+        run: |
+          set -o pipefail
+          if grep -qs "\"$NAME\"" veredicto/uploaded.json; then echo "::error::$NAME is already uploaded"; exit 1; fi
+          [ "$(date -ud "$AT" +%s)" -gt "$(date -ud '+20 minutes' +%s)" ] || { echo "::error::publish_at must be in the future"; exit 1; }
+          python3 veredicto/channel.py check
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n "veredicto-$NAME" -D dl; find dl -type f | xargs ls -l
+          mkdir -p veredicto/out; cp dl/*_info.json veredicto/out/; cp dl/*_thumb.jpg veredicto/out/ || true
+          python3 veredicto/channel.py meta "$NAME"
+          python3 yt_upload.py --channel veredicto --video "dl/$NAME.mp4" --meta "/tmp/meta_$NAME.json" --privacy private --publish-at "$AT" 2>&1 | tee up.log
+          VID=$(tail -1 up.log)
+          python3 - "$NAME" "$VID" "$AT" <<'P'
+          import json, os, sys
+          p = "veredicto/uploaded.json"; d = json.load(open(p)) if os.path.exists(p) else {}
+          d[sys.argv[1]] = {"id": sys.argv[2], "at": sys.argv[3]}; json.dump(d, open(p, "w"), indent=1)
+          P
+          git config user.name "portugal-bot"; git config user.email "actions@github.com"
+          git add veredicto/uploaded.json && git commit -qm "veredicto: $NAME scheduled $AT ($VID)"
+          git push -q || (git pull -q --rebase && git push -q)
+          python3 veredicto/channel.py thumb "$NAME" "$VID" || echo "::warning::thumbnail not set"
+          python3 veredicto/channel.py verify "$VID"
+      - if: inputs.mode == 'shorts'                            # name = the long video, run_id = veredicto_shorts run
+        run: |
+          set -o pipefail
+          python3 veredicto/channel.py check
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n "veredicto-shorts-$NAME" -D dl
+          git config user.name "portugal-bot"; git config user.email "actions@github.com"
+          for f in $(find dl -name '*.mp4' | sort); do
+            K=$(basename $f .mp4); if grep -q "\"$K\"" veredicto/uploaded.json; then echo "$K already uploaded"; continue; fi
+            T=$(python3 veredicto/channel.py short $K | tail -1)
+            [ "$(date -ud "$T" +%s)" -gt "$(date -ud '+20 minutes' +%s)" ] || { echo "::error::$K: time is over"; exit 1; }
+            python3 yt_upload.py --channel veredicto --video $f --meta /tmp/meta_$K.json --privacy private --publish-at "$T" 2>&1 | tee up.log
+            VID=$(tail -1 up.log)
+            python3 -c 'import json,sys;p="veredicto/uploaded.json";d=json.load(open(p));d[sys.argv[1]]={"id":sys.argv[2],"at":sys.argv[3]};json.dump(d,open(p,"w"),indent=1)' $K "$VID" "$T"
+            git add veredicto/uploaded.json; git commit -qm "veredicto: short $K scheduled $T ($VID)"; for i in 1 2 3; do git push -q && break; git pull -q --rebase; done
+            python3 veredicto/channel.py verify "$VID"
+          done
