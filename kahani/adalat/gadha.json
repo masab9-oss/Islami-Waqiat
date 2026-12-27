@@ -13,7 +13,7 @@
   "judge": {
    "name": "Charon",
    "pitch": 0.94,
-   "speed": 1.2,
+   "speed": 1.24,
    "color": "#FFD34D",
    "label": "جج صاحب",
    "style": "You are a grand, booming, self-important lion judge in a very funny Urdu cartoon courtroom. Commanding, dramatic, brisk pace, comic timing. When shocked, sound really shocked. Human speech only, no animal sounds."
@@ -29,7 +29,7 @@
   "donkey": {
    "name": "Puck",
    "pitch": 0.92,
-   "speed": 1.14,
+   "speed": 1.22,
    "color": "#C9D6E8",
    "label": "گدھا",
    "style": "You are a hurt, dignified, slow-burning donkey who has kept count of every insult, in a very funny Urdu cartoon courtroom. Deadpan, wounded pride, natural brisk pace. Natural Pakistani Urdu."
