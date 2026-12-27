@@ -1,11 +1,9 @@
 {
  "ep": "19",
  "test": false,
- "made": 9,
- "checks": 25,
- "placed": [
-  2
- ],
+ "made": 8,
+ "checks": 18,
+ "placed": [],
  "failed": [
   6,
   9,
@@ -19,44 +17,27 @@
   23
  ],
  "report": {
-  "2": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "two clay pots on a wooden table in a desert courtyard",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked B, right B (Two clay cups on a table, palm garden visible through an ope)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep19/b02.jpg"
-  },
   "6": {
    "placed": false,
    "tries": [
     {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "Ancient village scene with people in robes by a canal",
+     "model": "hf-flux-2-klein-4b",
+     "seen": "people in traditional robes by a canal and palm trees",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked A, right A (People walking in a palm oasis with mist rising.)",
+      "3 blind: picked D, right D (palm oasis, mist, hazy sun, humid appearance)",
       "4 second: prompt says no people, but a person is in the picture"
      ],
      "pass": false
     },
     {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "Ancient village scene with people in robes walking by a canal",
+     "model": "hf-flux-2-klein-4b",
+     "seen": "Ancient village scene with people in robes by a canal",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked A, right A (palm oasis, mist, hazy sun, no people)",
+      "3 blind: picked A, right A (Mist rising, hazy sun, heavy air, no people.)",
       "4 second: prompt says no people, but a person is in the picture"
      ],
      "pass": false
@@ -67,8 +48,8 @@
    "placed": false,
    "tries": [
     {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "a person in brown robe standing in stone room with light beam",
+     "model": "hf-flux-2-klein-4b",
+     "seen": "people in robes standing in a courtyard with a beam of light",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: figure_in_light"
@@ -76,8 +57,8 @@
      "pass": false
     },
     {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "Three robed figures in ancient courtyard with light beam",
+     "model": "hf-flux-2-klein-4b",
+     "seen": "a person in brown robe standing in light, surrounded by others",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: figure_in_light"
@@ -90,23 +71,23 @@
    "placed": false,
    "tries": [
     {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "a desert village with palm trees and people in robes",
+     "model": "hf-flux-2-klein-4b",
+     "seen": "people in robes standing in a desert village with palm trees",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked C, right C (Palm trees, clear sky, birds flying, no people.)",
-      "4 second: prompt says no people, but a person is in the picture"
+      "3 blind: picked C, right B (No people, mosque-like structure, palm trees.)"
      ],
      "pass": false
     },
     {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "a desert village with palm trees and people in robes",
+     "model": "hf-flux-2-klein-4b",
+     "seen": "Ancient desert village with people in robes and palm trees",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked D, right A (The image shows a mix of bright and shadowed areas, with peo)"
+      "3 blind: picked B, right B (Palm trees, clear sky, birds flying, no people.)",
+      "4 second: prompt says no people, but a person is in the picture"
      ],
      "pass": false
     }
@@ -116,19 +97,17 @@
    "placed": false,
    "tries": [
     {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "a person in brown robe walking towards a bright archway",
+     "model": "hf-flux-2-klein-4b",
+     "seen": "people in robes standing around an archway with light",
      "steps": [
       "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (man in cloak, light, courtyard)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+      "2 adab: forbidden: figure_in_light"
      ],
      "pass": false
     },
     {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "a person in brown robes walking towards a bright light in an ancient stone hallway",
+     "model": "hf-flux-2-klein-4b",
+     "seen": "a person in dark robes walking towards a bright light",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: figure_in_light"
