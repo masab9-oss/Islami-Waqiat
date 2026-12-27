@@ -60,7 +60,10 @@ def caption(name):
     for h in hs[3:]:
         rest = rest.replace(" " + h, "").replace(h, "")
     rest = rest.rstrip()
-    text = f"{first}\n\n▶ YouTube par dekhein: https://youtu.be/{load('uploaded.json')[name]['id']}\n\n{rest}"
+    # 27 Dec (Masab): search keywords on every Facebook post too, from the video's YouTube title
+    segs = [x.strip() for x in load("yt_meta.json")[name]["title"].split("|")[1:] if not re.search(r"part", x, re.I)]
+    kw = " | ".join(segs + ["اردو کہانی", "Us Din Kya Hua Tha"])
+    text = f"{first}\n\n▶ YouTube par dekhein: https://youtu.be/{load('uploaded.json')[name]['id']}\n{kw}\n\n{rest}"
     if len(text) >= 400:
         raise SystemExit(f"{name}: caption is {len(text)} characters, 400 is the limit")
     return text
@@ -72,6 +75,8 @@ def links(tok, names):
     for name, d in load("uploaded_fb.json").items():
         if names and name not in names:
             continue
+        if d["at"] < time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()):
+            continue   # already public: leave it
         text, before = caption(name), get(tok, d["id"], fields=f)
         if (before.get("description") or "").strip() != text:
             r = requests.post(G + d["id"], data={"access_token": tok, "description": text}, timeout=60).json()

@@ -27,13 +27,22 @@ def load(name, default=None):
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else default
 
 
+def keywords(name):
+    """27 Dec (Masab): search keywords on every Facebook post too, from the video's YouTube title."""
+    segs = [x.strip() for x in load("yt_meta.json")[name]["title"].split("|")[1:]]
+    return " | ".join(segs + ["Sher ki adalat", "شیر کی عدالت"])
+
+
 def caption(name):
     first, rest = load("fb_captions.json")[name]["text"].split("\n", 1)
-    return f"{first}\n▶️ YouTube: https://youtube.com/shorts/{load('uploaded.json')[name]['id']}\n{rest}"
+    return f"{first}\n▶️ YouTube: https://youtube.com/shorts/{load('uploaded.json')[name]['id']}\n{keywords(name)}\n{rest}"
 
 
 def links(tok):
+    import datetime
     for name, x in load("uploaded_fb.json", {}).items():
+        if x["at"] < datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"):
+            continue   # already public: leave it
         want, now = caption(name), get(tok, x["id"], fields="description").get("description") or ""
         if now.strip() == want:
             print("LINK already there", name)
