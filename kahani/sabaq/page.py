@@ -69,10 +69,11 @@ if sys.argv[1] == "captions":     # puts fb_caption.txt on the reels that are st
     for f in sorted(glob.glob(os.path.dirname(D[:-1]) + "/*/posted.json")):
         i, n = json.load(open(f))["id"], f.split("/")[-2]
         get = lambda: requests.get(G + str(i), params={"access_token": tok, "fields": F}, timeout=60).json()
-        old, text = get(), open(os.path.dirname(f) + "/fb_caption.txt", encoding="utf-8").read().strip()
+        old = get()
         if old.get("published") is not False:
             c = requests.get(G + str(i) + "/comments", params={"access_token": tok, "fields": "id,from,message,created_time,comments{from,message}", "limit": 50}, timeout=60).json()
             print("RESULT comments", n, json.dumps(c.get("data", c), ensure_ascii=False)[:1500], flush=True); continue
+        text = open(os.path.dirname(f) + "/fb_caption.txt", encoding="utf-8").read().strip()
         if (old.get("description") or "").strip() != text:
             r = requests.post(G + str(i), data={"access_token": tok, "description": text}, timeout=60).json()
             if not r.get("success"): sys.exit(f"RESULT {n} {r.get('error') or r}")
