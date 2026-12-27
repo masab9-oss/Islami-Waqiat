@@ -90,7 +90,8 @@ elif cmd == "relink":                                     # relink SHORT: its de
     print("RELINKED", new in s["description"], s.get("defaultLanguage"), s.get("defaultAudioLanguage"))
 elif cmd == "addtags":                                    # addtags NAME: puts the hashtags of _cta into the description of an uploaded long video
     own(); i = J("uploaded.json")[a[0]]["id"]; s = call("GET", "/youtube/v3/videos", part="snippet", id=i)["items"][0]["snippet"]; cta, h = J("yt_meta.json")["_cta"].rsplit("\n\n", 1)
-    if "#" not in s["description"]:
+    if not re.search(r"#\w", s["description"]):
+        print("ADDING")
         assert cta in s["description"]; s["description"] = s["description"].replace(cta, cta + "\n\n" + h, 1)
         call("PUT", "/youtube/v3/videos", part="snippet", body={"id": i, "snippet": {k: s[k] for k in ("title", "description", "categoryId", "tags", "defaultLanguage", "defaultAudioLanguage") if k in s}})
     s = call("GET", "/youtube/v3/videos", part="snippet", id=i)["items"][0]["snippet"]; print("HASHTAGS", re.findall(r"#\w+", s["description"]), len(s.get("tags", [])), "tags")
