@@ -50,7 +50,12 @@ for page in (IW, ZS):
         d = r.get("data", [])
         print(edge, len(d), "items; states", sorted({str((x.get("status") or {}).get("publish_status")) + "/" + str(x.get("published")) for x in d}))
         vids += [x for x in d if x["id"] not in seen and not seen.add(x["id"])]
+    if page == IW:   # scheduled reels/videos don't show in the page lists; ids come from the posting runs' logs
+        for i in os.environ.get("FB_IDS", "").split():
+            vids.append(requests.get(G + i, params={"access_token": tok[page], "fields": f + ",status"}, timeout=60).json())
     for v in vids:
+        if "error" in v:
+            print("ERROR", v["error"].get("message")); continue
         ps = (v.get("status") or {}).get("publish_status")
         if not (v.get("published") is False or ps == "scheduled"):
             continue
