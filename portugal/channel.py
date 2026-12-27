@@ -79,6 +79,17 @@ elif cmd == "replace":                                    # replace OLD NEW: rem
     if st[old["id"]]["privacyStatus"] != "private":
         raise SystemExit("the old one is already public: nothing removed")
     call("DELETE", "/youtube/v3/videos", id=old["id"]); u["removed_" + a[0]] = u.pop(a[0]); json.dump(u, open(D + "/uploaded.json", "w"), indent=1); print("REMOVED", a[0], old["id"], "replaced by", a[1])
+elif cmd == "look":                                       # what tells YouTube where this channel belongs + public numbers of every video
+    b = own()["brandingSettings"]["channel"]; print("LOOK channel", b.get("country"), b.get("defaultLanguage"), b.get("keywords", "")[:300]); u = J("uploaded.json"); ids = {v["id"]: k for k, v in u.items() if not k.startswith("removed_")}
+    for v in call("GET", "/youtube/v3/videos", part="snippet,status,statistics", id=",".join(ids))["items"]:
+        t = v["statistics"]; print("LOOK", ids[v["id"]], v["status"]["privacyStatus"], v["status"].get("publishAt"), "views", t.get("viewCount"), "likes", t.get("likeCount"), "comments", t.get("commentCount"), "|", v["snippet"]["title"], "|", v["snippet"].get("defaultLanguage"), v["snippet"].get("defaultAudioLanguage"))
+elif cmd == "retext":                                     # retext NAME: title, first line and tags again from titles.json; both languages are sent along so they stay pt-PT
+    own(); x = J("titles.json")[a[0]]; vid = J("uploaded.json")[a[0]]["id"]; o = call("GET", "/youtube/v3/videos", part="snippet", id=vid)["items"][0]["snippet"]; d = o["description"].replace(o["title"], x["title"])
+    t, d, g = Y.seo_fix(x["title"], x.get("line", "") + ("\n\n" if x.get("line") else "") + d, list(dict.fromkeys(x.get("tags", []) + o.get("tags", [])))); keep, n = [], 0
+    for q in g:
+        n += len(q) + 3
+        keep += [q] if n < 480 else []
+    call("PUT", "/youtube/v3/videos", part="snippet", body={"id": vid, "snippet": {"title": t, "description": d, "tags": keep, "categoryId": o["categoryId"], "defaultLanguage": "pt-PT", "defaultAudioLanguage": "pt-PT"}}); print("RETEXT", a[0], t, "|", d[:120].replace("\n", " / "))
 elif cmd == "short":
     short(a[0])
 elif cmd == "verify":
