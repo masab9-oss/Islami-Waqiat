@@ -57,7 +57,7 @@ def short(key):
     for v in x["v"]:
         if not v.startswith("ai_"):
             s, n = v.rsplit("_", 1); p = J(f"probe/{s}.json")[int(n)]; c = f"{p['title']}, {p['by'] or 'autor desconhecido'}, {p['lic']}"; cr += [c] if c not in cr else []
-    text = (f"{x['title']}.\n\n▶ Vídeo completo no canal: https://youtu.be/{vid}\n🇵🇹 Subscreva: https://www.youtube.com/@portugaladormecido\n\n#Portugal #História #Aldeias #Shorts\n\n"
+    text = (f"{x['title']}.\n\n▶ Vídeo completo no canal: https://youtu.be/{vid}\n🇵🇹 Subscreva: https://www.youtube.com/@portugaladormecido\n\n#Portugal #AldeiasDePortugal #HistóriaDePortugal\n\n"
             f"A narração usa voz sintética. As imagens criadas com IA estão assinaladas no ecrã.\nFotografias (Wikimedia Commons, recortadas): " + "; ".join(cr))
     json.dump({"yt_title": x["title"], "yt_description": text.replace("<", "").replace(">", ""), "yt_tags": full["tags"] + m["_tags"]}, open(f"/tmp/meta_{key}.json", "w"), ensure_ascii=False); print(x["at"])
 
@@ -82,9 +82,11 @@ elif cmd == "replace":                                    # replace OLD NEW: rem
 elif cmd == "look":                                       # what tells YouTube where this channel belongs + public numbers of every video
     b = own()["brandingSettings"]["channel"]; print("LOOK channel", b.get("country"), b.get("defaultLanguage"), b.get("keywords", "")[:300]); u = J("uploaded.json"); ids = {v["id"]: k for k, v in u.items() if not k.startswith("removed_")}
     for v in call("GET", "/youtube/v3/videos", part="snippet,status,statistics", id=",".join(ids))["items"]:
-        t = v["statistics"]; print("LOOK", ids[v["id"]], v["status"]["privacyStatus"], v["status"].get("publishAt"), "views", t.get("viewCount"), "likes", t.get("likeCount"), "comments", t.get("commentCount"), "|", v["snippet"]["title"], "|", v["snippet"].get("defaultLanguage"), v["snippet"].get("defaultAudioLanguage"))
+        t = v["statistics"]; print("LOOK", ids[v["id"]], v["status"]["privacyStatus"], v["status"].get("publishAt"), "views", t.get("viewCount"), "likes", t.get("likeCount"), "comments", t.get("commentCount"), "|", v["snippet"]["title"], "|", v["snippet"].get("defaultLanguage"), v["snippet"].get("defaultAudioLanguage"), "| tags", len(v["snippet"].get("tags", [])), "|", " ".join(re.findall(r"#\w+", v["snippet"]["description"])))
 elif cmd == "retext":                                     # retext NAME: title, first line and tags again from titles.json; both languages are sent along so they stay pt-PT
-    own(); x = J("titles.json")[a[0]]; vid = J("uploaded.json")[a[0]]["id"]; o = call("GET", "/youtube/v3/videos", part="snippet", id=vid)["items"][0]["snippet"]; d = o["description"].replace(o["title"], x["title"])
+    own(); x = J("titles.json")[a[0]]; vid = J("uploaded.json")[a[0]]["id"]; o = call("GET", "/youtube/v3/videos", part="snippet", id=vid)["items"][0]["snippet"]; d = re.sub(r"#Portugal #História #Aldeias( #Shorts)?", "#Portugal #AldeiasDePortugal #HistóriaDePortugal", o["description"].replace(o["title"], x["title"]))
+    if x.get("line") and x["line"] in d:
+        x["line"] = ""                                    # already there: not twice
     t, d, g = Y.seo_fix(x["title"], x.get("line", "") + ("\n\n" if x.get("line") else "") + d, list(dict.fromkeys(x.get("tags", []) + o.get("tags", [])))); keep, n = [], 0
     for q in g:
         n += len(q) + 3
