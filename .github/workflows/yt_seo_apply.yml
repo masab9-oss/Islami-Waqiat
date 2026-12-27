@@ -18,6 +18,10 @@ jobs:
           YT_REFRESH_KAHANI: ${{ secrets.YT_REFRESH_KAHANI }}
           YT_REFRESH_HAIRAT: ${{ secrets.YT_REFRESH_HAIRAT }}
           YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
+          YT_REFRESH_ANIMAL: ${{ secrets.YT_REFRESH_ANIMAL }}
+          YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
+          YT_REFRESH_PORTUGAL: ${{ secrets.YT_REFRESH_PORTUGAL }}
+          YT_REFRESH_VEREDICTO: ${{ secrets.YT_REFRESH_VEREDICTO }}
         run: |
           pip install --quiet requests
           python3 yt_seo_apply.py ${{ inputs.channels }} $([ "${{ inputs.dry }}" = "yes" ] && echo --dry)
