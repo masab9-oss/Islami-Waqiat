@@ -100,7 +100,7 @@ S["muflis"] = dict(title="Sab se ghareeb kaun?", ref="Sahih Muslim 2581", refs=[
  ("Ab batao. Sab se ghareeb kaun hai?", "अब बताओ. सब से ग़रीब कौन है?", ["an old wooden bowl on a stone floor with one small glowing golden seed inside, one ray of light, nobody around"], [["boom", .3]]),
  ])
 BEHEN = "a small 8-year-old Pakistani girl in a loose plain yellow shalwar kameez, her hair fully covered by a small yellow scarf"
-S["taqat"] = dict(title="Sab se taqatwar kaun?", ref="Sahih Muslim 2608", refs=[*range(3, 10), 17, 18],
+S["taqat"] = dict(title="Sab se taqatwar kaun?", refs={**{i: "Sahih Muslim 2608" for i in (3, 4, 5)}, **{i: "Sahih Bukhari 6116" for i in (6, 7, 8, 9)}, 17: "Sunan Abu Dawud 4782", 18: "Sunan Abu Dawud 4782"},
  fb=f"Sab se taqatwar kaun hai? Jo sab se bhaari patthar utha le?\n\nJawab patthar mein nahin, ghusse mein hai. (Sahih Muslim 2608, Bukhari 6116, Abu Dawud 4782)\n\nAaj kis se kahenge, meri ghalati thi?\n\n{TAG}",
  cast={"pehelwan": f"a huge muscular 35-year-old wrestler man with a short black beard, {OLD}: long brown sleeveless tunic over wide long trousers, wide leather belt, brown cloth turban",
        "naseehat": f"a slim 30-year-old man with a short black beard, {OLD}: light brown robe, cream cloth turban",
