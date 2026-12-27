@@ -299,5 +299,63 @@
   "hook": "O fugitivo que o rei\nnunca apanhou",
   "title": "O fugitivo de Inês de Castro escondido numa aldeia portuguesa? (tradição de Piódão)",
   "at": "2026-12-26T21:30:00Z"
+ },
+ "sete1": {
+  "from": "sete",
+  "cut": [
+   [
+    0,
+    "",
+    ""
+   ],
+   [
+    40,
+    "",
+    ""
+   ]
+  ],
+  "hook": "A aldeia que mudou\naté os mortos",
+  "v": [
+   "luz_17",
+   "ai_despedida",
+   "luz_10",
+   "ai_missa",
+   "ai_portao",
+   "ai_procissao",
+   "ai_campas",
+   "luz_10",
+   "luz_10"
+  ],
+  "title": "A aldeia do Alentejo que mudou até os mortos",
+  "at": "2026-12-29T20:30:00Z"
+ },
+ "sete2": {
+  "from": "sete",
+  "cut": [
+   [
+    21,
+    "",
+    ""
+   ],
+   [
+    22,
+    "",
+    ""
+   ]
+  ],
+  "hook": "As cobras presas\nna pedra",
+  "v": [
+   "penha_15",
+   "penha_10",
+   "ai_moura",
+   "penha_10",
+   "penha_16",
+   "ai_trilobites",
+   "ai_mar",
+   "penha_39",
+   "penha_39"
+  ],
+  "title": "As cobras de pedra de Penha Garcia afinal eram outra coisa",
+  "at": "2026-12-30T19:00:00Z"
  }
 }
