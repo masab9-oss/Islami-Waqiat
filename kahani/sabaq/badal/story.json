@@ -108,7 +108,7 @@
    "text": "Aage ek baagh tha. Ek kisaan belche se paani mod raha tha.",
    "hi": "आगे एक बाग़ था. एक किसान बेलचे से पानी मोड़ रहा था.",
    "prompts": [
-    "{kisaan} standing in a green garden with fruit trees, turning a small stream of water with a wooden spade"
+    "[ref=p09_0] {kisaan} standing in a green garden with fruit trees, turning a small stream of water with a wooden spade, full picture up to the edges, no frame, no white border"
    ],
    "sfx": [
     [
@@ -154,7 +154,7 @@
    "text": "Kisaan bola, jo fasal hoti hai, us ke teen hisse karta hoon.",
    "hi": "किसान बोला, जो फ़सल होती है, उस के तीन हिस्से करता हूँ.",
    "prompts": [
-    "{kisaan} kneeling in his garden before three equal round baskets full of dates and pomegranates"
+    "[ref=p09_0] {kisaan} kneeling in his green garden before three equal round baskets full of dates and pomegranates, trees and an old mud-brick wall behind him, full painted background"
    ],
    "sfx": [],
    "ref": "Sahih Muslim 2984"
@@ -163,7 +163,7 @@
    "text": "Ek sadqa. Ek mere ghar walon ka. Ek wapas isi zameen mein.",
    "hi": "एक सदक़ा. एक मेरे घर वालों का. एक वापस इसी ज़मीन में.",
    "prompts": [
-    "{kisaan} giving a basket of dates to a thin old poor man with a white beard and a patched brown robe, both smiling",
+    "[ref=p09_0] {kisaan} giving a basket of dates to a thin old poor man with a long white beard and a patched brown robe, both smiling, an old village lane with mud-brick houses behind them, full painted background",
     "a simple mud-brick room with a cloth on the floor, a big plate of dates, bread and pomegranates, warm light, nobody around",
     "close-up of two brown-skinned hands putting small seeds into dark wet earth, green seedlings beside"
    ],

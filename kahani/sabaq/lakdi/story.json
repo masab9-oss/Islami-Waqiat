@@ -122,7 +122,7 @@
    "text": "Us ne ek lakdi khokhli ki. Paise aur ek khat andar rakhe, aur munh band kar diya.",
    "hi": "उस ने एक लकड़ी खोखली की. पैसे और एक ख़त अंदर रखे, और मुँह बंद कर दिया.",
    "prompts": [
-    "{safar} sitting on the beach and hollowing out a thick log of wood with a small chisel, wood chips around him",
+    "[ref=p08_0] {safar} sitting on the sand of an empty beach, sea behind him, hollowing out a thick log of wood with a small chisel, wood chips around him",
     "close-up of two brown-skinned hands pushing a leather pouch and a rolled plain paper into the hole of a thick hollow log of wood"
    ],
    "sfx": [
@@ -137,7 +137,7 @@
    "text": "Phir bola, ya Allah, tu hi gawah tha. Yeh amaanat tere supurd.",
    "hi": "फिर बोला, या अल्लाह, तू ही गवाह था. ये अमानत तेरे सुपुर्द.",
    "prompts": [
-    "{safar} on the beach at sunset, open palms raised in prayer, a thick log of wood lying at his feet"
+    "[ref=p08_0] {safar} on an empty beach at sunset, sea behind him, no houses, both open palms raised together before his chest in prayer, a thick log of wood lying at his feet"
    ],
    "sfx": [],
    "ref": "Sahih Bukhari 2291"
@@ -146,7 +146,7 @@
    "text": "Aur lakdi samandar mein chhod di.",
    "hi": "और लकड़ी समंदर में छोड़ दी.",
    "prompts": [
-    "{safar} standing in shallow sea water and letting a thick log of wood go into the waves, sunset"
+    "[ref=p08_0] {safar} standing knee-deep in the wide open sea and letting a thick log of wood go into the waves, sunset, no houses"
    ],
    "sfx": [
     [
@@ -161,7 +161,7 @@
    "hi": "उधर दूसरा आदमी किनारे पर आया. कश्ती नहीं थी. बस एक लकड़ी थी.",
    "prompts": [
     "{ameer} standing on another beach with a small village behind, looking out at the empty sea",
-    "{ameer} bending down on the wet sand to pick up a thick log of wood washed up by the waves"
+    "[ref=p12_0] {ameer} on the beach, bending down on the wet sand to pick up a thick log of wood washed up by the waves, sea behind"
    ],
    "sfx": [
     [

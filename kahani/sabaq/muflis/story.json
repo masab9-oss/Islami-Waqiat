@@ -175,7 +175,7 @@
    "text": "Tum likhte ho, kaisi shakal hai. Aur hans kar aage barh jaate ho.",
    "hi": "तुम लिखते हो, कैसी शक्ल है. और हँस कर आगे बढ़ जाते हो.",
    "prompts": [
-    "[ref=sona/p20_0] {larka} alone, typing on his phone with a mocking grin, night, no other people"
+    "[ref=p12_0] {larka} alone, sitting up on his bed at night, typing on the phone in his hands with a mocking grin, no other people"
    ],
    "sfx": [
     [
@@ -246,7 +246,7 @@
    "text": "Aur jis ka dil dukhaya, us se keh do, mujhe maaf kar do.",
    "hi": "और जिस का दिल दुखाया, उस से कह दो, मुझे माफ़ कर दो.",
    "prompts": [
-    "{larki} at a sunny window, reading on her phone, a small relieved smile"
+    "[ref=p14_0] {larki} standing at a sunny window in the morning, reading on the phone in her hand, happy relieved smile, no tears"
    ],
    "sfx": [
     [
