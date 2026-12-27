@@ -16,7 +16,7 @@
    "speed": 1.2,
    "color": "#FFD34D",
    "label": "جج صاحب",
-   "style": "You are a grand, booming, self-important lion judge in a very funny Urdu cartoon courtroom. Commanding, dramatic, brisk pace, comic timing. When shocked, sound really shocked. The word میاؤں is a tiny, cute, accidental cat meow that slips out of the mighty lion."
+   "style": "You are a grand, booming, self-important lion judge in a very funny Urdu cartoon courtroom. Commanding, dramatic, brisk pace, comic timing. When shocked, sound really shocked. Human speech only, no animal sounds."
   },
   "man": {
    "name": "Fenrir",
@@ -84,7 +84,7 @@
   },
   {
    "who": "donkey",
-   "text": "آگے کھلا گٹر تھا! میں رک گیا، اور یہ ضد میں خود جا گرا!",
+   "text": "آگے کھلا گٹر تھا! میں رک گیا، اور یہ اپنی ضد میں خود اندر گر گیا!",
    "pics": [
     "man_gutter"
    ],
@@ -113,7 +113,7 @@
   },
   {
    "who": "man",
-   "text": "یادداشت؟ یعنی اسے یاد ہے کہ دو سال سے اس کے چارے کے پیسے میں کھا رہا ہوں؟",
+   "text": "یادداشت؟ یعنی اسے یاد ہے، کہ دو سال سے، اس کی گھاس کے پیسے میں کھا رہا ہوں؟",
    "pics": [
     "man_shock",
     "crowd_gasp"
@@ -134,7 +134,7 @@
   },
   {
    "who": "donkey",
-   "text": "سب لکھا ہوا ہے! اور یہ گالی اسے اس ماسٹر الو نے سکھائی تھی!",
+   "text": "سب لکھا ہوا ہے! اور یہ گالی اسے اس ماسٹر اُلّو نے سکھائی تھی!",
    "pics": [
     "donkey_list"
    ],
@@ -220,12 +220,12 @@
    "ref_man"
   ],
   "man_pull": [
-   "{man} on a dusty Pakistani street pulling a rope with all his strength, sweating, while {donkey} at the other end of the rope sits calmly and refuses to move, sunny day, very funny",
-   "donkey_cry"
+   "outdoors on a sunny dusty street in a Pakistani town with small shops, no courtroom, {man} pulling a rope with all his strength, sweating, while a sad funny grey cartoon donkey with very long ears, big droopy eyes and a small red scarf at the other end of the rope sits calmly in the middle of the road and refuses to move, very funny",
+   "../kawwa/crow_roof"
   ],
   "man_gutter": [
-   "{man} stuck in an open round manhole in the middle of a sunny street, only his head, shoulders and arms sticking out, dirty messy face, dizzy shocked look, while {donkey} stands safely beside the hole looking down at him with a smug smile, very funny",
-   "donkey_cry"
+   "outdoors on a sunny dusty street in a Pakistani town with small shops, no courtroom, {man}, clean shaven, stuck in an open round manhole in the middle of the road, only his head, shoulders and arms sticking out, muddy face, shocked, while a sad funny grey cartoon donkey with very long ears, big droopy eyes and a small red scarf stands safely beside the hole looking down at him with a smug smile, no crow, very funny",
+   "../kawwa/crow_roof"
   ],
   "donkey_list": [
    "{donkey} standing in a wooden courtroom proudly holding up an extremely long unrolled paper scroll that falls to the floor and rolls away, blank paper, smug face, very funny",
