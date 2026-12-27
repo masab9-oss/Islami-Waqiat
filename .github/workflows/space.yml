@@ -35,7 +35,7 @@ jobs:
       - name: Channel ready? (scheduled runs wait until channel.json upload is true)
         id: gate
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && ! python3 -c "import json,sys;sys.exit(0 if json.load(open('spacefacts/channel.json')).get('upload') else 1)"; then
+          if [ -z "${{ inputs.n }}" ] && ! python3 -c "import json,sys;sys.exit(0 if json.load(open('spacefacts/channel.json')).get('upload') else 1)"; then
             echo "skip=1" >> "$GITHUB_OUTPUT"; echo "channel not ready: skipping"
           fi
           # 17 Dec: every Short goes PRIVATE with publishAt = earliest free slot (next_slot.py --ch space); YouTube publishes it itself
