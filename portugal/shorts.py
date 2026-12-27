@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 from voice import D, V, hear, norm, script
 W, H, FPS, PH = 1080, 1920, 30, 1920                          # the picture fills the whole screen (27 Dec: 62 % swiped away from the old look with blurred bars and one slow picture)
 TOP = 0; SRC = sys.argv[1]; O = D + "/out"; os.makedirs(O, exist_ok=True)
-CFG = {k: x for k, x in json.load(open(D + "/shorts.json")).items() if x["from"] == SRC and k not in json.load(open(D + "/uploaded.json"))}; SET = "shorts_" + SRC if os.path.exists(f"{D}/s/shorts_{SRC}.txt") else "shorts"; SC = script(SET); VO = json.load(open(f"{V}/{SET}.json"))[0]
+CFG = {k: x for k, x in json.load(open(D + "/shorts.json")).items() if x["from"] == SRC and not {k, "removed_" + k, "held_" + k} & set(json.load(open(D + "/uploaded.json")))}; SET = "shorts_" + SRC if os.path.exists(f"{D}/s/shorts_{SRC}.txt") else "shorts"; SC = script(SET); VO = json.load(open(f"{V}/{SET}.json"))[0]
 
 
 def font(n, s, w):
@@ -106,8 +106,15 @@ for key, x in CFG.items():
     vis = x["v"]; assert len(vis) == len(sent), (key, len(vis), len(sent)); assert len(vis) == len(sent); keep = [n for n in range(len(vis)) if not n or vis[n] != vis[n - 1]]; vis = [vis[n] for n in keep]; cuts = [sent[n] for n in keep] + [dur]
     segs = []                                                 # (picture, start, end, close?): nothing stands still for more than 2.4 s, the opening changes about every second
     for n, v in enumerate(vis):
-        a, b = cuts[n], cuts[n + 1]; m = max(1, math.ceil((b - a) / (1.25 if a < 2.5 else 2.4))); op = x.get("open", []) if n == 0 else []
-        segs += [(op[q % len(op)] if op else v, a + (b - a) * q / m, a + (b - a) * (q + 1) / m, q % 2 == 1 and not op) for q in range(m)] if n < len(vis) - 1 else [(v, a, b, False)]
+        a, b = cuts[n], cuts[n + 1]; o = v.split("|")           # "a|b|c" = several pictures inside one sentence
+        if n == 0 and x.get("open"):                          # the opening pictures, one second each, then the sentence goes on
+            for q in x["open"]:
+                e = min(a + 1.0, b); segs.append((q, a, e, False)); a = e
+                if b - a < .8:
+                    segs[-1] = segs[-1][:2] + (b, False); a = b; break
+            if a >= b:
+                continue
+        m = max(1, len(o), math.ceil((b - a) / 2.4)); segs += [(o[q % len(o)], a + (b - a) * q / m, a + (b - a) * (q + 1) / m, q // len(o) % 2 == 1) for q in range(m)] if n < len(vis) - 1 else [(o[0], a, b, False)]
     groups, cur = [], []                                      # captions: up to 4 words, never across a sentence
     for n, (w, t) in enumerate(ws):
         cur.append((w, t))
@@ -123,7 +130,7 @@ for key, x in CFG.items():
         v, a, b, close = segs[n]; im = ims[v]; u = (t - a) / (b - a); hh, ww = im.shape[:2]; z = (1.28 if close else 1.0) + .10 * u + .10 * max(0, 1 - (t - a) / .18)      # each cut lands with a small push
         q = max(z / 1.12, W / ww, H / hh); fx = x.get("fx", {}).get(v, .5) + (.05 - .10 * u) * (1 if n % 2 else -1); fx = min(1, max(0, fx))
         p = cv2.warpAffine(im, np.float32([[q, 0, -(ww * q - W) * fx], [0, q, -(hh * q - H) * .45]]), (W, H), flags=cv2.INTER_LINEAR); f = cv2.multiply(p, SHADE, scale=1 / 255); put(f, crs[v]); return f
-    N = int(dur * FPS); pick = {int(N * k / 6 + N / 12) for k in range(6)}
+    N = int(dur * FPS); pick = {6, int(1.3 * FPS), int(2.4 * FPS), int(N * .35), int(N * .6), N - 40}
     for k in range(N):
         t = k / FPS; n = max(m for m in range(len(segs)) if segs[m][1] <= t + 1e-6); f = shot(n, t)
         if t < 1.7:                                            # the promise, huge, from the very first frame

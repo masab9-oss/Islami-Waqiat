@@ -333,7 +333,8 @@
    "ai_procissao",
    "luz_17",
    "ai_portao"
-  ]
+  ],
+  "fx": {}
  },
  "sete2": {
   "from": "sete",
@@ -354,8 +355,8 @@
    "penha_10",
    "penha_15",
    "penha_16",
-   "ai_trilobites",
-   "ai_trilobites",
+   "ai_trilobites2",
+   "ai_trilobites2",
    "ai_mar",
    "penha_39",
    "penha_39",
@@ -390,12 +391,12 @@
   ],
   "v": [
    "ai_folha",
-   "couto_17",
+   "ai_soldados",
    "couto_36",
-   "ai_assembleia",
+   "ai_tratado|ai_assembleia",
    "ai_marco",
    "ai_marco",
-   "couto_36",
+   "ai_recrutas|ai_guardas",
    "couto_17",
    "couto_17"
   ],
@@ -430,8 +431,8 @@
   ],
   "hook": "O rap que parou\numa barragem",
   "v": [
-   "ai_radio2",
-   "ai_radio2",
+   "ai_presidente2",
+   "ai_radio2|ai_manif|ai_peticao2|ai_submersa",
    "ai_barragem",
    "coarte_10",
    "coarte_10"
@@ -442,7 +443,7 @@
   "open": [
    "ai_radio2",
    "ai_barragem",
-   "ai_presidente2"
+   "ai_manif"
   ]
  },
  "coa4": {
@@ -467,10 +468,10 @@
   "hook": "A rocha que acabou\ncom a dúvida",
   "v": [
    "coarte_30",
-   "ai_fariseu",
+   "ai_fariseu|coarte_30",
    "ibex_12",
    "ai_estratos",
-   "ai_mao",
+   "ai_mao|ai_tocha",
    "coarte_30",
    "coarte_17",
    "coarte_17"
@@ -481,7 +482,10 @@
   "open": [
    "coarte_30",
    "ai_tocha",
-   "coarte_17"
-  ]
+   "ai_mao"
+  ],
+  "fx": {
+   "ai_mao": 0.8
+  }
  }
 }

@@ -6,7 +6,6 @@
 "milho": "Around 1900, a farmer's wife in a headscarf puts yellow corn cobs into a narrow granite granary with vertical slits, standing on stone pillars.",
 "fidalgos": "Portugal around 1300: three arrogant noblemen on horseback in rich medieval cloaks ride into a small granite mountain village while poor villagers watch.",
 "dinis": "Portugal around 1300: a crowned medieval king seated in a stone hall listens to humble peasants who kneel before him, torch light.",
-"lanca": "Medieval Portugal: close-up of a round loaf of steaming hot bread stuck on the iron tip of a lance held upright, a granite village square blurred behind.",
 "partida": "Medieval Portugal: noblemen on horseback ride away down a stony mountain road, seen from behind, a granite village in the foreground.",
 "vieira": "Around 1930: Portuguese fishermen with bare feet and wool caps stand beside wooden boats on a wide beach in winter, huge grey stormy waves.",
 "bateira": "Around 1930: a poor fishing family in a long narrow wooden boat on a wide calm river at dusk, a simple cane awning over the bow with a mother and small children under it.",
@@ -21,7 +20,6 @@
 "florida": "A dry wooden staff standing upright in ploughed earth has suddenly sprouted green leaves and small white blossoms, golden light, dark background.",
 "coroado": "Visigothic Iberia in the seventh century: a bearded king with a simple gold crown kneels in a candle-lit stone church, seen from the side.",
 "moura": "A mysterious woman in a long medieval Moorish dress and veil sits by a rocky mountain gorge at moonlight beside a small stream, legend mood.",
-"trilobites": "Underwater scene of an ancient sea floor 480 million years ago: several large trilobites crawl over rippled sand and leave long furrowed tracks behind them, blue light.",
 "mar": "Wide view over a shallow ancient ocean 480 million years ago, no plants on the bare rocky shore, sunlight through clear water onto a sandy sea floor.",
 "moleiro": "Around 1920: a miller carries a sack of flour on his back along a narrow path beside steep folded rock walls and small stone watermills.",
 "romanos": "Ancient Roman miners with oil lamps and iron picks work in a narrow rock tunnel, dust and warm light.",
@@ -36,7 +34,9 @@
 "portao": "The closed iron gate of a small old Portuguese village cemetery with white walls and dark cypress trees, evening light, no people.",
 "missa": "2002: elderly villagers in dark clothes sit in the wooden benches of a small white Portuguese village church, candles, seen from behind.",
 "campas": "A new Portuguese village cemetery with white walls and white marble graves with fresh flowers, an old woman in black stands before a grave, seen from behind.",
-"avo": "An old Portuguese woman with white hair and a dark shawl looks thoughtfully out of a window of a white house, soft light, side view."
+"avo": "An old Portuguese woman with white hair and a dark shawl looks thoughtfully out of a window of a white house, soft light, side view.",
+"trilobites2": "!Deep underwater on an ancient sea floor 480 million years ago: three large trilobites crawl over rippled sand and leave long furrowed tracks behind them, blue-green light from above.",
+"lanca2": "Medieval Portugal at evening: a soldier's hand holds a tall wooden spear upright, a big round crusty loaf of bread is pierced on its long iron point, steam rising, granite village houses behind."
 },
 "thumb": {
 "v": "c:podence:33",
@@ -85,7 +85,7 @@
 [
 "a:fidalgos",
 "a:dinis",
-"a:lanca",
+"a:lanca2",
 "c:soajo:5"
 ],
 [
@@ -148,7 +148,7 @@
 ],
 [
 "c:penha:10@.7,.4",
-"a:trilobites"
+"a:trilobites2"
 ],
 [
 "a:mar",
@@ -388,5 +388,6 @@
 "42": "rio",
 "43": "vento",
 "44": "aves"
-}
+},
+"ai_style2": "Cinematic photorealistic natural history documentary still, wide 16:9 frame, one single scene filling the frame, no people, no text, no letters, no watermark. "
 }
