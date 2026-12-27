@@ -133,7 +133,7 @@ jobs:
           HOOK=$(python3 -c "import json,os;f='long/ep${EP}.json';print(json.load(open(f,encoding='utf-8')).get('short_title','') if os.path.exists(f) else '')")
           python3 long/fb_long.py ep.mp4 ep_fb.mp4 "$((10#$EP))" "$HOOK" && mv ep_fb.mp4 ep.mp4
           DAY=${{ steps.pick.outputs.day }}
-          AT="${DAY}T11:00:00Z"; [ "$(date -u -d "$AT" +%s)" -lt $(( $(date +%s) + 900 )) ] && AT=""   # aaj ka waqt guzar gaya -> abhi
+          AT="${DAY}T13:30:00Z"; [ "$(date -u -d "$AT" +%s)" -lt $(( $(date +%s) + 900 )) ] && AT=""   # aaj ka waqt guzar gaya -> abhi. 27 Dec Masab: 13:30 UTC = 6:30 PM PKT (Pakistan/India dekhne ka waqt)
           FB_AT="$AT" bash fb_send.sh ep.mp4 caption.txt "$(cat title.txt)"
           echo "$DAY" > long/fb_last.txt
           python3 -c "import json,os;p='long/fb_days.json';d=json.load(open(p)) if os.path.exists(p) else {};d['$EP']='$DAY';json.dump(d,open(p,'w'),indent=0)"

@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "20 14 * * *"   # Reel 1 (shuru ka hook) 15:00 UTC = 8 PM PKT
-    - cron: "20 17 * * *"   # Reel 2 (beech ka hissa) 18:00 UTC = 11 PM PKT
+    - cron: "20 16 * * *"   # Reel 2 (beech ka hissa) 17:00 UTC = 10 PM PKT (27 Dec Masab: PK/IN prime time)
 
 permissions:
   contents: write
@@ -44,7 +44,7 @@ jobs:
               e, part = todo[0]
               json.dump(["%02d" % i for i in range(1, 200) if "%02d" % i != e], open("/tmp/fbdone.json", "w"))
               out.write(f"EP={part}\nSTART={'150' if part.endswith('-2') else '0'}\n")
-              hh = "18" if part.endswith("-2") else "15"
+              hh = "17" if part.endswith("-2") else "15"
               # 17 Dec: Reel usi din jis din qist FB par (long/fb_days.json), pehle se schedule
               import datetime
               days = json.load(open("long/fb_days.json")) if os.path.exists("long/fb_days.json") else {}

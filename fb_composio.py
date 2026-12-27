@@ -88,8 +88,9 @@ def short_caption(c):
     links = links[:2]
     seerah = re.search(r"سیرت|seerat|seerah|qist|قسط", c, re.I)
     tags = "#SeeratUnNabi #UrduIslamicStory #IslamicWaqiat" if seerah else "#IslamicWaqiat #UrduIslamicStory #HadithUrdu"
+    kw = ("Seerat un Nabi ﷺ Urdu | سیرت النبی | Islami waqiat" if seerah else "Islami waqiat Urdu | اسلامی واقعات | Sahaba ke waqiat")
     ask = "کیا آپ نے یہ واقعہ پہلے سنا تھا؟ کمنٹ میں بتائیں 👇\nFollow karein, roz naya waqia 🌙"
-    build = lambda: "\n\n".join([first] + (["\n".join(links)] if links else []) + [ask, tags])
+    build = lambda: "\n\n".join([first] + (["\n".join(links)] if links else []) + [kw, ask, tags])   # 27 Dec: search keywords (Urdu + Roman)
     out = build()
     while len(out) > 400 and links:
         links = links[:-1]

@@ -43,6 +43,9 @@ def main():
         print("paused (nasheed copyright)"); return
     done = json.load(open(DONE)) if os.path.exists(DONE) else []
     # 16 Dec: do Reels ke beech kam az kam 2 ghante (burst nahi); IG_FORCE=1 (haath se) chhod deta hai
+    h = time.gmtime().tm_hour   # 27 Dec Masab: sirf jab Pakistan/India jaag rahe hon (12 PM - 12 AM PKT = 07-19 UTC)
+    if not 7 <= h < 19 and os.environ.get("IG_FORCE") != "1":
+        print("raat hai Pakistan/India mein: IG post baad mein"); return
     last = float(open("long/ig_last.txt").read().strip() or 0) if os.path.exists("long/ig_last.txt") else 0
     if time.time() - last < 100 * 60 and os.environ.get("IG_FORCE") != "1":   # 25 Dec: 100 min so the 2-hourly run is never skipped
         print("Instagram: pichli Reel ko 2 ghante nahi hue"); return
