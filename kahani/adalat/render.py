@@ -227,7 +227,7 @@ def main():
     extra = []                                         # (start, end, sprite, _): shown in place of the title plate
     for l, (a, b), nx in zip(L, seg, seg[1:] + [(total, total)]):
         if l.get("stamp"):
-            extra.append((a + 0.35 * (b - a), b + 0.25, plate([text(f"مقدمہ نمبر {st.get('case_no', 1)}", 58, "#FFFFFF", 3), text(st["case"], 82, "#FFD34D", 5)],
+            extra.append((a + 0.35 * (b - a), b + 0.25, plate([text(st.get("case_label") or f"مقدمہ نمبر {st.get('case_no', 1)}", 58, "#FFFFFF", 3), text(st["case"], 82, "#FFD34D", 5)],
                                                  (120, 20, 16, 235), (255, 211, 77, 255)), 0))
         if l.get("fact"):
             extra.append((a + 0.2, b + 0.1, plate([text("بالکل سچا فیکٹ", 56, "#FFFFFF", 3)], (18, 110, 60, 235), (255, 255, 255, 255)), 0))
@@ -291,7 +291,7 @@ def main():
         raise SystemExit("ffmpeg failed")
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out], capture_output=True, text=True).stdout)
     print("done", round(dur, 1), "s", os.path.getsize(out) // 1024, "KB")
-    if not 35 <= dur <= 62 or os.path.getsize(out) > 48e6:
+    if not st.get("min_seconds", 35) <= dur <= 62 or os.path.getsize(out) > 48e6:
         raise SystemExit("length or size is wrong")
 
 

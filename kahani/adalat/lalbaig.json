@@ -1,0 +1,187 @@
+{
+ "title": "Sher Ki Adalat test: Lal Baig banam Insaan (short, cold open)",
+ "case": "لال بیگ بنام انسان",
+ "case_label": "خصوصی مقدمہ",
+ "look": "funny expressive 3D animated movie style, warm wood courtroom, cinematic lighting, rich detail, vertical composition, main character large in the frame, no text, no letters, no watermark",
+ "cast": {
+  "judge": "a majestic lion judge with a big golden mane wearing a black judge robe and small round glasses",
+  "man": "a sleepy angry young Pakistani man with messy black hair, dark circles under his eyes and a light blue shalwar kameez",
+  "roach": "a cute funny shiny brown cartoon cockroach with big round friendly eyes, long curly antennae and a tiny red bow tie"
+ },
+ "voices": {
+  "judge": {
+   "name": "Charon",
+   "pitch": 0.94,
+   "speed": 1.24,
+   "color": "#FFD34D",
+   "label": "جج صاحب",
+   "style": "You are a grand, booming, self-important lion judge in a very funny Urdu cartoon courtroom. Commanding, dramatic, brisk pace, comic timing. When shocked, sound really shocked. Human speech only, no animal sounds."
+  },
+  "man": {
+   "name": "Fenrir",
+   "pitch": 1.0,
+   "speed": 1.12,
+   "color": "#7FD6FF",
+   "label": "انسان",
+   "style": "You are a sleepless, furious, sarcastic young Pakistani man in a very funny Urdu cartoon courtroom. Fast, exasperated, natural Pakistani Urdu."
+  },
+  "roach": {
+   "name": "Puck",
+   "pitch": 1.12,
+   "speed": 1.15,
+   "color": "#FFB870",
+   "label": "لال بیگ",
+   "style": "You are a tiny, very polite, deeply offended cockroach gentleman in a very funny Urdu cartoon courtroom. Fast, dramatic, wounded dignity, then sly. Natural Pakistani Urdu."
+  }
+ },
+ "options": [
+  "1 انسان",
+  "2 لال بیگ"
+ ],
+ "lines": [
+  {
+   "who": "roach",
+   "text": "جج صاحب! چپل مارنے سے پہلے، بندہ سلام تو کرتا ہے!",
+   "pics": [
+    "roach_cry"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "man",
+   "text": "سلام؟ جناب! یہ رات کو میرے تکیے پر بیٹھا مجھے گھور رہا تھا!",
+   "pics": [
+    "man_pillow"
+   ],
+   "sfx": [],
+   "stamp": true
+  },
+  {
+   "who": "roach",
+   "text": "گھور نہیں رہا تھا! آپ کے گرے ہوئے بسکٹ اٹھا رہا تھا! صفائی کی ہے، مفت!",
+   "pics": [
+    "roach_biscuit"
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "who": "judge",
+   "text": "کتاب کہتی ہے، لال بیگ سر کے بغیر بھی کئی دن زندہ رہ سکتا ہے!",
+   "pics": [
+    "judge_book"
+   ],
+   "sfx": [
+    [
+     "page",
+     -0.3,
+     0.6
+    ]
+   ],
+   "fact": true
+  },
+  {
+   "who": "man",
+   "text": "کیا؟ یعنی میری چپل بالکل بیکار ہے؟",
+   "pics": [
+    "man_shock",
+    "crowd_gasp"
+   ],
+   "sfx": [
+    [
+     "boom",
+     -0.1,
+     0.6
+    ],
+    [
+     "gasp",
+     -0.1,
+     0.7,
+     "end"
+    ]
+   ],
+   "cut": 0.6
+  },
+  {
+   "who": "roach",
+   "text": "جج صاحب، ذرا ہلیے گا مت! میری بیگم آپ کے بالوں میں بیٹھی ہیں!",
+   "pics": [
+    "roach_mane"
+   ],
+   "sfx": [
+    [
+     "gasp",
+     0.0,
+     0.7,
+     "end"
+    ]
+   ]
+  },
+  {
+   "who": "judge",
+   "text": "کیا؟ چپل لاؤ! جلدی! مجرم کون ہے؟ انسان، یا لال بیگ؟ کمنٹس میں فیصلہ سنائیں!",
+   "pics": [
+    "judge_scream",
+    "trio"
+   ],
+   "sfx": [
+    [
+     "boom",
+     -0.05,
+     0.6
+    ]
+   ],
+   "vote": true,
+   "cut": 0.4
+  }
+ ],
+ "pics": {
+  "judge_gavel": [
+   "{judge} sitting behind a tall wooden bench, slamming a big wooden gavel down, roaring with open mouth",
+   null
+  ],
+  "judge_book": [
+   "{judge} behind the wooden bench reading a huge old dusty open book, one paw raised as if making an important point",
+   "judge_gavel"
+  ],
+  "crowd_gasp": [
+   "a crowd of animals on wooden courtroom benches gasping in shock with wide open mouths and huge eyes, a monkey, a donkey, a hen and a goat, very funny",
+   "court_wide"
+  ],
+  "man_shock": [
+   "{man} standing in a wooden courtroom in total shock, both hands on his head, mouth and eyes wide open, very funny",
+   "ref_man"
+  ],
+  "roach_cry": [
+   "{roach} standing on two legs on a wooden courtroom railing, crying dramatically with big tears, one hand on his chest and one arm raised in protest, very funny",
+   null
+  ],
+  "man_pillow": [
+   "night, dark bedroom with blue moonlight, {man} lying in bed with eyes wide open in terror, staring at {roach} who sits calmly on the pillow right beside his face, no courtroom, very funny",
+   "../machhar/man_night"
+  ],
+  "roach_biscuit": [
+   "{roach} proudly holding a big piece of biscuit in one hand and a tiny broom in the other, on a bedroom floor full of biscuit crumbs, very funny",
+   "roach_cry"
+  ],
+  "roach_mane": [
+   "close up of {judge} frozen in fear, eyes looking up, while a small cute brown cartoon lady cockroach with a tiny pink dupatta sits comfortably in his big golden mane and waves, very funny",
+   "judge_gavel"
+  ],
+  "judge_scream": [
+   "{judge} standing on top of his wooden bench screaming in panic, holding up his robe, mouth wide open, papers flying, very funny",
+   "judge_gavel"
+  ],
+  "trio": [
+   "{man} on the left holding a slipper and {roach} on the right standing on a wooden courtroom railing, glaring at each other face to face, very funny",
+   "../kawwa/ref_man"
+  ]
+ },
+ "max_seconds": 41,
+ "min_seconds": 30
+}
