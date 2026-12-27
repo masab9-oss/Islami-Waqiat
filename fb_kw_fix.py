@@ -42,9 +42,17 @@ tok = {a["id"]: a["access_token"] for a in acc}
 f = "id,title,description,published,scheduled_publish_time"
 for page in (IW, ZS):
     print(f"\n#### page {page}")
-    vids = requests.get(G + page + "/videos", params={"access_token": tok[page], "limit": 100, "fields": f}, timeout=60).json().get("data", [])
+    vids, seen = [], set()
+    for edge in ("videos", "video_reels"):
+        r = requests.get(G + page + "/" + edge, params={"access_token": tok[page], "limit": 100, "fields": f + ",status"}, timeout=60).json()
+        if "error" in r:
+            print(edge, "ERROR", r["error"].get("message"))
+        d = r.get("data", [])
+        print(edge, len(d), "items; states", sorted({str((x.get("status") or {}).get("publish_status")) + "/" + str(x.get("published")) for x in d}))
+        vids += [x for x in d if x["id"] not in seen and not seen.add(x["id"])]
     for v in vids:
-        if v.get("published") is not False:
+        ps = (v.get("status") or {}).get("publish_status")
+        if not (v.get("published") is False or ps == "scheduled"):
             continue
         c, at = v.get("description") or "", v.get("scheduled_publish_time")
         if good(c):
@@ -58,7 +66,7 @@ for page in (IW, ZS):
         r = requests.post(G + v["id"], data={"access_token": tok[page], "description": new}, timeout=60).json()
         time.sleep(6)
         b = requests.get(G + v["id"], params={"access_token": tok[page], "fields": f}, timeout=60).json()
-        ok = (b.get("description") or "").strip() == new and b.get("scheduled_publish_time") == at and b.get("published") is False
+        ok = (b.get("description") or "").strip() == new and b.get("scheduled_publish_time") == at and b.get("published") is not True
         print("EDIT", v["id"], at, r, "READBACK", "OK" if ok else f"PROBLEM {b}")
 
 print("\n#### Instagram queue")
