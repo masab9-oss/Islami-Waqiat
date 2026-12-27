@@ -120,7 +120,8 @@
      0.7,
      "end"
     ]
-   ]
+   ],
+   "no_title": true
   },
   {
    "who": "judge",
@@ -170,7 +171,7 @@
    "roach_cry"
   ],
   "roach_mane": [
-   "close up of {judge} frozen in fear, eyes looking up, while a small cute brown cartoon lady cockroach with a tiny pink dupatta sits comfortably in his big golden mane and waves, very funny",
+   "{judge} seen from a little farther away, head and shoulders in the lower half of the picture with empty wooden wall above him, frozen in fear, eyes looking up at his own forehead, while a small cute brown cartoon lady cockroach with a tiny pink dupatta sits on his forehead in front of the mane, clearly visible, waving happily, very funny",
    "judge_gavel"
   ],
   "judge_scream": [

@@ -229,6 +229,8 @@ def main():
         if l.get("stamp"):
             extra.append((a + 0.35 * (b - a), b + 0.25, plate([text(st.get("case_label") or f"مقدمہ نمبر {st.get('case_no', 1)}", 58, "#FFFFFF", 3), text(st["case"], 82, "#FFD34D", 5)],
                                                  (120, 20, 16, 235), (255, 211, 77, 255)), 0))
+        if l.get("no_title"):                          # nothing over the top of this picture
+            extra.append((a - 0.14, nx[0] - 0.14, Image.new("RGBA", (2, 2), (0, 0, 0, 0)), 0))
         if l.get("fact"):
             extra.append((a + 0.2, b + 0.1, plate([text("بالکل سچا فیکٹ", 56, "#FFFFFF", 3)], (18, 110, 60, 235), (255, 255, 255, 255)), 0))
     vl = [(a, b) for l, (a, b) in zip(L, seg) if l.get("vote")]
