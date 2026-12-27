@@ -1,0 +1,293 @@
+{
+ "title": "Sab se ghareeb kaun?",
+ "look": "warm 2D storybook cartoon illustration, clean dark outlines, people have simple friendly round faces with small dot eyes, objects and buildings are ordinary lifeless things without any eyes or faces, soft painted light and shadow, rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark",
+ "cast": {
+  "larka": "a clean-shaven 22-year-old Pakistani young man with short black hair, plain teal t-shirt and grey trousers",
+  "larki": "a 19-year-old Pakistani young woman in a loose plain lavender shalwar kameez, her hair fully covered by a large lavender dupatta"
+ },
+ "shots": [
+  {
+   "text": "Sab se ghareeb kaun hai?",
+   "hi": "सब से ग़रीब कौन है?",
+   "prompts": [
+    "an old empty wooden bowl on a dusty stone floor, one ray of light on it, nobody around"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.35
+    ]
+   ]
+  },
+  {
+   "text": "Jis ki jeb khaali ho?",
+   "hi": "जिस की जेब ख़ाली हो?",
+   "prompts": [
+    "an open empty brown leather wallet lying on a wooden table, dim light, nobody around"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Ya jis ke paas ghar na ho?",
+   "hi": "या जिस के पास घर न हो?",
+   "prompts": [
+    "a small torn cloth tent alone in a windy desert at dusk, nobody around"
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.25
+    ]
+   ]
+  },
+  {
+   "text": "Nabi ﷺ ne sahaba se poocha, jaante ho muflis kaun hai?",
+   "hi": "नबी सल्लल्लाहु अलैहि वसल्लम ने सहाबा से पूछा, जानते हो मुफ़लिस कौन है?",
+   "prompts": [
+    "a simple old mosque courtyard with palm-trunk pillars and a palm-leaf roof, morning light on the clean sand floor, no people"
+   ],
+   "sfx": [
+    [
+     "birds",
+     0.15
+    ]
+   ],
+   "ref": "Sahih Muslim 2581"
+  },
+  {
+   "text": "Unhon ne kaha, jis ke paas na paisa ho, na samaan.",
+   "hi": "उन्होंने कहा, जिस के पास न पैसा हो, न सामान.",
+   "prompts": [
+    "an empty old mud-brick room with bare walls, one small empty leather pouch on the floor, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2581"
+  },
+  {
+   "text": "Aap ﷺ ne farmaya, muflis woh hai, jo qayamat ke din bahut kuch le kar aayega.",
+   "hi": "आप सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया, मुफ़लिस वो है, जो क़यामत के दिन बहुत कुछ ले कर आएगा.",
+   "prompts": [
+    "many full old sacks and chests standing in a row on an endless empty plain under a wide golden sky, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2581"
+  },
+  {
+   "text": "Namaz. Roze. Zakat. Nekiyon ka poora dher.",
+   "hi": "नमाज़. रोज़े. ज़कात. नेकियों का पूरा ढेर.",
+   "prompts": [
+    "a plain green prayer rug and a string of wooden prayer beads by a sunny window, nobody around",
+    "a plate with three dates and a glass of water at sunset on a window sill, nobody around",
+    "a big pile of small glowing golden seeds on a stone table, dark background, nobody around"
+   ],
+   "sfx": [
+    [
+     "win",
+     0.22
+    ]
+   ],
+   "ref": "Sahih Muslim 2581"
+  },
+  {
+   "text": "Magar us ne kisi ko gaali di thi. Kisi par jhoota ilzaam lagaya tha.",
+   "hi": "मगर उस ने किसी को गाली दी थी. किसी पर झूठा इल्ज़ाम लगाया था.",
+   "prompts": [
+    "a cracked clay jar on a stone table, dark water leaking out of the crack, nobody around"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.25
+    ]
+   ],
+   "ref": "Sahih Muslim 2581"
+  },
+  {
+   "text": "Kisi ka maal khaya tha. Kisi ka khoon bahaya, kisi ko maara tha.",
+   "hi": "किसी का माल खाया था. किसी का ख़ून बहाया, किसी को मारा था.",
+   "prompts": [
+    "a broken wooden door of a poor mud-brick house and an empty chest thrown on the ground, dusk, nobody around"
+   ],
+   "sfx": [
+    [
+     "door",
+     0.5
+    ]
+   ],
+   "ref": "Sahih Muslim 2581"
+  },
+  {
+   "text": "To us ki nekiyan un logon ko de di jayengi. Ek ek kar ke.",
+   "hi": "तो उस की नेकियाँ उन लोगों को दे दी जाएँगी. एक एक कर के.",
+   "prompts": [
+    "a pile of small glowing golden seeds on a stone table getting smaller, single glowing seeds flying away one after another into the dark, nobody around"
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.25
+    ]
+   ],
+   "ref": "Sahih Muslim 2581"
+  },
+  {
+   "text": "Nekiyan khatam. Magar log abhi baaqi.",
+   "hi": "नेकियाँ ख़त्म. मगर लोग अभी बाक़ी.",
+   "prompts": [
+    "an empty stone table with only one last weak glowing golden seed on it, dark background, nobody around"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ],
+   "ref": "Sahih Muslim 2581"
+  },
+  {
+   "text": "Phir un ke gunah us par daal diye jayenge. Aur use aag mein daal diya jayega.",
+   "hi": "फिर उन के गुनाह उस पर डाल दिए जाएँगे. और उसे आग में डाल दिया जाएगा.",
+   "prompts": [
+    "heavy black stones piled on a cracked stone table, deep red glow far behind in the dark, nobody around"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.3
+    ]
+   ],
+   "ref": "Sahih Muslim 2581"
+  },
+  {
+   "text": "Ab yeh suno. Raat ke gyarah baje. Kisi ki tasveer saamne aati hai.",
+   "hi": "अब ये सुनो. रात के ग्यारह बजे. किसी की तस्वीर सामने आती है.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone, lying on his bed at night, looking at the phone that he holds in both hands, light of the screen on his face, no other people"
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Tum likhte ho, kaisi shakal hai. Aur hans kar aage barh jaate ho.",
+   "hi": "तुम लिखते हो, कैसी शक्ल है. और हँस कर आगे बढ़ जाते हो.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone, typing on his phone with a mocking grin, night, no other people"
+   ],
+   "sfx": [
+    [
+     "bell",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Us ne woh padh liya. Aur apni tasveer hata di.",
+   "hi": "उस ने वो पढ़ लिया. और अपनी तस्वीर हटा दी.",
+   "prompts": [
+    "{larki} sitting on the edge of her bed at night, looking down at a phone in her hands, one tear on her cheek"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.25
+    ]
+   ]
+  },
+  {
+   "text": "Tum to bhool gaye. Par woh likha hua, mita nahin.",
+   "hi": "तुम तो भूल गए. पर वो लिखा हुआ, मिटा नहीं.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone, asleep in his bed, his phone glowing on the bedside table in the dark, no other people"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Subah tum ne namaz bhi padhi. Magar woh hisaab abhi baaqi hai.",
+   "hi": "सुबह तुम ने नमाज़ भी पढ़ी. मगर वो हिसाब अभी बाक़ी है.",
+   "prompts": [
+    "a plain green prayer rug on the floor by a window at dawn, a phone lying face down beside it, nobody around"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Neki kamana mushkil hai. Use bachana us se bhi mushkil.",
+   "hi": "नेकी कमाना मुश्किल है. उसे बचाना उस से भी मुश्किल.",
+   "prompts": [
+    "close-up of two brown-skinned cupped hands holding small glowing golden seeds, a few seeds slipping through the fingers, dark background"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "To aaj ek kaam karo. Apne purane comments dekho.",
+   "hi": "तो आज एक काम करो. अपने पुराने कमेंट्स देखो.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone, sitting on his bed in the morning, looking seriously at the phone in his hand, no other people"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Jis se kisi ka dil dukha ho, use mita do.",
+   "hi": "जिस से किसी का दिल दुखा हो, उसे मिटा दो.",
+   "prompts": [
+    "close-up of a brown-skinned thumb touching the plain bright empty screen of a smartphone, morning light"
+   ],
+   "sfx": [
+    [
+     "plop",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Aur jis ka dil dukhaya, us se keh do, mujhe maaf kar do.",
+   "hi": "और जिस का दिल दुखाया, उस से कह दो, मुझे माफ़ कर दो.",
+   "prompts": [
+    "{larki} at a sunny window, reading on her phone, a small relieved smile"
+   ],
+   "sfx": [
+    [
+     "bell",
+     0.25
+    ]
+   ]
+  },
+  {
+   "text": "Yeh kehna aaj aasaan hai. Us din nahin hoga.",
+   "hi": "ये कहना आज आसान है. उस दिन नहीं होगा.",
+   "prompts": [
+    "an endless empty plain under a wide golden evening sky, long shadows of small stones, nobody around"
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Jeb khaali ho, to phir bhar jaati hai. Magar nekiyan?",
+   "hi": "जेब ख़ाली हो, तो फिर भर जाती है. मगर नेकियाँ?",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone, standing at his window in soft morning light, a hand on his heart, thoughtful, no other people"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Ab batao. Sab se ghareeb kaun hai?",
+   "hi": "अब बताओ. सब से ग़रीब कौन है?",
+   "prompts": [
+    "an old wooden bowl on a stone floor with one small glowing golden seed inside, one ray of light, nobody around"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.3
+    ]
+   ]
+  }
+ ]
+}

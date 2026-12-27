@@ -1,0 +1,306 @@
+{
+ "title": "Badal mein kis ka naam?",
+ "look": "warm 2D storybook cartoon illustration, clean dark outlines, people have simple friendly round faces with small dot eyes, objects and buildings are ordinary lifeless things without any eyes or faces, soft painted light and shadow, rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark",
+ "cast": {
+  "musafir": "a lean 40-year-old traveller man with a short black beard, brown skin, plain old-Arabian desert clothes: rust-orange robe, cream cloth turban, small cloth bag on his shoulder",
+  "kisaan": "a strong 55-year-old farmer man with a short white beard, brown skin, plain old-Arabian desert clothes: rolled-up light grey robe, brown cloth turban",
+  "larka": "a clean-shaven 22-year-old Pakistani young man with short black hair, plain teal t-shirt and grey trousers"
+ },
+ "shots": [
+  {
+   "text": "Badal mein se awaaz aayi. Falaan ke baagh ko paani do.",
+   "hi": "बादल में से आवाज़ आई. फ़लाँ के बाग़ को पानी दो.",
+   "prompts": [
+    "one single big white-grey rain cloud low over an empty golden desert, sunlight around its edges, nobody around"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.35
+    ]
+   ],
+   "ref": "Sahih Muslim 2984"
+  },
+  {
+   "text": "Falaan kaun? Aur usi ka baagh kyun?",
+   "hi": "फ़लाँ कौन? और उसी का बाग़ क्यों?",
+   "prompts": [
+    "one small green garden with fruit trees and a low stone wall in the middle of a wide dry desert, seen from far away, nobody around"
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Ek aadmi sehra mein akela ja raha tha.",
+   "hi": "एक आदमी सहरा में अकेला जा रहा था.",
+   "prompts": [
+    "{musafir} walking alone through a wide empty desert"
+   ],
+   "sfx": [
+    [
+     "walk",
+     0.35
+    ]
+   ],
+   "ref": "Sahih Muslim 2984"
+  },
+  {
+   "text": "Us ne yeh awaaz suni. Upar dekha, to sirf ek badal tha.",
+   "hi": "उस ने ये आवाज़ सुनी. ऊपर देखा, तो सिर्फ़ एक बादल था.",
+   "prompts": [
+    "{musafir} standing still in the desert, looking up amazed at one single rain cloud in the sky"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Muslim 2984"
+  },
+  {
+   "text": "Badal ek taraf chala. Aur pathreeli zameen par baras gaya.",
+   "hi": "बादल एक तरफ़ चला. और पथरीली ज़मीन पर बरस गया.",
+   "prompts": [
+    "one single dark cloud pouring heavy rain on black rocky ground, dry sunny desert all around, nobody around"
+   ],
+   "sfx": [
+    [
+     "pour",
+     0.4
+    ]
+   ],
+   "ref": "Sahih Muslim 2984"
+  },
+  {
+   "text": "Saara paani ek naali mein jama hua, aur beh nikla.",
+   "hi": "सारा पानी एक नाली में जमा हुआ, और बह निकला.",
+   "prompts": [
+    "a small clear stream of water rushing through one narrow channel between black rocks, desert, nobody around"
+   ],
+   "sfx": [
+    [
+     "pour",
+     0.35
+    ]
+   ],
+   "ref": "Sahih Muslim 2984"
+  },
+  {
+   "text": "Aadmi paani ke peechhe chal diya.",
+   "hi": "आदमी पानी के पीछे चल दिया.",
+   "prompts": [
+    "{musafir} walking quickly beside a narrow stream of water in the desert, curious face"
+   ],
+   "sfx": [
+    [
+     "walk",
+     0.4
+    ]
+   ],
+   "ref": "Sahih Muslim 2984"
+  },
+  {
+   "text": "Aage ek baagh tha. Ek kisaan belche se paani mod raha tha.",
+   "hi": "आगे एक बाग़ था. एक किसान बेलचे से पानी मोड़ रहा था.",
+   "prompts": [
+    "{kisaan} standing in a green garden with fruit trees, turning a small stream of water with a wooden spade"
+   ],
+   "sfx": [
+    [
+     "birds",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Muslim 2984"
+  },
+  {
+   "text": "Poocha, tumhara naam kya hai? Us ne wahi naam bataya.",
+   "hi": "पूछा, तुम्हारा नाम क्या है? उस ने वही नाम बताया.",
+   "prompts": [
+    "{musafir} and {kisaan} talking across a small stream in a green garden, {musafir} with wide amazed eyes"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2984"
+  },
+  {
+   "text": "Kisaan hairaan hua. Tum mera naam kyun poochhte ho?",
+   "hi": "किसान हैरान हुआ. तुम मेरा नाम क्यों पूछते हो?",
+   "prompts": [
+    "close-up of {kisaan} leaning on his wooden spade, puzzled face, green garden behind"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2984"
+  },
+  {
+   "text": "Kyunke maine yeh naam badal mein suna. Tum aakhir karte kya ho?",
+   "hi": "क्योंकि मैंने ये नाम बादल में सुना. तुम आख़िर करते क्या हो?",
+   "prompts": [
+    "{musafir} pointing up at one white cloud in the sky, excited face, green garden behind him"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Muslim 2984"
+  },
+  {
+   "text": "Kisaan bola, jo fasal hoti hai, us ke teen hisse karta hoon.",
+   "hi": "किसान बोला, जो फ़सल होती है, उस के तीन हिस्से करता हूँ.",
+   "prompts": [
+    "{kisaan} kneeling in his garden before three equal round baskets full of dates and pomegranates"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2984"
+  },
+  {
+   "text": "Ek sadqa. Ek mere ghar walon ka. Ek wapas isi zameen mein.",
+   "hi": "एक सदक़ा. एक मेरे घर वालों का. एक वापस इसी ज़मीन में.",
+   "prompts": [
+    "{kisaan} giving a basket of dates to a thin old poor man with a white beard and a patched brown robe, both smiling",
+    "a simple mud-brick room with a cloth on the floor, a big plate of dates, bread and pomegranates, warm light, nobody around",
+    "close-up of two brown-skinned hands putting small seeds into dark wet earth, green seedlings beside"
+   ],
+   "sfx": [
+    [
+     "win",
+     0.22
+    ]
+   ],
+   "ref": "Sahih Muslim 2984"
+  },
+  {
+   "text": "Bas. Yahi us ka raaz tha.",
+   "hi": "बस. यही उस का राज़ था.",
+   "prompts": [
+    "{musafir} smiling thoughtfully in the green garden, a hand on his heart, soft rain drops and sunlight"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2984"
+  },
+  {
+   "text": "Ab yeh suno. Mahine ki pehli tareekh. Tumhari tankhwah aa gayi.",
+   "hi": "अब ये सुनो. महीने की पहली तारीख़. तुम्हारी तनख़्वाह आ गई.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone, smiling happily at a phone in his hand in a modern room, morning sun, no other people"
+   ],
+   "sfx": [
+    [
+     "bell",
+     0.25
+    ]
+   ]
+  },
+  {
+   "text": "Kiraya. Bill. Naye joote. Aur kuch din mein sab khatam.",
+   "hi": "किराया. बिल. नए जूते. और कुछ दिन में सब ख़त्म.",
+   "prompts": [
+    "a pair of new white sports shoes in an open plain box, a small pile of plain papers and an open empty brown wallet on a wooden table, nobody around",
+    "[ref=sona/p20_0] {larka} alone, sitting on his sofa and turning his empty trouser pocket inside out, helpless face, no other people"
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Phir tum kehte ho, bachega to doonga.",
+   "hi": "फिर तुम कहते हो, बचेगा तो दूँगा.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone, shrugging with both palms open, standing in his room, no other people"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Magar kisaan ka hissa tay tha. Har fasal par.",
+   "hi": "मगर किसान का हिस्सा तय था. हर फ़सल पर.",
+   "prompts": [
+    "three equal round baskets full of dates and pomegranates standing in a row in a green garden at golden hour, nobody around"
+   ],
+   "sfx": [
+    [
+     "birds",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Muslim 2984"
+  },
+  {
+   "text": "Yeh qissa Nabi ﷺ ne sunaya.",
+   "hi": "ये क़िस्सा नबी सल्लल्लाहु अलैहि वसल्लम ने सुनाया.",
+   "prompts": [
+    "a peaceful old desert town with date palms at sunrise, soft golden sky, wide view, no people"
+   ],
+   "sfx": [
+    [
+     "birds",
+     0.15
+    ]
+   ],
+   "ref": "Sahih Muslim 2984"
+  },
+  {
+   "text": "Teesra hissa mushkil hai? Theek hai. Chhota sa hissa tay kar lo.",
+   "hi": "तीसरा हिस्सा मुश्किल है? ठीक है. छोटा सा हिस्सा तय कर लो.",
+   "prompts": [
+    "close-up of one small golden coin lying apart from a neat row of other coins on a wooden table, soft window light, nobody around"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Sau rupay hi sahi. Magar har mahine, sab se pehle.",
+   "hi": "सौ रुपए ही सही. मगर हर महीने, सब से पहले.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone at his table, putting one folded plain banknote into a small plain wooden box with a slot, gentle smile, no other people"
+   ],
+   "sfx": [
+    [
+     "plop",
+     0.25
+    ]
+   ]
+  },
+  {
+   "text": "Aaj ghar mein ek dabba rakho. Aur dil mein keh do, yeh mera nahin.",
+   "hi": "आज घर में एक डब्बा रखो. और दिल में कह दो, ये मेरा नहीं.",
+   "prompts": [
+    "a small plain wooden money box with a slot standing on a shelf beside a green plant, sunlight from a window, nobody around"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Aur socho, agar kal kisi badal mein tumhara naam aaye.",
+   "hi": "और सोचो, अगर कल किसी बादल में तुम्हारा नाम आए.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone on a flat house roof, looking up at one white cloud in a wide evening sky, hopeful smile, no other people"
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Ab batao. Badal mein us ka naam kyun aaya?",
+   "hi": "अब बताओ. बादल में उस का नाम क्यों आया?",
+   "prompts": [
+    "one single white rain cloud above a small green garden in a wide golden desert at sunrise, soft rain falling only on the garden, nobody around"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.3
+    ]
+   ]
+  }
+ ]
+}

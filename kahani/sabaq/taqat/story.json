@@ -1,0 +1,299 @@
+{
+ "title": "Sab se taqatwar kaun?",
+ "look": "warm 2D storybook cartoon illustration, clean dark outlines, people have simple friendly round faces with small dot eyes, objects and buildings are ordinary lifeless things without any eyes or faces, soft painted light and shadow, rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark",
+ "cast": {
+  "pehelwan": "a huge muscular 35-year-old wrestler man with a short black beard, brown skin, plain old-Arabian desert clothes: long brown sleeveless tunic over wide long trousers, wide leather belt, brown cloth turban",
+  "naseehat": "a slim 30-year-old man with a short black beard, brown skin, plain old-Arabian desert clothes: light brown robe, cream cloth turban",
+  "larka": "a clean-shaven 22-year-old Pakistani young man with short black hair, plain teal t-shirt and grey trousers",
+  "behen": "a small 8-year-old Pakistani girl in a loose plain yellow shalwar kameez, her hair fully covered by a small yellow scarf"
+ },
+ "shots": [
+  {
+   "text": "Sab se taqatwar kaun hai?",
+   "hi": "सब से ताक़तवर कौन है?",
+   "prompts": [
+    "{pehelwan} standing with crossed arms in an old desert market square, proud face, seen from low down"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.35
+    ]
+   ]
+  },
+  {
+   "text": "Jo sab se bhaari patthar utha le?",
+   "hi": "जो सब से भारी पत्थर उठा ले?",
+   "prompts": [
+    "{pehelwan} lifting a huge round grey stone above his head, sweat, dust, old town square"
+   ],
+   "sfx": [
+    [
+     "door",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Ya jise kushti mein koi na gira sake?",
+   "hi": "या जिसे कुश्ती में कोई न गिरा सके?",
+   "prompts": [
+    "{pehelwan} standing firm like a mountain on a sand wrestling ground, another man in a grey tunic trying in vain to push him with both hands"
+   ],
+   "sfx": [
+    [
+     "walk",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Nabi ﷺ ne yahi poocha tha. Jawab mila, jise koi gira na sake.",
+   "hi": "नबी सल्लल्लाहु अलैहि वसल्लम ने यही पूछा था. जवाब मिला, जिसे कोई गिरा न सके.",
+   "prompts": [
+    "a simple old mosque courtyard with palm-trunk pillars and a palm-leaf roof, morning light on the clean sand floor, no people"
+   ],
+   "sfx": [
+    [
+     "birds",
+     0.15
+    ]
+   ],
+   "ref": "Sahih Muslim 2608"
+  },
+  {
+   "text": "Aap ﷺ ne farmaya, nahin.",
+   "hi": "आप सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया, नहीं.",
+   "prompts": [
+    "a huge round grey stone lying alone on an empty sand ground, long shadow, nobody around"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Muslim 2608"
+  },
+  {
+   "text": "Taqatwar woh hai, jo ghusse mein khud ko sambhal le.",
+   "hi": "ताक़तवर वो है, जो ग़ुस्से में ख़ुद को सँभाल ले.",
+   "prompts": [
+    "a calm oil lamp flame burning still and straight behind a glass while a sandstorm blows outside the window, old room, nobody around"
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.3
+    ]
+   ],
+   "ref": "Sahih Muslim 2608"
+  },
+  {
+   "text": "Ek aadmi ne aap ﷺ se naseehat maangi.",
+   "hi": "एक आदमी ने आप सल्लल्लाहु अलैहि वसल्लम से नसीहत माँगी.",
+   "prompts": [
+    "{naseehat} walking alone towards an old simple mosque with palm trees, seen from behind, morning"
+   ],
+   "sfx": [
+    [
+     "walk",
+     0.3
+    ]
+   ],
+   "ref": "Sahih Muslim 2608"
+  },
+  {
+   "text": "Farmaya, ghussa mat karo.",
+   "hi": "फ़रमाया, ग़ुस्सा मत करो.",
+   "prompts": [
+    "close-up of {naseehat} alone, listening with lowered eyes, plain sunny wall behind him, no other people"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2608"
+  },
+  {
+   "text": "Us ne phir poocha. Jawab wahi tha, ghussa mat karo.",
+   "hi": "उस ने फिर पूछा. जवाब वही था, ग़ुस्सा मत करो.",
+   "prompts": [
+    "{naseehat} alone, one hand raised a little, asking, plain sunny wall behind him, no other people"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2608"
+  },
+  {
+   "text": "Baar baar poocha. Har baar wahi, ghussa mat karo.",
+   "hi": "बार बार पूछा. हर बार वही, ग़ुस्सा मत करो.",
+   "prompts": [
+    "{naseehat} alone, a hand on his heart, he understands, soft light, plain sunny wall behind him, no other people"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Muslim 2608"
+  },
+  {
+   "text": "Ek hi baat, baar baar. Socho, kitni zaroori hogi.",
+   "hi": "एक ही बात, बार बार. सोचो, कितनी ज़रूरी होगी.",
+   "prompts": [
+    "a drop of water falling again and again on a stone, small hollow in the stone, close-up, soft light, nobody around"
+   ],
+   "sfx": [
+    [
+     "plop",
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "Kyunke ghusse mein patthar nahin, rishte toot-te hain.",
+   "hi": "क्योंकि ग़ुस्से में पत्थर नहीं, रिश्ते टूटते हैं.",
+   "prompts": [
+    "a broken clay cup in pieces on a stone floor, one half still standing, soft light, nobody around"
+   ],
+   "sfx": [
+    [
+     "door",
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "Ab yeh suno. Khana thanda tha. Tum zor se chillaye.",
+   "hi": "अब ये सुनो. खाना ठंडा था. तुम ज़ोर से चिल्लाए.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone, standing at a dining table with a plate of food, shouting angrily, one fist on the table, no other people"
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Glass toota. Chhoti behen darwaze ke peechhe chhup gayi.",
+   "hi": "ग्लास टूटा. छोटी बहन दरवाज़े के पीछे छुप गई.",
+   "prompts": [
+    "broken pieces of a drinking glass and spilled water on a kitchen floor, nobody around",
+    "{behen} hiding behind a half open wooden door in a home, only half of her frightened face visible"
+   ],
+   "sfx": [
+    [
+     "door",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "Paanch minute mein ghussa utar gaya.",
+   "hi": "पाँच मिनट में ग़ुस्सा उतर गया.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone, sitting on a sofa, calm again, looking down, a little ashamed, no other people"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Magar woh abhi tak darwaze ke peechhe hai.",
+   "hi": "मगर वो अभी तक दरवाज़े के पीछे है.",
+   "prompts": [
+    "{behen} sitting on the floor behind a wooden door, hugging her knees, sad face"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Glass to naya aa jayega. Us ka darr kaise jayega?",
+   "hi": "ग्लास तो नया आ जाएगा. उस का डर कैसे जाएगा?",
+   "prompts": [
+    "one new clean drinking glass on a kitchen table, a small child's drawing-free plain toy doll lying forgotten on the floor behind, nobody around"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Nabi ﷺ ne ilaaj bhi bataya. Khade ho, to baith jao.",
+   "hi": "नबी सल्लल्लाहु अलैहि वसल्लम ने इलाज भी बताया. खड़े हो, तो बैठ जाओ.",
+   "prompts": [
+    "a simple straw mat and a plain cushion on the floor of an old quiet room, soft window light, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2608"
+  },
+  {
+   "text": "Phir bhi na jaye, to let jao.",
+   "hi": "फिर भी न जाए, तो लेट जाओ.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone, lying on his back on a carpet at home, eyes closed, breathing calmly, no other people"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2608"
+  },
+  {
+   "text": "Khada aadmi haath utha deta hai. Leta hua nahin.",
+   "hi": "खड़ा आदमी हाथ उठा देता है. लेटा हुआ नहीं.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone, lying on a carpet with both hands on his chest, a small calm smile, no other people"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "To aaj, jis par chillaye the, us ke paas jao.",
+   "hi": "तो आज, जिस पर चिल्लाए थे, उस के पास जाओ.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone, walking softly to a half open wooden door at home, gentle face, no other people"
+   ],
+   "sfx": [
+    [
+     "walk",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Neeche baitho. Aur kaho, meri ghalati thi.",
+   "hi": "नीचे बैठो. और कहो, मेरी ग़लती थी.",
+   "prompts": [
+    "[ref=p20_0,p15_0] {larka} sitting on the floor in front of {behen}, one hand on his own heart, saying sorry, she looks at him shyly"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Yeh kehne mein jitni taqat lagti hai, patthar uthane mein nahin.",
+   "hi": "ये कहने में जितनी ताक़त लगती है, पत्थर उठाने में नहीं.",
+   "prompts": [
+    "[ref=p20_0,p15_0] {larka} and {behen} sitting on the floor and laughing together, a plate of cut mango between them, warm home light"
+   ],
+   "sfx": [
+    [
+     "win",
+     0.25
+    ]
+   ]
+  },
+  {
+   "text": "Ab batao. Sab se taqatwar kaun hai?",
+   "hi": "अब बताओ. सब से ताक़तवर कौन है?",
+   "prompts": [
+    "a huge round grey stone on an empty sand ground at golden sunrise, a small green plant growing beside it, nobody around"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.3
+    ]
+   ]
+  }
+ ]
+}

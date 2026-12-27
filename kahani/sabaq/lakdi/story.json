@@ -1,0 +1,313 @@
+{
+ "title": "Lakdi ke andar kya tha?",
+ "look": "warm 2D storybook cartoon illustration, clean dark outlines, people have simple friendly round faces with small dot eyes, objects and buildings are ordinary lifeless things without any eyes or faces, soft painted light and shadow, rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark",
+ "cast": {
+  "safar": "a lean 35-year-old man with a short black beard, brown skin, plain old-Arabian desert clothes: dark blue robe, cream cloth turban",
+  "ameer": "a stout 50-year-old man with a full grey beard, brown skin, plain old-Arabian desert clothes: dark green robe, brown cloth turban",
+  "larka": "a clean-shaven 22-year-old Pakistani young man with short black hair, plain teal t-shirt and grey trousers",
+  "dost": "a thin 23-year-old Pakistani young man with curly black hair and a light stubble beard, faded mustard-yellow shirt and brown trousers"
+ },
+ "shots": [
+  {
+   "text": "Samandar mein ek lakdi beh rahi thi. Andar hazaar dinar the.",
+   "hi": "समंदर में एक लकड़ी बह रही थी. अंदर हज़ार दीनार थे.",
+   "prompts": [
+    "one thick brown log of wood floating alone on calm blue sea waves at golden sunrise, nobody around"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.35
+    ]
+   ],
+   "ref": "Sahih Bukhari 2291"
+  },
+  {
+   "text": "Kis ne daale? Aur kyun?",
+   "hi": "किस ने डाले? और क्यों?",
+   "prompts": [
+    "close-up of one thick brown log of wood rocking on sea water, its one end closed with dark wax, sparkling light on the waves"
+   ],
+   "sfx": [
+    [
+     "plop",
+     0.35
+    ]
+   ]
+  },
+  {
+   "text": "Ek aadmi ko hazaar dinar udhaar chahiye the.",
+   "hi": "एक आदमी को हज़ार दीनार उधार चाहिए थे.",
+   "prompts": [
+    "{safar} standing in an old courtyard, worried face, open empty hands"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 2291"
+  },
+  {
+   "text": "Dene wale ne kaha, gawah lao.",
+   "hi": "देने वाले ने कहा, गवाह लाओ.",
+   "prompts": [
+    "{ameer} sitting on a carpet in an old room beside a small wooden chest, one finger raised, serious face"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 2291"
+  },
+  {
+   "text": "Us ne kaha, Allah gawah kaafi hai.",
+   "hi": "उस ने कहा, अल्लाह गवाह काफ़ी है.",
+   "prompts": [
+    "close-up of {safar}, one hand on his heart, looking up honestly, old room"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Bukhari 2291"
+  },
+  {
+   "text": "Bola, zamanat? Kaha, Allah ki zamanat kaafi hai.",
+   "hi": "बोला, ज़मानत? कहा, अल्लाह की ज़मानत काफ़ी है.",
+   "prompts": [
+    "{ameer} and {safar} sitting face to face on a carpet in an old room, a small wooden chest between them, talking seriously"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 2291"
+  },
+  {
+   "text": "Woh maan gaya. Paise diye, aur wapsi ka din tay hua.",
+   "hi": "वो मान गया. पैसे दिए, और वापसी का दिन तय हुआ.",
+   "prompts": [
+    "{ameer} putting a full leather pouch into the hands of {safar}, both looking at each other with trust, old room"
+   ],
+   "sfx": [
+    [
+     "win",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Bukhari 2291"
+  },
+  {
+   "text": "Woh samandar paar gaya. Us ka kaam ho gaya.",
+   "hi": "वो समंदर पार गया. उस का काम हो गया.",
+   "prompts": [
+    "{safar} standing on an old wooden sailing ship with one big cream sail, blue sea, wind in his robe"
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.25
+    ]
+   ],
+   "ref": "Sahih Bukhari 2291"
+  },
+  {
+   "text": "Phir wapsi ka din aaya. Magar koi kashti na mili.",
+   "hi": "फिर वापसी का दिन आया. मगर कोई कश्ती न मिली.",
+   "prompts": [
+    "{safar} standing alone on an empty beach, a hand above his eyes, looking over the empty sea, no ships anywhere"
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.25
+    ]
+   ],
+   "ref": "Sahih Bukhari 2291"
+  },
+  {
+   "text": "Us ne ek lakdi khokhli ki. Paise aur ek khat andar rakhe, aur munh band kar diya.",
+   "hi": "उस ने एक लकड़ी खोखली की. पैसे और एक ख़त अंदर रखे, और मुँह बंद कर दिया.",
+   "prompts": [
+    "{safar} sitting on the beach and hollowing out a thick log of wood with a small chisel, wood chips around him",
+    "close-up of two brown-skinned hands pushing a leather pouch and a rolled plain paper into the hole of a thick hollow log of wood"
+   ],
+   "sfx": [
+    [
+     "door",
+     0.3
+    ]
+   ],
+   "ref": "Sahih Bukhari 2291"
+  },
+  {
+   "text": "Phir bola, ya Allah, tu hi gawah tha. Yeh amaanat tere supurd.",
+   "hi": "फिर बोला, या अल्लाह, तू ही गवाह था. ये अमानत तेरे सुपुर्द.",
+   "prompts": [
+    "{safar} on the beach at sunset, open palms raised in prayer, a thick log of wood lying at his feet"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 2291"
+  },
+  {
+   "text": "Aur lakdi samandar mein chhod di.",
+   "hi": "और लकड़ी समंदर में छोड़ दी.",
+   "prompts": [
+    "{safar} standing in shallow sea water and letting a thick log of wood go into the waves, sunset"
+   ],
+   "sfx": [
+    [
+     "plop",
+     0.45
+    ]
+   ],
+   "ref": "Sahih Bukhari 2291"
+  },
+  {
+   "text": "Udhar doosra aadmi kinaare par aaya. Kashti nahin thi. Bas ek lakdi thi.",
+   "hi": "उधर दूसरा आदमी किनारे पर आया. कश्ती नहीं थी. बस एक लकड़ी थी.",
+   "prompts": [
+    "{ameer} standing on another beach with a small village behind, looking out at the empty sea",
+    "{ameer} bending down on the wet sand to pick up a thick log of wood washed up by the waves"
+   ],
+   "sfx": [
+    [
+     "walk",
+     0.3
+    ]
+   ],
+   "ref": "Sahih Bukhari 2291"
+  },
+  {
+   "text": "Jalane ke liye ghar le gaya. Cheeri, to andar paise aur khat.",
+   "hi": "जलाने के लिए घर ले गया. चीरी, तो अंदर पैसे और ख़त.",
+   "prompts": [
+    "{ameer} kneeling beside a split log of wood in his courtyard, amazed face, a leather pouch full of gold coins and a rolled paper inside the wood"
+   ],
+   "sfx": [
+    [
+     "door",
+     0.6
+    ]
+   ],
+   "ref": "Sahih Bukhari 2291"
+  },
+  {
+   "text": "Baad mein pehla aadmi kashti se pahuncha. Haath mein hazaar dinar aur the.",
+   "hi": "बाद में पहला आदमी कश्ती से पहुँचा. हाथ में हज़ार दीनार और थे.",
+   "prompts": [
+    "{safar} at the wooden door of a mud-brick house, out of breath, holding out a full leather pouch"
+   ],
+   "sfx": [
+    [
+     "walk",
+     0.3
+    ]
+   ],
+   "ref": "Sahih Bukhari 2291"
+  },
+  {
+   "text": "Jawab mila, Allah ne tumhari amaanat pahuncha di. Yeh wapas le jao.",
+   "hi": "जवाब मिला, अल्लाह ने तुम्हारी अमानत पहुँचा दी. ये वापस ले जाओ.",
+   "prompts": [
+    "{ameer} smiling and gently pushing a leather pouch back into the hands of {safar}, who has tears of joy, house door behind"
+   ],
+   "sfx": [
+    [
+     "win",
+     0.25
+    ]
+   ],
+   "ref": "Sahih Bukhari 2291"
+  },
+  {
+   "text": "Ab yeh suno. Tum ne dost se kaha tha, jumme ko de doonga.",
+   "hi": "अब ये सुनो. तुम ने दोस्त से कहा था, जुम्मे को दे दूँगा.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} and {dost} shaking hands on a modern Pakistani street, {larka} with his other hand on his own chest, promising, no signs"
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Jumma guzar gaya. Paise the. Magar tum ne kaha, agle hafte.",
+   "hi": "जुम्मा गुज़र गया. पैसे थे. मगर तुम ने कहा, अगले हफ़्ते.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone in his room, typing on a phone with one hand, a new shopping bag without any writing beside him, careless face, no other people"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Us ne phir maanga nahin. Bas us ka bharosa thoda kam ho gaya.",
+   "hi": "उस ने फिर माँगा नहीं. बस उस का भरोसा थोड़ा कम हो गया.",
+   "prompts": [
+    "[ref=neki/p16_0] {dost} alone, sitting at a window, putting his phone down on the table, quiet disappointed face, no other people"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Us aadmi ke paas kashti nahin thi. Phir bhi us ne raasta dhoonda.",
+   "hi": "उस आदमी के पास कश्ती नहीं थी. फिर भी उस ने रास्ता ढूँढा.",
+   "prompts": [
+    "{safar} walking on the beach at sunset, carrying a thick log of wood on his shoulder, determined face"
+   ],
+   "sfx": [
+    [
+     "walk",
+     0.3
+    ]
+   ],
+   "ref": "Sahih Bukhari 2291"
+  },
+  {
+   "text": "Yeh qissa Nabi ﷺ ne sunaya.",
+   "hi": "ये क़िस्सा नबी सल्लल्लाहु अलैहि वसल्लम ने सुनाया.",
+   "prompts": [
+    "a peaceful old desert town with date palms at sunrise, soft golden sky, wide view, no people"
+   ],
+   "sfx": [
+    [
+     "birds",
+     0.15
+    ]
+   ],
+   "ref": "Sahih Bukhari 2291"
+  },
+  {
+   "text": "To aaj ek purana wada yaad karo. Paise, kitaab, ya ek phone call.",
+   "hi": "तो आज एक पुराना वादा याद करो. पैसे, किताब, या एक फ़ोन कॉल.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone, sitting at his desk in the evening, chin on his hand, thinking, a plain closed book and a phone lying before him, no other people"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Poora nahin kar sakte? To aaj hi bata do, kab karoge.",
+   "hi": "पूरा नहीं कर सकते? तो आज ही बता दो, कब करोगे.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone, a phone at his ear, sincere gentle face, a hand on his heart, evening light, no other people"
+   ],
+   "sfx": [
+    [
+     "bell",
+     0.25
+    ]
+   ]
+  },
+  {
+   "text": "Ab batao. Lakdi ke andar kya tha? Paise, ya wada?",
+   "hi": "अब बताओ. लकड़ी के अंदर क्या था? पैसे, या वादा?",
+   "prompts": [
+    "one thick brown log of wood lying on wet sand at the edge of a calm sea, golden sunrise, small waves, nobody around"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.3
+    ]
+   ]
+  }
+ ]
+}

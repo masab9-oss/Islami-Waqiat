@@ -1,0 +1,323 @@
+{
+ "title": "Woh mazdoori kis ki thi?",
+ "look": "warm 2D storybook cartoon illustration, clean dark outlines, people have simple friendly round faces with small dot eyes, objects and buildings are ordinary lifeless things without any eyes or faces, soft painted light and shadow, rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark",
+ "cast": {
+  "malik": "a lean 45-year-old man with a neat black beard, brown skin, plain old-Arabian desert clothes: deep maroon robe, cream cloth turban",
+  "mazdoor": "a thin strong 30-year-old labourer man with a short messy beard, brown skin, plain old-Arabian desert clothes: patched grey tunic and trousers, small brown cloth turban",
+  "larka": "a clean-shaven 22-year-old Pakistani young man with short black hair, plain teal t-shirt and grey trousers",
+  "maali": "a thin 50-year-old Pakistani gardener man with a grey moustache, plain faded brown shalwar kameez, a cloth over his shoulder"
+ },
+ "shots": [
+  {
+   "text": "Ek mazdoor apni mazdoori chhod kar chala gaya.",
+   "hi": "एक मज़दूर अपनी मज़दूरी छोड़ कर चला गया.",
+   "prompts": [
+    "{mazdoor} walking away on a dusty desert road, seen from behind, evening"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.3
+    ],
+    [
+     "walk",
+     0.3
+    ]
+   ],
+   "ref": "Sahih Bukhari 2272"
+  },
+  {
+   "text": "Arse baad lauta. Saamne maweshi hi maweshi the.",
+   "hi": "अर्से बाद लौटा. सामने मवेशी ही मवेशी थे.",
+   "prompts": [
+    "a wide green valley full of camels, cows and white sheep at golden hour, no people"
+   ],
+   "sfx": [
+    [
+     "win",
+     0.22
+    ]
+   ],
+   "ref": "Sahih Bukhari 2272"
+  },
+  {
+   "text": "Yeh hua kaise?",
+   "hi": "ये हुआ कैसे?",
+   "prompts": [
+    "a small old leather pouch lying alone on a wooden table in a ray of light, nobody around"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Ek aadmi ne kuch mazdoor rakhe. Kaam khatam hua, sab ko mazdoori di.",
+   "hi": "एक आदमी ने कुछ मज़दूर रखे. काम ख़त्म हुआ, सब को मज़दूरी दी.",
+   "prompts": [
+    "{malik} giving a small pouch to one of three labourers in simple tunics who stand in a row beside a half built mud-brick wall"
+   ],
+   "sfx": [
+    [
+     "walk",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Bukhari 2272"
+  },
+  {
+   "text": "Magar ek, apni mazdoori liye baghair chala gaya.",
+   "hi": "मगर एक, अपनी मज़दूरी लिए बग़ैर चला गया.",
+   "prompts": [
+    "{malik} holding a small leather pouch in his open hand and looking after a man who walks away far on the road"
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Bukhari 2272"
+  },
+  {
+   "text": "Woh aadmi chahta, to rakh leta. Kis ne poochna tha?",
+   "hi": "वो आदमी चाहता, तो रख लेता. किस ने पूछना था?",
+   "prompts": [
+    "close-up of {malik} at night, looking at a small leather pouch in his palm by the light of an oil lamp, thinking"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Bukhari 2272"
+  },
+  {
+   "text": "Par us ne woh mazdoori kaam par laga di.",
+   "hi": "पर उस ने वो मज़दूरी काम पर लगा दी.",
+   "prompts": [
+    "{malik} at an old animal market, leading one small calf on a rope, content face"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 2272"
+  },
+  {
+   "text": "Woh barhti gayi. Barhti gayi. Oont, gaayein, bakriyan.",
+   "hi": "वो बढ़ती गई. बढ़ती गई. ऊँट, गायें, बकरियाँ.",
+   "prompts": [
+    "two brown cows with a small calf on green grass, morning, no people",
+    "{malik} standing among a big herd of camels, cows and white sheep in a green valley, proud calm face"
+   ],
+   "sfx": [
+    [
+     "win",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Bukhari 2272"
+  },
+  {
+   "text": "Phir ek din wahi mazdoor aaya. Bola, meri mazdoori de do.",
+   "hi": "फिर एक दिन वही मज़दूर आया. बोला, मेरी मज़दूरी दे दो.",
+   "prompts": [
+    "{mazdoor} standing at an old wooden door, one hand held out, tired and shy face"
+   ],
+   "sfx": [
+    [
+     "door",
+     0.3
+    ]
+   ],
+   "ref": "Sahih Bukhari 2272"
+  },
+  {
+   "text": "Us ne kaha, yeh jitne jaanwar dekh rahe ho, tumhari mazdoori hai.",
+   "hi": "उस ने कहा, ये जितने जानवर देख रहे हो, तुम्हारी मज़दूरी है.",
+   "prompts": [
+    "{malik} stretching out his arm towards a green valley full of camels, cows and sheep, {mazdoor} beside him with wide open mouth"
+   ],
+   "sfx": [
+    [
+     "birds",
+     0.15
+    ]
+   ],
+   "ref": "Sahih Bukhari 2272"
+  },
+  {
+   "text": "Mazdoor bola, mujh se mazaaq mat karo.",
+   "hi": "मज़दूर बोला, मुझ से मज़ाक़ मत करो.",
+   "prompts": [
+    "close-up of {mazdoor}, hurt and unbelieving face, both palms raised"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 2272"
+  },
+  {
+   "text": "Jawab mila, mazaaq nahin. Yeh sab tumhara hai.",
+   "hi": "जवाब मिला, मज़ाक़ नहीं. ये सब तुम्हारा है.",
+   "prompts": [
+    "{malik} putting the rope of a camel into the hands of {mazdoor}, kind serious face"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ],
+   "ref": "Sahih Bukhari 2272"
+  },
+  {
+   "text": "Woh sab le gaya. Ek jaanwar bhi nahin chhoda.",
+   "hi": "वो सब ले गया. एक जानवर भी नहीं छोड़ा.",
+   "prompts": [
+    "{mazdoor} walking away behind a big herd of camels, cows and sheep on a desert road at sunset, happy",
+    "an empty green valley at dusk, only footprints of animals on the ground, nobody around"
+   ],
+   "sfx": [
+    [
+     "walk",
+     0.4
+    ]
+   ],
+   "ref": "Sahih Bukhari 2272"
+  },
+  {
+   "text": "Phir yahi aadmi, ek din, ghaar mein phans gaya. Saamne chattan thi.",
+   "hi": "फिर यही आदमी, एक दिन, ग़ार में फँस गया. सामने चट्टान थी.",
+   "prompts": [
+    "{malik} inside a dark cave in front of a huge grey boulder that blocks the entrance, only thin light at its edges"
+   ],
+   "sfx": [
+    [
+     "door",
+     0.7
+    ]
+   ],
+   "ref": "Sahih Bukhari 2272"
+  },
+  {
+   "text": "Dua ki, ya Allah, agar woh maine tere liye kiya tha, to raasta khol de. Aur chattan hat gayi.",
+   "hi": "दुआ की, या अल्लाह, अगर वो मैंने तेरे लिए किया था, तो रास्ता खोल दे. और चट्टान हट गई.",
+   "prompts": [
+    "{malik} in a dark cave with open palms raised in prayer, eyes closed",
+    "view from inside a dark cave to a wide open entrance, bright green valley outside, a huge grey boulder lying aside, nobody around"
+   ],
+   "sfx": [
+    [
+     "win",
+     0.28
+    ]
+   ],
+   "ref": "Sahih Bukhari 2272"
+  },
+  {
+   "text": "Ab yeh suno. Maali ne poora mahina kaam kiya.",
+   "hi": "अब ये सुनो. माली ने पूरा महीना काम किया.",
+   "prompts": [
+    "{maali} watering flowers in a small garden of a modern Pakistani house under a hot sun"
+   ],
+   "sfx": [
+    [
+     "pour",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Tum ne kaha, paise kal le lena.",
+   "hi": "तुम ने कहा, पैसे कल ले लेना.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone at his open house door, looking at his phone and waving with his other hand without looking up, no other people"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Woh kuch nahin bola. Magar bachche ki dawai aaj chahiye thi.",
+   "hi": "वो कुछ नहीं बोला. मगर बच्चे की दवाई आज चाहिए थी.",
+   "prompts": [
+    "{maali} walking home alone on a street at evening, head low, empty hands",
+    "a sick small boy asleep in a simple bed at night, an empty medicine bottle without label on the table beside him, small lamp"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Yeh qissa Nabi ﷺ ne sunaya.",
+   "hi": "ये क़िस्सा नबी सल्लल्लाहु अलैहि वसल्लम ने सुनाया.",
+   "prompts": [
+    "a peaceful old desert town with date palms at sunrise, soft golden sky, wide view, no people"
+   ],
+   "sfx": [
+    [
+     "birds",
+     0.15
+    ]
+   ],
+   "ref": "Sahih Bukhari 2272"
+  },
+  {
+   "text": "Us ne kisi aur ki mazdoori ko rewar bana diya. Hum se waqt par nahin di jaati.",
+   "hi": "उस ने किसी और की मज़दूरी को रेवड़ बना दिया. हम से वक़्त पर नहीं दी जाती.",
+   "prompts": [
+    "{malik} stroking the neck of a small brown calf in a green valley, gentle smile, sheep behind"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 2272"
+  },
+  {
+   "text": "To aaj socho. Kis ke paise tumhare paas ruke hain?",
+   "hi": "तो आज सोचो. किस के पैसे तुम्हारे पास रुके हैं?",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone at his table, looking into his open brown wallet with a few plain banknotes, thoughtful, no other people"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Maali. Driver. Dukaan wala. Aaj hi de do.",
+   "hi": "माली. ड्राइवर. दुकान वाला. आज ही दे दो.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} giving a plain white envelope with both hands to {maali} in a small garden, {larka} looks respectful"
+   ],
+   "sfx": [
+    [
+     "bell",
+     0.25
+    ]
+   ]
+  },
+  {
+   "text": "Aur keh do, der ke liye maafi.",
+   "hi": "और कह दो, देर के लिए माफ़ी.",
+   "prompts": [
+    "{maali} with a plain white envelope in his hand, moved smile, one hand on his heart, garden behind"
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.15
+    ]
+   ]
+  },
+  {
+   "text": "Ab batao. Woh mazdoori kis ki thi?",
+   "hi": "अब बताओ. वो मज़दूरी किस की थी?",
+   "prompts": [
+    "a small old leather pouch on a stone in a green valley at golden sunrise, a herd of sheep and camels far behind, nobody around"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.3
+    ]
+   ]
+  }
+ ]
+}

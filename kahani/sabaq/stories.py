@@ -104,10 +104,12 @@ S["neki"] = dict(title="Neki nikli, sirf ek?", ref="Sahih Muslim 1561, Bukhari 2
  ("shayad tumhare saath bhi narmi ho.", "शायद तुम्हारे साथ भी नरमी हो.", ["[ref=p12_0] {larka} and {dost} sitting together at a small table and laughing, one glass of tea in front of each of them, roadside tea stall, golden evening, no signs"], []),
  ("Ab batao. Neki nikli, sirf ek. Kya woh kam thi?", "अब बताओ. नेकी निकली, सिर्फ़ एक. क्या वो कम थी?", ["an old brass balance scale standing on a rock at golden sunrise, one small golden glowing seed in the lower pan, wide sky, nobody around"], [["boom", .3]]),
  ])
-for name, s in S.items():
-    assert len(s["L"]) == 24, (name, len(s["L"]))
-    shots = [{"text": r, "hi": h, "prompts": p, "sfx": x, **({"ref": s["ref"]} if i in s["refs"] else {})} for i, (r, h, p, x) in enumerate(s["L"])]
-    os.makedirs(f"{D}/{name}", exist_ok=True)
-    json.dump({"title": s["title"], "look": LOOK, "cast": s["cast"], "shots": shots}, open(f"{D}/{name}/story.json", "w"), ensure_ascii=False, indent=1)
-    open(f"{D}/{name}/fb_caption.txt", "w").write(s["fb"] + "\n")
-    print(name, "pictures", sum(len(x["prompts"]) for x in shots), "words", sum(len(x["text"].split()) for x in shots), "caption", len(s["fb"]))
+def write(S):
+    for name, s in S.items():
+        assert len(s["L"]) == 24, (name, len(s["L"]))
+        shots = [{"text": r, "hi": h, "prompts": p, "sfx": x, **({"ref": s["ref"]} if i in s["refs"] else {})} for i, (r, h, p, x) in enumerate(s["L"])]
+        os.makedirs(f"{D}/{name}", exist_ok=True)
+        json.dump({"title": s["title"], "look": LOOK, "cast": s["cast"], "shots": shots}, open(f"{D}/{name}/story.json", "w"), ensure_ascii=False, indent=1)
+        open(f"{D}/{name}/fb_caption.txt", "w").write(s["fb"] + "\n")
+        print(name, "pictures", sum(len(x["prompts"]) for x in shots), "words", sum(len(x["text"].split()) for x in shots), "caption", len(s["fb"]))
+if __name__ == "__main__": write(S)
