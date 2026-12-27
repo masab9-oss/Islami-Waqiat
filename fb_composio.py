@@ -76,7 +76,8 @@ def run(slug, args):
 
 
 def short_caption(c):
-    """Pehli line + YouTube links + chhota CTA + 4 hashtags, 400 se kam."""
+    """Pehli line + YouTube links + sawal (comments ke liye) + follow + 3 Urdu hashtags, 400 se kam.
+    27 Dec (Masab, Pakistan/India audience): caption Urdu mein, 2-3 Urdu hashtags, aakhir mein sawal."""
     ls = [l.strip() for l in c.splitlines() if l.strip()]
     first = ls[0] if ls else TITLE
     links, seen = [], set()
@@ -85,11 +86,14 @@ def short_caption(c):
         if u and u.group(0) not in seen:
             seen.add(u.group(0)); links.append(l)
     links = links[:2]
-    tags = " ".join([t for t in re.findall(r"#\w+", c)][:4])
-    out = "\n\n".join([first] + (["\n".join(links)] if links else []) + ["Follow karein, roz naya waqia 🌙", tags])
+    seerah = re.search(r"سیرت|seerat|seerah|qist|قسط", c, re.I)
+    tags = "#SeeratUnNabi #UrduIslamicStory #IslamicWaqiat" if seerah else "#IslamicWaqiat #UrduIslamicStory #HadithUrdu"
+    ask = "کیا آپ نے یہ واقعہ پہلے سنا تھا؟ کمنٹ میں بتائیں 👇\nFollow karein, roz naya waqia 🌙"
+    build = lambda: "\n\n".join([first] + (["\n".join(links)] if links else []) + [ask, tags])
+    out = build()
     while len(out) > 400 and links:
         links = links[:-1]
-        out = "\n\n".join([first] + (["\n".join(links)] if links else []) + ["Follow karein, roz naya waqia 🌙", tags])
+        out = build()
     return out[:400]
 
 

@@ -55,6 +55,11 @@ def on_page(tok):
 def caption(name):
     """The first line stays first: dup_guard and Facebook's preview both go by it."""
     first, rest = load("fb_captions.json")[name]["text"].split("\n\n", 1)
+    import re   # 27 Dec (Masab): zyada se zyada 3 hashtags (Urdu wale pehle)
+    hs = re.findall(r"#\w+", rest)
+    for h in hs[3:]:
+        rest = rest.replace(" " + h, "").replace(h, "")
+    rest = rest.rstrip()
     text = f"{first}\n\n▶ YouTube par dekhein: https://youtu.be/{load('uploaded.json')[name]['id']}\n\n{rest}"
     if len(text) >= 400:
         raise SystemExit(f"{name}: caption is {len(text)} characters, 400 is the limit")
