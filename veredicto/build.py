@@ -202,7 +202,7 @@ if "--stills" not in sys.argv:
                             "-pix_fmt", "yuv420p", "-color_range", "tv", raw], stdin=subprocess.PIPE)
     cur, k, nxt = Shot(shots[0], 0), 0, None
     for i in range(int(TOTAL * FPS)):
-        t = i / FPS; FADE = .08 if k + 1 < len(shots) and shots[k + 1]["cut"] else .3 if t < 20 else .6
+        t = i / FPS; FADE = .08 if k + 1 < len(shots) and (shots[k + 1]["cut"] or "card" in shots[k] or "card" in shots[k + 1]) else .3 if t < 20 else .6
         if k + 1 < len(shots) and t >= shots[k]["b"] - FADE / 2:
             nxt = nxt or Shot(shots[k + 1], k + 1); o = (t - shots[k]["b"] + FADE / 2) / FADE
             f = nxt.frame(t) if o >= 1 else cv2.addWeighted(cur.frame(t), 1 - o, nxt.frame(t), o, 0)
