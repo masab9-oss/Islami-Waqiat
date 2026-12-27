@@ -49,6 +49,8 @@
  },
  "chuha1_test": {
   "id": "Djg7iFxFN1Q",
-  "at": "2026-12-28T10:00:00Z"
+  "at": "2026-12-28T10:00:00Z",
+  "test": true,
+  "note": "34 s YouTube-only test cut of chuha1, not for Facebook"
  }
 }
