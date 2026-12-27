@@ -1,0 +1,23 @@
+name: YouTube keywords on scheduled videos
+on:
+  workflow_dispatch:
+    inputs:
+      channels: {description: "e.g. adalat usdin kahani", default: "adalat usdin kahani"}
+      dry: {description: "yes = only show", default: "yes"}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_ADALAT: ${{ secrets.YT_REFRESH_ADALAT }}
+          YT_REFRESH_USDIN: ${{ secrets.YT_REFRESH_USDIN }}
+          YT_REFRESH_KAHANI: ${{ secrets.YT_REFRESH_KAHANI }}
+          YT_REFRESH_HAIRAT: ${{ secrets.YT_REFRESH_HAIRAT }}
+          YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
+        run: |
+          pip install --quiet requests
+          python3 yt_seo_apply.py ${{ inputs.channels }} $([ "${{ inputs.dry }}" = "yes" ] && echo --dry)
