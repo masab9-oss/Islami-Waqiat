@@ -63,13 +63,6 @@
   "ty": -40
  },
  "txt": {
-  "1": [
-   [
-    "vinte e oito dias",
-    "28 DIAS",
-    "de fuga"
-   ]
-  ],
   "5": [
    [
     "onze de outubro",
@@ -211,6 +204,7 @@
   ],
   [
    "a:buscas",
+   "t:",
    "c:arouca:20"
   ],
   [
@@ -297,7 +291,7 @@
    "c:justica:38"
   ],
   [
-   "c:arouca:26",
+   "t:",
    "m:40.93,-8.25,Arouca"
   ],
   [
@@ -383,7 +377,8 @@
   ],
   [
    "a:telefone@.5,.5",
-   "a:inspetores"
+   "a:inspetores",
+   "t:"
   ],
   [
    "m:40.54,-7.27,Guarda",

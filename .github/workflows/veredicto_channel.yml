@@ -30,6 +30,8 @@ jobs:
           IFS=';' read -ra L <<< "$MODE"                       # several commands: "thumb dias ID; verify ID"
           mkdir -p veredicto/out; cp veredicto/check/*_thumb.jpg veredicto/out/ || true
           for c in "${L[@]}"; do python3 veredicto/channel.py $c; done
+          git config user.name "portugal-bot"; git config user.email "actions@github.com"
+          git diff --quiet veredicto/uploaded.json || { git add veredicto/uploaded.json; git commit -qm "veredicto: schedule changed"; git push -q || (git pull -q --rebase && git push -q); }
       - if: inputs.mode == 'upload'
         run: |
           set -o pipefail

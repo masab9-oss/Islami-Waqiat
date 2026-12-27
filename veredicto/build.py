@@ -1,6 +1,6 @@
 """Builds one Veredicto Portugal documentary: python build.py NAME   (needs voice/NAME.json, plan/NAME.json)
 plan = {"shots": [[visual, ...] for every paragraph]}; visual = "c:SET:N" (photo N of probe/SET.json, credited on screen),
-"a:KEY" (AI picture, prompt in plan["ai"], marked on screen), "p:QUERY" or "p:QUERY#N" (Pixabay clip), "m:LAT,LON,LABEL" (map), "g:..." (graphic, see fx.py).
+"a:KEY" (AI picture, prompt in plan["ai"], marked on screen), "p:QUERY" or "p:QUERY#N" (Pixabay clip), "m:LAT,LON,LABEL" (map), "g:..." (graphic, see fx.py), "t:" (the thumbnail as a title card).
 "@x,y" after a photo or AI picture = where the close second half looks. plan["txt"] = {paragraph: [[words of the text where it appears, BIG, small]]}, plan["amb"] = {paragraph: sound of the place}."""
 import base64, io, json, math, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 import cv2, numpy as np
@@ -148,6 +148,8 @@ for s in shots:
         credits += [c] if c not in credits else []
     elif v[0] == "a":
         s["img"], s["cr"] = ai(v)
+    elif v[0] == "t":                                         # YouTube may offer it among its three thumbnails
+        _, s["cr"] = ai(PLAN["thumb"]["v"]); subprocess.run([sys.executable, D + "/thumb.py", NAME], check=True); s["card"] = f"{O}/{NAME}_thumb.jpg"
     elif v[0] == "p":
         s["clip"], s["cr"] = clip(v, s["b"] - s["a"])
 json.dump({"total": TOTAL, "chapters": marks, "credits": credits}, open(f"{O}/{NAME}_info.json", "w"), ensure_ascii=False, indent=1)
@@ -165,6 +167,8 @@ class Shot:
             s.G = fx.Map(d["v"])
         elif d["v"][0] == "g":
             b = next((x["img"] for x in reversed(shots[:shots.index(d)]) if "img" in x), None); s.G = fx.Graphic(d["v"], still(b)[0] if b else None)
+        elif "card" in d:
+            s.im = np.asarray(Image.open(d["card"]).convert("RGB").resize((W, H), Image.LANCZOS))
         elif "img" in d:
             s.im, full = still(d["img"], d["z"], d["foc"]); s.dep = fx.depth(s.im, A) if full else None
         else:
@@ -175,11 +179,13 @@ class Shot:
         a, b = s.d["a"] - .3, s.d["b"] + .3; u = min(1, max(0, (t - a) / (b - a)))
         if s.G:
             f = s.G.frame(u, t - s.d["a"])
+        elif "card" in s.d:
+            z = 1 + .02 * u; f = cv2.warpAffine(s.im, np.float32([[z, 0, W * (1 - z) / 2], [0, z, H * (1 - z) / 2]]), (W, H), flags=cv2.INTER_LINEAR)
         elif s.cap:
             f = np.frombuffer(s.cap.stdout.read(W * H * 3), np.uint8).reshape(H, W, 3)
         else:
             f = fx.camera(s.im, s.dep, s.k, u)
-        f = cv2.multiply(f, VIG8, scale=1 / 255)
+        f = f if "card" in s.d else cv2.multiply(f, VIG8, scale=1 / 255)
         if s.L:
             put(f, s.L, min(1, max(0, (t - s.d["a"]) / .6)))
         if s.C:

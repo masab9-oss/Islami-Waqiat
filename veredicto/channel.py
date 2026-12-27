@@ -72,6 +72,22 @@ elif cmd == "move":                                       # move NAME UTC-time: 
     b = {k: t[k] for k in ("license", "embeddable", "publicStatsViewable") if k in t}
     call("PUT", "/youtube/v3/videos", part="status", body={"id": x["id"], "status": dict(b, privacyStatus="private", publishAt=a[1], selfDeclaredMadeForKids=False, containsSyntheticMedia=True)})
     x["at"] = a[1]; json.dump(u, open(D + "/uploaded.json", "w"), indent=1); print("MOVED", a)
+elif cmd == "hold":                                       # hold NAME: a scheduled video stays private with no publish time (never deleted), so a better version can take its name
+    own(); u = J("uploaded.json"); x = u[a[0]]; t = call("GET", "/youtube/v3/videos", part="status", id=x["id"])["items"][0]["status"]
+    if t["privacyStatus"] != "private":
+        raise SystemExit("already public: nothing changed")
+    b = {k: t[k] for k in ("license", "embeddable", "publicStatsViewable") if k in t}
+    call("PUT", "/youtube/v3/videos", part="status", body={"id": x["id"], "status": dict(b, privacyStatus="private", selfDeclaredMadeForKids=False, containsSyntheticMedia=True)})
+    t = call("GET", "/youtube/v3/videos", part="status", id=x["id"])["items"][0]["status"]
+    if t.get("publishAt") or t["privacyStatus"] != "private":
+        raise SystemExit("still scheduled: " + str(t))
+    x["at"] = "held"; u[a[0] + "_held_" + x["id"]] = u.pop(a[0]); json.dump(u, open(D + "/uploaded.json", "w"), indent=1); print("HELD", a[0], x["id"], t["privacyStatus"], t.get("publishAt"))
+elif cmd == "relink":                                     # relink SHORT: its description points to the video that now has the name
+    own(); u = J("uploaded.json"); new = u[J("shorts.json")[a[0]]["from"]]["id"]
+    s = call("GET", "/youtube/v3/videos", part="snippet", id=u[a[0]]["id"])["items"][0]["snippet"]; s["description"] = re.sub(r"https://youtu\.be/[\w-]{11}", "https://youtu.be/" + new, s["description"])
+    b = {k: s[k] for k in ("title", "description", "categoryId", "tags", "defaultLanguage", "defaultAudioLanguage") if k in s}
+    call("PUT", "/youtube/v3/videos", part="snippet", body={"id": u[a[0]]["id"], "snippet": b}); s = call("GET", "/youtube/v3/videos", part="snippet", id=u[a[0]]["id"])["items"][0]["snippet"]
+    print("RELINKED", new in s["description"], s.get("defaultLanguage"), s.get("defaultAudioLanguage"))
 elif cmd == "short":
     short(a[0])
 elif cmd == "verify":
