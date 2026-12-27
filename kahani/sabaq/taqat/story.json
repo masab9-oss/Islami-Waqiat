@@ -93,7 +93,7 @@
    "text": "Ek aadmi ne aap ﷺ se naseehat maangi.",
    "hi": "एक आदमी ने आप सल्लल्लाहु अलैहि वसल्लम से नसीहत माँगी.",
    "prompts": [
-    "{naseehat} walking alone towards an old simple mosque with palm trees, seen from behind, morning"
+    "[ref=p07_0] {naseehat} walking alone on a sandy path towards a low simple mud-brick building with a flat palm-leaf roof, no dome, no towers, date palms, morning"
    ],
    "sfx": [
     [
@@ -273,7 +273,7 @@
    "text": "Yeh kehne mein jitni taqat lagti hai, patthar uthane mein nahin.",
    "hi": "ये कहने में जितनी ताक़त लगती है, पत्थर उठाने में नहीं.",
    "prompts": [
-    "[ref=p20_0,p15_0] {larka} and {behen} sitting on the floor and laughing together, a plate of cut mango between them, warm home light"
+    "[ref=p20_0,p15_0] {larka} and {behen} sitting on the floor, both laughing happily with open mouths and closed eyes, a plate of cut mango between them, warm home light"
    ],
    "sfx": [
     [

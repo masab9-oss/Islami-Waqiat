@@ -44,7 +44,13 @@ jobs:
           pip install --quiet torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet voxcpm faster-whisper soundfile; wait
           python kahani/sabaq/voice4.py ${S#v4_}
-      - if: always() && (startsWith(inputs.story, 'v4_') || inputs.story == 'pics' || inputs.story == 'voice' || inputs.story == 'page_pic' || inputs.story == 'page_post')
+      - if: startsWith(inputs.story, 'h4_')          # listen again: h4_00_10
+        env: {S: '${{ inputs.story }}'}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet faster-whisper; S=${S#h4_}
+          python kahani/sabaq/hear.py ${S//_/ }
+      - if: always() && (startsWith(inputs.story, 'h4_') || startsWith(inputs.story, 'v4_') || inputs.story == 'pics' || inputs.story == 'voice' || inputs.story == 'page_pic' || inputs.story == 'page_post')
         run: |
           git config user.name "kahani-bot"; git config user.email "actions@github.com"
           git add kahani/sabaq && git diff --cached --quiet && exit 0
