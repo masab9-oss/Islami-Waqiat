@@ -26,7 +26,10 @@ jobs:
         with: {ref: veredicto-portugal}
       - run: pip install --quiet requests
       - if: inputs.mode != 'upload' && inputs.mode != 'shorts'
-        run: python3 veredicto/channel.py $MODE
+        run: |
+          IFS=';' read -ra L <<< "$MODE"                       # several commands: "thumb dias ID; verify ID"
+          mkdir -p veredicto/out; cp veredicto/check/*_thumb.jpg veredicto/out/ || true
+          for c in "${L[@]}"; do python3 veredicto/channel.py $c; done
       - if: inputs.mode == 'upload'
         run: |
           set -o pipefail
