@@ -63,3 +63,20 @@ if sys.argv[1] == "look":     # reads the scheduled/published video back
     for e in ("scheduled_posts?fields=id,scheduled_publish_time,message", "video_reels?fields=id,description,status,scheduled_publish_time"):   # everything the page holds, so a failed try is not posted twice
         for x in requests.get(G + PAGE + "/" + e, params={"access_token": tok, "limit": 25}, timeout=60).json().get("data", [])[:25]:
             print("RESULT", e.split("?")[0], x.get("id"), x.get("scheduled_publish_time"), (x.get("status") or {}).get("video_status"), ((x.get("status") or {}).get("publishing_phase") or {}).get("publish_status"), (x.get("message") or x.get("description") or "")[:40].replace("\n", " "))
+if sys.argv[1] == "captions":     # puts fb_caption.txt on the reels that are still scheduled (text only), then lists comments on the live ones
+    import glob, json
+    F = "description,published,scheduled_publish_time"
+    for f in sorted(glob.glob(os.path.dirname(D[:-1]) + "/*/posted.json")):
+        i, n = json.load(open(f))["id"], f.split("/")[-2]
+        get = lambda: requests.get(G + str(i), params={"access_token": tok, "fields": F}, timeout=60).json()
+        old, text = get(), open(os.path.dirname(f) + "/fb_caption.txt", encoding="utf-8").read().strip()
+        if old.get("published") is not False:
+            c = requests.get(G + str(i) + "/comments", params={"access_token": tok, "fields": "id,from,message,created_time,comments{from,message}", "limit": 50}, timeout=60).json()
+            print("RESULT comments", n, json.dumps(c.get("data", c), ensure_ascii=False)[:1500], flush=True); continue
+        if (old.get("description") or "").strip() != text:
+            r = requests.post(G + str(i), data={"access_token": tok, "description": text}, timeout=60).json()
+            if not r.get("success"): sys.exit(f"RESULT {n} {r.get('error') or r}")
+            time.sleep(8)
+        now = get(); ok = (now.get("description") or "").strip() == text and all(now.get(k) == old.get(k) for k in ("published", "scheduled_publish_time"))
+        print("RESULT caption", n, now.get("scheduled_publish_time"), "OK" if ok else f"PROBLEM {old} -> {now}", flush=True)
+        if not ok: sys.exit(1)
