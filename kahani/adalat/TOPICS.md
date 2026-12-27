@@ -12,6 +12,10 @@ Check the fact at a good source before building; no guessed numbers.
 | 3 | Billi banam Insaan | "Yeh mera naukar hai, khana 5 minute late laya!" | Adult cats seldom meow at each other, mostly at people (livescience.com/why-cats-meow.html) | Judge is a big cat too, and meows by mistake |
 | 4 | Kawwa banam Insaan | "Is ne mujhe patthar mara tha, main shakal nahi bhoolta!" | Crows remembered a "dangerous" face mask for up to 17 years (urban.uw.edu) | The crow looks closely at the judge: "Aap ko kahin dekha hai..." |
 | 5 | Makkhi banam Insaan | "Main haath jorr kar maafi maangti hoon, phir bhi chappal!" | Flies taste with their feet; rubbing is cleaning, not begging (discoverwildlife.com) | She lands on the judge's lunch |
-| 6 | Gadha banam Insaan | "Imtihan mein fail beta, aur gaali mera naam!" | Donkeys have a very good memory; "stubborn" is really caution (thedonkeysanctuary.org.uk) | The donkey remembers the judge's old loan |
+| 6 | Gadha banam Insaan | "Imtihan mein fail beta, aur gaali mera naam!" | Donkeys have a very good memory; "stubborn" is really caution (education.nsw.gov.au donkeys introduction, thedonkeysanctuary.org.uk not-stubborn) | The donkey remembers the judge's old loan |
+| 7 | Kutta banam Insaan | "Shakal se chor lag rahe ho!" | The "guilty look" is a reaction to the owner's scolding, not proof of guilt (Horowitz 2009, pubmed 19520245) | He ate the judge's chair |
+| 8 | Lal Baig banam Insaan | "Chappal se pehle baat to sun lo!" | A cockroach can live for weeks without its head (scientificamerican.com, fact-or-fiction-cockroach-can-live-without-head) | Judge jumps on the bench in fear |
+| 9 | Machhli banam Insaan | "Sab kehte hain meri yaad-dasht teen second ki hai!" | Goldfish remember for months, the 3-second story is a myth (livescience.com/goldfish-memory.html) | She remembers the judge's fishing trip |
+| 10 | Chooha banam Insaan | "Har dafa paneer! Koi meri pasand bhi pooche!" | Cheese is not a mouse's favourite food (livescience.com/do-mice-really-like-cheese) | He has nibbled the judge's law book |
 
-Order: 3, 4, 5, 6 (cat and crow have the strongest hooks).
+Built up to 7. Next: 8, 9, 10.

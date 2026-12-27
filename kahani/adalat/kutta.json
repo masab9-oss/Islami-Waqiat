@@ -1,0 +1,242 @@
+{
+ "title": "Janwaron ki Adalat 7: Kutta banam Insaan",
+ "case": "کتا بنام انسان",
+ "case_no": 7,
+ "look": "funny expressive 3D animated movie style, warm wood courtroom, cinematic lighting, rich detail, vertical composition, main character large in the frame, no text, no letters, no watermark",
+ "cast": {
+  "judge": "a majestic lion judge with a big golden mane wearing a black judge robe and small round glasses",
+  "man": "a sleepy angry young Pakistani man with messy black hair, dark circles under his eyes and a light blue shalwar kameez",
+  "dog": "a skinny honest brown street dog with one floppy ear and a small watchman cap",
+  "cat": "a fluffy arrogant ginger cat with half-closed green eyes, a tiny golden crown and a small red velvet cape"
+ },
+ "voices": {
+  "judge": {
+   "name": "Charon",
+   "pitch": 0.94,
+   "speed": 1.2,
+   "color": "#FFD34D",
+   "label": "جج صاحب",
+   "style": "You are a grand, booming, self-important lion judge in a very funny Urdu cartoon courtroom. Commanding, dramatic, brisk pace, comic timing. When shocked, sound really shocked. The word میاؤں is a tiny, cute, accidental cat meow that slips out of the mighty lion."
+  },
+  "man": {
+   "name": "Fenrir",
+   "pitch": 1.0,
+   "speed": 1.12,
+   "color": "#7FD6FF",
+   "label": "انسان",
+   "style": "You are a sleepless, furious, sarcastic young Pakistani man in a very funny Urdu cartoon courtroom. Fast, exasperated, natural Pakistani Urdu."
+  },
+  "dog": {
+   "name": "Puck",
+   "pitch": 1.0,
+   "speed": 1.16,
+   "color": "#FFB870",
+   "label": "کتا",
+   "style": "You are a loyal, emotional, deeply insulted dog in a very funny Urdu cartoon courtroom. Fast, whiny, sincere, then suddenly cheeky. Natural Pakistani Urdu."
+  },
+  "cat": {
+   "name": "Leda",
+   "pitch": 1.08,
+   "speed": 1.14,
+   "color": "#FF9EC7",
+   "label": "بلی",
+   "style": "You are a spoiled, royal, sly cat who lies with total confidence, in a very funny Urdu cartoon courtroom. Cool, brisk. Natural Pakistani Urdu."
+  }
+ },
+ "options": [
+  "1 انسان",
+  "2 کتا",
+  "3 بلی"
+ ],
+ "lines": [
+  {
+   "who": "dog",
+   "text": "جج صاحب! میں نے کچھ نہیں کیا، پھر بھی یہ کہتا ہے، شکل سے چور لگ رہے ہو!",
+   "pics": [
+    "dog_cry"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "judge",
+   "text": "آرڈر! آرڈر! مقدمہ نمبر سات، کتا بنام انسان!",
+   "pics": [
+    "judge_gavel",
+    "court_wide"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.9
+    ]
+   ],
+   "stamp": true
+  },
+  {
+   "who": "man",
+   "text": "جناب! آدھا صوفہ غائب ہے! اور یہ کونے میں سر جھکا کر بیٹھا تھا، بالکل مجرموں کی طرح!",
+   "pics": [
+    "man_angry",
+    "man_sofa"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "dog",
+   "text": "سر اس لیے جھکایا کہ آپ چیخ رہے تھے! مجھے تو پتا بھی نہیں تھا کہ ہوا کیا ہے!",
+   "pics": [
+    "dog_guilty"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "judge",
+   "text": "کتاب کہتی ہے، کتے کی وہ شرمندہ شکل جرم کا ثبوت نہیں، مالک کی ڈانٹ کا اثر ہوتی ہے!",
+   "pics": [
+    "judge_book"
+   ],
+   "sfx": [
+    [
+     "page",
+     -0.3,
+     0.6
+    ]
+   ],
+   "fact": true
+  },
+  {
+   "who": "man",
+   "text": "کیا؟ یعنی پانچ سال سے میں غلط بندے کو ڈانٹ رہا ہوں؟",
+   "pics": [
+    "man_shock",
+    "crowd_gasp"
+   ],
+   "sfx": [
+    [
+     "boom",
+     -0.1,
+     0.6
+    ],
+    [
+     "gasp",
+     -0.1,
+     0.7,
+     "end"
+    ]
+   ]
+  },
+  {
+   "who": "dog",
+   "text": "اصل مجرم وہ بلی ہے! صوفے کی روئی ابھی تک اس کی مونچھوں پر لگی ہے!",
+   "pics": [
+    "dog_point_cat"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "cat",
+   "text": "یہ روئی نہیں ہے جناب، میری مونچھیں سفید ہو گئی ہیں! بڑھاپا ہے!",
+   "pics": [
+    "cat_fluff"
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "who": "dog",
+   "text": "ویسے جج صاحب، آپ کی کرسی صوفے سے زیادہ مزیدار تھی!",
+   "pics": [
+    "dog_chair"
+   ],
+   "sfx": [
+    [
+     "gasp",
+     0.0,
+     0.7,
+     "end"
+    ]
+   ]
+  },
+  {
+   "who": "judge",
+   "text": "خاموش! مجرم کون ہے؟ انسان، کتا، یا بلی؟ کمنٹس میں فیصلہ سنائیں، اور اگلی پیشی کے لیے چینل سبسکرائب کریں!",
+   "pics": [
+    "judge_point",
+    "trio"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.9
+    ]
+   ],
+   "vote": true
+  }
+ ],
+ "pics": {
+  "judge_gavel": [
+   "{judge} sitting behind a tall wooden bench, slamming a big wooden gavel down, roaring with open mouth",
+   null
+  ],
+  "court_wide": [
+   "wide view of a grand wooden courtroom full of animals sitting on benches, a monkey, a donkey, a hen, a goat and a cat, {judge} sitting high behind the bench in the center",
+   "judge_gavel"
+  ],
+  "man_angry": [
+   "{man} standing in a wooden courtroom, shouting angrily and pointing his index finger straight at the viewer, mouth wide open, very funny",
+   "ref_man"
+  ],
+  "judge_book": [
+   "{judge} behind the wooden bench reading a huge old dusty open book, one paw raised as if making an important point",
+   "judge_gavel"
+  ],
+  "crowd_gasp": [
+   "a crowd of animals on wooden courtroom benches gasping in shock with wide open mouths and huge eyes, a monkey, a donkey, a hen and a goat, very funny",
+   "court_wide"
+  ],
+  "judge_point": [
+   "{judge} behind the wooden bench pointing one paw straight at the viewer, serious dramatic face",
+   "judge_gavel"
+  ],
+  "dog_cry": [
+   "{dog} standing in a wooden courtroom witness box, crying dramatically with big tears, both paws on his chest, very funny",
+   "../billi/dog_cry"
+  ],
+  "man_shock": [
+   "{man} standing in a wooden courtroom in total shock, both hands on his head, mouth and eyes wide open, very funny",
+   "ref_man"
+  ],
+  "man_sofa": [
+   "{man} in a Pakistani living room standing in horror next to a sofa that is badly torn and chewed with white stuffing everywhere, hands on his head, very funny",
+   "../kawwa/ref_man"
+  ],
+  "dog_guilty": [
+   "{dog} sitting in the corner of a living room with his head hanging low, ears down, big guilty eyes looking up, bits of white sofa stuffing on the floor, very funny",
+   "../billi/dog_cry"
+  ],
+  "dog_point_cat": [
+   "{dog} in a wooden courtroom pointing one paw angrily at {cat}, who looks away pretending to be innocent, very funny",
+   "../billi/dog_cry"
+  ],
+  "cat_fluff": [
+   "close up of {cat} in a wooden courtroom with fluffy white cotton stuffing stuck all over her whiskers and mouth, calm proud face pretending nothing happened, very funny",
+   "../billi/cat_throne"
+  ],
+  "dog_chair": [
+   "{dog} standing in a wooden courtroom with a big piece of yellow foam in his mouth and a happy innocent smile, next to a grand red velvet judge chair that is half eaten with foam hanging out, very funny",
+   "../billi/dog_cry"
+  ],
+  "trio": [
+   "{man} in the middle, {dog} on the left and {cat} on the right, side by side in a wooden courtroom glaring at each other, very funny",
+   "../kawwa/ref_man"
+  ]
+ },
+ "max_seconds": 58
+}

@@ -1,0 +1,248 @@
+{
+ "title": "Janwaron ki Adalat 6: Gadha banam Insaan",
+ "case": "گدھا بنام انسان",
+ "case_no": 6,
+ "look": "funny expressive 3D animated movie style, warm wood courtroom, cinematic lighting, rich detail, vertical composition, main character large in the frame, no text, no letters, no watermark",
+ "cast": {
+  "judge": "a majestic lion judge with a big golden mane wearing a black judge robe and small round glasses",
+  "man": "a sleepy angry young Pakistani man with messy black hair, dark circles under his eyes and a light blue shalwar kameez",
+  "donkey": "a sad funny grey cartoon donkey with very long ears, big droopy eyes and a small red scarf around his neck",
+  "owl": "a grumpy old brown owl school teacher with huge round eyes, big spectacles and a tiny brown waistcoat"
+ },
+ "voices": {
+  "judge": {
+   "name": "Charon",
+   "pitch": 0.94,
+   "speed": 1.2,
+   "color": "#FFD34D",
+   "label": "جج صاحب",
+   "style": "You are a grand, booming, self-important lion judge in a very funny Urdu cartoon courtroom. Commanding, dramatic, brisk pace, comic timing. When shocked, sound really shocked. The word میاؤں is a tiny, cute, accidental cat meow that slips out of the mighty lion."
+  },
+  "man": {
+   "name": "Fenrir",
+   "pitch": 1.0,
+   "speed": 1.12,
+   "color": "#7FD6FF",
+   "label": "انسان",
+   "style": "You are a sleepless, furious, sarcastic young Pakistani man in a very funny Urdu cartoon courtroom. Fast, exasperated, natural Pakistani Urdu."
+  },
+  "donkey": {
+   "name": "Puck",
+   "pitch": 0.92,
+   "speed": 1.14,
+   "color": "#C9D6E8",
+   "label": "گدھا",
+   "style": "You are a hurt, dignified, slow-burning donkey who has kept count of every insult, in a very funny Urdu cartoon courtroom. Deadpan, wounded pride, natural brisk pace. Natural Pakistani Urdu."
+  },
+  "owl": {
+   "name": "Leda",
+   "pitch": 0.95,
+   "speed": 1.14,
+   "color": "#FFB870",
+   "label": "الو",
+   "style": "You are a grumpy, offended old school teacher in a very funny Urdu cartoon courtroom. Strict, indignant, quick. Natural Pakistani Urdu."
+  }
+ },
+ "options": [
+  "1 انسان",
+  "2 گدھا",
+  "3 الو"
+ ],
+ "lines": [
+  {
+   "who": "donkey",
+   "text": "جج صاحب! امتحان میں زیرو اس کے بھائی کو ملا، اور نام میرا لیا گیا، گدھا!",
+   "pics": [
+    "donkey_cry"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "judge",
+   "text": "آرڈر! آرڈر! مقدمہ نمبر چھ، گدھا بنام انسان!",
+   "pics": [
+    "judge_gavel",
+    "court_wide"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.9
+    ]
+   ],
+   "stamp": true
+  },
+  {
+   "who": "man",
+   "text": "جناب! یہ سڑک کے بیچ میں کھڑا ہو جاتا ہے، ہلتا ہی نہیں! ضدی ہے، ضدی!",
+   "pics": [
+    "man_angry",
+    "man_pull"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "donkey",
+   "text": "آگے کھلا گٹر تھا! میں رک گیا، اور یہ ضد میں خود جا گرا!",
+   "pics": [
+    "man_gutter"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "who": "judge",
+   "text": "کتاب کہتی ہے، گدھا ضدی نہیں، محتاط ہوتا ہے! خطرہ دیکھ کر رک جاتا ہے، اور اس کی یادداشت بھی بہت اچھی ہوتی ہے!",
+   "pics": [
+    "judge_book"
+   ],
+   "sfx": [
+    [
+     "page",
+     -0.3,
+     0.6
+    ]
+   ],
+   "fact": true
+  },
+  {
+   "who": "man",
+   "text": "یادداشت؟ یعنی اسے یاد ہے کہ دو سال سے اس کے چارے کے پیسے میں کھا رہا ہوں؟",
+   "pics": [
+    "man_shock",
+    "crowd_gasp"
+   ],
+   "sfx": [
+    [
+     "boom",
+     -0.1,
+     0.6
+    ],
+    [
+     "gasp",
+     -0.1,
+     0.7,
+     "end"
+    ]
+   ]
+  },
+  {
+   "who": "donkey",
+   "text": "سب لکھا ہوا ہے! اور یہ گالی اسے اس ماسٹر الو نے سکھائی تھی!",
+   "pics": [
+    "donkey_list"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "owl",
+   "text": "مجھے بیچ میں مت لاؤ! میرے نام کی تو اپنی الگ گالی ہے!",
+   "pics": [
+    "owl_angry"
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "who": "donkey",
+   "text": "اور جج صاحب، پچھلی عید پر آپ نے مجھ سے پانچ سو روپے ادھار لیے تھے!",
+   "pics": [
+    "donkey_judge"
+   ],
+   "sfx": [
+    [
+     "gasp",
+     0.0,
+     0.7,
+     "end"
+    ]
+   ]
+  },
+  {
+   "who": "judge",
+   "text": "خاموش! اس کی یادداشت بالکل خراب ہے! مجرم کون ہے؟ انسان، گدھا، یا الو؟ کمنٹس میں فیصلہ سنائیں، اور اگلی پیشی کے لیے چینل سبسکرائب کریں!",
+   "pics": [
+    "judge_point",
+    "trio"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.9
+    ]
+   ],
+   "vote": true
+  }
+ ],
+ "pics": {
+  "judge_gavel": [
+   "{judge} sitting behind a tall wooden bench, slamming a big wooden gavel down, roaring with open mouth",
+   null
+  ],
+  "court_wide": [
+   "wide view of a grand wooden courtroom full of animals sitting on benches, a monkey, a donkey, a hen, a goat and a cat, {judge} sitting high behind the bench in the center",
+   "judge_gavel"
+  ],
+  "man_angry": [
+   "{man} standing in a wooden courtroom, shouting angrily and pointing his index finger straight at the viewer, mouth wide open, very funny",
+   "ref_man"
+  ],
+  "judge_book": [
+   "{judge} behind the wooden bench reading a huge old dusty open book, one paw raised as if making an important point",
+   "judge_gavel"
+  ],
+  "crowd_gasp": [
+   "a crowd of animals on wooden courtroom benches gasping in shock with wide open mouths and huge eyes, a monkey, a donkey, a hen and a goat, very funny",
+   "court_wide"
+  ],
+  "judge_point": [
+   "{judge} behind the wooden bench pointing one paw straight at the viewer, serious dramatic face",
+   "judge_gavel"
+  ],
+  "donkey_cry": [
+   "{donkey} standing on two legs in a wooden courtroom witness box, crying dramatically with big tears, one hoof on his chest, very funny",
+   null
+  ],
+  "man_shock": [
+   "{man} standing in a wooden courtroom in total shock, both hands on his head, mouth and eyes wide open, very funny",
+   "ref_man"
+  ],
+  "man_pull": [
+   "{man} on a dusty Pakistani street pulling a rope with all his strength, sweating, while {donkey} at the other end of the rope sits calmly and refuses to move, sunny day, very funny",
+   "donkey_cry"
+  ],
+  "man_gutter": [
+   "{man} stuck in an open round manhole in the middle of a sunny street, only his head, shoulders and arms sticking out, dirty messy face, dizzy shocked look, while {donkey} stands safely beside the hole looking down at him with a smug smile, very funny",
+   "donkey_cry"
+  ],
+  "donkey_list": [
+   "{donkey} standing in a wooden courtroom proudly holding up an extremely long unrolled paper scroll that falls to the floor and rolls away, blank paper, smug face, very funny",
+   "donkey_cry"
+  ],
+  "owl_angry": [
+   "{owl} standing on a wooden courtroom railing, very offended, wings on hips, beak open, very funny",
+   null
+  ],
+  "donkey_judge": [
+   "{donkey} leaning on the judge's tall wooden bench and holding out an open hoof asking for money, {judge} behind the bench sweating nervously and looking away, very funny",
+   "judge_gavel"
+  ],
+  "trio": [
+   "{man} in the middle, {donkey} on the left and {owl} on the right, side by side in a wooden courtroom glaring at each other, very funny",
+   "ref_man"
+  ]
+ },
+ "max_seconds": 58
+}
