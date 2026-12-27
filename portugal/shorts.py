@@ -3,8 +3,8 @@ import difflib, glob, json, math, os, re, subprocess, sys
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from voice import D, V, hear, norm, script
-W, H, FPS, PH = 1080, 1920, 30, 1330                          # PH = height of the clear picture; the rest is a dark blurred copy
-TOP = 270; SRC = sys.argv[1]; O = D + "/out"; os.makedirs(O, exist_ok=True)
+W, H, FPS, PH = 1080, 1920, 30, 1920                          # the picture fills the whole screen (27 Dec: 62 % swiped away from the old look with blurred bars and one slow picture)
+TOP = 0; SRC = sys.argv[1]; O = D + "/out"; os.makedirs(O, exist_ok=True)
 CFG = {k: x for k, x in json.load(open(D + "/shorts.json")).items() if x["from"] == SRC and k not in json.load(open(D + "/uploaded.json"))}; SET = "shorts_" + SRC if os.path.exists(f"{D}/s/shorts_{SRC}.txt") else "shorts"; SC = script(SET); VO = json.load(open(f"{V}/{SET}.json"))[0]
 
 
@@ -32,13 +32,10 @@ def words(text, wav):
 
 
 def base(name):
-    p = f"{D}/assets/{SRC}/{name}.jpg"; im = Image.open(p).convert("RGB"); r = (PH * 1.12) / im.height
+    p = f"{D}/assets/{SRC}/{name}.jpg"; im = Image.open(p).convert("RGB"); r = (H * 1.12) / im.height
     if im.width * r < W * 1.12:
         r = W * 1.12 / im.width
-    big = np.asarray(im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS))
-    q = max(W / 8 / im.width, H / 8 / im.height); s = im.resize((math.ceil(im.width * q), math.ceil(im.height * q)))
-    x, y = (s.width - W // 8) // 2, (s.height - H // 8) // 2
-    bg = cv2.GaussianBlur(np.asarray(s.crop((x, y, x + W // 8, y + H // 8))), (0, 0), 6); bg = (cv2.resize(bg, (W, H)) * .34).astype(np.uint8); return big, bg
+    return cv2.addWeighted(b := np.asarray(im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)), 1.35, cv2.GaussianBlur(b, (0, 0), 3), -.35, 0)
 
 
 def credit(name):
@@ -47,11 +44,11 @@ def credit(name):
     s, n = name.rsplit("_", 1); x = json.load(open(f"{D}/probe/{s}.json"))[int(n)]; return f"Foto: {re.sub(r'\s+', ' ', x['by'])[:36] or 'autor desconhecido'} · Commons · {x['lic']}"
 
 
-EDGE = np.ones(PH, np.float32); EDGE[:90] = np.linspace(0, 1, 90); EDGE[-90:] = np.linspace(1, 0, 90); EDGE = (EDGE[:, None, None] * 255).astype(np.uint8).repeat(W, 1).repeat(3, 2); INV = 255 - EDGE
+SHADE = np.ones(H, np.float32); SHADE[:460] = np.linspace(.45, 1, 460); SHADE[1180:] = np.concatenate([np.linspace(1, .5, 300), np.full(H - 1480, .5)]); SHADE = (SHADE[:, None, None] * 255).astype(np.uint8).repeat(W, 1).repeat(3, 2)      # darker behind the words
 
 
 def text(lines, size, y, col, stroke, fnt="text", wt=900, maxw=980):
-    im = Image.new("RGBA", (W, 420), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f = font(fnt, size, wt)
+    im = Image.new("RGBA", (W, 900), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f = font(fnt, size, wt)
     while max(d.textlength(t, font=f) for t in lines) > maxw:
         size -= 2; f = font(fnt, size, wt)
     for i, t in enumerate(lines):
@@ -77,10 +74,17 @@ def lifted(x, wav):
     """the peak of the long video in its own voice: x["cut"] = [[paragraph, first words, last words], ...], closed by the spoken invitation s/cta.txt (full video on the channel + subscribe)"""
     full = script(SRC); fv = json.load(open(f"{V}/{SRC}.json")); inv = script("cta")[0][2]; jobs = [(fv, i, full[i][2], a, b) for i, a, b in x["cut"]] + [(json.load(open(V + "/cta.json")), 0, inv, "", "")]; cmd, fl, said = [], "", []
     for n, (vo, i, tx, a, b) in enumerate(jobs):
-        w = f"{O}/part{n}.wav"; grab(vo, i, w); i0 = tx.index(a) if a else 0; i1 = tx.index(b, i0) + len(b) if b else len(tx); said.append(tx[i0:i1]); ws = words(tx, w); k0, k1 = len(tx[:i0].split()), len(tx[:i1].split())
+        w = f"{O}/part{n}.wav"; grab(vo, i, w); i0 = tx.index(a) if a else 0; i1 = tx.index(b, i0) + len(b) if b else len(tx); said.append(tx[i0].upper() + tx[i0 + 1:i1]); ws = words(tx, w); k0, k1 = len(tx[:i0].split()), len(tx[:i1].split())
         t0 = max(0, ws[k0][1] - .07) if k0 else 0; t1 = f":end={ws[k1][1] - .09:.3f}" if k1 < len(ws) else ""; cmd += ["-i", w]
         fl += f"[{n}:a]atrim=start={t0:.3f}{t1},asetpts=PTS-STARTPTS,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,afade=t=in:d=0.02,apad=pad_dur={.45 if n < len(jobs) - 1 else 0}[p{n}];"
     subprocess.run(["ffmpeg", "-y", "-v", "error"] + cmd + ["-filter_complex", fl + "".join(f"[p{n}]" for n in range(len(jobs))) + f"concat=n={len(jobs)}:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=8,aresample=48000[o]", "-map", "[o]", wav], check=True); return " ".join(said)
+
+
+def wavfile(path):
+    """one soft low hit under the first word"""
+    import sound, wave
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(48000); w.writeframes((np.clip(sound.hit("boom") * .32, -1, 1) * 32767).astype(np.int16).tobytes())
 
 
 def button():
@@ -100,6 +104,10 @@ for key, x in CFG.items():
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav], capture_output=True, text=True).stdout) + .7
     ws = words(said, wav); sent = [0.0] + [ws[n + 1][1] for n in range(len(ws) - 1) if ws[n][0][-1] in ".?!"]
     vis = x["v"]; assert len(vis) == len(sent), (key, len(vis), len(sent)); assert len(vis) == len(sent); keep = [n for n in range(len(vis)) if not n or vis[n] != vis[n - 1]]; vis = [vis[n] for n in keep]; cuts = [sent[n] for n in keep] + [dur]
+    segs = []                                                 # (picture, start, end, close?): nothing stands still for more than 2.4 s, the opening changes about every second
+    for n, v in enumerate(vis):
+        a, b = cuts[n], cuts[n + 1]; m = max(1, math.ceil((b - a) / (1.25 if a < 2.5 else 2.4))); op = x.get("open", []) if n == 0 else []
+        segs += [(op[q % len(op)] if op else v, a + (b - a) * q / m, a + (b - a) * (q + 1) / m, q % 2 == 1 and not op) for q in range(m)] if n < len(vis) - 1 else [(v, a, b, False)]
     groups, cur = [], []                                      # captions: up to 4 words, never across a sentence
     for n, (w, t) in enumerate(ws):
         cur.append((w, t))
@@ -107,21 +115,22 @@ for key, x in CFG.items():
             groups.append(cur); cur = []
     caps = [(g[0][1], groups[n + 1][0][1] if n + 1 < len(groups) else dur, text([" ".join(w for w, _ in g)], 92, 1290, (255, 255, 255, 255), 9)) for n, g in enumerate(groups)]
     hook = text(x["hook"].split("\n"), 78, 82 if "\n" in x["hook"] else 120, (255, 208, 84, 255), 8); logo = text(["Portugal Adormecido"], 50, 1580, (255, 255, 255, 235), 4, "title", 700)
-    endc = text(["VÍDEO COMPLETO", "NO CANAL"], 112, 640, (255, 208, 84, 255), 9); ims = [base(v) for v in vis]; crs = [text([credit(v)], 27, 1510, (255, 255, 255, 210), 2, wt=500) for v in vis]
-    enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p",
-                            "-af", "apad", "-t", f"{dur:.2f}", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", f"{O}/{key}.mp4"], stdin=subprocess.PIPE)
+    endc = text(["VÍDEO COMPLETO", "NO CANAL"], 112, 640, (255, 208, 84, 255), 9); ims = {v: base(v) for v, *_ in segs}; crs = {v: text([credit(v)], 27, 1510, (255, 255, 255, 210), 2, wt=500) for v in ims}; big = text(x.get("big", x["hook"]).upper().split("\n"), 190, 560, (255, 214, 64, 255), 14, maxw=1000); boom = f"{O}/boom.wav"; wavfile(boom)
+    enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav, "-i", boom, "-filter_complex", "[1:a]apad[v];[v][2:a]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.9:level=0[o]", "-map", "0:v", "-map", "[o]", "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p",
+                            "-t", f"{dur:.2f}", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", f"{O}/{key}.mp4"], stdin=subprocess.PIPE)
 
     def shot(n, t):
-        big, bg = ims[n]; u = min(1, max(0, (t - cuts[n] + .2) / (cuts[n + 1] - cuts[n] + .4))); hh, ww = big.shape[:2]; z = (1.0, 1.07)[n % 2] + (.07 if n % 2 == 0 else -.07) * u
-        q = z / 1.12 * 1.0; q = max(q, W / ww, PH / hh); fx = (.32 + .36 * u) if n % 2 == 0 else (.68 - .36 * u)
-        p = cv2.warpAffine(big, np.float32([[q, 0, -(ww * q - W) * fx], [0, q, -(hh * q - PH) * .45]]), (W, PH), flags=cv2.INTER_LINEAR)
-        f = bg.copy(); r = f[TOP:TOP + PH]; r[:] = cv2.add(cv2.multiply(p, EDGE, scale=1 / 255), cv2.multiply(r, INV, scale=1 / 255)); put(f, crs[n]); return f
+        v, a, b, close = segs[n]; im = ims[v]; u = (t - a) / (b - a); hh, ww = im.shape[:2]; z = (1.28 if close else 1.0) + .10 * u + .10 * max(0, 1 - (t - a) / .18)      # each cut lands with a small push
+        q = max(z / 1.12, W / ww, H / hh); fx = x.get("fx", {}).get(v, .5) + (.05 - .10 * u) * (1 if n % 2 else -1); fx = min(1, max(0, fx))
+        p = cv2.warpAffine(im, np.float32([[q, 0, -(ww * q - W) * fx], [0, q, -(hh * q - H) * .45]]), (W, H), flags=cv2.INTER_LINEAR); f = cv2.multiply(p, SHADE, scale=1 / 255); put(f, crs[v]); return f
     N = int(dur * FPS); pick = {int(N * k / 6 + N / 12) for k in range(6)}
     for k in range(N):
-        t = k / FPS; n = max(m for m in range(len(vis)) if cuts[m] <= t); f = shot(n, t)
-        if n and t - cuts[n] < .22:
-            o = (t - cuts[n]) / .22; f = cv2.addWeighted(shot(n - 1, t), 1 - o, f, o, 0)
-        put(f, hook); last = t >= cuts[-2]
+        t = k / FPS; n = max(m for m in range(len(segs)) if segs[m][1] <= t + 1e-6); f = shot(n, t)
+        if t < 1.7:                                            # the promise, huge, from the very first frame
+            put(f, big, min(1, (1.7 - t) / .15))
+        else:
+            put(f, hook)
+        last = t >= cuts[-2]
         put(f, logo)
         if last:
             put(f, endc, min(1, (t - cuts[-2]) / .25)); put(f, SUB, min(1, max(0, (t - cuts[-2] - .5) / .25)))

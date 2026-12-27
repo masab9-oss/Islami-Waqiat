@@ -327,14 +327,20 @@
    "luz_10"
   ],
   "title": "A aldeia do Alentejo que mudou até os mortos",
-  "at": "2026-12-29T20:30:00Z"
+  "at": "2026-12-29T20:30:00Z",
+  "big": "MUDARAM\nATÉ OS\nMORTOS",
+  "open": [
+   "ai_procissao",
+   "luz_17",
+   "ai_portao"
+  ]
  },
  "sete2": {
   "from": "sete",
   "cut": [
    [
-    21,
-    "",
+    2,
+    "durante séculos",
     ""
    ],
    [
@@ -345,17 +351,137 @@
   ],
   "hook": "As cobras presas\nna pedra",
   "v": [
+   "penha_10",
    "penha_15",
-   "penha_10",
-   "ai_moura",
-   "penha_10",
    "penha_16",
    "ai_trilobites",
+   "ai_trilobites",
    "ai_mar",
+   "penha_39",
    "penha_39",
    "penha_39"
   ],
   "title": "As cobras de pedra de Penha Garcia afinal eram outra coisa",
-  "at": "2026-12-30T19:00:00Z"
+  "at": "2026-12-30T19:00:00Z",
+  "big": "COBRAS\nDENTRO\nDA PEDRA",
+  "open": [
+   "penha_10",
+   "penha_15",
+   "penha_16"
+  ]
+ },
+ "couto5": {
+  "cut": [
+   [
+    35,
+    "",
+    ""
+   ],
+   [
+    31,
+    "Portugal e Espanha assinaram",
+    ""
+   ],
+   [
+    34,
+    "Acabou o juiz.",
+    ""
+   ]
+  ],
+  "v": [
+   "ai_folha",
+   "couto_17",
+   "couto_36",
+   "ai_assembleia",
+   "ai_marco",
+   "ai_marco",
+   "couto_36",
+   "couto_17",
+   "couto_17"
+  ],
+  "hook": "O país que acabou\nnuma folha de papel",
+  "title": "O pequeno país que acabou numa folha de papel",
+  "from": "couto",
+  "at": "2026-12-28T12:00:00Z",
+  "big": "ACABOU\nNUMA FOLHA\nDE PAPEL",
+  "open": [
+   "ai_folha",
+   "ai_tratado"
+  ]
+ },
+ "coa3": {
+  "from": "coa",
+  "cut": [
+   [
+    3,
+    "o mais surpreendente",
+    ""
+   ],
+   [
+    30,
+    "",
+    ""
+   ],
+   [
+    33,
+    "o novo governo",
+    ""
+   ]
+  ],
+  "hook": "O rap que parou\numa barragem",
+  "v": [
+   "ai_radio2",
+   "ai_radio2",
+   "ai_barragem",
+   "coarte_10",
+   "coarte_10"
+  ],
+  "title": "O rap que ajudou a parar uma barragem em Portugal",
+  "at": "2026-12-28T19:00:00Z",
+  "big": "UM RAP\nPAROU UMA\nBARRAGEM",
+  "open": [
+   "ai_radio2",
+   "ai_barragem",
+   "ai_presidente2"
+  ]
+ },
+ "coa4": {
+  "from": "coa",
+  "cut": [
+   [
+    0,
+    "",
+    "vinte mil anos."
+   ],
+   [
+    37,
+    "O nível",
+    ""
+   ],
+   [
+    38,
+    "Se a terra",
+    ""
+   ]
+  ],
+  "hook": "A rocha que acabou\ncom a dúvida",
+  "v": [
+   "coarte_30",
+   "ai_fariseu",
+   "ibex_12",
+   "ai_estratos",
+   "ai_mao",
+   "coarte_30",
+   "coarte_17",
+   "coarte_17"
+  ],
+  "title": "A rocha que provou a idade destes desenhos",
+  "at": "2026-12-29T12:00:00Z",
+  "big": "20 000 ANOS?\nA PROVA",
+  "open": [
+   "coarte_30",
+   "ai_tocha",
+   "coarte_17"
+  ]
  }
 }
