@@ -1,0 +1,30 @@
+== /tmp/DfgC12KWjcA.log
+duration 444.024 frames 2220
+hqdefault 200 25058 best 117.6 s = 0.265 of the video, difference 32.0, equally good 117.6-423.8
+hq1 200 22486 best 25.4 s = 0.057 of the video, difference 2.8, equally good 24.8-26.2
+hq2 200 16457 best 223.8 s = 0.504 of the video, difference 2.0, equally good 223.8-223.8
+hq3 200 16412 best 387.0 s = 0.872 of the video, difference 2.3, equally good 386.4-387.6
+== /tmp/eKYl7OL8nt4.log
+duration 451.913 frames 2259
+hqdefault 200 23966 best 407.2 s = 0.901 of the video, difference 34.9, equally good 406.8-407.4
+hq1 200 15719 best 107.4 s = 0.238 of the video, difference 2.8, equally good 107.4-107.6
+hq2 200 12168 best 266.2 s = 0.589 of the video, difference 2.2, equally good 266.0-266.4
+hq3 200 11334 best 443.8 s = 0.982 of the video, difference 2.6, equally good 443.4-444.2
+== /tmp/iYAMy5H1-pQ.log
+duration 30.21 frames 151
+hqdefault 404 1097 
+hq1 404 1097 
+hq2 404 1097 
+hq3 404 1097 
+== /tmp/mABD0QxZt6M.log
+duration 598.388 frames 2992
+hqdefault 404 1097 
+hq1 404 1097 
+hq2 404 1097 
+hq3 404 1097 
+== /tmp/s8QOiFNI8Po.log
+duration 444.383 frames 2222
+hqdefault 200 15226 best 443.8 s = 0.999 of the video, difference 36.9, equally good 443.6-443.8
+hq1 200 14246 best 101.6 s = 0.229 of the video, difference 2.0, equally good 101.4-102.0
+hq2 200 11232 best 248.0 s = 0.558 of the video, difference 11.5, equally good 248.0-248.0
+hq3 200 17827 best 319.4 s = 0.719 of the video, difference 2.0, equally good 319.2-319.8
