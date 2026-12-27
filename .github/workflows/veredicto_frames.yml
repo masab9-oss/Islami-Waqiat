@@ -1,0 +1,23 @@
+name: Veredicto Portugal thumbnail moments
+on:
+  push:
+    branches: [veredicto-portugal]
+    paths: [veredicto/check/frames.txt]
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {contents: write, actions: read}
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          (sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null 2>&1
+          pip install --quiet numpy pillow requests
+          while read V RUN ART F; do                          # VIDEO_ID RUN_ID ARTIFACT FILE
+            ( gh run download $RUN -n $ART -D /tmp/$V && python3 veredicto/frames.py $V $(find /tmp/$V -name $F) /tmp/pics > /tmp/$V.log 2>&1 || echo "failed $V" >> /tmp/$V.log ) &
+          done < veredicto/check/frames.txt; wait
+          for l in /tmp/*.log; do echo "== $l"; cat $l; done | tee veredicto/check/frames_result.txt
+          mkdir -p veredicto/check/yt; cp /tmp/pics/*.jpg veredicto/check/yt/ || true
+          git config user.name "portugal-bot"; git config user.email "actions@github.com"
+          git add veredicto/check; git commit -qm "veredicto: thumbnail moments"; for i in 1 2 3 4; do git push -q && break; git pull -q --rebase; done
