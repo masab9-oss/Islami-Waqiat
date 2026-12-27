@@ -26,6 +26,8 @@ STYLE = {
               "curious. Never reveal what happens in the next part."),
     "portugal": ("Portugal Adormecido", "European Portuguese (Portugal, not Brazilian)", "a calm documentary channel about forgotten "
                  "villages and true stories of Portugal. Warm, respectful, curious."),
+    "veredicto": ("Veredicto Portugal", "European Portuguese (Portugal, not Brazilian)", "a documentary channel about real crime "
+                  "cases already decided by a court. Sober, respectful to victims, no jokes. Never accuse anyone or add claims."),
 }
 STYLE["fb"] = STYLE["ig"] = ("Islamic Waqiat",) + STYLE["islami"][1:]
 STYLE["fbadalat"], STYLE["fbusdin"] = STYLE["adalat"], STYLE["usdin"]
