@@ -14,6 +14,9 @@ def call(m, ep, body=None, **q):
     return r["data"]
 
 
+HASH = "#Portugal #AldeiasDePortugal #HistóriaDePortugal"      # Masab 27 Dec: keywords AND 2-3 hashtags on every video
+
+
 def own():
     Y.CUR[0] = "portugal"
     if not Y.direct("portugal"):
@@ -35,7 +38,7 @@ def meta(name):
     m, i = J("yt_meta.json"), J(f"out/{name}_info.json"); v = m[name]
     ts = lambda s: f"{int(s) // 60:02d}:{int(s) % 60:02d}"
     ch = "\n".join(f"{ts(t)} {n}" for t, n in i["chapters"])
-    head = f"{v['desc']}\n\n{m['_cta']}\n\nCAPÍTULOS\n{ch}\n\nFONTES\n{v['sources']}\n\n{m['_note']}\n\nFOTOGRAFIAS (Wikimedia Commons, recortadas e animadas)\n"
+    head = f"{v['desc']}\n\n{m['_cta']}\n\n{HASH}\n\nCAPÍTULOS\n{ch}\n\nFONTES\n{v['sources']}\n\n{m['_note']}\n\nFOTOGRAFIAS (Wikimedia Commons, recortadas e animadas)\n"
     size = lambda t: len(t.encode())
     for cut in (60, 40, 26, 0):                               # YouTube allows 5000: grouped by author, shorter file names if needed
         by = {}
@@ -85,6 +88,8 @@ elif cmd == "look":                                       # what tells YouTube w
         t = v["statistics"]; print("LOOK", ids[v["id"]], v["status"]["privacyStatus"], v["status"].get("publishAt"), "views", t.get("viewCount"), "likes", t.get("likeCount"), "comments", t.get("commentCount"), "|", v["snippet"]["title"], "|", v["snippet"].get("defaultLanguage"), v["snippet"].get("defaultAudioLanguage"), "| tags", len(v["snippet"].get("tags", [])), "|", " ".join(re.findall(r"#\w+", v["snippet"]["description"])))
 elif cmd == "retext":                                     # retext NAME: title, first line and tags again from titles.json; both languages are sent along so they stay pt-PT
     own(); x = J("titles.json")[a[0]]; vid = J("uploaded.json")[a[0]]["id"]; o = call("GET", "/youtube/v3/videos", part="snippet", id=vid)["items"][0]["snippet"]; d = re.sub(r"#Portugal #História #Aldeias( #Shorts)?", "#Portugal #AldeiasDePortugal #HistóriaDePortugal", o["description"].replace(o["title"], x["title"]))
+    if "#" not in d:
+        d = d.replace("\n\nCAPÍTULOS", f"\n\n{HASH}\n\nCAPÍTULOS", 1)
     if x.get("line") and x["line"] in d:
         x["line"] = ""                                    # already there: not twice
     t, d, g = Y.seo_fix(x["title"], x.get("line", "") + ("\n\n" if x.get("line") else "") + d, list(dict.fromkeys(x.get("tags", []) + o.get("tags", [])))); keep, n = [], 0
