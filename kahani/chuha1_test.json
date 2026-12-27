@@ -1,0 +1,138 @@
+{
+ "title": "Chuhay ki chaabi, short test",
+ "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering a true moment from his own life: intimate, natural pace, never theatrical. The narrator is a young man. Playful and curious in the mouse part, then quieter after the father's death, tense and slow in the night part. Read the last lines with suspense. Short natural pauses.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 33.5,
+ "cast": {
+  "hamza": "a 20-year-old Pakistani young man with short black hair, light stubble and a plain maroon kurta",
+  "ammi": "a 55-year-old Pakistani mother with a kind wrinkled face, loose plain blue shalwar kameez, head fully covered with a grey dupatta",
+  "abbu": "a cheerful 60-year-old Pakistani father with a short white beard, white prayer cap and beige shalwar kameez",
+  "bilal": "a thin 22-year-old Pakistani motor mechanic with messy hair, a thin moustache and a dark navy work shirt with grease stains"
+ },
+ "ambient": [
+  [
+   "drone",
+   0.03
+  ]
+ ],
+ "shots": [
+  {
+   "text": "ہمارے گھر ہر مہینے چور آتا تھا، اور ہزار روپے رکھ کر چلا جاتا تھا۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ],
+   "prompts": [
+    "a mysterious dark silhouette of a man standing in a small moonlit Pakistani kitchen at night, reaching towards a round steel flour tin on a shelf, face hidden in shadow",
+    "close-up of a round steel flour tin with its lid off, a few plain folded banknotes lying on the white flour, moonlight"
+   ]
+  },
+  {
+   "text": "دس مہینے یہی ہوتا رہا۔ نہ کوئی تالا ٹوٹا، نہ کوئی کھڑکی کھلی۔",
+   "sfx": [],
+   "prompt": "close-up of an old unbroken brass padlock hanging on a wooden door of a Pakistani house at night, moonlight"
+  },
+  {
+   "text": "گیارہویں مہینے، میں بیلن لے کر باورچی خانے میں چھپ گیا۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ],
+   "prompt": "night, lamp switched off, lit only by cold blue moonlight: {hamza} crouching low and hiding behind a kitchen cupboard, gripping a wooden rolling pin with both hands, nervous wide eyes; no light bulb, no yellow light"
+  },
+  {
+   "text": "رات کے دو بجے، باہر قدموں کی آواز آئی۔",
+   "sfx": [
+    [
+     "walk",
+     0.4,
+     0.5
+    ],
+    [
+     "heartbeat",
+     0.35
+    ]
+   ],
+   "prompts": [
+    "a long black shadow of a walking man stretched across the ground of an empty narrow Pakistani street at night, ending at a closed wooden house door, blue moonlight, only the shadow is visible, no person",
+    "night, lit only by cold blue moonlight: extreme close-up of the frightened sweating face of {hamza} with wide eyes, holding his breath, closed mouth; no yellow light"
+   ]
+  },
+  {
+   "text": "تالا نہیں ٹوٹا۔ تالے میں چابی گھومی۔",
+   "sfx": [
+    [
+     "lock",
+     0.5
+    ]
+   ],
+   "prompt": "extreme close-up of an old brass key turning in the lock of a wooden door, moonlight, dramatic"
+  },
+  {
+   "text": "ہمارے گھر کی صرف دو چابیاں تھیں۔ ایک امی کے تکیے کے نیچے تھی۔ دوسری ابو کی تھی۔ اور ابو کو میں نے اپنے ہاتھوں سے دفنایا تھا۔",
+   "sfx": [
+    [
+     "drone",
+     0.1
+    ]
+   ],
+   "prompts": [
+    "{ammi} asleep in bed at night, an old brass key showing from under her pillow",
+    "{hamza} standing alone with head bowed in a quiet graveyard at sunset, a simple earthen grave covered with rose petals in front of him, plain stone without writing"
+   ],
+   "f_words": [
+    "صرف",
+    "دفنایا"
+   ]
+  },
+  {
+   "text": "دروازہ کھلا۔ اور کوئی، جوتے اتار کر، اندر آ گیا۔ پارٹ ٹو کے لیے، کمنٹ میں لکھیں، چابی۔",
+   "sfx": [
+    [
+     "boom",
+     0.35,
+     0.3
+    ]
+   ],
+   "prompt": "a wooden house door half open at night, a dark silhouette of a thin man bending down to take off his shoes on the doorstep, moonlight behind him"
+  }
+ ],
+ "short": true,
+ "voice_cut": {
+  "file": "chuha1/one_4b4a45b450056d97.mp3",
+  "keep": [
+   [
+    0,
+    5.76
+   ],
+   [
+    39.13,
+    44.77
+   ],
+   [
+    44.77,
+    48.67
+   ],
+   [
+    48.67,
+    52.3
+   ],
+   [
+    56.15,
+    59.61
+   ],
+   [
+    59.61,
+    68.59
+   ],
+   [
+    68.59,
+    77.01
+   ]
+  ]
+ }
+}

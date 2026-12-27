@@ -228,6 +228,11 @@ F_STYLE = (" Pronounce the letter F / ف exactly as the English F in 'fail' and 
            "soft continuous air. Never the Hindi 'ph' sound.")
 
 
+def one_pauses(v):
+    import one_take
+    return one_take.pauses(v)
+
+
 def make_voice(story, work, fake):
     """Voice in a few chunks (Gemini cuts long text short), each checked for full length."""
     shots = story["shots"]
@@ -243,6 +248,25 @@ def make_voice(story, work, fake):
     for i, sh in enumerate(shots[:-1]):                    # script check: call-to-action only in the LAST line
         if any(w in sh["text"].lower() for w in CTA):
             raise SystemExit(f"line {i} has subscribe/follow in the middle of the story")
+    if story.get("voice_cut"):                             # short version: pieces of a voice that is already saved, no new request
+        c = story["voice_cut"]
+        v = pcm(os.path.join(HERE, "voice", c["file"]))
+        nz = np.where(np.abs(v) > 0.01)[0]
+        v = v[max(0, nz[0] - 1200):]                       # same start as in one_take.py, so its saved times fit
+        ps, out, segs, t = one_pauses(v), [], [], 0.0
+        for a, b in c["keep"]:                             # each edge moves to the nearest pause
+            a, b = [min((p for p in ps if abs(p - x) < 0.5), key=lambda p: abs(p - x), default=x) if x else 0.0 for x in (a, b)]
+            x = v[int(a * SR): int(b * SR)].copy()
+            nz = np.where(np.abs(x) > 0.01)[0]
+            x = x[max(0, nz[0] - 1200): nz[-1] + 4800]     # at most 0.05 s before and 0.2 s after the words
+            n = SR // 100
+            x[:n] *= np.linspace(0, 1, n)
+            x[-n:] *= np.linspace(1, 0, n)
+            log(f"voice cut {a:.2f}-{b:.2f} -> {len(x) / SR:.2f}s")
+            out.append(x)
+            segs.append((t, t + len(x) / SR))
+            t += len(x) / SR
+        return np.concatenate(out), segs
     if not fake:                                           # the whole story in one request, if possible
         import one_take
         done = one_take.make(story, os.path.join(HERE, "voice", os.path.splitext(os.path.basename(sys.argv[1]))[0]), pcm, log, F_STYLE)
@@ -399,7 +423,8 @@ def main():
     vis = visuals(story)
     pics, makers = make_pictures(story, work, fake)
     sheet(pics)
-    lead, tail = 0.4, 2.0
+    short = bool(story.get("short"))      # 30-40 s test version: starts at once
+    lead, tail = (0.05, 0.8) if short else (0.4, 2.0)
     voice, segs = make_voice(story, work, fake)
     target = float(story.get("max_seconds", 88))
     vd = len(voice) / SR
@@ -492,7 +517,7 @@ def main():
                 im.paste(spr, ((OW - spr.width) // 2, int(OH * 0.70) - spr.height // 2), spr)
                 break
         arr = np.asarray(im)
-        fade = min(1.0, tt / 0.3, (total - tt) / 1.2)
+        fade = min(1.0, (total - tt) / 0.5) if short else min(1.0, tt / 0.3, (total - tt) / 1.2)
         if fade < 0.999:
             arr = (arr.astype(np.uint16) * int(max(0, fade) * 256) >> 8).astype(np.uint8)
         ff.stdin.write(arr.tobytes())
@@ -500,7 +525,7 @@ def main():
     ff.wait()
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out],
                                capture_output=True, text=True).stdout.strip() or 0)
-    checks = {"pictures": len(pics) == len(vis), "length 55-130s": 55 <= dur <= 130,
+    checks = {"pictures": len(pics) == len(vis), "length": (28 <= dur <= 42) if short else (55 <= dur <= 130),
               "voice length": len(voice) / SR >= 0.045 * sum(len(s["text"]) for s in story["shots"])}
     log("checks:", checks)
     if not all(checks.values()):
