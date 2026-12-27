@@ -150,5 +150,75 @@
    "história de portugal",
    "portugal antigo"
   ]
+ },
+ "couto5": {
+  "title": "O pequeno país que acabou numa folha de papel",
+  "line": "Couto Misto, na raia de Montalegre, Trás-os-Montes, Portugal.",
+  "tags": [
+   "couto misto",
+   "montalegre",
+   "trás-os-montes",
+   "raia",
+   "portugal",
+   "aldeias de portugal",
+   "história de portugal",
+   "portugal antigo"
+  ]
+ },
+ "coa3": {
+  "title": "O rap que ajudou a parar uma barragem em Portugal",
+  "line": "Vale do Côa, Vila Nova de Foz Côa, Portugal.",
+  "tags": [
+   "vale do côa",
+   "vila nova de foz côa",
+   "gravuras do côa",
+   "guarda",
+   "portugal",
+   "aldeias de portugal",
+   "história de portugal",
+   "portugal antigo"
+  ]
+ },
+ "coa4": {
+  "title": "A rocha do Vale do Côa que provou a idade destes desenhos",
+  "tags": [
+   "vale do côa",
+   "vila nova de foz côa",
+   "gravuras do côa",
+   "guarda",
+   "portugal",
+   "aldeias de portugal",
+   "história de portugal",
+   "portugal antigo"
+  ],
+  "line": "Vale do Côa, Vila Nova de Foz Côa, Portugal."
+ },
+ "sete1": {
+  "title": "A aldeia do Alentejo que mudou até os mortos",
+  "line": "Aldeia da Luz, Mourão, Alentejo, Portugal.",
+  "tags": [
+   "aldeia da luz",
+   "mourão",
+   "alqueva",
+   "alentejo",
+   "portugal",
+   "aldeias de portugal",
+   "história de portugal",
+   "portugal antigo"
+  ]
+ },
+ "sete2": {
+  "title": "As cobras de pedra de Penha Garcia afinal eram outra coisa",
+  "line": "Penha Garcia, Idanha-a-Nova, Portugal.",
+  "tags": [
+   "penha garcia",
+   "idanha-a-nova",
+   "trilobites",
+   "geopark naturtejo",
+   "portugal",
+   "aldeias de portugal",
+   "história de portugal",
+   "portugal antigo"
+  ]
  }
 }

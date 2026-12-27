@@ -82,8 +82,15 @@ elif cmd == "replace":                                    # replace OLD NEW: rem
     if st[old["id"]]["privacyStatus"] != "private":
         raise SystemExit("the old one is already public: nothing removed")
     call("DELETE", "/youtube/v3/videos", id=old["id"]); u["removed_" + a[0]] = u.pop(a[0]); json.dump(u, open(D + "/uploaded.json", "w"), indent=1); print("REMOVED", a[0], old["id"], "replaced by", a[1])
+elif cmd == "hold":                                       # hold OLD NEW: OLD keeps private and loses its publish time (nothing is deleted), only once NEW is scheduled
+    own(); u = J("uploaded.json"); old, new = u[a[0]], u[a[1]]; st = {v["id"]: v["status"] for v in call("GET", "/youtube/v3/videos", part="status", id=old["id"] + "," + new["id"])["items"]}
+    if not st[new["id"]].get("publishAt") or st[old["id"]]["privacyStatus"] != "private":
+        raise SystemExit("new one not scheduled or old one already public: nothing changed")
+    b = {k: st[old["id"]][k] for k in ("license", "embeddable", "publicStatsViewable") if k in st[old["id"]]}
+    r = call("PUT", "/youtube/v3/videos", part="status", body={"id": old["id"], "status": dict(b, privacyStatus="private", selfDeclaredMadeForKids=False, containsSyntheticMedia=True)})
+    u["held_" + a[0]] = u.pop(a[0]); json.dump(u, open(D + "/uploaded.json", "w"), indent=1); print("HELD", a, r["status"]["privacyStatus"], r["status"].get("publishAt"))
 elif cmd == "look":                                       # what tells YouTube where this channel belongs + public numbers of every video
-    b = own()["brandingSettings"]["channel"]; print("LOOK channel", b.get("country"), b.get("defaultLanguage"), b.get("keywords", "")[:300]); u = J("uploaded.json"); ids = {v["id"]: k for k, v in u.items() if not k.startswith("removed_")}
+    b = own()["brandingSettings"]["channel"]; print("LOOK channel", b.get("country"), b.get("defaultLanguage"), b.get("keywords", "")[:300]); u = J("uploaded.json"); ids = {v["id"]: k for k, v in u.items() if not k.startswith(("removed_", "held_"))}
     for v in call("GET", "/youtube/v3/videos", part="snippet,status,statistics", id=",".join(ids))["items"]:
         t = v["statistics"]; print("LOOK", ids[v["id"]], v["status"]["privacyStatus"], v["status"].get("publishAt"), "views", t.get("viewCount"), "likes", t.get("likeCount"), "comments", t.get("commentCount"), "|", v["snippet"]["title"], "|", v["snippet"].get("defaultLanguage"), v["snippet"].get("defaultAudioLanguage"), "| tags", len(v["snippet"].get("tags", [])), "|", " ".join(re.findall(r"#\w+", v["snippet"]["description"])))
 elif cmd == "retext":                                     # retext NAME: title, first line and tags again from titles.json; both languages are sent along so they stay pt-PT
