@@ -8,7 +8,7 @@ import {useThree} from '@react-three/fiber';
 
 const ease = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 
-function useTex(file: string | null) {
+export function useTex(file: string | null) {
   const [tex, setTex] = useState<THREE.Texture | null>(null);
   const [handle] = useState(() => (file ? delayRender('tex ' + file) : 0));
   useEffect(() => {
@@ -24,7 +24,7 @@ function useTex(file: string | null) {
 }
 
 /** Soft radial glow texture (for the Sun and the black hole's light). */
-function glowTex(inner: string, outer: string) {
+export function glowTex(inner: string, outer: string) {
   const c = document.createElement('canvas');
   c.width = c.height = 256;
   const g = c.getContext('2d')!;
@@ -62,7 +62,7 @@ function diskTex() {
   return new THREE.CanvasTexture(c);
 }
 
-const Stars: React.FC = () => {
+export const Stars: React.FC = () => {
   const geo = useMemo(() => {
     const n = 2500, p = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {

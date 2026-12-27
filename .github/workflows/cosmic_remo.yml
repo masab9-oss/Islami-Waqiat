@@ -11,6 +11,9 @@ on:
       music:
         description: "mp3 URL (NCS); empty = music.json rotation"
         default: ""
+      loop:
+        description: "27 Dec loop format: number from spacefacts/loops.json (then n is ignored)"
+        default: ""
 
 permissions:
   contents: write
@@ -37,11 +40,13 @@ jobs:
           path: spacefacts/edit/tex
           key: planet-tex-v1
       - name: NASA pictures + music + shot plan
-        run: python spacefacts/remo/prep.py "${{ inputs.n }}" "${{ inputs.music }}"
+        run: |
+          if [ -n "${{ inputs.loop }}" ]; then python spacefacts/remo/prep_loop.py "${{ inputs.loop }}" ${{ inputs.music }}
+          else python spacefacts/remo/prep.py "${{ inputs.n }}" "${{ inputs.music }}"; fi
       - name: Render (Remotion)
         run: |
           cd spacefacts/remo && START=$(date +%s)
-          npx remotion render src/index.ts Edit ../out/video.mp4 --props=public/props.json --concurrency=4 --crf=19 --gl=swangle
+          npx remotion render src/index.ts $([ -n "${{ inputs.loop }}" ] && echo Loop || echo Edit) ../out/video.mp4 --props=public/props.json --concurrency=4 --crf=19 --gl=swangle
           echo "render took $(( $(date +%s) - START )) s"
       - name: Send to Telegram
         env:
@@ -60,7 +65,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir pv && i=0 && for s in 1 3 5 7 9 11 13 15; do i=$((i+1)); ffmpeg -v error -y -ss $s -i spacefacts/out/video.mp4 -frames:v 1 -vf scale=360:640 pv/f$i.png || true; done
+          mkdir pv && i=0 && for s in 0 1.5 3 4.5 6 7.5 9 10.5 11.9; do i=$((i+1)); ffmpeg -v error -y -ss $s -i spacefacts/out/video.mp4 -frames:v 1 -vf scale=360:640 pv/f$i.png || true; done
           cp spacefacts/remo/public/props.json pv/ && cd pv && ffmpeg -v error -y $(for f in f*.png; do echo -i $f; done) -filter_complex hstack=$(ls f*.png | wc -l) grid.jpg && rm f*.png
           git init -q -b tmp-cosmic-remo && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm preview \
             && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" tmp-cosmic-remo
