@@ -1,0 +1,392 @@
+{
+"ai_style": "Cinematic photorealistic historical documentary film still, natural light, muted earthy colours, rural Portugal, realistic people, accurate clothing for the period, wide 16:9 frame, no text, no letters, no watermark. ",
+"ai": {
+"despedida": "June 2002: a small group of elderly Portuguese villagers in dark clothes stand quietly in front of an old white Alentejo village church, seen from behind, warm evening light.",
+"procissao": "2002: a long quiet procession of villagers in dark clothes walks along a country road through the dry golden plain of Alentejo, seen from behind and above, evening light.",
+"milho": "Around 1900, a farmer's wife in a headscarf puts yellow corn cobs into a narrow granite granary with vertical slits, standing on stone pillars.",
+"fidalgos": "Portugal around 1300: three arrogant noblemen on horseback in rich medieval cloaks ride into a small granite mountain village while poor villagers watch.",
+"dinis": "Portugal around 1300: a crowned medieval king seated in a stone hall listens to humble peasants who kneel before him, torch light.",
+"lanca": "Medieval Portugal: close-up of a round loaf of steaming hot bread stuck on the iron tip of a lance held upright, a granite village square blurred behind.",
+"partida": "Medieval Portugal: noblemen on horseback ride away down a stony mountain road, seen from behind, a granite village in the foreground.",
+"vieira": "Around 1930: Portuguese fishermen with bare feet and wool caps stand beside wooden boats on a wide beach in winter, huge grey stormy waves.",
+"bateira": "Around 1930: a poor fishing family in a long narrow wooden boat on a wide calm river at dusk, a simple cane awning over the bow with a mother and small children under it.",
+"rede": "Around 1930, night on a wide calm river: a fisherman throws a net from a narrow wooden boat while his wife rows, lantern light, mist.",
+"peixeira": "Around 1935: a barefoot Portuguese fishwife with a headscarf carries a flat basket of silver fish on her head along a dusty village lane in the morning.",
+"estacas": "Around 1940: small wooden fishermen's houses painted blue and red standing on tall wooden stilts on a river bank, narrow boats below, nets drying.",
+"cheia": "Around 1940: a river flood of brown water surrounds small painted wooden houses on stilts, a narrow boat is tied to the steps.",
+"romana": "A busy Roman provincial town in ancient Lusitania around the year 100: stone streets, a small temple, people in tunics, olive hills behind.",
+"vamba": "Visigothic Iberia in the seventh century: a bearded farmer in simple rough clothes ploughs a field with one white ox and one red ox, morning light.",
+"nobres": "Visigothic Iberia in the seventh century: noblemen in cloaks with fur collars get off their horses and kneel in a ploughed field before a surprised bearded farmer.",
+"vara": "Close-up: a rough farmer's hands push a dry wooden staff into dark ploughed earth.",
+"florida": "A dry wooden staff standing upright in ploughed earth has suddenly sprouted green leaves and small white blossoms, golden light, dark background.",
+"coroado": "Visigothic Iberia in the seventh century: a bearded king with a simple gold crown kneels in a candle-lit stone church, seen from the side.",
+"moura": "A mysterious woman in a long medieval Moorish dress and veil sits by a rocky mountain gorge at moonlight beside a small stream, legend mood.",
+"trilobites": "Underwater scene of an ancient sea floor 480 million years ago: several large trilobites crawl over rippled sand and leave long furrowed tracks behind them, blue light.",
+"mar": "Wide view over a shallow ancient ocean 480 million years ago, no plants on the bare rocky shore, sunlight through clear water onto a sandy sea floor.",
+"moleiro": "Around 1920: a miller carries a sack of flour on his back along a narrow path beside steep folded rock walls and small stone watermills.",
+"romanos": "Ancient Roman miners with oil lamps and iron picks work in a narrow rock tunnel, dust and warm light.",
+"comboio": "Around 1880: a small steam locomotive pulls open wagons full of ore through dry red hills in southern Portugal.",
+"mineiros": "Around 1907: hundreds of miners with caps and oil lamps walk to work at dawn beside a huge open pit with red and yellow walls.",
+"sucata": "Late 1960s: workers cut old rusty iron machines into scrap beside an abandoned mine building, sparks, dry landscape.",
+"mascaras": "Close-up of a hand-made red painted tin mask with a long pointed nose hanging on a dark stone wall in candle light.",
+"mala": "1960s: a young Portuguese man in a dark coat with a cardboard suitcase leaves a small stone village at dawn, seen from behind, his mother in black at a door.",
+"cafe": "1990s: old men with flat caps sit in a small white Alentejo village cafe and talk with worried faces.",
+"comportas": "A very large modern concrete arch dam in a dry river valley with its gates closed, winter morning, a little water behind it.",
+"subir": "Still brown water slowly covers a country road and old olive trees in the flat plain of Alentejo, grey sky, no people.",
+"portao": "The closed iron gate of a small old Portuguese village cemetery with white walls and dark cypress trees, evening light, no people.",
+"missa": "2002: elderly villagers in dark clothes sit in the wooden benches of a small white Portuguese village church, candles, seen from behind.",
+"campas": "A new Portuguese village cemetery with white walls and white marble graves with fresh flowers, an old woman in black stands before a grave, seen from behind.",
+"avo": "An old Portuguese woman with white hair and a dark shawl looks thoughtfully out of a window of a white house, soft light, side view."
+},
+"thumb": {
+"v": "c:podence:33",
+"style": "top",
+"text": [
+"7 ALDEIAS",
+"AS MAIS ESTRANHAS DE PORTUGAL"
+],
+"pad": 240
+},
+"shots": [
+[
+"c:luz:17@.6,.4",
+"a:despedida",
+"c:luz:10@.6,.4"
+],
+[
+"c:podence:33@.5,.4",
+"c:podence:22@.6,.5"
+],
+[
+"c:penha:10@.5,.4",
+"c:penha:16@.5,.5"
+],
+[
+"c:soajo:27@.5,.5",
+"c:mina:2@.4,.4",
+"c:idanha:45@.6,.6",
+"a:procissao"
+],
+[
+"m:41.874,-8.263,Soajo",
+"c:soajo:1@.4,.4"
+],
+[
+"c:soajo:7@.5,.4",
+"c:soajo:31",
+"c:soajo:30@.4,.4"
+],
+[
+"c:soajo:15@.5,.4",
+"a:milho",
+"c:soajo:23@.5,.5",
+"c:soajo:36@.4,.4"
+],
+[
+"a:fidalgos",
+"a:dinis",
+"a:lanca",
+"c:soajo:5"
+],
+[
+"a:partida"
+],
+[
+"m:39.067,-8.757,Escaroupim"
+],
+[
+"c:escaroupim:37",
+"a:vieira",
+"c:escaroupim:26@.5,.5"
+],
+[
+"a:bateira",
+"a:rede",
+"a:peixeira"
+],
+[
+"c:escaroupim:35@.6,.7"
+],
+[
+"c:escaroupim:25@.6,.4",
+"a:estacas",
+"a:cheia"
+],
+[
+"m:39.997,-7.144,Idanha-a-Velha"
+],
+[
+"c:idanha:26@.5,.5",
+"c:idanha:17@.6,.4",
+"c:idanha:25@.3,.5"
+],
+[
+"a:romana",
+"c:idanha:9@.5,.3",
+"c:idanha:7@.5,.5"
+],
+[
+"a:vamba",
+"a:nobres",
+"a:vara",
+"c:idanha:1@.7,.4"
+],
+[
+"a:florida"
+],
+[
+"a:coroado",
+"c:idanha:30@.6,.6"
+],
+[
+"m:40.043,-7.017,Penha Garcia",
+"c:penha:26"
+],
+[
+"c:penha:15@.5,.5",
+"a:moura"
+],
+[
+"c:penha:10@.7,.4",
+"a:trilobites"
+],
+[
+"a:mar",
+"c:penha:39@.5,.4",
+"c:penha:16@.4,.4"
+],
+[
+"a:moleiro",
+"c:penha:19@.6,.6",
+"c:penha:18@.8,.4"
+],
+[
+"m:37.673,-7.497,Mina de São Domingos"
+],
+[
+"c:mina:7@.5,.4",
+"c:mina:38@.5,.5",
+"c:mina:11@.6,.4"
+],
+[
+"a:romanos",
+"a:comboio",
+"a:mineiros",
+"c:mina:27@.5,.5"
+],
+[
+"c:mina:35@.5,.4",
+"a:sucata",
+"c:mina:30@.4,.4"
+],
+[
+"c:mina:16@.6,.3"
+],
+[
+"m:41.595,-6.93,Podence",
+"c:podence:25@.4,.5"
+],
+[
+"c:podence:21@.5,.5",
+"c:podence:8@.8,.3",
+"c:podence:20@.5,.4",
+"c:podence:24@.6,.5"
+],
+[
+"a:mascaras",
+"c:podence:13@.5,.3"
+],
+[
+"a:mala",
+"c:podence:32",
+"c:podence:12@.5,.4"
+],
+[
+"c:podence:9@.6,.6",
+"c:podence:42@.7,.4",
+"c:podence:3"
+],
+[
+"m:38.344,-7.377,Aldeia da Luz"
+],
+[
+"a:cafe",
+"c:luz:26",
+"c:luz:4"
+],
+[
+"a:comportas",
+"a:subir"
+],
+[
+"c:luz:3@.5,.5",
+"c:luz:16@.6,.4"
+],
+[
+"a:portao"
+],
+[
+"a:missa",
+"a:procissao@.5,.5",
+"a:campas"
+],
+[
+"a:avo"
+],
+[
+"c:luz:6",
+"c:luz:2@.7,.4",
+"c:luz:7",
+"c:luz:22"
+],
+[
+"c:luz:1@.2,.8"
+],
+[
+"c:soajo:21",
+"c:escaroupim:32",
+"c:idanha:15",
+"c:penha:22",
+"c:mina:2@.4,.4",
+"c:podence:33@.5,.4",
+"c:luz:15@.5,.4"
+],
+[
+"c:podence:2",
+"c:idanha:44",
+"c:luz:10@.6,.4"
+]
+],
+"txt": {
+"0": [
+[
+"mudaram também os mortos",
+"MUDARAM OS MORTOS",
+"Alentejo, 2002"
+]
+],
+"3": [
+[
+"sete aldeias",
+"7 ALDEIAS",
+"todas verdadeiras"
+]
+],
+"6": [
+[
+"mil setecentos",
+"1782",
+"a data gravada no espigueiro mais antigo"
+]
+],
+"7": [
+[
+"pão quente",
+"UM PÃO QUENTE",
+"o tempo que um fidalgo podia ficar"
+]
+],
+"12": [
+[
+"nómadas",
+"NÓMADAS DO RIO",
+"Alves Redol, no romance «Avieiros»"
+]
+],
+"15": [
+[
+"setenta e nove",
+"79 HABITANTES",
+"dentro das muralhas de uma cidade"
+]
+],
+"22": [
+[
+"quatrocentos e oitenta",
+"480 MILHÕES DE ANOS",
+"antes do primeiro dinossauro"
+]
+],
+"23": [
+[
+"três metros",
+"3 METROS",
+"um dos rastos de Penha Garcia"
+]
+],
+"27": [
+[
+"três mil",
+"3 000 TRABALHADORES",
+"em 1907"
+]
+],
+"28": [
+[
+"restavam sete",
+"7 MINEIROS",
+"os que restavam em 1969"
+]
+],
+"33": [
+[
+"quase acabou",
+"QUASE ACABOU",
+"quando os rapazes emigraram"
+]
+],
+"34": [
+[
+"trinta mil",
+"30 000 VISITANTES",
+"numa aldeia de menos de 200"
+]
+],
+"37": [
+[
+"fevereiro",
+"FEV. 2002",
+"fecham-se as comportas do Alqueva"
+]
+]
+},
+"amb": {
+"0": "vento",
+"1": "gente",
+"2": "rio",
+"4": "vento",
+"5": "vento",
+"6": "aves",
+"7": "gente",
+"9": "rio",
+"10": "rio",
+"11": "rio",
+"13": "rio",
+"14": "aves",
+"15": "aves",
+"16": "gente",
+"17": "aves",
+"18": "aves",
+"20": "rio",
+"21": "rio",
+"22": "rio",
+"24": "rio",
+"25": "vento",
+"26": "vento",
+"27": "obra",
+"28": "vento",
+"29": "vento",
+"30": "vento",
+"31": "gente",
+"33": "vento",
+"34": "gente",
+"35": "aves",
+"36": "gente",
+"37": "rio",
+"38": "aves",
+"40": "vento",
+"42": "rio",
+"43": "vento",
+"44": "aves"
+}
+}
