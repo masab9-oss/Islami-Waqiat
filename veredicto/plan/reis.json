@@ -1,0 +1,414 @@
+{
+ "ai_style": "Cinematic photorealistic historical documentary still, 1920s, muted sepia and dark green colours with small warm lights, quiet tension, no faces visible, no blood, no weapons, no text, no letters, no logos, no watermark, wide 16:9 frame. ",
+ "ai": {
+  "lupa": "Night in a bank back room in 1925, gloved hands holding a magnifying glass over a stack of old plain beige paper sheets on a green baize table, a brass banker lamp, dark wood, papers blurred and unreadable.",
+  "prensa": "Inside a London printing works in the 1920s, a big dark iron printing press with large sheets of beige paper, warm lamps, steam and dust in the air, workers only as distant silhouettes.",
+  "cela": "A narrow old Portuguese prison cell in the 1920s, stone walls, a tiny barred window with cold light, a wooden table with sheets of paper and an ink bottle, nobody visible.",
+  "sombra": "Back view of a slim man in a dark 1920s suit and hat standing at a tall window above a rainy old city at dusk, dark silhouette, face not visible.",
+  "diploma": "Close-up of a man's hand with a steel dip pen decorating a large parchment sheet with a red wax seal by the light of an oil lamp, 1910s, blurred unreadable writing.",
+  "mala": "An old brown leather suitcase closed on a wooden dock beside a big black steamship, early morning fog, 1916, distant silhouettes of passengers.",
+  "comboio": "A black steam locomotive standing at a small railway halt in dry African savannah, around 1918, long evening shadows, dust, nobody near.",
+  "cheque": "Close-up of a hand in a white cuff tearing a blank slip of paper out of a small leather chequebook on a dark desk, 1920s, fountain pen, warm lamp light, unreadable.",
+  "contrato": "Night, a 1920s desk with scissors, a pot of glue, an ink bottle, cut strips of paper and a long legal document with blurred unreadable writing, a single lamp, a hand holding a pen.",
+  "notario": "A 1920s notary office, a hand pressing a brass stamp on a document, red wax, shelves full of leather books behind, face not visible, unreadable paper.",
+  "carimbos": "Close-up of a document with three different wax seals, red, blue and green, with ribbons, on a dark table, 1920s, writing blurred and unreadable.",
+  "socios": "Three men in 1920s suits and hats around a small hotel table seen from behind as dark silhouettes, cigarette smoke, one lamp, heavy curtains, faces not visible.",
+  "londres": "A foggy London street in December 1924, black taxis and a horse cart, wet cobblestones, gas lamps, men in bowler hats seen from behind, far away.",
+  "gabinete": "A rich 1920s company director's office in London, mahogany desk, green lamp, two empty leather armchairs, fog behind the tall window, nobody visible.",
+  "telefone": "An old black 1920s candlestick telephone standing silent on a dark polished desk beside a lamp, nobody visible.",
+  "cartaescrita": "Close-up of a hand sealing a cream envelope with red wax on a dark desk, 1920s, no writing visible.",
+  "correio": "A heap of old envelopes and canvas mail sacks in a dim 1920s post office at night, one cream envelope with red wax lying alone on the floor in a beam of light, no writing visible.",
+  "malas": "Two open leather suitcases on a hotel bed filled with neat paper-banded bundles of plain beige paper, 1925 luxury hotel room, soft lamp light, bundles blurred.",
+  "fronteira": "Old leather suitcases with ribbons and wax seals on a railway luggage trolley, night train station in the 1920s, steam, a guard's silhouette far away.",
+  "pilhas": "Long table in a dark 1920s room covered with tall neat bundles of plain beige paper tied with paper bands, one lamp above, nobody visible.",
+  "numeros": "Close-up of a small mechanical numbering machine with brass wheels on a printer's workbench, 1920s, ink stains, warm light, digits blurred.",
+  "cambio": "A 1920s street money changer's counter with a brass grille, a hand passing folded beige paper under the grille, dark wood, warm lamp, faces not visible.",
+  "banco": "The entrance hall of a new luxurious 1920s bank with marble floor, brass counters and a big wall clock, early morning light, empty.",
+  "palacio": "A grand Lisbon town palace at night in the 1920s, tall lit windows, iron gate, an old black car waiting in front, wet cobblestones, nobody visible.",
+  "taxis": "A row of black 1920s taxis parked along a wet Lisbon street at night, headlights shining, seen from low, nobody visible.",
+  "acoes": "Close-up of hands in dark sleeves counting old ornate share certificates tied with ribbon on a table, 1920s, lamp light, writing blurred and unreadable.",
+  "assembleia": "A 1920s bank shareholders' meeting room, a long dark table with empty chairs, tall windows, a raised hand in silhouette in the foreground.",
+  "navio": "A big black 1920s passenger steamship at sea at dawn, smoke from its funnel, calm grey ocean, seen from far.",
+  "jornal": "A newspaper printing hall at night in the 1920s, sheets of newspaper running through a rotary press, blurred unreadable text, warm lamps, silhouettes.",
+  "ardina": "Back view of a newspaper seller on a wet 1925 Lisbon street in the morning holding papers up, tram far behind in the fog, face not visible, papers unreadable.",
+  "caixa": "A bank teller's hands spreading a fan of crisp plain beige notes on a wooden counter behind a brass grille, 1925, notes blurred, one lamp.",
+  "cofre": "A heavy round steel bank vault door half open in a dark 1920s cellar, golden light coming from inside, nobody visible.",
+  "cofremesa": "Several men in 1920s suits bent over a long table full of paper bundles in a bank vault at night, seen from behind as silhouettes, one hanging lamp, faces not visible.",
+  "cais": "A foggy quay in the port of Lisbon in December 1925 at dawn, two policemen in long coats seen from behind waiting for a steamship, silhouettes.",
+  "multidao": "A crowd of people in 1920s coats and hats in front of a bank building in the rain, seen from behind and far away, umbrellas, tension.",
+  "balcao": "A long queue seen from behind at 1920s bank counters, brass grilles, an old hand holding one beige note in the foreground, blurred.",
+  "tropas": "Cavalry soldiers seen from far behind riding through a wide old Portuguese avenue in morning fog, 1926, silhouettes.",
+  "celanoite": "A man's hand writing with a dip pen on official-looking paper by a candle in a stone prison cell at night, shadow of bars on the wall, writing unreadable.",
+  "tribunal": "A crowded small 1930 Portuguese courtroom seen from the back row, people in dark coats seen from behind, high wooden judge's bench, light from tall windows, faces not visible.",
+  "cadeiras": "Stacked wooden chairs being carried by a man seen from behind into a full old courtroom corridor, 1930, dusty light.",
+  "confissao": "An empty wooden defendant's chair in the middle of an old courtroom, a beam of cold light on it, dark benches around, 1930.",
+  "corredor": "A long old prison corridor with heavy iron cell doors, 1930s, a small light at the end, nobody visible.",
+  "lordes": "Three old judges' wigs and closed law books on a dark oak table in a grand British chamber, 1932, warm light from a high gothic window, nobody visible.",
+  "cafe": "Old jute sacks of coffee beans in a dim 1950s Lisbon warehouse, one sack open and empty, light from a small window.",
+  "velho": "Back view of an old man in a worn dark coat and hat walking alone down a steep Lisbon alley in the evening, 1950s, long shadow, face not visible.",
+  "gaveta": "An old wooden drawer half open, inside a few faded plain paper notes, a key and an old photograph turned face down, warm afternoon light.",
+  "thumb": "Dramatic low-key picture: a pair of black-gloved hands spreading a big fan of old beige and brown paper money notes towards the camera, red wax seal stamp and a brass lamp behind, 1920s, notes blurred without writing, strong golden light, dark red background."
+ },
+ "thumb": {
+  "v": "a:thumb",
+  "text": [
+   "NOTAS IGUAIS",
+   "ELE ENGANOU O BANCO DE PORTUGAL"
+  ],
+  "style": "top",
+  "gamma": 0.8,
+  "ty": -40
+ },
+ "txt": {
+  "1": [
+   [
+    "dezembro de",
+    "DEZ 1925",
+    "Porto"
+   ]
+  ],
+  "6": [
+   [
+    "diploma de Oxford",
+    "DIPLOMA FALSO",
+    "feito por ele"
+   ]
+  ],
+  "9": [
+   [
+    "cinquenta e quatro dias",
+    "54 DIAS",
+    "na prisão"
+   ]
+  ],
+  "13": [
+   [
+    "Copiou-as",
+    "COPIADAS",
+    "de uma nota que trazia no bolso"
+   ]
+  ],
+  "16": [
+   [
+    "Quatro de dezembro",
+    "4 DEZ 1924",
+    "Londres"
+   ]
+  ],
+  "20": [
+   [
+    "nunca a recebeu",
+    "NUNCA CHEGOU",
+    "a carta ao banco"
+   ]
+  ],
+  "21": [
+   [
+    "Dez de fevereiro",
+    "10 FEV 1925",
+    "Hotel Ritz, Londres"
+   ]
+  ],
+  "24": [
+   [
+    "noventa mil",
+    "90 000",
+    "notas que não batiam certo"
+   ]
+  ],
+  "25": [
+   [
+    "quinhentas e oitenta mil",
+    "580 000 NOTAS",
+    "290 milhões de escudos"
+   ]
+  ],
+  "27": [
+   [
+    "Banco Angola",
+    "BANCO ANGOLA E METRÓPOLE",
+    "junho de 1925"
+   ]
+  ],
+  "33": [
+   [
+    "De onde vinha",
+    "DE ONDE VEM O DINHEIRO?",
+    "a pergunta de O Século"
+   ]
+  ],
+  "36": [
+   [
+    "quatro pares",
+    "4 PARES",
+    "com o mesmo número"
+   ]
+  ],
+  "38": [
+   [
+    "cinco de dezembro",
+    "5 DEZ 1925",
+    "O Século conta tudo"
+   ]
+  ],
+  "41": [
+   [
+    "duzentas mil",
+    "MAIS DE 200 000",
+    "notas dele pagas com dinheiro bom"
+   ]
+  ],
+  "42": [
+   [
+    "vinte e oito de maio",
+    "28 MAI 1926",
+    "golpe militar"
+   ]
+  ],
+  "44": [
+   [
+    "cento e trinta e oito",
+    "138",
+    "testemunhas"
+   ]
+  ],
+  "46": [
+   [
+    "Vinte anos",
+    "20 ANOS",
+    "8 de prisão, 12 de degredo"
+   ]
+  ],
+  "47": [
+   [
+    "seiscentas mil",
+    "MAIS DE £600 000",
+    "Câmara dos Lordes, 3 contra 2"
+   ]
+  ]
+ },
+ "amb": {
+  "14": "vento",
+  "32": "aves"
+ },
+ "shots": [
+  [
+   "g:notas:O mesmo número|1AB 07342|Encomendada pelo Banco de Portugal|Encomendada por Alves dos Reis"
+  ],
+  [
+   "m:41.15,-8.61,Porto",
+   "a:lupa",
+   "a:cofremesa"
+  ],
+  [
+   "a:prensa",
+   "a:pilhas",
+   "a:cela"
+  ],
+  [
+   "a:telefone",
+   "a:cambio",
+   "a:balcao@.5,.6"
+  ],
+  [
+   "a:sombra"
+  ],
+  [
+   "m:38.72,-9.14,Lisboa",
+   "a:sombra@.5,.6"
+  ],
+  [
+   "a:mala",
+   "a:diploma",
+   "t:"
+  ],
+  [
+   "c:angola:7",
+   "a:comboio",
+   "a:diploma@.5,.6"
+  ],
+  [
+   "c:angola:1",
+   "a:cheque",
+   "a:cela@.5,.4"
+  ],
+  [
+   "a:cela@.4,.6"
+  ],
+  [
+   "a:numeros",
+   "a:pilhas@.5,.6"
+  ],
+  [
+   "a:prensa@.5,.6"
+  ],
+  [
+   "a:contrato",
+   "c:angola:0"
+  ],
+  [
+   "a:notario",
+   "a:carimbos",
+   "a:contrato@.5,.6"
+  ],
+  [
+   "a:socios",
+   "m:52.08,4.31,Haia",
+   "a:socios@.5,.6"
+  ],
+  [
+   "a:carimbos@.5,.6",
+   "a:sombra@.5,.3"
+  ],
+  [
+   "a:londres",
+   "a:prensa"
+  ],
+  [
+   "a:gabinete",
+   "a:telefone@.5,.5"
+  ],
+  [
+   "a:londres@.5,.6"
+  ],
+  [
+   "a:cartaescrita",
+   "a:gabinete@.5,.6"
+  ],
+  [
+   "a:correio"
+  ],
+  [
+   "m:51.507,-0.142,Hotel Ritz Londres",
+   "a:malas"
+  ],
+  [
+   "g:rota:O caminho das malas|51.51;-0.14;Londres;fábrica|52.08;4.31;Haia;malas diplomáticas|38.72;-9.14;Lisboa;notas em circulação",
+   "a:fronteira"
+  ],
+  [
+   "a:numeros@.5,.6",
+   "a:pilhas"
+  ],
+  [
+   "a:lupa@.5,.5",
+   "a:numeros",
+   "a:malas@.5,.6"
+  ],
+  [
+   "t:",
+   "a:pilhas@.4,.4",
+   "a:prensa@.4,.4"
+  ],
+  [
+   "a:cambio",
+   "a:sombra@.5,.5",
+   "a:banco"
+  ],
+  [
+   "a:banco@.5,.6",
+   "a:cambio@.5,.6"
+  ],
+  [
+   "a:palacio",
+   "a:taxis"
+  ],
+  [
+   "a:cofre",
+   "a:assembleia"
+  ],
+  [
+   "a:acoes",
+   "a:assembleia@.5,.6"
+  ],
+  [
+   "g:acoes:Ações do Banco de Portugal|7000;Meados de setembro|9000;Fim de setembro|10000;Início de novembro|45000;Para mandar no banco"
+  ],
+  [
+   "a:navio",
+   "a:multidao@.5,.6"
+  ],
+  [
+   "a:jornal",
+   "a:ardina"
+  ],
+  [
+   "m:41.146,-8.611,Porto",
+   "a:cambio@.4,.4",
+   "a:caixa"
+  ],
+  [
+   "a:cofre@.5,.5",
+   "a:lupa"
+  ],
+  [
+   "a:cofremesa",
+   "a:caixa@.5,.6"
+  ],
+  [
+   "g:notas:O mesmo número|1AB 07342|Encomendada pelo Banco de Portugal|Encomendada por Alves dos Reis"
+  ],
+  [
+   "a:ardina@.5,.5",
+   "a:jornal@.5,.6"
+  ],
+  [
+   "a:navio@.5,.6",
+   "a:cais"
+  ],
+  [
+   "t:",
+   "a:caixa@.4,.4",
+   "a:multidao"
+  ],
+  [
+   "a:multidao@.5,.5",
+   "a:balcao",
+   "a:cofre@.4,.6"
+  ],
+  [
+   "a:tropas",
+   "a:tropas@.5,.6"
+  ],
+  [
+   "a:celanoite",
+   "a:celanoite@.5,.6"
+  ],
+  [
+   "a:tribunal",
+   "a:cadeiras"
+  ],
+  [
+   "a:tribunal@.5,.6",
+   "a:confissao"
+  ],
+  [
+   "c:prisao:17",
+   "a:corredor",
+   "a:socios@.4,.4"
+  ],
+  [
+   "a:lordes",
+   "a:londres@.4,.5"
+  ],
+  [
+   "a:gabinete@.4,.4"
+  ],
+  [
+   "c:prisao:19",
+   "a:cafe",
+   "a:velho"
+  ],
+  [
+   "a:lupa@.4,.6",
+   "a:contrato@.4,.4"
+  ],
+  [
+   "a:gaveta"
+  ],
+  [
+   "a:velho@.5,.5",
+   "a:sombra"
+  ]
+ ]
+}
