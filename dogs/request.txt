@@ -1,3 +1,3 @@
-tags lazysofa
-move lazysofa 2026-12-28T17:00:00Z
-move catdriver 2026-12-30T00:00:00Z
+verify lazysofa
+verify barber
+verify catdriver
