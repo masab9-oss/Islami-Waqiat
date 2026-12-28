@@ -1,0 +1,28 @@
+name: Funny dogs channel
+on:
+  push:
+    branches: [dog-page]
+    paths: [dogs/request.txt]
+concurrency: {group: dog-page, cancel-in-progress: false}
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_PAWS: ${{ secrets.YT_REFRESH_PAWS }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Run every line of dogs/request.txt
+        run: |
+          set -eo pipefail
+          while read -r line; do [ -z "$line" ] || python3 dogs/channel.py $line; done < dogs/request.txt
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dogs/uploaded.json 2>/dev/null && git commit -qm "dogs: uploaded" && git push -q || true

@@ -1,0 +1,72 @@
+"""Funny dogs channel (own login YT_REFRESH_PAWS).
+    check | brand | upload NAME UTC-TIME | verify NAME
+dogs/id.txt holds the channel id once Masab confirmed it; nothing is changed without it."""
+import json, os, sys
+import requests
+D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(D))
+import yt_upload as Y  # noqa: E402
+
+
+def call(m, ep, body=None, **q):
+    r = Y.proxy(m, ep, body=body, params=[(k, v, "query") for k, v in q.items()])
+    if r["status"] >= 300:
+        raise SystemExit(f"{m} {ep} {r['status']} {str(r['data'])[:400]}")
+    return r
+
+
+def own(change=False):
+    Y.CUR[0] = "paws"
+    if not Y.direct("paws"):
+        raise SystemExit("YT_REFRESH_PAWS missing or not working")
+    c = call("GET", "/youtube/v3/channels", part="snippet,brandingSettings,status,statistics", mine="true")["data"]["items"][0]
+    print("CHANNEL", c["id"], "|", c["snippet"]["title"], "|", c["snippet"].get("customUrl"), "| videos", c["statistics"].get("videoCount"))
+    if change:
+        p = D + "/id.txt"
+        if not os.path.exists(p) or open(p).read().strip() != c["id"]:
+            raise SystemExit("channel id not confirmed in dogs/id.txt: nothing changed")
+    return c
+
+
+def done():
+    p = D + "/uploaded.json"
+    return json.load(open(p)) if os.path.exists(p) else {}
+
+
+def verify(vid):
+    v = call("GET", "/youtube/v3/videos", part="snippet,status,contentDetails", id=vid)["data"]["items"][0]; s, t = v["snippet"], v["status"]
+    print("VERIFY", s["channelTitle"], "|", s["title"], "|", s.get("defaultLanguage"), s.get("defaultAudioLanguage"), "|", t["privacyStatus"], t.get("publishAt"),
+          t.get("uploadStatus"), "| kids", t.get("madeForKids"), "| AI label", t.get("containsSyntheticMedia"), "| tags", len(s.get("tags", [])), v["contentDetails"]["duration"])
+
+
+cmd, a = (sys.argv + ["check"])[1], sys.argv[2:]
+if cmd == "brand":
+    c = own(True)
+    r = requests.post("https://www.googleapis.com/upload/youtube/v3/channelBanners/insert", params={"uploadType": "media"}, timeout=120,
+                      headers={"Authorization": "Bearer " + Y.google_token("paws"), "Content-Type": "image/jpeg"}, data=open(D + "/banner.jpg", "rb").read())
+    print("banner", r.status_code, "" if r.ok else r.text[:300]); r.raise_for_status()
+    bs = c["brandingSettings"]; bs.setdefault("channel", {}).update(json.load(open(D + "/channel.json"))); bs["channel"].pop("title", None)
+    bs.setdefault("image", {})["bannerExternalUrl"] = r.json()["url"]
+    call("PUT", "/youtube/v3/channels", part="brandingSettings", body={"id": c["id"], "brandingSettings": bs})
+    call("PUT", "/youtube/v3/channels", part="status", body={"id": c["id"], "status": {"selfDeclaredMadeForKids": False}})
+    c = own(); n = c["brandingSettings"]
+    print("NOW", n["channel"].get("defaultLanguage"), "|", n["channel"].get("keywords"), "| banner", bool(n.get("image", {}).get("bannerExternalUrl")),
+          "| kids", c["status"].get("selfDeclaredMadeForKids"), "|", n["channel"].get("description", "")[:60])
+elif cmd == "upload":
+    name, at = a; own(True); u = done()
+    if name in u:
+        raise SystemExit(name + " is already uploaded")
+    m, f = json.load(open(f"{D}/{name}.json", encoding="utf-8")), f"{D}/{name}.mp4"
+    r = Y.proxy("POST", "/upload/youtube/v3/videos", body={
+        "snippet": {"title": m["title"], "description": m["description"], "tags": m["tags"], "categoryId": "15", "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+        "status": {"privacyStatus": "private", "publishAt": at, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}},
+        params=[("uploadType", "resumable", "query"), ("part", "snippet,status", "query"), ("X-Upload-Content-Type", "video/mp4", "header"),
+                ("X-Upload-Content-Length", str(os.path.getsize(f)), "header")])
+    h = {k.lower(): v for k, v in r["headers"].items()}
+    if "location" not in h:
+        raise SystemExit(f"upload not started: {r['status']} {str(r['data'])[:400]}")
+    vid = Y.put_file(h["location"], f)["id"]; u[name] = {"id": vid, "at": at}
+    json.dump(u, open(D + "/uploaded.json", "w"), indent=1); print("UPLOADED", name, vid, at); verify(vid)
+elif cmd == "verify":
+    own(); verify(done()[a[0]]["id"])
+else:
+    own()
