@@ -1,4 +1,4 @@
-"""Acted English lines for the funny dog reel, on open voice models (runner CPU, no keys). say.py JOB"""
+"""Acted English lines for the funny dog reel, on open voice models (runner CPU, no keys). say.py JOB (vox1 vox2 cb turbo)"""
 import sys, os, time, re
 import numpy as np, soundfile as sf, torch
 J = sys.argv[1]; os.makedirs("out", exist_ok=True)

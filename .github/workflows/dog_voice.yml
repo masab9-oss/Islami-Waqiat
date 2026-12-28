@@ -13,10 +13,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {job: vox1, pkg: "voxcpm soundfile"}
-          - {job: vox2, pkg: "voxcpm soundfile"}
-          - {job: cb, pkg: "chatterbox-tts soundfile setuptools<81"}
-          - {job: turbo, pkg: "chatterbox-tts soundfile setuptools<81"}
+          - {job: vox1, pkg: "voxcpm soundfile torch==2.8.0 torchaudio==2.8.0"}
+          - {job: vox2, pkg: "voxcpm soundfile torch==2.8.0 torchaudio==2.8.0"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
