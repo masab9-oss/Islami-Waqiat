@@ -18,8 +18,12 @@ def get(url, **p):
 
 
 def api(**p):
-    return json.loads(get("https://commons.wikimedia.org/w/api.php", action="query", format="json", prop="imageinfo",
-                          iiprop="url|extmetadata|size|mime", iiurlwidth=1920, **p)).get("query", {}).get("pages", {}).values()
+    for i in range(4):                                       # an answer without results can be a refusal: show it and ask again
+        r = json.loads(get("https://commons.wikimedia.org/w/api.php", action="query", format="json", prop="imageinfo", iiprop="url|extmetadata|size|mime", iiurlwidth=1920, **p))
+        if "error" not in r:
+            break
+        print("ANSWER", str(r["error"])[:160], flush=True); time.sleep(8 * (i + 1))
+    time.sleep(1); return r.get("query", {}).get("pages", {}).values()
 
 
 def find(name, wants, cap=48):
@@ -30,18 +34,18 @@ def find(name, wants, cap=48):
                 api(generator="search", gsrsearch=w, gsrnamespace=6, gsrlimit=30)
         except Exception as e:  # noqa: BLE001
             print(name, w, "failed", e); continue
-        n = 0
+        n = 0; no = {}
         for p in pages:
             ii = (p.get("imageinfo") or [{}])[0]; m = ii.get("extmetadata", {})
             lic = m.get("LicenseShortName", {}).get("value", "")
             if p["title"] in seen or ii.get("mime") not in ("image/jpeg", "image/png") or ii.get("width", 0) < 1000 \
                     or not re.match(r"(cc.by(-sa)?[ -]\d|cc0|public domain|pd)", lic, re.I):
-                continue
+                k = lic if ii.get("width", 0) >= 1000 else "small"; no[k] = no.get(k, 0) + 1; continue
             seen.add(p["title"]); n += 1
             out.append({"title": p["title"][5:], "url": ii.get("thumburl") or ii["url"], "page": ii["descriptionurl"], "w": ii["width"], "h": ii["height"],
                         "lic": lic, "by": re.sub(r"<[^>]+>", "", m.get("Artist", {}).get("value", "")).strip()[:80],
                         "desc": re.sub(r"<[^>]+>", "", m.get("ImageDescription", {}).get("value", "")).strip()[:160], "from": w})
-        print(name, w, n, flush=True)
+        print(name, w, n, no, flush=True)
     out = out[:cap]; os.makedirs(D + "/probe", exist_ok=True)
     json.dump(out, open(f"{D}/probe/{name}.json", "w"), ensure_ascii=False, indent=0)
 
