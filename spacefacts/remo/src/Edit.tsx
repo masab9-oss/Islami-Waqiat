@@ -119,12 +119,17 @@ const ShotView: React.FC<{sh: Shot; p: Props; idx: number}> = ({sh, p, idx}) => 
     if (sh.k === 'info') { sc = 1.1 + 0.08 * pr; dim = FULL.v ? 0.6 : 0.42; }
     if (sh.k === 'hook') { sc = 1.08 + 0.1 * ease(pr); }
     if (sh.k === 'q') { sc = 1.18 - 0.1 * ease(pr); dim = 0.75; }
+    // 28 Dec Muse check: last frame = first frame (hook at frame 0 is scale 1.08, no fx)
+    if (sh.k === 'hookend') sc = 1.16 - 0.08 * ease(pr);
     // per-style cut transitions (Masab 21 Dec: every edit looks different)
     let shake = 0, flash = 0, split = 0;
-    if (p.fx === 'classic') { sc += 0.14 * cutK; flash = 0.55 * cutK; }
-    if (p.fx === 'stages') { shake = 26 * cutK; blur += 9 * cutK; sc += 0.2 * cutK; }
-    if (p.fx === 'mono') { split = 22 * cutK; }
-    sc += pulse;
+    const ck = sh.k === 'hookend' ? 0 : cutK;
+    if (p.fx === 'classic') { sc += 0.14 * ck; flash = 0.55 * ck; }
+    if (p.fx === 'stages') { shake = 26 * ck; blur += 9 * ck; sc += 0.2 * ck; }
+    if (p.fx === 'mono') { split = 22 * ck; }
+    if (sh.k !== 'hookend') sc += pulse;
+    // 28 Dec Muse check: no black space, the planet is zoomed until it fills the whole 9:16 frame
+    if (FULL.v) sc *= 1.6;
     tx += shake * Math.sin(t * 2.7); ty += shake * Math.cos(t * 3.3);
     const tf = `translate(${tx}px, ${ty}px) scale(${sc}) rotate(${rot}deg)`;
     const grade = (p.fx === 'mono' ? 'grayscale(1) contrast(1.35) ' : 'contrast(1.12) saturate(1.2) ') + (blur > 0.2 ? `blur(${blur}px)` : '') + (split > 1 ? ' url(#rgb)' : '');
@@ -156,7 +161,7 @@ const ShotView: React.FC<{sh: Shot; p: Props; idx: number}> = ({sh, p, idx}) => 
         <AbsoluteFill style={{filter: grade}}>
           {[sh.img, sh.img2].map((im, k) => (
             <div key={k} style={{position: 'absolute', top: FULL.v ? k * 960 : BAR_Y + BAR_H + k * 620, height: FULL.v ? 960 : 620, width: 1080, overflow: 'hidden'}}>
-              <Media src={im} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.05 + 0.15 * pr + (k ? 0 : 0.05)})`}} />
+              <Media src={im} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${(1.05 + 0.15 * pr + (k ? 0 : 0.05)) * (FULL.v ? 1.6 : 1)})`}} />
               <div style={{position: 'absolute', top: FULL.v && !k ? 600 : 30, width: 1080, textAlign: 'center', fontFamily: 'Anton', fontSize: FULL.v ? 96 : 70, color: 'white', textShadow: '0 4px 0 #000, 0 0 20px #000'}}>{k ? sh.name2 : sh.name}</div>
             </div>
           ))}
@@ -192,6 +197,7 @@ const ShotView: React.FC<{sh: Shot; p: Props; idx: number}> = ({sh, p, idx}) => 
       {p.full ? (
         <>
           <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 40%)'}} />
+          {sh.k === 'hookend' && <Lines lines={sh.lines ?? []} cap={165} top={260} f0={0} f={t} />}
           {sh.k === 'hook' && <Lines lines={sh.lines ?? []} cap={165} top={260} f0={sh.s === 0 ? 0 : 1} f={sh.s === 0 ? t : t + 1} />}
           {sh.k === 'chat' && (
             <div style={{position: 'absolute', top: 300, width: 1080, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>

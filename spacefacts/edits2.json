@@ -2487,8 +2487,9 @@
   "desc": "Jupiter has the shortest day of any planet: it spins once in about 9.9 hours. Jupiter is the largest planet in the solar system, but one day there is shorter than half a day on Earth.",
   "source": "https://science.nasa.gov/jupiter/jupiter-facts/",
   "hook": [
-   "YOUR DAY ENDS",
-   "IN {10 HOURS}"
+   "JUPITER:",
+   "{9.9 HOUR}",
+   "DAY"
   ],
   "chat": [
    [
@@ -2542,8 +2543,9 @@
   "desc": "How fast is Earth moving? Earth travels around the Sun at an average speed of about 107,000 km/h (about 30 km per second). You are moving with it right now and feel nothing.",
   "source": "https://imagine.gsfc.nasa.gov/ask_astro/earth.html",
   "hook": [
-   "YOU ARE MOVING",
-   "{RIGHT NOW}"
+   "EARTH:",
+   "{107,000 KM/H}",
+   "RIGHT NOW"
   ],
   "chat": [
    [
@@ -2598,8 +2600,9 @@
   "desc": "Uranus has a 21-year winter. The planet is tipped over by about 98 degrees and one year there lasts about 84 Earth years, so each season lasts about 21 years and half the planet stays in dark winter.",
   "source": "https://science.nasa.gov/uranus/facts/",
   "hook": [
-   "WINTER FOR",
-   "{21 YEARS}"
+   "URANUS:",
+   "{21-YEAR}",
+   "WINTER"
   ],
   "chat": [
    [
@@ -2654,8 +2657,9 @@
   "desc": "One year on Neptune lasts about 165 Earth years. Neptune was discovered in 1846 and only finished its first full orbit around the Sun since then in 2011.",
   "source": "https://science.nasa.gov/neptune/neptune-facts/",
   "hook": [
-   "ONE BIRTHDAY.",
-   "{165 YEARS.}"
+   "NEPTUNE:",
+   "{165-YEAR}",
+   "BIRTHDAY"
   ],
   "chat": [
    [
@@ -2709,8 +2713,9 @@
   "desc": "The air pressure on Venus is about 92 times Earth's. Standing on the surface of Venus would feel like being nearly 1 km (about 900 m) deep in the ocean on Earth.",
   "source": "https://science.nasa.gov/venus/venus-facts/",
   "hook": [
-   "AIR PRESSURE:",
-   "{92 TIMES} EARTH"
+   "VENUS:",
+   "{92X}",
+   "EARTH'S PRESSURE"
   ],
   "chat": [
    [
@@ -2764,7 +2769,8 @@
   "desc": "On Venus a day is longer than a year. Venus spins once every 243 Earth days, but it goes around the Sun in only 225 days. It also spins backwards compared with most planets.",
   "source": "https://science.nasa.gov/venus/venus-facts/",
   "hook": [
-   "1 DAY HERE =",
+   "VENUS:",
+   "1 DAY =",
    "{243 DAYS}"
   ],
   "chat": [
@@ -2819,8 +2825,9 @@
   "desc": "How big is the Sun? About 1.3 million Earths could fit inside the Sun. The Sun holds about 99.8% of all the mass in our solar system. The tiny dot in front of it is Earth.",
   "source": "https://science.nasa.gov/sun/facts/",
   "hook": [
-   "{1,300,000} EARTHS",
-   "FIT INSIDE"
+   "SUN:",
+   "{1.3 MILLION}",
+   "EARTHS INSIDE"
   ],
   "chat": [
    [
@@ -2873,8 +2880,9 @@
   "desc": "Is the Moon moving away from Earth? Yes: the Moon drifts about 3.8 cm farther from Earth every year, about as fast as your fingernails grow. Scientists measure it with lasers bounced off mirrors left on the Moon.",
   "source": "https://science.nasa.gov/moon/facts/",
   "hook": [
-   "THE MOON IS",
-   "{LEAVING} US"
+   "MOON:",
+   "{3.8 CM}",
+   "AWAY EVERY YEAR"
   ],
   "chat": [
    [
@@ -2927,8 +2935,9 @@
   "desc": "How long does sunlight take to reach Earth? About 8 minutes and 20 seconds. So when you look at the Sun, you see it as it was about 8 minutes ago.",
   "source": "https://science.nasa.gov/sun/facts/",
   "hook": [
-   "THIS LIGHT IS",
-   "{8 MINUTES} OLD"
+   "SUNLIGHT:",
+   "{8 MINUTES}",
+   "OLD"
   ],
   "chat": [
    [
@@ -2982,8 +2991,9 @@
   "desc": "Saturn could float in water. It is the only planet in our solar system that is less dense than water, so in a bathtub big enough to hold it, Saturn would float.",
   "source": "https://science.nasa.gov/saturn/facts/",
   "hook": [
-   "THIS PLANET",
-   "COULD {FLOAT}"
+   "SATURN:",
+   "IT COULD",
+   "{FLOAT}"
   ],
   "chat": [
    [
@@ -3037,8 +3047,9 @@
   "desc": "Starlight can take thousands of years to reach Earth, so when you look at the stars you see the past. Some of that light left its star before the pyramids were built.",
   "source": "https://science.nasa.gov/universe/stars/",
   "hook": [
-   "THIS LIGHT IS",
-   "{1,000 YEARS} OLD"
+   "STARLIGHT:",
+   "{1,000 YEARS}",
+   "OLD"
   ],
   "chat": [
    [
@@ -3092,8 +3103,9 @@
   "desc": "In about 5 billion years our Sun will become a red giant. The future of the Sun: it swells far beyond its size today and swallows the inner planets.",
   "source": "https://science.nasa.gov/sun/facts/",
   "hook": [
-   "{5 BILLION} YEARS",
-   "LEFT FOR THE SUN"
+   "THE SUN:",
+   "{100X}",
+   "BIGGER ONE DAY"
   ],
   "chat": [
    [
@@ -3147,8 +3159,9 @@
   "desc": "A magnetar is the strongest magnet in the universe: a neutron star with a magnetic field about a quadrillion times Earth's. Even 1,000 km away it would be deadly.",
   "source": "https://science.nasa.gov/universe/stars/types/",
   "hook": [
-   "{1,000 KM} AWAY",
-   "AND YOU'RE DEAD"
+   "MAGNETAR:",
+   "{1,000 KM}",
+   "= DEAD"
   ],
   "chat": [
    [
@@ -3202,8 +3215,9 @@
   "desc": "A supermassive black hole sits at the center of our galaxy, the Milky Way. Sagittarius A* is about 4 million times the mass of the Sun and 26,000 light-years from Earth.",
   "source": "https://science.nasa.gov/universe/black-holes/",
   "hook": [
-   "{4 MILLION} SUNS",
-   "IN ONE DARK DOT"
+   "BLACK HOLE:",
+   "{4 MILLION}",
+   "SUNS"
   ],
   "chat": [
    [
@@ -3257,8 +3271,9 @@
   "desc": "It might rain diamonds on Neptune. Deep inside Neptune, huge pressure may crush methane into diamonds that sink like rain.",
   "source": "https://science.nasa.gov/neptune/facts/",
   "hook": [
+   "NEPTUNE:",
    "IT RAINS",
-   "{DIAMONDS} HERE"
+   "{DIAMONDS}"
   ],
   "chat": [
    [
@@ -3312,8 +3327,8 @@
   "desc": "In 1859 a solar superstorm, the Carrington Event, hit Earth and made telegraph lines spark. A solar storm that strong today could knock out power grids.",
   "source": "https://science.nasa.gov/sun/",
   "hook": [
-   "IN {1859}",
-   "WIRES SPARKED"
+   "SUN STORM, {1859}:",
+   "WIRES ON FIRE"
   ],
   "chat": [
    [
@@ -3367,8 +3382,9 @@
   "desc": "It rains acid on Venus. The clouds of Venus are made of sulfuric acid, but the rain evaporates before it ever hits the hot ground.",
   "source": "https://science.nasa.gov/venus/facts/",
   "hook": [
-   "THE RAIN HERE",
-   "IS {ACID}"
+   "VENUS:",
+   "THE RAIN IS",
+   "{ACID}"
   ],
   "chat": [
    [
@@ -3422,8 +3438,9 @@
   "desc": "Time slows down near a black hole. Strong gravity bends time, so a clock close to a black hole ticks slower than one far away.",
   "source": "https://science.nasa.gov/universe/black-holes/",
   "hook": [
-   "TIME RUNS",
-   "{SLOWER} HERE"
+   "BLACK HOLE:",
+   "TIME",
+   "{SLOWS DOWN}"
   ],
   "chat": [
    [
@@ -3477,8 +3494,9 @@
   "desc": "A gamma-ray burst is the biggest explosion in the universe. In about 10 seconds it can release more energy than the Sun will give off in its entire 10-billion-year life.",
   "source": "https://science.nasa.gov/universe/",
   "hook": [
-   "{10 SECONDS} OF THIS",
-   "BEATS THE SUN'S WHOLE LIFE"
+   "GAMMA-RAY BURST:",
+   "{10 SEC}",
+   "> SUN'S LIFE"
   ],
   "chat": [
    [
@@ -3532,8 +3550,9 @@
   "desc": "Space is completely silent. Sound needs air to travel, and space is a near vacuum, so even a huge explosion makes no sound there.",
   "source": "https://science.nasa.gov/universe/",
   "hook": [
-   "{ZERO} SOUND",
-   "IN SPACE"
+   "SPACE:",
+   "{ZERO}",
+   "SOUND"
   ],
   "chat": [
    [
@@ -3587,8 +3606,9 @@
   "desc": "Our galaxy, the Milky Way, has about 100 billion stars or more. And the universe has billions of galaxies like it.",
   "source": "https://science.nasa.gov/universe/galaxies/",
   "hook": [
-   "{100 BILLION} STARS",
-   "IN OUR GALAXY"
+   "OUR GALAXY:",
+   "{100 BILLION}",
+   "STARS"
   ],
   "chat": [
    [
@@ -3642,8 +3662,9 @@
   "desc": "Jupiter's Great Red Spot is a storm wider than Earth. This giant storm on Jupiter has been raging for more than 150 years.",
   "source": "https://science.nasa.gov/jupiter/facts/",
   "hook": [
-   "THIS STORM IS",
-   "{150 YEARS} OLD"
+   "JUPITER STORM:",
+   "{150+ YEARS}",
+   "OLD"
   ],
   "chat": [
    [
@@ -3697,8 +3718,9 @@
   "desc": "On Uranus each pole gets about 42 years of darkness. Uranus is tilted on its side, so one pole faces away from the Sun for half of its 84-year orbit.",
   "source": "https://science.nasa.gov/uranus/facts/",
   "hook": [
+   "URANUS:",
    "{42 YEARS}",
-   "WITHOUT SUNLIGHT"
+   "OF NIGHT"
   ],
   "chat": [
    [

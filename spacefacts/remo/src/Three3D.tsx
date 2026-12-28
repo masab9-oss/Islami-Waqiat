@@ -123,12 +123,12 @@ export const Shot3D: React.FC<{body: string; kind: string; d: number; seed: numb
   const pr = f / Math.max(1, d), t = f / 30;
   let cam: [number, number, number] = [0, 0, 9];
   // full screen (28 Dec): the camera ends close enough that the body fills the frame
-  if (kind === 'zoom') cam = full ? [0.5, 0.3, 22 - 14 * ease(pr)] : [0.6, 0.3, 26 - 13 * ease(pr)];
+  if (kind === 'zoom') cam = full ? [0.4, 0.2, (body === 'blackhole' ? 9 : 5.2) - (body === 'blackhole' ? 3 : 1.4) * ease(pr)] : [0.6, 0.3, 26 - 13 * ease(pr)];
   else if (kind === 'spin') {
     const a = (seed % 2 ? 1 : -1) * (0.9 * pr) + 0.4;
-    const rr = full ? 7.6 : 12;
-    cam = [rr * Math.sin(a), 1.6, rr * Math.cos(a)];
-  } else cam = full ? [0.2, 0.2, 7.4 - 0.8 * pr] : [0.2, 0.2, 11 - 1.2 * pr];
+    const rr = full ? (body === 'blackhole' ? 6.5 : 4.4) : 12;
+    cam = [rr * Math.sin(a), full ? 0.6 : 1.6, rr * Math.cos(a)];
+  } else cam = full ? [0.2, 0.2, (body === 'blackhole' ? 6.5 : 4.5) - 0.5 * pr] : [0.2, 0.2, 11 - 1.2 * pr];
   return (
     <ThreeCanvas width={1080} height={1920} style={{position: 'absolute', top: 0, left: 0}} camera={{fov: 42, position: cam, near: 0.1, far: 400}}
       onCreated={({camera}) => camera.lookAt(0, 0, 0)}>

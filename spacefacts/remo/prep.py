@@ -228,7 +228,7 @@ def plan_punch(edit, period):
     mont = [("zoom", (main,)), ("close", (main,)), ("spin", (main,))]
     if main not in E2.SPECIAL and rel and rel[0] not in E2.SPECIAL:
         mont.insert(1, ("pair", (main, rel[0])))
-    mont += [("warp", ()), ("close", (main,)), ("zoom", (main,))]
+    mont += [("close", (main,)), ("zoom", (main,)), ("spin", (main,))]   # no warp: dark star frame read as black (Muse 28 Dec)
     end = t + 2.6
     k = 0
     while t + cut <= end + 0.05 and k < len(mont):
@@ -237,8 +237,11 @@ def plan_punch(edit, period):
         k += 1
     seq.append((t, 2.0, "info", (main, edit["info"])))
     t += 2.0
-    seq.append((t, 1.5, "q", (main, edit["q"])))
-    t += 1.5
+    seq.append((t, 1.2, "q", (main, edit["q"])))
+    t += 1.2
+    # 28 Dec Muse check: the last frame is the first frame again (same picture, same words) = clean loop
+    seq.append((t, 0.5, "hookend", (main, edit["hook"])))
+    t += 0.5
     return seq, drop, t
 
 
@@ -298,7 +301,7 @@ def main():
                     "loudnorm=I=-12:TP=-1", "-ar", "44100", "-ac", "2", os.path.join(PUB, "music.wav")], check=True)
     bodies = []
     for s, d, k, a in seq:
-        if k in ("chat", "hook", "q"):
+        if k in ("chat", "hook", "q", "hookend"):
             bodies.append(a[0])
         elif k in ("pov", ):
             bodies.append(a[2])
@@ -322,7 +325,7 @@ def main():
     shots = []
     for s, d, k, a in seq:
         sh = {"s": round(s * FPS), "d": max(1, round(d * FPS)), "k": k}
-        if k == "hook":
+        if k in ("hook", "hookend"):
             sh.update(img=imgs[a[0]][0], lines=a[1])
         elif k == "q":   # same picture as the first frame, so the end runs into the start again
             sh.update(img=imgs[a[0]][0], lines=a[1])
