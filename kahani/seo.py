@@ -73,7 +73,14 @@ def channel():
 
 
 def check():
-    for n, v in S.uploaded().items():
+    items = dict(S.uploaded())
+    tp = os.path.join(D, "tests", "uploaded.txt")
+    if os.path.exists(tp):
+        for l in open(tp):
+            p = l.split()
+            if len(p) >= 2:
+                items["test_" + p[0]] = {"id": p[1]}
+    for n, v in items.items():
         g = call("GET", "/youtube/v3/videos", part="snippet,status,statistics,contentDetails,processingDetails", id=v["id"])["data"].get("items") or []
         if not g:
             print(n, v["id"], "NOT FOUND"); continue
@@ -83,6 +90,8 @@ def check():
               "embed": st.get("embeddable"), "license": st.get("license"), "stats": g.get("statistics"), "dur": cd.get("duration"),
               "region": cd.get("regionRestriction"), "rating": cd.get("contentRating"), "lang": [g["snippet"].get("defaultLanguage"), g["snippet"].get("defaultAudioLanguage")],
               "proc": (g.get("processingDetails") or {}).get("processingStatus"), "published": g["snippet"].get("publishedAt")}))
+        if n.startswith("test_"):
+            print("TITLE", g["snippet"]["title"]); print("DESC", g["snippet"]["description"])
     r = call("GET", "/youtube/v3/channels", part="status,statistics,brandingSettings,snippet", mine="true")["data"]["items"][0]
     print("CHANNEL", json.dumps({"status": r.get("status"), "stats": r.get("statistics"), "country": r["brandingSettings"]["channel"].get("country"), "thumb": r["snippet"]["thumbnails"]["default"]["url"], "banner": bool(r["brandingSettings"].get("image"))}))
 

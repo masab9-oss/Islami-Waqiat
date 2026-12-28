@@ -421,7 +421,11 @@ def main():
         fx[s0:s0 + len(w)] += w[:len(fx) - s0]
     talking = np.convolve((np.abs(full) > 0.02).astype(np.float32), np.ones(SR // 5) / (SR // 5), mode="same")
     fx *= 1 - 0.4 * np.clip(talking * 3, 0, 1)
-    mix = np.clip(full + fx * 0.8, -1, 1)
+    mix = full + fx * 0.8
+    pk = float(np.abs(mix).max())
+    if pk > 0.9:                           # no hard clipping (it crackled like tik-tik): scale everything down instead
+        mix *= 0.9 / pk
+    print(f"audio peak {pk:.2f} -> {float(np.abs(mix).max()):.2f}")
     wav = os.path.join(work, "mix.wav")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", wav],
                    input=mix.astype(np.float32).tobytes(), check=True)

@@ -27,8 +27,9 @@ def wind(n):
 
 def _thump(dur, f0, noise):
     t = np.arange(int(SR * dur)) / SR
-    return (np.sin(2 * np.pi * f0 * t * (1 - t * 2.5)) * np.exp(-t * 40)
-            + noise * rng.normal(0, 1, len(t)) * np.exp(-t * 70)).astype(np.float32)
+    att = np.minimum(1, t / 0.008)          # soft attack: no click at each step
+    return (att * (np.sin(2 * np.pi * f0 * t * (1 - t * 2.5)) * np.exp(-t * 40)
+            + 0.4 * noise * _bp(rng.normal(0, 1, len(t)).astype(np.float32), 80, 1500) * np.exp(-t * 70))).astype(np.float32)
 
 
 def _steps(n, rate, f0, noise):
@@ -142,15 +143,12 @@ def plop(n):
     out = np.zeros(n, np.float32)
     i = int(SR * 0.2)
     while i < n - SR // 3:
-        d = int(SR * 0.09)
+        d = int(SR * 0.12)
         t = np.arange(d) / SR
-        drop = np.sin(2 * np.pi * np.cumsum(1100 - 7000 * t) / SR) * np.exp(-t * 35)
-        out[i:i + d] += drop
-        d2 = int(SR * 0.22)
-        t2 = np.arange(d2) / SR
-        out[i + d // 2:i + d // 2 + d2] += 0.5 * _bp(rng.normal(0, 1, d2), 1500, 6000) * np.exp(-t2 * 18)
-        i += int(SR * rng.uniform(0.55, 0.9))
-    return _n(out)
+        env = np.minimum(1, t / 0.006) * np.exp(-t * 28)
+        out[i:i + d] += np.sin(2 * np.pi * np.cumsum(700 - 2500 * t) / SR) * env
+        i += int(SR * rng.uniform(0.7, 1.1))
+    return _n(out) * 0.7
 
 
 def flap(n):
@@ -183,8 +181,9 @@ def chicks(n):
 
 def crickets(n):
     t = np.arange(n) / SR
-    gate = ((t * 32) % 1 < 0.5) * ((t % 0.9) < 0.35)
-    return _n(np.sin(2 * np.pi * 4600 * t) * gate * 0.6)
+    pulse = np.sin(np.pi * ((t * 16) % 1)) ** 4               # soft pulses, no hard edges
+    burst = np.clip(np.sin(2 * np.pi * t / 0.9) * 1.5, 0, 1) ** 2
+    return _n(np.sin(2 * np.pi * 4300 * t) * pulse * burst * 0.35)
 
 
 FX.update({"caw": caw, "plop": plop, "flap": flap, "heartbeat": heartbeat, "chicks": chicks, "crickets": crickets})
