@@ -1,5 +1,5 @@
 """Funny dogs channel (own login YT_REFRESH_PAWS).
-    check | brand | upload NAME UTC-TIME | verify NAME | label NAME | hold NAME (unschedule, keep private)
+    check | brand | upload NAME UTC-TIME | verify NAME | label NAME | tags NAME | hold NAME (unschedule, keep private)
 dogs/id.txt holds the channel id once Masab confirmed it; nothing is changed without it."""
 import json, os, sys, time
 import requests
@@ -85,6 +85,11 @@ elif cmd == "hold":                                       # takes the date off a
     if n.get("publishAt") or n["privacyStatus"] != "private":
         raise SystemExit("still scheduled: " + json.dumps(n))
     u[f"{a[0]}_held_{i}"] = u.pop(a[0]); json.dump(u, open(D + "/uploaded.json", "w"), indent=1); print("HELD", i, json.dumps(n))
+elif cmd == "tags":                                       # writes title, description and tags from dogs/NAME.json again
+    own(True); m = json.load(open(f"{D}/{a[0]}.json", encoding="utf-8")); i = done()[a[0]]["id"]
+    r = call("PUT", "/youtube/v3/videos", part="snippet", body={"id": i, "snippet": {"title": m["title"], "description": m["description"], "tags": m["tags"],
+        "categoryId": "15", "defaultLanguage": "en", "defaultAudioLanguage": "en"}})
+    print("TAGS answer", r["data"]["snippet"].get("tags")); time.sleep(20); verify(i)
 elif cmd == "verify":
     own(); verify(done()[a[0]]["id"])
 else:

@@ -1,1 +1,3 @@
 verify catdriver
+tags catdriver
+verify barber
