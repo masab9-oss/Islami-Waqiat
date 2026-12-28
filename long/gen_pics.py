@@ -39,6 +39,9 @@ ORB = ("a brilliant soft white glare of holy light pouring in through an opening
 LIGHT_RULE = (" The glare is only light and mist, and the space inside the light is empty. Any person stands at the far side of the frame, well away from the light, in a dark brown or teal cloak,"
               " and there are only the people named in this description.")
 NO_LIGHT = " Natural light only, from the sky, lamps or fires. Only low flat-roofed mud houses, no towers."
+EMPTY = (" The whole scene is completely empty of people: no person, no figure, no silhouette, no rider, no animal handler anywhere,"
+         " only the place itself.")
+SIDE = (" The glare fills only the left third of the frame; everyone stands on the right side in shadow, facing it, never inside it.")
 RULES = (" No person in the picture wears all-white clothes: everyone wears brown, grey, dark or coloured cloaks."
          " Every person's head, hair and face are fully wrapped in cloth: no hair visible, no face visible."
          " No text, no letters, no writing, no signature, no watermark anywhere."
@@ -52,7 +55,9 @@ def strong(p, lit):
     p = re.sub(r"\ba soft pure white light\b", ORB, p, flags=re.I)
     p = re.sub(r" ?The white light has no shape[^.]*\.", "", p)
     p = re.sub(r"\bsimple white cloak\b", "simple grey-brown cloak", p, flags=re.I)
-    return p + (LIGHT_RULE if lit else NO_LIGHT) + RULES
+    if re.search(r"\bno (people|person|figures?)\b", p, re.I):     # 28 Dec: the people RULES made models ADD people to empty scenes
+        return p + (LIGHT_RULE if lit else NO_LIGHT).split(" Any person")[0] + EMPTY + RULES.split(" No text")[1].join([" No text", ""])
+    return p + (LIGHT_RULE if lit else NO_LIGHT) + (SIDE if lit else "") + RULES
 
 
 def beats_of(ep):
