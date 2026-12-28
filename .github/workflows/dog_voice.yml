@@ -2,7 +2,7 @@ name: Dog reel voice test
 on:
   push:
     branches: [dog-voice-test]
-    paths: [say.py]
+    paths: [say2.py]
 permissions:
   contents: write
 jobs:
@@ -13,8 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {job: vox1, pkg: "voxcpm soundfile torch==2.8.0 torchaudio==2.8.0"}
-          - {job: vox2, pkg: "voxcpm soundfile torch==2.8.0 torchaudio==2.8.0"}
+          - {job: cx, pkg: "chatterbox-tts soundfile setuptools<81"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,7 +21,7 @@ jobs:
       - run: |
           IFS=' ' read -ra P <<< "${{ matrix.pkg }}"
           pip install -q "${P[@]}" --extra-index-url https://download.pytorch.org/whl/cpu
-      - run: timeout 30m python say.py ${{ matrix.job }}
+      - run: timeout 30m python say2.py
       - if: always()
         run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
