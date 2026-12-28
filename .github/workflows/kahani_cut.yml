@@ -1,0 +1,49 @@
+name: Kahani test Short (cut from a built story)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: {description: "run that built the story", required: true}
+      artifact: {description: "artifact name", required: true}
+      mode: {description: "probe | make | upload", default: probe}
+      start: {default: "0"}
+      end: {default: "35"}
+      hook: {description: "Urdu text shown first 3 s", default: ""}
+      meta: {description: "kahani/tests/<name>.json for upload", default: ""}
+      publish_at: {default: ""}
+
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get video and cut
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KAHANI: ${{ secrets.YT_REFRESH_KAHANI }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 >/dev/null
+          pip install --quiet pillow requests
+          gh run download "${{ inputs.run_id }}" -R "${{ github.repository }}" -n "${{ inputs.artifact }}" -D dl
+          v=$(ls dl/*.mp4 | head -1)
+          if [ "${{ inputs.mode }}" = "probe" ]; then python3 kahani/cut_short.py probe "$v"; exit 0; fi
+          python3 kahani/cut_short.py make "$v" "${{ inputs.start }}" "${{ inputs.end }}" "${{ inputs.hook }}" short.mp4
+          for t in 0.5 2 5 15 25 33; do ffmpeg -v error -y -ss $t -i short.mp4 -frames:v 1 -vf scale=180:320 f_$t.png || true; done
+          ffmpeg -v error -y -pattern_type glob -i 'f_*.png' -vf tile=6x1 sheet.jpg && echo "SHEET>>>$(base64 -w0 sheet.jpg)<<<SHEET"
+          curl -s --max-time 300 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+            --form-string "caption=Asal Kahani test Short (purani kahani se kata hua)" -F "video=@short.mp4" | head -c 100; echo
+          if [ "${{ inputs.mode }}" = "upload" ]; then
+            python3 yt_upload.py --channel kahani --short --video short.mp4 --meta "${{ inputs.meta }}" --privacy private --publish-at "${{ inputs.publish_at }}" | tee up.log
+            vid=$(tail -1 up.log)
+            git config user.name kahani-bot; git config user.email actions@github.com
+            echo "$(basename ${{ inputs.meta }} .json) $vid ${{ inputs.publish_at }}" >> kahani/tests/uploaded.txt
+            git add kahani/tests/uploaded.txt && git commit -qm "kahani test short $vid" && (git push -q || (git fetch -q origin main && git rebase -q origin/main && git push -q))
+          fi
