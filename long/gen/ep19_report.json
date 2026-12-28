@@ -1,54 +1,40 @@
 {
  "ep": "19",
  "test": false,
- "made": 8,
- "checks": 14,
- "placed": [],
- "failed": [
+ "made": 5,
+ "checks": 17,
+ "placed": [
   6,
   9,
   10,
   23
  ],
- "still_missing": [
-  6,
-  9,
-  10,
-  23
- ],
+ "failed": [],
+ "still_missing": [],
  "report": {
   "6": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "hf-flux-2-klein-4b",
-     "seen": "a desert scene with palm trees, a pond, and a person in a headscarf",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked D, right D (No people, hot, humid, misty oasis.)",
-      "4 second: prompt says no people, but a person is in the picture"
-     ],
-     "pass": false
-    },
-    {
      "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "Ancient desert village with palm trees and people in robes",
+     "seen": "a desert village with palm trees and a canal",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked D, right A (Peaceful, palm trees, no people, dawn-like lighting)"
+      "3 blind: picked A, right A (Palm oasis, mist, wet fields, hazy sun.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep19/b06.jpg"
   },
   "9": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
      "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "people in robes standing in ancient stone courtyard at night",
+     "seen": "people in robes standing in a courtyard with a bright light",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: figure_in_light"
@@ -57,62 +43,51 @@
     },
     {
      "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "two people in robes standing before a bright archway",
+     "seen": "three robed figures standing before a bright archway at night",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: figure_in_light"
+      "2 adab: ok",
+      "3 blind: picked A, right A (Night scene, stars, white light, calm and peaceful.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep19/b09.jpg"
   },
   "10": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
      "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "a desert village with people in robes walking, palm trees and buildings",
+     "seen": "Ancient desert oasis with palm trees and pools",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked D, right C (Group of people in cloaks, palm trees, working together.)"
+      "3 blind: picked B, right B (No people, birds, and palm groves.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "Ancient desert village with palm trees and people in robes",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right B (Mud-brick buildings, palm trees, morning sun, no people.)"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep19/b10.jpg"
   },
   "23": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
      "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "a person in brown robe standing before a bright light",
+     "seen": "a person in brown robe walking away from light, others in blue robes",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: figure_in_light"
+      "2 adab: ok",
+      "3 blind: picked B, right B (matches the scene and lighting)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "a person in brown robes walking towards a bright light",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: figure_in_light"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep19/b23.jpg"
   }
  }
 }
