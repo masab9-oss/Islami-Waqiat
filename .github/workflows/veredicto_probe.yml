@@ -10,7 +10,7 @@ jobs:
     permissions: {contents: write}
     strategy:
       fail-fast: false
-      matrix: {set: [serra, arouca, vreal, justica]}
+      matrix: {set: [notas, lisboa, porto, mundo]}
     steps:
       - uses: actions/checkout@v4
       - run: |
