@@ -45,9 +45,27 @@ const ease = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 const Media: React.FC<{src: string; style: React.CSSProperties}> = ({src, style}) =>
   src.endsWith('.mp4') ? <OffthreadVideo src={staticFile(src)} muted style={style} /> : <Img src={staticFile(src)} style={style} />;
 
+// 28 Dec Masab: the WHOLE planet/star must be on screen, space (stars) around it, words above it, never over it
+const SKY = Array.from({length: 260}, (_, i) => ({x: random('sx' + i) * 1080, y: random('sy' + i) * 1920, r: 0.6 + 2.2 * random('sr' + i) ** 3, o: 0.35 + 0.65 * random('so' + i)}));
+const Starfield: React.FC = () => (
+  <svg width={1080} height={1920} style={{position: 'absolute', top: 0, left: 0}}>
+    <rect width={1080} height={1920} fill="#02030a" />
+    {SKY.map((st, i) => <circle key={i} cx={st.x} cy={st.y} r={st.r} fill="#fff" opacity={st.o} />)}
+  </svg>
+);
+const PLANET_TOP = 700, PLANET_H = 1100;   // the body sits in the lower part, the big words go above it
+
 /** Real NASA picture/clip: blurred cover behind, sharp contained picture in front. */
 const Pic: React.FC<{src: string; transform: string; filter?: string; dim?: number; fit?: 'contain' | 'cover'}> = ({src, transform, filter, dim = 1, fit = 'contain'}) => {
   const vid = src.endsWith('.mp4');
+  if (FULL.v) return (
+    <AbsoluteFill style={{filter}}>
+      <Starfield />
+      <AbsoluteFill style={{transform, transformOrigin: `50% ${(PLANET_TOP + PLANET_H / 2) / 19.2}%`}}>
+        <Media src={src} style={{position: 'absolute', top: PLANET_TOP, left: 0, width: 1080, height: PLANET_H, objectFit: 'contain', mixBlendMode: 'screen', filter: `brightness(${dim})`}} />
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
   return (
     <AbsoluteFill style={{filter}}>
       <Media src={src} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: `blur(38px) brightness(${0.45 * dim})`, transform: 'scale(1.2)'}} />
@@ -113,7 +131,7 @@ const ShotView: React.FC<{sh: Shot; p: Props; idx: number}> = ({sh, p, idx}) => 
     if (sh.k === 'pov') { sc = interpolate(spring({frame: t, fps, config: {damping: 14}}), [0, 1], [1.5, 1.05]); }
     if (sh.k === 'zoom') sc = 0.85 + 0.45 * ease(pr);
     if (sh.k === 'spin') { sc = 1.15; rot = (rnd('r') > 0 ? 1 : -1) * 14 * pr; }
-    if (sh.k === 'close') { sc = 1.9 + 0.3 * pr; tx = rnd('x') * 140; ty = rnd('y') * 120; }
+    if (sh.k === 'close') { sc = FULL.v ? 1.15 + 0.1 * pr : 1.9 + 0.3 * pr; tx = rnd('x') * 140; ty = rnd('y') * 120; }
     if (sh.k === 'warp') { sc = 1 + 2.6 * pr * pr; blur = 14 * pr; }
     if (sh.k === 'stage') sc = 1 + 0.12 * (sh.stage ?? 1) + 0.1 * ease(pr);
     if (sh.k === 'info') { sc = 1.1 + 0.08 * pr; dim = FULL.v ? 0.6 : 0.42; }
@@ -129,7 +147,7 @@ const ShotView: React.FC<{sh: Shot; p: Props; idx: number}> = ({sh, p, idx}) => 
     if (p.fx === 'mono') { split = 22 * ck; }
     if (sh.k !== 'hookend') sc += pulse;
     // 28 Dec Muse check: no black space, the planet is zoomed until it fills the whole 9:16 frame
-    if (FULL.v) sc *= 1.6;
+    if (FULL.v) sc = 1.18 + (sc - 1) * 0.3;   // 1.18: the picture's disk fills ~85% of the width   // 28 Dec Masab: whole body always visible, only gentle moves
     tx += shake * Math.sin(t * 2.7); ty += shake * Math.cos(t * 3.3);
     const tf = `translate(${tx}px, ${ty}px) scale(${sc}) rotate(${rot}deg)`;
     const grade = (p.fx === 'mono' ? 'grayscale(1) contrast(1.35) ' : 'contrast(1.12) saturate(1.2) ') + (blur > 0.2 ? `blur(${blur}px)` : '') + (split > 1 ? ' url(#rgb)' : '');
@@ -157,11 +175,21 @@ const ShotView: React.FC<{sh: Shot; p: Props; idx: number}> = ({sh, p, idx}) => 
         <AbsoluteFill style={{filter: grade, transform: `scale(${1 + (p.fx === 'classic' ? 0.14 : 0.2) * (afterDrop ? Math.exp(-t / 3) : 0)})`}}>
           <Shot3D body={sh.td} kind={sh.k} d={sh.d} seed={idx} full={p.full} />
         </AbsoluteFill>
+      ) : sh.k === 'pair' && sh.img2 && FULL.v ? (
+        <AbsoluteFill style={{filter: grade}}>
+          <Starfield />
+          {[sh.img, sh.img2].map((im, k) => (
+            <div key={k} style={{position: 'absolute', left: k * 540, top: 820, width: 540, height: 900}}>
+              <div style={{position: 'absolute', top: 0, width: 540, textAlign: 'center', fontFamily: 'Anton', fontSize: 84, color: 'white', textShadow: '0 4px 0 #000, 0 0 20px #000'}}>{k ? sh.name2 : sh.name}</div>
+              <Media src={im} style={{position: 'absolute', top: 140, left: 10, width: 520, height: 700, objectFit: 'contain', mixBlendMode: 'screen', transform: `scale(${1 + 0.06 * pr})`}} />
+            </div>
+          ))}
+        </AbsoluteFill>
       ) : sh.k === 'pair' && sh.img2 ? (
         <AbsoluteFill style={{filter: grade}}>
           {[sh.img, sh.img2].map((im, k) => (
             <div key={k} style={{position: 'absolute', top: FULL.v ? k * 960 : BAR_Y + BAR_H + k * 620, height: FULL.v ? 960 : 620, width: 1080, overflow: 'hidden'}}>
-              <Media src={im} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${(1.05 + 0.15 * pr + (k ? 0 : 0.05)) * (FULL.v ? 1.6 : 1)})`}} />
+              <Media src={im} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${(1.05 + 0.15 * pr + (k ? 0 : 0.05)) * (FULL.v ? 1.3 : 1)})`}} />
               <div style={{position: 'absolute', top: FULL.v && !k ? 600 : 30, width: 1080, textAlign: 'center', fontFamily: 'Anton', fontSize: FULL.v ? 96 : 70, color: 'white', textShadow: '0 4px 0 #000, 0 0 20px #000'}}>{k ? sh.name2 : sh.name}</div>
             </div>
           ))}

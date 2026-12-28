@@ -162,8 +162,10 @@ def nasa_videos(body, want=2):
 
 def fetch(body, k, edit):
     """-> list of local file names (public/) for this body: moving clips first, then pictures."""
-    files = nasa_videos(body)
-    for i, (nid, url) in enumerate(nasa_images(body, 4, (edit.get("nasa") or {}).get(body))):
+    # 28 Dec Masab: the WHOLE planet/star must be on screen. NASA pictures are often close-ups or cut-off disks,
+    # so the full-screen punch edits use only our own whole-disk render (plus the 3D shots).
+    files = [] if edit.get("punch") else nasa_videos(body)
+    for i, (nid, url) in enumerate([] if edit.get("punch") else nasa_images(body, 4, (edit.get("nasa") or {}).get(body))):
         fn = f"img_{body}_{i}.jpg"
         try:
             raw = None

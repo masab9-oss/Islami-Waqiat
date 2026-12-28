@@ -117,18 +117,21 @@ const BlackHole: React.FC<{t: number}> = ({t}) => {
   );
 };
 
+// 28 Dec Masab: whole body on screen (r=2 sphere: 85% of the width at distance ~11); rings and disks need more room
+const FAR = (body: string) => (body === 'blackhole' ? 2.3 : body === 'saturn' ? 2.0 : 1);
+
 /** One 3D shot. kind: zoom = fly in, spin = orbit around, anything else = slow drift. */
 export const Shot3D: React.FC<{body: string; kind: string; d: number; seed: number; full?: boolean}> = ({body, kind, d, seed, full}) => {
   const f = useCurrentFrame();
   const pr = f / Math.max(1, d), t = f / 30;
   let cam: [number, number, number] = [0, 0, 9];
   // full screen (28 Dec): the camera ends close enough that the body fills the frame
-  if (kind === 'zoom') cam = full ? [0.4, 0.2, (body === 'blackhole' ? 9 : 5.2) - (body === 'blackhole' ? 3 : 1.4) * ease(pr)] : [0.6, 0.3, 26 - 13 * ease(pr)];
+  if (kind === 'zoom') cam = full ? [0.3, 0.1 + 0.1 * FAR(body), FAR(body) * (16 - 4.6 * ease(pr))] : [0.6, 0.3, 26 - 13 * ease(pr)];
   else if (kind === 'spin') {
-    const a = (seed % 2 ? 1 : -1) * (0.9 * pr) + 0.4;
-    const rr = full ? (body === 'blackhole' ? 6.5 : 4.4) : 12;
-    cam = [rr * Math.sin(a), full ? 0.6 : 1.6, rr * Math.cos(a)];
-  } else cam = full ? [0.2, 0.2, (body === 'blackhole' ? 6.5 : 4.5) - 0.5 * pr] : [0.2, 0.2, 11 - 1.2 * pr];
+    const a = full ? (seed % 2 ? 1 : -1) * 0.5 * pr - 0.15 : (seed % 2 ? 1 : -1) * (0.9 * pr) + 0.4;   // full: stay on the lit side
+    const rr = full ? FAR(body) * 11.4 : 12;
+    cam = [rr * Math.sin(a), full ? 0.5 : 1.6, rr * Math.cos(a)];
+  } else cam = full ? [0.2, 0.2, FAR(body) * (11.6 - 0.4 * pr)] : [0.2, 0.2, 11 - 1.2 * pr];
   return (
     <ThreeCanvas width={1080} height={1920} style={{position: 'absolute', top: 0, left: 0}} camera={{fov: 42, position: cam, near: 0.1, far: 400}}
       onCreated={({camera}) => camera.lookAt(0, 0, 0)}>
@@ -137,15 +140,16 @@ export const Shot3D: React.FC<{body: string; kind: string; d: number; seed: numb
       <ambientLight intensity={0.08} />
       <directionalLight position={[-6, 2, 5]} intensity={2.6} />
       <Stars />
-      {body === 'blackhole' ? <BlackHole t={t} /> : <Planet body={body} t={t} />}
+      <group position={[0, full ? -0.135 * FAR(body) * 11.6 : 0, 0]}>{body === 'blackhole' ? <BlackHole t={t} /> : <Planet body={body} t={t} />}</group>
     </ThreeCanvas>
   );
 };
 
-const CamRig: React.FC<{cam: [number, number, number]}> = ({cam}) => {
+const CamRig: React.FC<{cam: [number, number, number]; lift?: number}> = ({cam, lift = 0}) => {
   const {camera} = useThree();
   camera.position.set(...cam);
-  camera.lookAt(0, 0, 0);
+  // lift > 0 looks a bit above the body, so the body sits lower in the frame, under the big words
+  camera.lookAt(0, lift * Math.hypot(...cam), 0);
   return null;
 };
 
