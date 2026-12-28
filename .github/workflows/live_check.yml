@@ -11,10 +11,18 @@ jobs:
       - env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
           YT_REFRESH_ADALAT: ${{ secrets.YT_REFRESH_ADALAT }}
-          YT_REFRESH_USDIN: ${{ secrets.YT_REFRESH_USDIN }}
+          YT_REFRESH_ANIMAL: ${{ secrets.YT_REFRESH_ANIMAL }}
+          YT_REFRESH_DOG: ${{ secrets.YT_REFRESH_DOG }}
+          YT_REFRESH_HAIRAT: ${{ secrets.YT_REFRESH_HAIRAT }}
+          YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
           YT_REFRESH_KAHANI: ${{ secrets.YT_REFRESH_KAHANI }}
+          YT_REFRESH_PAWS: ${{ secrets.YT_REFRESH_PAWS }}
+          YT_REFRESH_PORTUGAL: ${{ secrets.YT_REFRESH_PORTUGAL }}
+          YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
+          YT_REFRESH_USDIN: ${{ secrets.YT_REFRESH_USDIN }}
+          YT_REFRESH_VEREDICTO: ${{ secrets.YT_REFRESH_VEREDICTO }}
+          YT_REFRESH_ZARA: ${{ secrets.YT_REFRESH_ZARA }}
         run: |
           pip install --quiet requests
           python3 live/check.py

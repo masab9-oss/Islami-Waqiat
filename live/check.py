@@ -14,12 +14,12 @@ def secs(d):
     return sum(int(x or 0) * k for x, k in zip(m.groups(), (86400, 3600, 60, 1))) if m else 0
 
 
-for ch in ("islami", "adalat", "usdin", "kahani"):
+for ch in [k[11:].lower() for k in sorted(os.environ) if k.startswith("YT_REFRESH_") and os.environ[k].strip()]:
     y.CUR[0] = ch
     if not y.direct(ch):
         print(ch, "apna token nahi"); continue
     c = get("channels", part="snippet,status,statistics,contentDetails", mine="true")["data"]["items"][0]
-    out = {"ch": ch, "id_ok": c["id"] == y.CHANNELS[ch], "title": c["snippet"]["title"],
+    out = {"ch": ch, "id_ok": c["id"] == y.CHANNELS.get(ch), "id": c["id"], "title": c["snippet"]["title"],
            "longUploads": c["status"].get("longUploadsStatus"), "subs": c["statistics"].get("subscriberCount")}
     r = get("liveBroadcasts", part="id,snippet,status", mine="true", maxResults=5)
     err = (r["data"].get("error") or {}).get("errors") if isinstance(r["data"], dict) else r["data"]
@@ -42,7 +42,7 @@ for ch in ("islami", "adalat", "usdin", "kahani"):
             if v["status"]["privacyStatus"] == "public":
                 pub += s
                 if s > 180 or ch != "islami":
-                    rows.append((v["id"], s, v["statistics"].get("viewCount"), v["snippet"]["title"][:50]))
+                    ch in ("adalat", "usdin", "kahani") and rows.append((v["id"], s, v["statistics"].get("viewCount"), v["snippet"]["title"][:50]))
     out["public_total_min"] = round(pub / 60, 1)
     print(json.dumps(out, ensure_ascii=False))
     for r in rows:
