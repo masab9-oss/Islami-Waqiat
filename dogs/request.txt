@@ -1,3 +1,1 @@
 verify lazysofa
-verify barber
-verify catdriver
