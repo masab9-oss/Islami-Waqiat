@@ -1,0 +1,162 @@
+{
+ "title": "Angoor Khatte Hain (asal kahani)",
+ "voice_style": "Read this Urdu story like a gripping, fun Pakistani storyteller on a viral reel: energetic natural pace, cheeky and funny for the monkeys and the crow, soft and emotional for the old gardener and his granddaughter, warm and proud at the end. Short natural pauses. Read the last line (subscribe and share with friends) warmly and clearly.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 100,
+ "cast": {
+  "lomdi": "a slim clever red fox with a bushy tail and bright eyes",
+  "baba": "a thin old South Asian gardener with a white beard, a simple kurta and a cloth turban",
+  "guriya": "a small South Asian village girl of 7 in a simple long frock and a dupatta, looking weak and ill",
+  "bandar": "a gang of cheeky brown monkeys",
+  "kawwa": "a grey-black crow"
+ },
+ "ambient": [
+  [
+   "birds",
+   0.05
+  ]
+ ],
+ "shots": [
+  {
+   "text": "لومڑی نے آخری چھلانگ لگائی، اور زور سے بولی، یہ انگور تو کھٹے ہیں! اور پورا جنگل ہنس پڑا۔",
+   "sfx": [
+    [
+     "whoosh",
+     0.4
+    ],
+    [
+     "boom",
+     0.4
+    ]
+   ],
+   "prompts": [
+    "{lomdi} leaping high toward a bunch of purple grapes hanging from a vine, dramatic low angle, golden afternoon",
+    "many jungle animals laughing and pointing at {lomdi}, very funny"
+   ]
+  },
+  {
+   "text": "سب کہتے ہیں، لومڑی ہار گئی، اس لیے انگوروں کو کھٹا کہا۔ پر کسی نے یہ نہیں پوچھا، کہ وہ اتنی زور سے کیوں چلائی؟",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ],
+   "prompt": "close-up of the face of {lomdi}, a secret clever look in her eyes, soft golden light"
+  },
+  {
+   "text": "وہ انگور کی بیل، بابا رحمت کی تھی۔ پورے سال میں، بس یہی ایک بیل پھل دیتی تھی۔",
+   "sfx": [],
+   "prompt": "{baba} gently touching a grape vine on an old wooden frame beside his small mud house, warm evening light"
+  },
+  {
+   "text": "اور اس بار، انگور بیچ کر، اسے اپنی پوتی گڑیا کی دوائی لانی تھی۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ],
+   "prompt": "{guriya} lying ill on a simple charpai bed inside a mud house, {baba} sitting beside her worried"
+  },
+  {
+   "text": "لومڑی نے جھاڑی کے پیچھے سے سنا، بابا گڑیا سے کہہ رہا تھا، بس دو دن اور بیٹا، انگور پک جائیں، پھر دوائی آئے گی۔",
+   "sfx": [],
+   "prompt": "{lomdi} hiding behind a bush listening carefully, the mud house window glowing behind her"
+  },
+  {
+   "text": "مگر درخت پر، بندروں کا پورا گروہ، اور ایک موٹا کوّا، انگوروں پر نظریں گاڑے بیٹھے تھے۔",
+   "sfx": [
+    [
+     "caw",
+     0.35
+    ]
+   ],
+   "prompt": "{bandar} sitting on a tree branch staring hungrily at the grapes with a fat {kawwa} beside them, licking lips, very funny"
+  },
+  {
+   "text": "لومڑی سمجھ گئی، کل صبح تک ایک دانہ نہیں بچے گا۔ لڑ نہیں سکتی تھی، تو اس نے دماغ لڑایا۔",
+   "sfx": [],
+   "prompt": "close-up of {lomdi} thinking hard with a clever grin, one paw on her chin, funny"
+  },
+  {
+   "text": "وہ سب کے سامنے، بار بار اچھلی، گری، اور ہر بار اور زور سے بولی، توبہ! اتنے کھٹے! دانت ہل گئے میرے!",
+   "sfx": [
+    [
+     "plop",
+     0.4
+    ],
+    [
+     "whoosh",
+     0.3
+    ]
+   ],
+   "prompts": [
+    "{lomdi} dramatically falling on the grass after a jump, holding her jaw, exaggerated sour face, very funny",
+    "{bandar} watching {lomdi} with shocked faces"
+   ]
+  },
+  {
+   "text": "بندروں نے ایک دوسرے کو دیکھا۔ سب سے بڑا بندر بولا، کھٹے انگور کے لیے، کون پیٹ خراب کرے؟ اور سارا گروہ، دوسرے درخت پر چلا گیا۔",
+   "sfx": [
+    [
+     "flap",
+     0.3
+    ]
+   ],
+   "prompt": "the biggest monkey of {bandar} waving his hand in disgust and leading the gang away to another tree, very funny"
+  },
+  {
+   "text": "کوّا تھوڑا ضدی تھا۔ اس نے ایک دانہ چکھا، اور لومڑی نے، اس سے بھی برا منہ بنا دیا۔ کوّا گھبرا کر، دانہ تھوک کر اڑ گیا۔",
+   "sfx": [
+    [
+     "caw",
+     0.4
+    ],
+    [
+     "flap",
+     0.4
+    ]
+   ],
+   "prompt": "{kawwa} spitting out a grape in panic and flying away, {lomdi} making a hilariously sour face, very funny"
+  },
+  {
+   "text": "دو دن بعد، انگور پک گئے۔ بابا نے پوری ٹوکری بازار میں بیچی، اور گڑیا کی دوائی لے آیا۔",
+   "sfx": [
+    [
+     "win",
+     0.3
+    ]
+   ],
+   "prompt": "{baba} smiling at a busy South Asian village market stall with a basket of purple grapes, buyers in kurtas around him"
+  },
+  {
+   "text": "گڑیا ٹھیک ہو گئی۔ اور اگلی صبح، لومڑی کی کچھار کے باہر، انگوروں کا ایک گچھا رکھا تھا، ساتھ میں گڑیا کا بنایا ہوا، ایک چھوٹا سا پھول۔",
+   "sfx": [
+    [
+     "birds",
+     0.15
+    ]
+   ],
+   "prompts": [
+    "{guriya} healthy and smiling, playing in the courtyard",
+    "a bunch of purple grapes and a small paper flower placed outside a fox den at sunrise"
+   ]
+  },
+  {
+   "text": "لومڑی نے پہلا دانہ کھایا، اور مسکرا کر بولی، جنگل کے سب سے میٹھے انگور۔ مگر یہ بات، اس نے کسی کو نہیں بتائی۔",
+   "sfx": [],
+   "prompt": "{lomdi} eating a grape with closed eyes and a happy smile at sunrise, peaceful, funny and sweet"
+  },
+  {
+   "text": "کبھی کبھی جسے دنیا ہارا ہوا سمجھ کر ہنستی ہے، وہ چپکے سے کسی کی امید بچا رہا ہوتا ہے۔ ایسی ہی اصل کہانیاں سننے کے لیے، چینل کو سبسکرائب کریں، اور اپنے دوستوں کے ساتھ شیئر کریں۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.15
+    ]
+   ],
+   "prompt": "{lomdi} sitting on a hill at sunset looking at the small mud house where {baba} and {guriya} wave, warm emotional light"
+  }
+ ]
+}

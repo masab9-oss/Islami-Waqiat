@@ -1,0 +1,163 @@
+{
+ "title": "Sher aur Chuha (asal kahani)",
+ "voice_style": "Read this Urdu story like a gripping, fun Pakistani storyteller on a viral reel: energetic natural pace, big proud and funny for the lion, quick and cheeky for the little mouse, tense for the hunters' net, warm and emotional at the end. Short natural pauses. Read the last line (subscribe and share with friends) warmly and clearly.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 100,
+ "cast": {
+  "sher": "a big proud lion with a golden mane",
+  "chuha": "a tiny brown mouse with big ears and a clever smile",
+  "bachay": "two small playful lion cubs",
+  "shikari": "two South Asian hunters in plain kurtas and turbans"
+ },
+ "ambient": [
+  [
+   "crickets",
+   0.04
+  ]
+ ],
+ "shots": [
+  {
+   "text": "جنگل کا بادشاہ، جال میں پھنسا دھاڑ رہا تھا۔ اور اسے بچانے آیا، ایک چھوٹا سا چوہا۔",
+   "sfx": [
+    [
+     "boom",
+     0.5
+    ],
+    [
+     "run",
+     0.3
+    ]
+   ],
+   "prompts": [
+    "{sher} trapped in a thick rope net in a dark jungle at night, roaring, dramatic",
+    "{chuha} running toward the net through tall grass in moonlight"
+   ]
+  },
+  {
+   "text": "سب کہتے ہیں، شیر نے رحم دل ہو کر چوہے کو چھوڑا تھا، اس لیے چوہے نے احسان اتارا۔ پر کسی نے یہ نہیں پوچھا، کہ شیر نے اسے کھایا کیوں نہیں؟",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ],
+   "prompt": "close-up of the face of {sher} looking down thoughtfully, soft golden light"
+  },
+  {
+   "text": "اصل بات یہ تھی، کہ جب شیر نے چوہے کو پنجے میں پکڑا، تو چوہا بولا، حضور، کھانے سے پہلے، ایک لطیفہ سن لیں۔",
+   "sfx": [],
+   "prompt": "{sher} holding {chuha} by the tail in his big paw, {chuha} raising one finger to tell a joke, very funny"
+  },
+  {
+   "text": "لطیفہ اتنا مزے کا تھا، کہ شیر ہنستے ہنستے زمین پر لوٹ پوٹ ہو گیا۔ اور چوہا، موقع دیکھ کر، غائب!",
+   "sfx": [
+    [
+     "run",
+     0.3
+    ]
+   ],
+   "prompt": "{sher} rolling on the ground laughing with tears in his eyes while {chuha} tiptoes away, very funny"
+  },
+  {
+   "text": "پھر ایک رات، شکاریوں کا جال گرا، اور شیر پھنس گیا۔ جتنا زور لگایا، رسیاں اتنی کستی گئیں۔",
+   "sfx": [
+    [
+     "whoosh",
+     0.4
+    ],
+    [
+     "boom",
+     0.4
+    ]
+   ],
+   "prompts": [
+    "{shikari} hiding behind trees pulling a rope, a big net falling from above at night",
+    "{sher} struggling inside the net, ropes tightening, dramatic"
+   ]
+  },
+  {
+   "text": "چوہے نے دھاڑ سنی، اور دوڑا۔ ساری رات، وہ ایک ایک رسی کترتا رہا، دانت دکھ گئے، مگر رکا نہیں۔",
+   "sfx": [
+    [
+     "run",
+     0.3
+    ],
+    [
+     "heartbeat",
+     0.3
+    ]
+   ],
+   "prompts": [
+    "{chuha} gnawing a thick rope with determination, moonlight, close-up",
+    "{chuha} tired with sore teeth, still chewing the net, dramatic night"
+   ]
+  },
+  {
+   "text": "صبح سے پہلے، آخری رسی ٹوٹی، اور شیر آزاد ہو کر، جنگل میں غائب ہو گیا۔ شکاری آئے، تو جال خالی تھا۔",
+   "sfx": [
+    [
+     "boom",
+     0.4
+    ],
+    [
+     "win",
+     0.3
+    ]
+   ],
+   "prompts": [
+    "{sher} bursting free from the torn net at dawn",
+    "{shikari} staring at an empty torn net with shocked faces, very funny"
+   ]
+  },
+  {
+   "text": "اب مزے کی بات سنیں۔ اگلے دن شیر نے، پورے جنگل کو جمع کیا، اور سینہ پھلا کر بولا، میں نے جال، اپنے زور سے پھاڑا!",
+   "sfx": [],
+   "prompt": "{sher} standing proudly on a big rock with his chest puffed out, many jungle animals listening, funny"
+  },
+  {
+   "text": "چوہا پیچھے کھڑا تھا، دانتوں پر ہاتھ رکھے۔ کسی نے اس کی طرف دیکھا بھی نہیں۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ],
+   "prompt": "{chuha} standing alone at the back of the crowd, holding his sore teeth, sad and funny"
+  },
+  {
+   "text": "مگر شیر کے بچے، رسی کے ٹکڑے لے آئے، اور بولے، ابو، ان پر تو، چھوٹے چھوٹے دانتوں کے نشان ہیں!",
+   "sfx": [],
+   "prompt": "{bachay} holding up chewed rope pieces in front of {sher}, curious faces, very funny"
+  },
+  {
+   "text": "شیر کا منہ لال ہو گیا۔ پورا جنگل چپ۔ پھر شیر چٹان سے اترا، اور سب کے سامنے، چوہے کو اپنے سر پر بٹھا لیا۔",
+   "sfx": [
+    [
+     "win",
+     0.35
+    ]
+   ],
+   "prompt": "{sher} lifting {chuha} onto his head in front of all the jungle animals, everyone surprised, warm light"
+  },
+  {
+   "text": "بولا، جال میں نے نہیں، اس نے کاٹا تھا۔ آج سے یہ، جنگل کا وزیر ہے!",
+   "sfx": [],
+   "prompt": "{chuha} sitting proudly on the head of {sher} wearing a tiny leaf crown, animals cheering, very funny"
+  },
+  {
+   "text": "اور وزیر صاحب کا پہلا حکم کیا تھا؟ ہر جمعہ، شیر کو ایک نیا لطیفہ سننا پڑے گا۔",
+   "sfx": [],
+   "prompt": "{chuha} telling a joke to {sher} and {bachay}, all of them laughing under a big tree, very funny"
+  },
+  {
+   "text": "چھوٹے کا احسان چھپاؤ گے، تو بڑے نہیں بنو گے۔ مان لو گے، تو بادشاہ بنو گے۔ ایسی ہی اصل کہانیاں سننے کے لیے، چینل کو سبسکرائب کریں، اور اپنے دوستوں کے ساتھ شیئر کریں۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.15
+    ]
+   ],
+   "prompt": "{sher} and {chuha} sitting together on a rock at sunset looking over the jungle, peaceful and emotional"
+  }
+ ]
+}

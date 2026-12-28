@@ -1,0 +1,134 @@
+{
+ "title": "Nasruddin ki Degchi (asal kahani)",
+ "voice_style": "Read this Urdu story like a gripping, fun Pakistani storyteller on a viral reel: energetic natural pace, greedy and sly for the rich merchant, witty and deadpan funny for Nasruddin, soft and emotional for the poor widow, warm at the end. Short natural pauses. Read the last line (subscribe and share with friends) warmly and clearly.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 100,
+ "cast": {
+  "nasruddin": "a cheerful old South Asian folk storyteller with a grey beard, a big round turban, a simple long coat and a twinkle in his eye",
+  "seth": "a fat greedy South Asian merchant with a curled moustache, rings on his fingers and a silk waistcoat",
+  "bewa": "a poor elderly South Asian widow fully covered in a plain shawl",
+  "beti": "the widow's young daughter fully covered in a simple dupatta"
+ },
+ "ambient": [
+  [
+   "drone",
+   0.04
+  ]
+ ],
+ "shots": [
+  {
+   "text": "سیٹھ چلایا، دیگ کیسے مر سکتی ہے؟ نصیر الدین بولا، جب بچہ دے سکتی ہے، تو مر کیوں نہیں سکتی؟",
+   "sfx": [
+    [
+     "boom",
+     0.45
+    ]
+   ],
+   "prompts": [
+    "{seth} shouting in shock in a busy old South Asian bazaar, very funny",
+    "{nasruddin} calmly smiling with folded hands, crowd laughing"
+   ]
+  },
+  {
+   "text": "سب کو یہ لطیفہ یاد ہے۔ پر کسی نے یہ نہیں پوچھا، کہ نصیر الدین نے، اتنی بڑی دیگ، مانگی ہی کیوں تھی؟",
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ],
+   "prompt": "close-up of the face of {nasruddin}, a quiet serious look behind his smile, soft light"
+  },
+  {
+   "text": "اصل بات یہ تھی، کہ وہ پیتل کی بڑی دیگ، سیٹھ کی تھی ہی نہیں۔",
+   "sfx": [],
+   "prompt": "a big shiny brass cooking pot in a rich merchant's storeroom full of goods"
+  },
+  {
+   "text": "وہ ایک غریب بیوہ کی تھی۔ قرض کے بدلے، سیٹھ اسے زبردستی اٹھا لایا تھا۔ اور اگلے ہفتے، بیوہ کی بیٹی کی شادی تھی۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.25
+    ]
+   ],
+   "prompts": [
+    "{seth} carrying away a big brass pot from a poor mud house while {bewa} begs at the door",
+    "{bewa} and {beti} sitting sadly in their empty courtyard"
+   ]
+  },
+  {
+   "text": "نصیر الدین سیٹھ کے پاس گیا، اور بولا، ذرا اپنی دیگ ادھار دو، کھانا پکانا ہے۔",
+   "sfx": [],
+   "prompt": "{nasruddin} politely asking {seth} at his shop, {seth} looking suspicious"
+  },
+  {
+   "text": "اگلے دن، دیگ واپس کی، اور ساتھ ایک چھوٹی سی پتیلی بھی۔ بولا، مبارک ہو، آپ کی دیگ نے بچہ دیا ہے۔",
+   "sfx": [
+    [
+     "plop",
+     0.3
+    ]
+   ],
+   "prompt": "{nasruddin} handing back the big brass pot with a tiny pot beside it, {seth} staring, very funny"
+  },
+  {
+   "text": "لالچی سیٹھ کی آنکھیں چمک اٹھیں۔ اس نے سوچا، بیوقوف ہے، اور پتیلی جھٹ سے رکھ لی۔",
+   "sfx": [],
+   "prompt": "{seth} grinning greedily and hugging the tiny pot, eyes shining, very funny"
+  },
+  {
+   "text": "ایک ہفتے بعد، نصیر الدین پھر آیا۔ اس بار سیٹھ نے، خود دیگ آگے کر دی۔ شاید پھر بچہ ہو جائے!",
+   "sfx": [],
+   "prompt": "{seth} eagerly pushing the big brass pot into the hands of {nasruddin}, rubbing his hands, very funny"
+  },
+  {
+   "text": "دن گزرے، دیگ واپس نہیں آئی۔ سیٹھ دروازے پر پہنچا۔ نصیر الدین نے سر جھکا کر کہا، بڑا افسوس ہے، آپ کی دیگ، فوت ہو گئی۔",
+   "sfx": [],
+   "prompt": "{nasruddin} at his door with a fake sad face and a hand on his heart, {seth} in disbelief, very funny"
+  },
+  {
+   "text": "بازار میں سب ہنسے۔ مگر کسی نے یہ نہیں دیکھا، کہ اسی رات، وہ دیگ، بیوہ کے آنگن میں چولہے پر چڑھی تھی۔",
+   "sfx": [
+    [
+     "crickets",
+     0.15
+    ]
+   ],
+   "prompt": "the big brass pot cooking on a clay stove in the poor widow's courtyard at night, lantern light, warm"
+  },
+  {
+   "text": "بیٹی کی شادی ہوئی۔ اسی دیگ میں پلاؤ پکا، اور پورے محلے نے کھایا۔ سب سے آگے بیٹھا تھا، نصیر الدین۔",
+   "sfx": [
+    [
+     "win",
+     0.35
+    ]
+   ],
+   "prompts": [
+    "a simple joyful South Asian village wedding, people in kurtas eating pulao together, lanterns",
+    "{nasruddin} happily eating pulao at the front, very funny"
+   ]
+  },
+  {
+   "text": "سیٹھ قاضی کے پاس گیا، تو قاضی نے پوچھا، بچہ رکھ لیا تھا نا؟ تو موت بھی ماننی پڑے گی۔",
+   "sfx": [],
+   "prompt": "an old judge in a turban smiling and pointing at {seth}, who holds the tiny pot, people laughing, very funny"
+  },
+  {
+   "text": "اور سیٹھ؟ وہ آج بھی، اپنی چھوٹی پتیلی کو دیکھ کر، انتظار کرتا ہے، کہ یہ کب بڑی ہو گی۔",
+   "sfx": [],
+   "prompt": "{seth} sitting alone staring hopefully at the tiny pot on his table, very funny"
+  },
+  {
+   "text": "جو لالچ میں جھوٹ مان لے، اسے سچ بھی ماننا پڑتا ہے۔ اور عقل وہی ہے، جو کسی کمزور کا حق لوٹا دے۔ ایسی ہی اصل کہانیاں سننے کے لیے، چینل کو سبسکرائب کریں، اور اپنے دوستوں کے ساتھ شیئر کریں۔",
+   "sfx": [
+    [
+     "heartbeat",
+     0.15
+    ]
+   ],
+   "prompt": "{bewa} and {beti} smiling at their door at sunrise with the brass pot, {nasruddin} walking away with a wave, emotional"
+  }
+ ]
+}
