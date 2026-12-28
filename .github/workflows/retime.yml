@@ -1,0 +1,24 @@
+name: Move scheduled posts to audience time
+on:
+  workflow_dispatch:
+    inputs:
+      yt_ch: {description: "hairat / animal / space (empty = none)", default: ""}
+      yt_pairs: {description: "VIDEOID=2026-12-28T15:30:00Z ...", default: ""}
+      fb_pairs: {description: "Islamic Waqiat FB id=time ...", default: ""}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_HAIRAT: ${{ secrets.YT_REFRESH_HAIRAT }}
+          YT_REFRESH_ANIMAL: ${{ secrets.YT_REFRESH_ANIMAL }}
+          YT_REFRESH_SPACE: ${{ secrets.YT_REFRESH_SPACE }}
+        run: |
+          pip install --quiet requests
+          [ -z "${{ inputs.yt_ch }}" ] || python3 -B yt_reslot.py ${{ inputs.yt_ch }} ${{ inputs.yt_pairs }}
+          [ -z "${{ inputs.fb_pairs }}" ] || python3 -B fb_retime.py ${{ inputs.fb_pairs }}
