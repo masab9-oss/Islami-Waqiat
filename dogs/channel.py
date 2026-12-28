@@ -19,7 +19,7 @@ def own(change=False):
     if not Y.direct("paws"):
         raise SystemExit("YT_REFRESH_PAWS missing or not working")
     c = call("GET", "/youtube/v3/channels", part="snippet,brandingSettings,status,statistics", mine="true")["data"]["items"][0]
-    print("CHANNEL", c["id"], "|", c["snippet"]["title"], "|", c["snippet"].get("customUrl"), "| videos", c["statistics"].get("videoCount"))
+    print("KIDS", c["status"].get("selfDeclaredMadeForKids"), c["status"].get("madeForKids")); print("CHANNEL", c["id"], "|", c["snippet"]["title"], "|", c["snippet"].get("customUrl"), "| videos", c["statistics"].get("videoCount"))
     if change:
         p = D + "/id.txt"
         if not os.path.exists(p) or open(p).read().strip() != c["id"]:
@@ -34,6 +34,7 @@ def done():
 
 def verify(vid):
     v = call("GET", "/youtube/v3/videos", part="snippet,status,contentDetails", id=vid)["data"]["items"][0]; s, t = v["snippet"], v["status"]
+    print("RAW", json.dumps(t), s.get("tags"), "HASHTAGS" , "#funnydogs" in s["description"])
     print("VERIFY", s["channelTitle"], "|", s["title"], "|", s.get("defaultLanguage"), s.get("defaultAudioLanguage"), "|", t["privacyStatus"], t.get("publishAt"),
           t.get("uploadStatus"), "| kids", t.get("madeForKids"), "| AI label", t.get("containsSyntheticMedia"), "| tags", len(s.get("tags", [])), v["contentDetails"]["duration"])
 
