@@ -1,6 +1,46 @@
 {
-"serra": ["Category:Aguiar da Beira", "Aguiar da Beira", "Caldas da Cavaca", "Candal São Pedro do Sul", "Serra da Arada", "Serra da Lapa Sernancelhe", "Serra da Freita estrada"],
-"arouca": ["Category:Arouca", "Arouca vila", "Moldes Arouca", "Arouca noite", "Serra da Freita"],
-"vreal": ["Vila Real Portugal aldeia", "Constantim Vila Real", "Sabrosa Portugal", "Vale de Nogueiras", "Category:Sabrosa", "Rio Douro Pinhão", "Trás-os-Montes estrada"],
-"justica": ["Guarda Nacional Republicana carro", "Category:Vehicles of the Guarda Nacional Republicana", "Polícia Judiciária sede", "Tribunal da Guarda", "Guarda Portugal cidade", "Supremo Tribunal de Justiça Lisboa", "Tribunal da Relação de Coimbra", "Palácio da Justiça Coimbra", "Montalegre vila", "Salamanca noche"]
+ "notas": [
+  "Vasco da Gama 500 escudos",
+  "500 escudos nota 1922",
+  "Portuguese escudo banknote 1920s",
+  "Alves dos Reis",
+  "Alves Reis",
+  "Banco Angola e Metrópole",
+  "Banco de Portugal nota escudos",
+  "Waterlow and Sons"
+ ],
+ "lisboa": [
+  "Banco de Portugal Lisboa",
+  "Rua do Comércio Lisboa",
+  "Lisboa 1925",
+  "Baixa Lisboa 1920s",
+  "Terreiro do Paço 1920",
+  "Palácio do Menino de Ouro",
+  "British Council Lisboa Príncipe Real",
+  "Rossio Lisboa 1920",
+  "Penitenciária de Lisboa",
+  "Joshua Benoliel Lisboa"
+ ],
+ "porto": [
+  "Porto 1920s",
+  "Porto Avenida dos Aliados 1925",
+  "Porto Praça da Liberdade antiga",
+  "Cadeia da Relação Porto",
+  "Banco de Portugal Porto",
+  "Rua das Flores Porto",
+  "O Século jornal Lisboa edifício",
+  "Golpe de 28 de Maio de 1926"
+ ],
+ "mundo": [
+  "Luanda 1920",
+  "Luanda postcard Angola railway",
+  "Caminho de Ferro de Ambaca",
+  "The Ritz Hotel London",
+  "London 1925 street",
+  "The Hague 1920",
+  "House of Lords chamber",
+  "Royal Courts of Justice London",
+  "Woermann Linie steamship",
+  "William Waterlow Lord Mayor"
+ ]
 }
