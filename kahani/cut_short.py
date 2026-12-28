@@ -44,7 +44,24 @@ def hook_png(text, w, h, path):
     im.save(path)
 
 
+def snap(v, t, win=1.2):
+    """move a cut to the quietest 0.1 s spot near t, so no word is cut in half"""
+    import numpy as np
+    a = max(0.0, float(t) - win)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(a), "-t", str(2 * win), "-i", v, "-ac", "1", "-ar", "8000",
+                          "-f", "s16le", "-"], capture_output=True).stdout
+    x = np.frombuffer(raw, np.int16).astype(np.float32)
+    n = 800
+    rms = [float(np.sqrt(np.mean(x[i:i + n] ** 2))) for i in range(0, len(x) - n, n)]
+    if not rms:
+        return float(t)
+    i = int(np.argmin(rms))
+    print("snap", t, "->", round(a + i * 0.1 + 0.05, 2), "rms", [round(r) for r in rms])
+    return a + i * 0.1 + 0.05
+
+
 def make(v, start, end, hook, out):
+    start = str(round(snap(v, start), 2))
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of", "csv=p=0", v], capture_output=True, text=True)
     w, h = map(int, r.stdout.strip().split(","))
     hook_png(hook, w, h, "/tmp/hook.png")
