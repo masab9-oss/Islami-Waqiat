@@ -91,6 +91,13 @@ jobs:
             FACTS_DIR=spacefacts python animalfacts/make.py ${{ inputs.n }}
           fi
 
+      - name: Rules check before upload (Masab 28 Dec, cosmic-rules)
+        if: steps.gate.outputs.skip != '1' && inputs.n == ''
+        run: |
+          # whole planet, no black bars, name + number on frame 1, fact text every moment, last frame = first,
+          # 2-3 hashtags + keywords, no near-duplicate topic. Fails = no upload + Telegram alert.
+          python3 spacefacts/remo/qa.py
+
       - name: Upload to YouTube right away (Animal Facts)
         if: steps.gate.outputs.skip != '1'
         id: yt
@@ -150,9 +157,9 @@ jobs:
             git add uploaded.json
           fi
           # fact counts as used only after it is on YouTube (failed upload = same fact next time)
-          if [ -n "${{ steps.yt.outputs.video_id }}" ]; then git add spacefacts/used.json; git add spacefacts/edits_used.json spacefacts/edits3_used.json spacefacts/edits_recent.json spacefacts/loops_used.json 2>/dev/null || true; date +%s > spacefacts/last_upload.txt; git add spacefacts/last_upload.txt; [ -z "${{ steps.gate.outputs.slot }}" ] || python3 next_slot.py --ch space --take "${{ steps.gate.outputs.slot }}" "${{ steps.yt.outputs.video_id }}"; git add spacefacts/slots.json 2>/dev/null || true; fi
+          if [ -n "${{ steps.yt.outputs.video_id }}" ]; then git add spacefacts/used.json; git add spacefacts/edits_used.json spacefacts/edits3_used.json spacefacts/edits_recent.json spacefacts/loops_used.json spacefacts/qa_titles.json 2>/dev/null || true; date +%s > spacefacts/last_upload.txt; git add spacefacts/last_upload.txt; [ -z "${{ steps.gate.outputs.slot }}" ] || python3 next_slot.py --ch space --take "${{ steps.gate.outputs.slot }}" "${{ steps.yt.outputs.video_id }}"; git add spacefacts/slots.json 2>/dev/null || true; fi
           N=$(python3 -c "import json;print(json.load(open('spacefacts/used.json'))[-1])")
-          mkdir -p /tmp/keep && cp spacefacts/edits_used.json spacefacts/edits3_used.json spacefacts/edits_recent.json spacefacts/loops_used.json /tmp/keep/ 2>/dev/null || true
+          mkdir -p /tmp/keep && cp spacefacts/edits_used.json spacefacts/edits3_used.json spacefacts/edits_recent.json spacefacts/loops_used.json spacefacts/qa_titles.json /tmp/keep/ 2>/dev/null || true
           git commit -m "used topic" || true
           # another workflow may have changed used.json meanwhile: never fail after a good upload, merge instead
           for i in 1 2 3 4; do
@@ -165,9 +172,9 @@ jobs:
               date +%s > spacefacts/last_upload.txt
               [ -z "${{ steps.gate.outputs.slot }}" ] || python3 next_slot.py --ch space --take "${{ steps.gate.outputs.slot }}" "${{ steps.yt.outputs.video_id }}"; git add spacefacts/slots.json 2>/dev/null || true
               # 19 Dec: reset ne edits3_used.json se apna edit mita diya tha -> same edit (103) do baar bana. Ab merge.
-              for f in edits_used.json edits3_used.json loops_used.json; do [ -f /tmp/keep/$f ] && python3 -c "import json,sys,os;p='spacefacts/'+sys.argv[1];x=json.load(open(p)) if os.path.exists(p) else [];y=json.load(open('/tmp/keep/'+sys.argv[1]));json.dump(x+[v for v in y if v not in x],open(p,'w'))" $f; done
+              for f in edits_used.json edits3_used.json loops_used.json qa_titles.json; do [ -f /tmp/keep/$f ] && python3 -c "import json,sys,os;p='spacefacts/'+sys.argv[1];x=json.load(open(p)) if os.path.exists(p) else [];y=json.load(open('/tmp/keep/'+sys.argv[1]));json.dump(x+[v for v in y if v not in x],open(p,'w'))" $f; done
               [ -f /tmp/keep/edits_recent.json ] && cp /tmp/keep/edits_recent.json spacefacts/ || true   # 20 Dec: variety planet history
-              git add spacefacts/used.json spacefacts/last_upload.txt uploaded.json; git add spacefacts/edits_used.json spacefacts/edits3_used.json spacefacts/edits_recent.json spacefacts/loops_used.json 2>/dev/null || true
+              git add spacefacts/used.json spacefacts/last_upload.txt uploaded.json; git add spacefacts/edits_used.json spacefacts/edits3_used.json spacefacts/edits_recent.json spacefacts/loops_used.json spacefacts/qa_titles.json 2>/dev/null || true
               git commit -m "used topic" || true
             fi
             sleep $((i*5))
@@ -211,4 +218,4 @@ jobs:
           [ -n "$TELEGRAM_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
           curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-            --data-urlencode "text=❌ Cosmic Fact Zone Short nahi bana. Details: ${RUN_URL}"
+            --data-urlencode "text=❌ Cosmic Fact Zone Short nahi bana. $( [ -f spacefacts/out/qa_fail.txt ] && printf 'Rules check fail, upload nahi hua:\n%s\n' "$(cat spacefacts/out/qa_fail.txt)" )Details: ${RUN_URL}"
