@@ -148,7 +148,7 @@ export const Lines: React.FC<{lines: string[]; cap: number; top: number; f0: num
       if (df < 0) return null;
       const sp = f0 === 0 && st === 0 ? 1 : spring({frame: df, fps: 30, config: {damping: 13, stiffness: 220}});
       return <div key={i} style={{fontFamily: 'Anton', fontSize: fit(l, i === 0 && first ? cap * 1.1 : cap), lineHeight: 1.08, whiteSpace: 'nowrap', letterSpacing: 1,
-        transform: `scale(${interpolate(sp, [0, 1], [1.7, 1])})`, opacity: Math.min(1, sp * 2), ...STROKE}}>
+        transform: `scale(${interpolate(sp, [0, 1], [1.35, 1])})`, opacity: Math.min(1, sp * 2), ...STROKE}}>
         <Rich text={l} base={i === 0 && first ? first : color} /></div>;
     })}
   </div>
