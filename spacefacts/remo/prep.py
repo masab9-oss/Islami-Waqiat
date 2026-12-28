@@ -354,6 +354,9 @@ def main():
             # Masab 22 Dec: real 3D (Remotion Three) for the fly-in / orbit shots of bodies we can model
             if k in ("zoom", "spin") and a[0] in HAS_3D and not os.environ.get("NO_3D"):
                 sh["td"] = a[0]
+        if edit.get("punch") and k in ("zoom", "close", "spin", "pair", "warp"):
+            # 28 Dec Masab: never an empty moment, the fact stays on screen while the planet moves
+            sh["lines"] = edit["info"][:2]
         shots.append(sh)
     if edit.get("series"):   # big "PART N" badge + the end card points to the next part
         for sh in shots:

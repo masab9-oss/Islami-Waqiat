@@ -242,6 +242,7 @@ const ShotView: React.FC<{sh: Shot; p: Props; idx: number}> = ({sh, p, idx}) => 
             </div>
           )}
           {sh.k === 'info' && <Lines lines={sh.lines ?? []} cap={118} top={270} f0={-1} f={t - 1} each={Math.max(5, Math.round(p.beat))} first={YEL} />}
+          {['zoom', 'close', 'spin', 'pair', 'warp'].includes(sh.k) && <Lines lines={sh.lines ?? []} cap={118} top={270} f0={0} f={t} first={YEL} />}
           {sh.k === 'q' && <Lines lines={sh.lines ?? []} cap={130} top={290} f0={-1} f={t - 1} each={6} />}
         </>
       ) : <Bar l1={barL[0]} l2={barL[1]} pop={pop} />}
