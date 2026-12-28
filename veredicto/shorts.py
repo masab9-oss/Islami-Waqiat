@@ -32,7 +32,7 @@ def words(text, wav):
 
 
 def base(name):
-    p = f"{D}/assets/{SRC}/{name}.jpg"; im = Image.open(p).convert("RGB"); r = (PH * 1.12) / im.height
+    p = f"{D}/pics/{name[4:]}.jpg" if name.startswith("pic_") else f"{D}/assets/{SRC}/{name}.jpg"; im = Image.open(p).convert("RGB"); r = (PH * 1.12) / im.height
     if im.width * r < W * 1.12:
         r = W * 1.12 / im.width
     big = np.asarray(im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS))
@@ -44,6 +44,8 @@ def base(name):
 def credit(name):
     if name.startswith("ai_"):
         return "Reconstituição criada com IA"
+    if name.startswith("pic_"):                               # drawn by us, kept in pics/
+        return "Ilustração, não é uma nota real"
     s, n = name.rsplit("_", 1); x = json.load(open(f"{D}/probe/{s}.json"))[int(n)]; return f"Foto: {re.sub(r'\s+', ' ', x['by'])[:36] or 'autor desconhecido'} · Commons · {x['lic']}"
 
 

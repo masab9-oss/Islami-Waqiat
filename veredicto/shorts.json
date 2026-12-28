@@ -27,5 +27,32 @@
   "hook": "Escondeu-se 28 dias.\nDepois chamou a televisão.",
   "title": "Fugiu 28 dias em Portugal. Depois chamou a televisão | Caso Pedro Dias, Arouca",
   "at": "2026-12-28T21:00:00Z"
+ },
+ "reis1": {
+  "from": "reis",
+  "cut": [
+   [
+    0,
+    "",
+    ""
+   ],
+   [
+    2,
+    "As duas foram",
+    ""
+   ]
+  ],
+  "v": [
+   "pic_reis_notas",
+   "ai_lupa",
+   "ai_prensa",
+   "ai_fachada",
+   "ai_cela",
+   "ai_sombra",
+   "ai_sombra"
+  ],
+  "hook": "Duas notas verdadeiras.\nO mesmo número.",
+  "title": "Duas notas verdadeiras com o mesmo número | Banco de Portugal, Alves dos Reis",
+  "at": "2026-12-31T21:00:00Z"
  }
 }
