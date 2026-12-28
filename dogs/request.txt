@@ -1,3 +1,1 @@
-hold lazysofa
-upload lazysofa 2027-01-01T00:00:00Z
-label lazysofa
+verify lazysofa
