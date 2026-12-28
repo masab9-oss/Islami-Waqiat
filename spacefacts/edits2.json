@@ -2468,5 +2468,556 @@
    "OVER 1,000x WIDER THAN THE SUN",
    "[WOULD SWALLOW EARTH'S ORBIT] ☠️"
   ]
+ },
+ {
+  "n": 301,
+  "punch": true,
+  "fx": "classic",
+  "title": "A day here ends in 10 hours 😳 #space #shorts",
+  "tags": [
+   "jupiter",
+   "jupiter day length",
+   "shortest day",
+   "shortest day of any planet",
+   "planet facts",
+   "solar system",
+   "space facts",
+   "astronomy"
+  ],
+  "desc": "Jupiter has the shortest day of any planet: it spins once in about 9.9 hours. Jupiter is the largest planet in the solar system, but one day there is shorter than half a day on Earth.",
+  "source": "https://science.nasa.gov/jupiter/jupiter-facts/",
+  "hook": [
+   "YOUR DAY ENDS",
+   "IN {10 HOURS}"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "My day is 24 hours."
+   ],
+   [
+    "jupiter",
+    "Jupiter",
+    "Mine is already over."
+   ],
+   [
+    "earth",
+    "Earth",
+    "Wait... what?"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "Jupiter spins too fast",
+   "jupiter"
+  ],
+  "main": [
+   "jupiter"
+  ],
+  "info": [
+   "JUPITER",
+   "ONE DAY: {9.9 HOURS}",
+   "THE SHORTEST DAY OF ANY PLANET"
+  ],
+  "q": [
+   "COULD YOU LIVE WITH",
+   "A {10-HOUR} DAY?"
+  ]
+ },
+ {
+  "n": 302,
+  "punch": true,
+  "fx": "stages",
+  "title": "You are moving at 107,000 km/h 🤯 #space #shorts",
+  "tags": [
+   "how fast is earth moving",
+   "earth speed",
+   "earth orbit speed",
+   "earth around the sun",
+   "space facts",
+   "solar system",
+   "astronomy"
+  ],
+  "desc": "How fast is Earth moving? Earth travels around the Sun at an average speed of about 107,000 km/h (about 30 km per second). You are moving with it right now and feel nothing.",
+  "source": "https://imagine.gsfc.nasa.gov/ask_astro/earth.html",
+  "hook": [
+   "YOU ARE MOVING",
+   "{RIGHT NOW}"
+  ],
+  "chat": [
+   [
+    "earth",
+    "You",
+    "I am sitting still."
+   ],
+   [
+    "earth",
+    "Earth",
+    "No. Hold on."
+   ],
+   [
+    "earth",
+    "You",
+    "How fast?"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "Earth is racing through space",
+   "earth"
+  ],
+  "main": [
+   "earth"
+  ],
+  "info": [
+   "EARTH AROUND THE SUN",
+   "{107,000 KM/H}",
+   "AND YOU FEEL NOTHING"
+  ],
+  "q": [
+   "HOW FAST DID YOU THINK",
+   "YOU WERE MOVING?"
+  ]
+ },
+ {
+  "n": 303,
+  "punch": true,
+  "fx": "classic",
+  "title": "Winter here lasts 21 years ☠️ #space #shorts",
+  "tags": [
+   "uranus",
+   "uranus seasons",
+   "21 year winter",
+   "sideways planet",
+   "uranus tilt",
+   "planet facts",
+   "space facts",
+   "astronomy"
+  ],
+  "desc": "Uranus has a 21-year winter. The planet is tipped over by about 98 degrees and one year there lasts about 84 Earth years, so each season lasts about 21 years and half the planet stays in dark winter.",
+  "source": "https://science.nasa.gov/uranus/facts/",
+  "hook": [
+   "WINTER FOR",
+   "{21 YEARS}"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "Winter is ending soon."
+   ],
+   [
+    "uranus",
+    "Uranus",
+    "Mine just started."
+   ],
+   [
+    "earth",
+    "Earth",
+    "For how long?"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "Uranus rolls on its side",
+   "uranus"
+  ],
+  "main": [
+   "uranus"
+  ],
+  "info": [
+   "URANUS IS TIPPED OVER",
+   "ONE SEASON: {21 YEARS}",
+   "HALF THE PLANET IN DARK WINTER"
+  ],
+  "q": [
+   "COULD YOU SURVIVE",
+   "{21 YEARS} OF WINTER?"
+  ]
+ },
+ {
+  "n": 304,
+  "punch": true,
+  "fx": "stages",
+  "title": "Your birthday comes after 165 years 😳 #space #shorts",
+  "tags": [
+   "neptune",
+   "neptune year",
+   "165 years",
+   "longest year",
+   "planet facts",
+   "solar system",
+   "space facts",
+   "astronomy"
+  ],
+  "desc": "One year on Neptune lasts about 165 Earth years. Neptune was discovered in 1846 and only finished its first full orbit around the Sun since then in 2011.",
+  "source": "https://science.nasa.gov/neptune/neptune-facts/",
+  "hook": [
+   "ONE BIRTHDAY.",
+   "{165 YEARS.}"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "Happy birthday again!"
+   ],
+   [
+    "neptune",
+    "Neptune",
+    "I am still waiting."
+   ],
+   [
+    "earth",
+    "Earth",
+    "Since when?"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "Neptune takes forever",
+   "neptune"
+  ],
+  "main": [
+   "neptune"
+  ],
+  "info": [
+   "NEPTUNE",
+   "ONE YEAR: {165 EARTH YEARS}",
+   "IT FINISHED ONE ORBIT IN 2011"
+  ],
+  "q": [
+   "HOW OLD WOULD YOU BE",
+   "ON {NEPTUNE}?"
+  ]
+ },
+ {
+  "n": 305,
+  "punch": true,
+  "fx": "classic",
+  "title": "The air here would crush you ☠️ #space #shorts",
+  "tags": [
+   "venus",
+   "venus air pressure",
+   "venus surface",
+   "earth's evil twin",
+   "planet facts",
+   "space facts",
+   "astronomy"
+  ],
+  "desc": "The air pressure on Venus is about 92 times Earth's. Standing on the surface of Venus would feel like being nearly 1 km (about 900 m) deep in the ocean on Earth.",
+  "source": "https://science.nasa.gov/venus/venus-facts/",
+  "hook": [
+   "AIR PRESSURE:",
+   "{92 TIMES} EARTH"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "My air feels normal."
+   ],
+   [
+    "venus",
+    "Venus",
+    "Mine can crush metal."
+   ],
+   [
+    "earth",
+    "Earth",
+    "Stay away from me."
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "Venus is Earth's evil twin",
+   "venus"
+  ],
+  "main": [
+   "venus"
+  ],
+  "info": [
+   "VENUS",
+   "{92X} EARTH'S AIR PRESSURE",
+   "LIKE NEARLY 1 KM UNDERWATER"
+  ],
+  "q": [
+   "WOULD YOU STEP",
+   "OUTSIDE ON {VENUS}?"
+  ]
+ },
+ {
+  "n": 306,
+  "punch": true,
+  "fx": "stages",
+  "title": "A day here is longer than a year 🤯 #space #shorts",
+  "tags": [
+   "venus",
+   "day longer than a year",
+   "venus day",
+   "venus rotation",
+   "planet facts",
+   "space facts",
+   "astronomy"
+  ],
+  "desc": "On Venus a day is longer than a year. Venus spins once every 243 Earth days, but it goes around the Sun in only 225 days. It also spins backwards compared with most planets.",
+  "source": "https://science.nasa.gov/venus/venus-facts/",
+  "hook": [
+   "1 DAY HERE =",
+   "{243 DAYS}"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "My day is 24 hours."
+   ],
+   [
+    "venus",
+    "Venus",
+    "Mine is longer than my year."
+   ],
+   [
+    "earth",
+    "Earth",
+    "That's not possible."
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "Venus spins slow and backwards",
+   "venus"
+  ],
+  "main": [
+   "venus"
+  ],
+  "info": [
+   "VENUS",
+   "ONE SPIN: {243 EARTH DAYS}",
+   "ONE YEAR: ONLY 225 DAYS"
+  ],
+  "q": [
+   "WOULD YOU WANT A DAY",
+   "LONGER THAN A {YEAR}?"
+  ]
+ },
+ {
+  "n": 307,
+  "punch": true,
+  "fx": "classic",
+  "title": "1.3 million Earths fit inside this 😳 #space #shorts",
+  "tags": [
+   "how big is the sun",
+   "sun vs earth",
+   "sun size",
+   "1.3 million earths",
+   "space facts",
+   "solar system",
+   "astronomy"
+  ],
+  "desc": "How big is the Sun? About 1.3 million Earths could fit inside the Sun. The Sun holds about 99.8% of all the mass in our solar system. The tiny dot in front of it is Earth.",
+  "source": "https://science.nasa.gov/sun/facts/",
+  "hook": [
+   "{1,300,000} EARTHS",
+   "FIT INSIDE"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "I'm pretty big."
+   ],
+   [
+    "sun",
+    "Sun",
+    "I can hold 1.3 million of you."
+   ],
+   [
+    "earth",
+    "Earth",
+    "...okay."
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "That tiny dot is Earth",
+   "sun"
+  ],
+  "main": [
+   "sun"
+  ],
+  "info": [
+   "THE SUN",
+   "{1.3 MILLION} EARTHS FIT INSIDE",
+   "99.8% OF THE SOLAR SYSTEM'S MASS"
+  ],
+  "q": [
+   "DID YOU THINK",
+   "IT WAS {THIS BIG}?"
+  ]
+ },
+ {
+  "n": 308,
+  "punch": true,
+  "fx": "stages",
+  "title": "The Moon is leaving us 😳 #space #shorts",
+  "tags": [
+   "moon moving away",
+   "is the moon moving away from earth",
+   "moon facts",
+   "earth and moon",
+   "space facts",
+   "astronomy"
+  ],
+  "desc": "Is the Moon moving away from Earth? Yes: the Moon drifts about 3.8 cm farther from Earth every year, about as fast as your fingernails grow. Scientists measure it with lasers bounced off mirrors left on the Moon.",
+  "source": "https://science.nasa.gov/moon/facts/",
+  "hook": [
+   "THE MOON IS",
+   "{LEAVING} US"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "You'll always be here, right?"
+   ],
+   [
+    "moon",
+    "Moon",
+    "Actually... I'm leaving."
+   ],
+   [
+    "earth",
+    "Earth",
+    "How fast?"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "The Moon is drifting away",
+   "earth"
+  ],
+  "main": [
+   "earth"
+  ],
+  "info": [
+   "THE MOON",
+   "{3.8 CM} FARTHER EVERY YEAR",
+   "AS FAST AS YOUR FINGERNAILS GROW"
+  ],
+  "q": [
+   "WILL YOU MISS",
+   "THE {MOON}?"
+  ]
+ },
+ {
+  "n": 309,
+  "punch": true,
+  "fx": "classic",
+  "title": "This light is 8 minutes old 🤯 #space #shorts",
+  "tags": [
+   "how long does sunlight take to reach earth",
+   "speed of light",
+   "sunlight 8 minutes",
+   "sun facts",
+   "space facts",
+   "astronomy"
+  ],
+  "desc": "How long does sunlight take to reach Earth? About 8 minutes and 20 seconds. So when you look at the Sun, you see it as it was about 8 minutes ago.",
+  "source": "https://science.nasa.gov/sun/facts/",
+  "hook": [
+   "THIS LIGHT IS",
+   "{8 MINUTES} OLD"
+  ],
+  "chat": [
+   [
+    "earth",
+    "You",
+    "The Sun is shining right now."
+   ],
+   [
+    "sun",
+    "Sun",
+    "That's old news."
+   ],
+   [
+    "earth",
+    "You",
+    "How old?"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "You are looking at the past",
+   "sun"
+  ],
+  "main": [
+   "sun"
+  ],
+  "info": [
+   "SUNLIGHT",
+   "REACHES EARTH IN {8 MINUTES}",
+   "YOU SEE THE SUN AS IT WAS"
+  ],
+  "q": [
+   "IF THE SUN VANISHED,",
+   "WHEN WOULD {YOU} KNOW?"
+  ]
+ },
+ {
+  "n": 310,
+  "punch": true,
+  "fx": "stages",
+  "title": "This planet could float in water 😳 #space #shorts",
+  "tags": [
+   "saturn",
+   "saturn float in water",
+   "saturn density",
+   "planet facts",
+   "solar system",
+   "space facts",
+   "astronomy"
+  ],
+  "desc": "Saturn could float in water. It is the only planet in our solar system that is less dense than water, so in a bathtub big enough to hold it, Saturn would float.",
+  "source": "https://science.nasa.gov/saturn/facts/",
+  "hook": [
+   "THIS PLANET",
+   "COULD {FLOAT}"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "I would sink in water."
+   ],
+   [
+    "saturn",
+    "Saturn",
+    "I would float."
+   ],
+   [
+    "earth",
+    "Earth",
+    "But you're huge!"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "Saturn is lighter than water",
+   "saturn"
+  ],
+  "main": [
+   "saturn"
+  ],
+  "info": [
+   "SATURN",
+   "{LESS DENSE THAN WATER}",
+   "IN A GIANT BATHTUB IT WOULD FLOAT"
+  ],
+  "q": [
+   "DID YOU KNOW",
+   "THIS ONE?"
+  ]
  }
 ]

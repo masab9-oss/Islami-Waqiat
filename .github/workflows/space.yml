@@ -84,7 +84,9 @@ jobs:
             # full-screen 3D, big easy number first, hard names later, 12 s, question at the end, seamless loop
             loop() { python spacefacts/remo/prep_loop.py next && cd spacefacts/remo && npm ci --no-audit --no-fund && npx remotion browser ensure \
               && npx remotion render src/index.ts Loop ../out/video.mp4 --props=public/props.json --concurrency=4 --crf=19 --gl=swangle && cd ../..; }
-            loop || { cd "$GITHUB_WORKSPACE"; python spacefacts/edit/edit3.py; } || remo $MODE || { cd "$GITHUB_WORKSPACE"; remo next; } || { cd "$GITHUB_WORKSPACE"; python spacefacts/edit/edit2.py; }
+            # 28 Dec Masab: loop edit REJECTED ("bekar"); approved 22 Dec 3D Edit engine in full-screen "punch" mode
+            # (edits2.json punch:true, n301+). No old-style fallback: if none is left the run fails and alerts.
+            remo punch
           else
             FACTS_DIR=spacefacts python animalfacts/make.py ${{ inputs.n }}
           fi

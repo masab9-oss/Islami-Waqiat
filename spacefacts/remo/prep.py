@@ -210,9 +210,51 @@ def copy_tex():
             shutil.copy(src, os.path.join(PUB, f"tex_{b}.jpg"))
 
 
+def plan_punch(edit, period):
+    """28 Dec (Masab: keep the approved 3D editing; Muse review: full screen, huge text, big easy number on frame 1,
+    hard names later, ~12 s, question at the end, no subscribe card). Same beat-cut montage as the approved edits."""
+    main = edit["main"][0]
+    seq, t = [(0.0, 1.5, "hook", (main, edit["hook"]))], 1.5
+    for body, who, line in edit["chat"]:
+        seq.append((t, 1.2, "chat", (body, who, line)))
+        t += 1.2
+    drop = t
+    seq.append((t, 0.8, "pov", tuple(edit["pov"])))
+    t += 0.8
+    cut = period
+    while cut < 0.45:
+        cut *= 2
+    rel = [b for b in dict.fromkeys(c[0] for c in edit["chat"]) if b != main]
+    mont = [("zoom", (main,)), ("close", (main,)), ("spin", (main,))]
+    if main not in E2.SPECIAL and rel and rel[0] not in E2.SPECIAL:
+        mont.insert(1, ("pair", (main, rel[0])))
+    mont += [("warp", ()), ("close", (main,)), ("zoom", (main,))]
+    end = t + 2.6
+    k = 0
+    while t + cut <= end + 0.05 and k < len(mont):
+        seq.append((t, cut, mont[k][0], mont[k][1]))
+        t += cut
+        k += 1
+    seq.append((t, 2.0, "info", (main, edit["info"])))
+    t += 2.0
+    seq.append((t, 1.5, "q", (main, edit["q"])))
+    t += 1.5
+    return seq, drop, t
+
+
 def main():
     edits = json.load(open(os.path.join(DIR, "edits2.json")))
-    if sys.argv[1] in ("next", "series"):
+    if sys.argv[1] == "punch":   # 28 Dec: the new full-screen 3D edits first, in order
+        used_p = os.path.join(DIR, "edits_used.json")
+        used = json.load(open(used_p)) if os.path.exists(used_p) else []
+        left = sorted([x for x in edits if x.get("punch") and x["n"] not in used], key=lambda x: x["n"])
+        if not left:
+            print("no punch edit left")
+            sys.exit(3)
+        edit = left[0]
+        json.dump(used + [edit["n"]], open(used_p, "w"))
+        n = edit["n"]
+    elif sys.argv[1] in ("next", "series"):
         # next: daily Short (Masab 22 Dec: "jo karna hai karo, behtar se behtar"): next unused edits2
         # series: Masab 23 Dec, one of the 3 daily Shorts is a numbered series part ("Ranking the scariest
         # things in space"), in part order; every part also works alone
@@ -223,7 +265,7 @@ def main():
             left = sorted([x for x in edits if x.get("series") and x["n"] not in used], key=lambda x: x["part"])
             edit = left[0] if left else None
         else:
-            edit = variety.choose([x for x in edits if x["n"] not in used and not x.get("series")])
+            edit = variety.choose([x for x in edits if x["n"] not in used and not x.get("series") and not x.get("punch")])
         if edit is None:
             sys.exit("no unused edit left: add new edits to spacefacts/edits2.json")
         json.dump(used + [edit["n"]], open(used_p, "w"))
@@ -248,7 +290,7 @@ def main():
     else:
         local = music
     drop_m, period = E2.analyse(local)
-    seq, drop_v, total = E2.plan(edit, period)
+    seq, drop_v, total = plan_punch(edit, period) if edit.get("punch") else E2.plan(edit, period)
     off = drop_m - drop_v
     pre = max(0.0, -off)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{max(0.0, off):.3f}", "-i", local, "-t", f"{total:.3f}",
@@ -256,7 +298,7 @@ def main():
                     "loudnorm=I=-12:TP=-1", "-ar", "44100", "-ac", "2", os.path.join(PUB, "music.wav")], check=True)
     bodies = []
     for s, d, k, a in seq:
-        if k == "chat":
+        if k in ("chat", "hook", "q"):
             bodies.append(a[0])
         elif k in ("pov", ):
             bodies.append(a[2])
@@ -280,8 +322,18 @@ def main():
     shots = []
     for s, d, k, a in seq:
         sh = {"s": round(s * FPS), "d": max(1, round(d * FPS)), "k": k}
-        if k == "chat":
+        if k == "hook":
+            sh.update(img=imgs[a[0]][0], lines=a[1])
+        elif k == "q":   # same picture as the first frame, so the end runs into the start again
+            sh.update(img=imgs[a[0]][0], lines=a[1])
+        elif k == "chat" and edit.get("punch"):
+            sh.update(img=pick(a[0]), who=a[1], l1=a[2])
+            if a[0] in HAS_3D and not os.environ.get("NO_3D"):
+                sh["td"] = a[0]
+        elif k == "chat":
             sh.update(img=pick(a[0]), l1=a[1], l2=a[2])
+        elif k == "pov" and edit.get("punch"):
+            sh.update(img=pick(a[2]), l1=a[1])
         elif k == "pov":
             sh.update(img=pick(a[2]), l1=a[0], l2=a[1])
         elif k == "stage":
@@ -303,11 +355,15 @@ def main():
             sh["part"] = edit["part"]
     props = {"fps": FPS, "dur": round(total * FPS), "drop": round(drop_v * FPS), "beat": period * FPS,
              "fx": edit.get("fx", "classic"), "bar": list(edit["pov"][:2]), "shots": shots,
-             "part": edit.get("part", 0)}
+             "part": edit.get("part", 0), "full": bool(edit.get("punch"))}
     json.dump(props, open(os.path.join(PUB, "props.json"), "w"), ensure_ascii=False, indent=1)
     m = E2.meta(edit)
     m["description"] = m["description"].replace("Planet textures: Solar System Scope (CC BY 4.0).",
                                                 "Images: NASA (images.nasa.gov, public domain). 3D planet textures: Solar System Scope (CC BY 4.0).")
+    if edit.get("punch"):   # 26 Dec rule: search phrase in title + first 2 lines, real tags, 2-3 hashtags
+        m["description"] = (edit["desc"] + "\n\nComment your answer below 👇\n\nSource: NASA, " + edit["source"]
+                            + "\nImages: NASA (public domain). 3D planet textures: Solar System Scope (CC BY 4.0).\n\n#space #astronomy #shorts")
+        m["tags"] = list(dict.fromkeys(edit["tags"] + ["space facts", "planets", "solar system", "astronomy", "universe", "shorts"]))[:18]
     if credit:
         m["description"] += "\n\nMusic: " + credit + "\nMusic provided by NoCopyrightSounds"
     json.dump(m, open(os.path.join(E2.OUT, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)

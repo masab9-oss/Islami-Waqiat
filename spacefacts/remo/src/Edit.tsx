@@ -1,14 +1,18 @@
 import React from 'react';
 import {Shot3D} from './Three3D';
+import {Lines, CHIP, YEL, fit as fitSize} from './Loop';
 import {CameraMotionBlur} from '@remotion/motion-blur';
 import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, continueRender, delayRender, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
 export type Shot = {
   s: number; d: number; k: string; img: string; img2?: string;
   l1?: string; l2?: string; name?: string; name2?: string;
-  stage?: number; title?: string; sub?: string; lines?: string[]; td?: string;
+  stage?: number; title?: string; sub?: string; lines?: string[]; td?: string; who?: string;
 };
-export type Props = {fps: number; dur: number; drop: number; beat: number; fx: string; bar: string[]; shots: Shot[]; part?: number};
+export type Props = {fps: number; dur: number; drop: number; beat: number; fx: string; bar: string[]; shots: Shot[]; part?: number; full?: boolean};
+
+// 28 Dec (Masab: keep the 3D editing, Muse: full screen + huge text): full = pictures fill the whole frame, no white bar
+const FULL = {v: false};
 
 const BAR_Y = 372, BAR_H = 188;
 const RED = '#ff2a2a', GREEN = '#31f05a', YELLOW = '#ffd600';
@@ -48,7 +52,7 @@ const Pic: React.FC<{src: string; transform: string; filter?: string; dim?: numb
     <AbsoluteFill style={{filter}}>
       <Media src={src} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: `blur(38px) brightness(${0.45 * dim})`, transform: 'scale(1.2)'}} />
       <AbsoluteFill style={{transform, transformOrigin: '50% 58%'}}>
-        <Media src={src} style={{position: 'absolute', top: vid ? 0 : BAR_Y + BAR_H, width: '100%', height: vid ? 1920 : 1920 - BAR_Y - BAR_H - 120, objectFit: vid ? 'cover' : fit, filter: `brightness(${dim})`}} />
+        <Media src={src} style={{position: 'absolute', top: vid || FULL.v ? 0 : BAR_Y + BAR_H, width: '100%', height: vid || FULL.v ? 1920 : 1920 - BAR_Y - BAR_H - 120, objectFit: vid || FULL.v ? 'cover' : fit, filter: `brightness(${dim})`}} />
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -112,7 +116,9 @@ const ShotView: React.FC<{sh: Shot; p: Props; idx: number}> = ({sh, p, idx}) => 
     if (sh.k === 'close') { sc = 1.9 + 0.3 * pr; tx = rnd('x') * 140; ty = rnd('y') * 120; }
     if (sh.k === 'warp') { sc = 1 + 2.6 * pr * pr; blur = 14 * pr; }
     if (sh.k === 'stage') sc = 1 + 0.12 * (sh.stage ?? 1) + 0.1 * ease(pr);
-    if (sh.k === 'info') { sc = 1.1 + 0.08 * pr; dim = 0.42; }
+    if (sh.k === 'info') { sc = 1.1 + 0.08 * pr; dim = FULL.v ? 0.6 : 0.42; }
+    if (sh.k === 'hook') { sc = 1.08 + 0.1 * ease(pr); }
+    if (sh.k === 'q') { sc = 1.18 - 0.1 * ease(pr); dim = 0.75; }
     // per-style cut transitions (Masab 21 Dec: every edit looks different)
     let shake = 0, flash = 0, split = 0;
     if (p.fx === 'classic') { sc += 0.14 * cutK; flash = 0.55 * cutK; }
@@ -144,14 +150,14 @@ const ShotView: React.FC<{sh: Shot; p: Props; idx: number}> = ({sh, p, idx}) => 
       </svg>
       {sh.td ? (
         <AbsoluteFill style={{filter: grade, transform: `scale(${1 + (p.fx === 'classic' ? 0.14 : 0.2) * (afterDrop ? Math.exp(-t / 3) : 0)})`}}>
-          <Shot3D body={sh.td} kind={sh.k} d={sh.d} seed={idx} />
+          <Shot3D body={sh.td} kind={sh.k} d={sh.d} seed={idx} full={p.full} />
         </AbsoluteFill>
       ) : sh.k === 'pair' && sh.img2 ? (
         <AbsoluteFill style={{filter: grade}}>
           {[sh.img, sh.img2].map((im, k) => (
-            <div key={k} style={{position: 'absolute', top: BAR_Y + BAR_H + k * 620, height: 620, width: 1080, overflow: 'hidden'}}>
+            <div key={k} style={{position: 'absolute', top: FULL.v ? k * 960 : BAR_Y + BAR_H + k * 620, height: FULL.v ? 960 : 620, width: 1080, overflow: 'hidden'}}>
               <Media src={im} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.05 + 0.15 * pr + (k ? 0 : 0.05)})`}} />
-              <div style={{position: 'absolute', top: 30, width: 1080, textAlign: 'center', fontFamily: 'Anton', fontSize: 70, color: 'white', textShadow: '0 4px 0 #000, 0 0 20px #000'}}>{k ? sh.name2 : sh.name}</div>
+              <div style={{position: 'absolute', top: FULL.v && !k ? 600 : 30, width: 1080, textAlign: 'center', fontFamily: 'Anton', fontSize: FULL.v ? 96 : 70, color: 'white', textShadow: '0 4px 0 #000, 0 0 20px #000'}}>{k ? sh.name2 : sh.name}</div>
             </div>
           ))}
         </AbsoluteFill>
@@ -172,7 +178,7 @@ const ShotView: React.FC<{sh: Shot; p: Props; idx: number}> = ({sh, p, idx}) => 
       {/* cinematic grade: vignette + grain */}
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 55%, transparent 45%, rgba(0,0,0,.75) 100%)'}} />
       <Grain f={g} />
-      {(sh.k === 'zoom' || sh.k === 'spin') && sh.name && <Big text={sh.name} size={96} y={640} t={t} fps={fps} />}
+      {(sh.k === 'zoom' || sh.k === 'spin') && sh.name && !p.full && <Big text={sh.name} size={96} y={640} t={t} fps={fps} />}
       {sh.k === 'stage' && (
         <>
           <Big text={`STAGE ${sh.stage}`} size={130} color={YELLOW} y={600} t={t} fps={fps} />
@@ -180,10 +186,31 @@ const ShotView: React.FC<{sh: Shot; p: Props; idx: number}> = ({sh, p, idx}) => 
           {sh.sub && <Big text={sh.sub} size={58} font="Oswald" y={1560} t={t} delay={Math.round(p.beat)} fps={fps} />}
         </>
       )}
-      {sh.k === 'info' && (sh.lines ?? []).map((ln, k) => (
+      {sh.k === 'info' && !p.full && (sh.lines ?? []).map((ln, k) => (
         <Big key={k} text={ln} size={[128, 84, 66][k] ?? 60} font={k === 2 ? 'Oswald' : 'Anton'} y={[860, 1030, 1150][k] ?? 1250} t={t} delay={Math.round(k * p.beat)} fps={fps} />
       ))}
-      <Bar l1={barL[0]} l2={barL[1]} pop={pop} />
+      {p.full ? (
+        <>
+          <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 40%)'}} />
+          {sh.k === 'hook' && <Lines lines={sh.lines ?? []} cap={165} top={260} f0={sh.s === 0 ? 0 : 1} f={sh.s === 0 ? t : t + 1} />}
+          {sh.k === 'chat' && (
+            <div style={{position: 'absolute', top: 300, width: 1080, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+              <div style={{fontFamily: 'Oswald', fontWeight: 700, fontSize: 56, color: '#fff', background: CHIP[sh.who ?? ''] ?? '#ff6a1a', padding: '6px 30px',
+                borderRadius: 14, boxShadow: '0 8px 24px rgba(0,0,0,.6)', marginBottom: 18, transform: `scale(${pop})`}}>{(sh.who ?? '').toUpperCase()}</div>
+              <Lines lines={[sh.l1 ?? '']} cap={118} top={0} f0={-1} f={t - 1} rel />
+            </div>
+          )}
+          {sh.k === 'pov' && (
+            <div style={{position: 'absolute', top: 300, left: 0, width: 1080, background: '#fff', padding: '34px 30px', boxSizing: 'border-box',
+              transform: `scaleY(${spring({frame: t, fps, config: {damping: 12, stiffness: 260}})})`, boxShadow: '0 12px 40px rgba(0,0,0,.6)'}}>
+              <div style={{fontFamily: 'Anton', fontSize: fitSize('POV: ' + (sh.l1 ?? ''), 104), color: '#000', textAlign: 'center', whiteSpace: 'nowrap', lineHeight: 1.1}}>
+                <span style={{color: '#e0001b'}}>POV: </span>{sh.l1}</div>
+            </div>
+          )}
+          {sh.k === 'info' && <Lines lines={sh.lines ?? []} cap={118} top={270} f0={-1} f={t - 1} each={Math.max(5, Math.round(p.beat))} first={YEL} />}
+          {sh.k === 'q' && <Lines lines={sh.lines ?? []} cap={130} top={290} f0={-1} f={t - 1} each={6} />}
+        </>
+      ) : <Bar l1={barL[0]} l2={barL[1]} pop={pop} />}
       {p.part ? (
         // series badge (Masab 23 Dec): big, so it reads on TV too (40% of watch time)
         <div style={{position: 'absolute', top: 210, width: 1080, display: 'flex', justifyContent: 'center'}}>
@@ -197,7 +224,7 @@ const ShotView: React.FC<{sh: Shot; p: Props; idx: number}> = ({sh, p, idx}) => 
   );
 };
 
-export const Edit: React.FC<Props> = (p) => (
+export const Edit: React.FC<Props> = (p) => { FULL.v = !!p.full; return (
   <AbsoluteFill style={{background: 'black'}}>
     {p.shots.map((sh, i) => (
       <Sequence key={i} from={sh.s} durationInFrames={i === p.shots.length - 1 ? p.dur - sh.s : Math.max(1, (p.shots[i + 1]?.s ?? p.dur) - sh.s)} layout="none">
@@ -206,4 +233,4 @@ export const Edit: React.FC<Props> = (p) => (
     ))}
     <Audio src={staticFile('music.wav')} />
   </AbsoluteFill>
-);
+); };

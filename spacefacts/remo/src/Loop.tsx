@@ -15,7 +15,7 @@ export type Scene = {body: string; spin?: number; comp?: string; compR?: number;
 export type LoopProps = {dur: number; t: number[]; scene: Scene; hook: string[]; chat: [string, string][]; pov: string;
   info: string[]; q: string[]; music?: string};
 
-const YEL = '#FFD400';
+export const YEL = '#FFD400';
 const ease = (x: number) => { const c = Math.min(1, Math.max(0, x)); return c * c * (3 - 2 * c); };
 const lerp = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 
@@ -137,11 +137,11 @@ const Rich: React.FC<{text: string; base: string}> = ({text, base}) => (
     ? <span key={i} style={{color: YEL}}>{part.slice(1, -1)}</span>
     : <span key={i} style={{color: base}}>{part}</span>)}</>
 );
-const fit = (s: string, cap: number) => Math.min(cap, 990 / (0.5 * Math.max(1, s.replace(/[{}]/g, '').length)));
+export const fit = (s: string, cap: number) => Math.min(cap, 990 / (0.5 * Math.max(1, s.replace(/[{}]/g, '').length)));
 const STROKE: React.CSSProperties = {WebkitTextStroke: '5px #000', paintOrder: 'stroke fill',
   textShadow: '0 7px 0 #000, 0 0 28px rgba(0,0,0,.85)'};
 
-const Lines: React.FC<{lines: string[]; cap: number; top: number; f0: number; f: number; each?: number; color?: string; first?: string; rel?: boolean}> = ({lines, cap, top, f0, f, each = 0, color = '#fff', first, rel}) => (
+export const Lines: React.FC<{lines: string[]; cap: number; top: number; f0: number; f: number; each?: number; color?: string; first?: string; rel?: boolean}> = ({lines, cap, top, f0, f, each = 0, color = '#fff', first, rel}) => (
   <div style={{position: rel ? 'relative' : 'absolute', top, width: 1080, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
     {lines.map((l, i) => {
       const st = f0 + i * each, df = f - st;
@@ -161,7 +161,7 @@ function toScreen(pos: V3, look: V3, P: V3): [number, number] {
   return [(v.x + 1) * 540, (1 - v.y) * 960];
 }
 
-const CHIP: Record<string, string> = {Earth: '#1f7cff', You: '#19b35a'};
+export const CHIP: Record<string, string> = {Earth: '#1f7cff', You: '#19b35a'};
 
 export const Loop: React.FC<LoopProps> = (p) => {
   const f = useCurrentFrame();

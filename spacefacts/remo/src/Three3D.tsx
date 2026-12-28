@@ -118,15 +118,17 @@ const BlackHole: React.FC<{t: number}> = ({t}) => {
 };
 
 /** One 3D shot. kind: zoom = fly in, spin = orbit around, anything else = slow drift. */
-export const Shot3D: React.FC<{body: string; kind: string; d: number; seed: number}> = ({body, kind, d, seed}) => {
+export const Shot3D: React.FC<{body: string; kind: string; d: number; seed: number; full?: boolean}> = ({body, kind, d, seed, full}) => {
   const f = useCurrentFrame();
   const pr = f / Math.max(1, d), t = f / 30;
   let cam: [number, number, number] = [0, 0, 9];
-  if (kind === 'zoom') cam = [0.6, 0.3, 26 - 13 * ease(pr)];
+  // full screen (28 Dec): the camera ends close enough that the body fills the frame
+  if (kind === 'zoom') cam = full ? [0.5, 0.3, 22 - 14 * ease(pr)] : [0.6, 0.3, 26 - 13 * ease(pr)];
   else if (kind === 'spin') {
     const a = (seed % 2 ? 1 : -1) * (0.9 * pr) + 0.4;
-    cam = [12 * Math.sin(a), 1.6, 12 * Math.cos(a)];
-  } else cam = [0.2, 0.2, 11 - 1.2 * pr];
+    const rr = full ? 7.6 : 12;
+    cam = [rr * Math.sin(a), 1.6, rr * Math.cos(a)];
+  } else cam = full ? [0.2, 0.2, 7.4 - 0.8 * pr] : [0.2, 0.2, 11 - 1.2 * pr];
   return (
     <ThreeCanvas width={1080} height={1920} style={{position: 'absolute', top: 0, left: 0}} camera={{fov: 42, position: cam, near: 0.1, far: 400}}
       onCreated={({camera}) => camera.lookAt(0, 0, 0)}>
