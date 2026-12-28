@@ -1,2 +1,2 @@
-move barber 2026-12-29T00:00:00Z
-move catdriver 2026-12-30T00:00:00Z
+verify barber
+verify catdriver
