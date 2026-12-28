@@ -1,3 +1,1 @@
-hold catdriver
-upload catdriver 2026-12-30T00:00:00Z
-label catdriver
+verify catdriver
