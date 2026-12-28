@@ -44,11 +44,11 @@ jobs:
           [ "$MODE" = video ] && F= || F=--stills
           python3 veredicto/build.py "$NAME" $F
           [ -f veredicto/thumb.py ] && python3 veredicto/thumb.py "$NAME" || true
+      - if: inputs.mode == 'video'
+        uses: actions/upload-artifact@v4
+        with: {name: "veredicto-${{ matrix.name }}", path: "veredicto/out/${{ matrix.name }}*", retention-days: 5}
       - run: |
           mkdir -p veredicto/check; cp veredicto/out/*_sheet.jpg veredicto/out/*_info.json veredicto/check/; cp veredicto/out/*_thumb.jpg veredicto/check/ || true
           git config user.name "portugal-bot"; git config user.email "actions@github.com"
           git add veredicto/check; git commit -qm "veredicto: check sheet $NAME ($MODE)" || exit 0
-          for i in 1 2 3 4; do git push -q && break; git pull -q --rebase; done
-      - if: inputs.mode == 'video'
-        uses: actions/upload-artifact@v4
-        with: {name: "veredicto-${{ matrix.name }}", path: "veredicto/out/${{ matrix.name }}*", retention-days: 5}
+          for i in 1 2 3 4; do git push -q && break; git pull -q --rebase -X theirs; done

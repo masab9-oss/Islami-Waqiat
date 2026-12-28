@@ -96,6 +96,7 @@ for key, x in CFG.items():
     if "cut" in x:
         said = lifted(x, wav)
         print("SAID ", said, "\nHEARD", " ".join(w for w, _, _ in hear(wav)), flush=True)      # the joins must not eat a word
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-sseof", "-5.5", "-i", wav, O + "/tail.wav"], check=True); print("ENDING", " ".join(w for w, _, _ in hear(O + "/tail.wav")), flush=True)      # Whisper can stop early on the whole file: the invitation is checked alone
     else:
         i = x["par"]; said = SC[i][2]; a = max(0, VO["starts"][i] - .08); b = VO["starts"][i + 1] - .12 if i + 1 < len(VO["starts"]) else VO["sec"]
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", f"{V}/{VO['file']}", "-af", "areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-14:TP=-1.5:LRA=8,aresample=48000", wav], check=True)
