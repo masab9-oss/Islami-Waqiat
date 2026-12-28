@@ -21,21 +21,23 @@
    "placed": false,
    "tries": [
     {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": null,
+     "model": "hf-flux-2-klein-4b",
+     "seen": "a desert scene with palm trees, a pond, and a person in a headscarf",
      "steps": [
-      "1 file: copy of beat 8's picture"
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked D, right D (No people, hot, humid, misty oasis.)",
+      "4 second: prompt says no people, but a person is in the picture"
      ],
      "pass": false
     },
     {
      "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "Ancient desert village with palm trees and water channels",
+     "seen": "Ancient desert village with palm trees and people in robes",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked D, right D (hot, humid, misty, no people)",
-      "4 second: prompt says no people, but a person is in the picture"
+      "3 blind: picked D, right A (Peaceful, palm trees, no people, dawn-like lighting)"
      ],
      "pass": false
     }
@@ -46,7 +48,7 @@
    "tries": [
     {
      "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "people in robes looking at a bright light in a courtyard",
+     "seen": "people in robes standing in ancient stone courtyard at night",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: figure_in_light"
@@ -55,7 +57,7 @@
     },
     {
      "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "two people in robes standing before a glowing light in a courtyard",
+     "seen": "two people in robes standing before a bright archway",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: figure_in_light"
@@ -69,22 +71,21 @@
    "tries": [
     {
      "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "Ancient desert village with palm trees and people in robes",
+     "seen": "a desert village with people in robes walking, palm trees and buildings",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked D, right D (Palm trees, clear sky, birds flying, no mist, no people.)",
-      "4 second: prompt says no people, but a person is in the picture"
+      "3 blind: picked D, right C (Group of people in cloaks, palm trees, working together.)"
      ],
      "pass": false
     },
     {
      "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "a desert village with palm trees and people in robes",
+     "seen": "Ancient desert village with palm trees and people in robes",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked C, right A (People in cloaks, shade, heat haze.)"
+      "3 blind: picked C, right B (Mud-brick buildings, palm trees, morning sun, no people.)"
      ],
      "pass": false
     }
@@ -95,7 +96,7 @@
    "tries": [
     {
      "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "a person in brown robes walking towards a bright light",
+     "seen": "a person in brown robe standing before a bright light",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: figure_in_light"
