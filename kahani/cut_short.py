@@ -68,7 +68,7 @@ def make(v, start, end, hook, out):
     dur = float(end) - float(start)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", start, "-i", v, "-i", "/tmp/hook.png", "-t", str(dur),
                     "-filter_complex", "[0:v][1:v]overlay=0:0:enable='lt(t,3)'[v];[0:a]afade=t=out:st=%.2f:d=0.6[a]" % (dur - 0.6),
-                    "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "160k",
+                    "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "5M", "-bufsize", "10M", "-c:a", "aac", "-b:a", "160k",
                     "-movflags", "+faststart", out], check=True)
     print("made", out, dur, "s")
 
