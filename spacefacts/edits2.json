@@ -2748,7 +2748,7 @@
   ]
  },
  {
-  "n": 306,
+  "n": 324,
   "punch": true,
   "fx": "stages",
   "title": "A day here is longer than a year 🤯 #space #shorts",
@@ -2803,7 +2803,7 @@
   ]
  },
  {
-  "n": 307,
+  "n": 325,
   "punch": true,
   "fx": "classic",
   "title": "1.3 million Earths fit inside this 😳 #space #shorts",
@@ -2858,7 +2858,7 @@
   ]
  },
  {
-  "n": 308,
+  "n": 326,
   "punch": true,
   "fx": "stages",
   "title": "The Moon is leaving us 😳 #space #shorts",
@@ -2912,7 +2912,7 @@
   ]
  },
  {
-  "n": 309,
+  "n": 327,
   "punch": true,
   "fx": "classic",
   "title": "This light is 8 minutes old 🤯 #space #shorts",
@@ -2966,7 +2966,7 @@
   ]
  },
  {
-  "n": 310,
+  "n": 328,
   "punch": true,
   "fx": "stages",
   "title": "This planet could float in water 😳 #space #shorts",
@@ -3018,6 +3018,721 @@
   "q": [
    "DID YOU KNOW",
    "THIS ONE?"
+  ]
+ },
+ {
+  "n": 311,
+  "punch": true,
+  "remake": true,
+  "fx": "stages",
+  "title": "The stars you see might be the past 👁️ #space #stars #shorts",
+  "tags": [
+   "star light",
+   "starlight",
+   "light years",
+   "looking at the past",
+   "stars",
+   "space facts"
+  ],
+  "desc": "Starlight can take thousands of years to reach Earth, so when you look at the stars you see the past. Some of that light left its star before the pyramids were built.",
+  "source": "https://science.nasa.gov/universe/stars/",
+  "hook": [
+   "THIS LIGHT IS",
+   "{1,000 YEARS} OLD"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "Look, a bright star!"
+   ],
+   [
+    "bluestar",
+    "Star",
+    "You see my past."
+   ],
+   [
+    "earth",
+    "Earth",
+    "Wait... what?"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "You are looking at the past",
+   "bluestar"
+  ],
+  "main": [
+   "bluestar"
+  ],
+  "info": [
+   "STARLIGHT",
+   "{THOUSANDS OF YEARS} TO REACH US",
+   "YOU SEE STARS AS THEY WERE"
+  ],
+  "q": [
+   "IS THAT STAR",
+   "STILL {THERE}?"
+  ]
+ },
+ {
+  "n": 312,
+  "punch": true,
+  "remake": true,
+  "fx": "classic",
+  "title": "Our Sun in 5 billion years ☀️ #space #sun #shorts",
+  "tags": [
+   "sun",
+   "red giant",
+   "future of the sun",
+   "sun in 5 billion years",
+   "solar system",
+   "space facts"
+  ],
+  "desc": "In about 5 billion years our Sun will become a red giant. The future of the Sun: it swells far beyond its size today and swallows the inner planets.",
+  "source": "https://science.nasa.gov/sun/facts/",
+  "hook": [
+   "{5 BILLION} YEARS",
+   "LEFT FOR THE SUN"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "The Sun keeps me warm."
+   ],
+   [
+    "sun",
+    "Sun",
+    "I'm going to grow."
+   ],
+   [
+    "earth",
+    "Earth",
+    "...How big?"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "The Sun becomes a red giant",
+   "redgiant"
+  ],
+  "main": [
+   "redgiant"
+  ],
+  "info": [
+   "RED GIANT",
+   "THE SUN GROWS {100X} WIDER",
+   "MERCURY AND VENUS GET SWALLOWED"
+  ],
+  "q": [
+   "WILL EARTH",
+   "{SURVIVE}?"
+  ]
+ },
+ {
+  "n": 313,
+  "punch": true,
+  "remake": true,
+  "fx": "classic",
+  "title": "Get 1,000 km close to this and you die ☠️ #space #magnetar #shorts",
+  "tags": [
+   "magnetar",
+   "strongest magnet",
+   "neutron star",
+   "magnetic field",
+   "space facts",
+   "scariest things in space"
+  ],
+  "desc": "A magnetar is the strongest magnet in the universe: a neutron star with a magnetic field about a quadrillion times Earth's. Even 1,000 km away it would be deadly.",
+  "source": "https://science.nasa.gov/universe/stars/types/",
+  "hook": [
+   "{1,000 KM} AWAY",
+   "AND YOU'RE DEAD"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "Magnets are cute."
+   ],
+   [
+    "pulsar",
+    "Magnetar",
+    "I'm a bit stronger."
+   ],
+   [
+    "earth",
+    "Earth",
+    "...How much?"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "You get close to a magnetar",
+   "pulsar"
+  ],
+  "main": [
+   "pulsar"
+  ],
+  "info": [
+   "MAGNETAR",
+   "{1,000 TRILLION X} EARTH'S",
+   "THE STRONGEST MAGNET KNOWN"
+  ],
+  "q": [
+   "WOULD YOU GO",
+   "{CLOSER}?"
+  ]
+ },
+ {
+  "n": 314,
+  "punch": true,
+  "remake": true,
+  "fx": "stages",
+  "title": "A monster lives at our galaxy's center 🕳️ #space #blackhole #shorts",
+  "tags": [
+   "black hole",
+   "sagittarius a*",
+   "milky way center",
+   "supermassive black hole",
+   "galaxy",
+   "space facts"
+  ],
+  "desc": "A supermassive black hole sits at the center of our galaxy, the Milky Way. Sagittarius A* is about 4 million times the mass of the Sun and 26,000 light-years from Earth.",
+  "source": "https://science.nasa.gov/universe/black-holes/",
+  "hook": [
+   "{4 MILLION} SUNS",
+   "IN ONE DARK DOT"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "What's in the middle?"
+   ],
+   [
+    "blackhole",
+    "Black hole",
+    "Me. And I'm hungry."
+   ],
+   [
+    "earth",
+    "Earth",
+    "...We're far, right?"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "Our galaxy has a black hole",
+   "blackhole"
+  ],
+  "main": [
+   "blackhole"
+  ],
+  "info": [
+   "SAGITTARIUS A*",
+   "{26,000} LIGHT-YEARS AWAY",
+   "AT THE CENTER OF OUR GALAXY"
+  ],
+  "q": [
+   "ARE WE",
+   "{SAFE}?"
+  ]
+ },
+ {
+  "n": 315,
+  "punch": true,
+  "remake": true,
+  "fx": "classic",
+  "title": "It might rain diamonds here 💎 #space #neptune #shorts",
+  "tags": [
+   "neptune",
+   "diamond rain",
+   "rains diamonds",
+   "neptune facts",
+   "planets",
+   "space facts"
+  ],
+  "desc": "It might rain diamonds on Neptune. Deep inside Neptune, huge pressure may crush methane into diamonds that sink like rain.",
+  "source": "https://science.nasa.gov/neptune/facts/",
+  "hook": [
+   "IT RAINS",
+   "{DIAMONDS} HERE"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "My rain is water."
+   ],
+   [
+    "neptune",
+    "Neptune",
+    "Mine might be diamonds."
+   ],
+   [
+    "earth",
+    "Earth",
+    "Can I visit?"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "Diamonds fall like rain",
+   "neptune"
+  ],
+  "main": [
+   "neptune"
+  ],
+  "info": [
+   "NEPTUNE",
+   "DIAMONDS MAY FORM {DEEP INSIDE}",
+   "FROM CRUSHED METHANE"
+  ],
+  "q": [
+   "WOULD YOU GO",
+   "DIAMOND {HUNTING}?"
+  ]
+ },
+ {
+  "n": 316,
+  "punch": true,
+  "remake": true,
+  "fx": "classic",
+  "title": "In 1859 the Sun set telegraphs on fire ☀️ #space #sun #shorts",
+  "tags": [
+   "solar storm",
+   "solar superstorm",
+   "carrington event",
+   "1859",
+   "sun",
+   "space facts"
+  ],
+  "desc": "In 1859 a solar superstorm, the Carrington Event, hit Earth and made telegraph lines spark. A solar storm that strong today could knock out power grids.",
+  "source": "https://science.nasa.gov/sun/",
+  "hook": [
+   "IN {1859}",
+   "WIRES SPARKED"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "Nice northern lights!"
+   ],
+   [
+    "sun",
+    "Sun",
+    "That was my storm."
+   ],
+   [
+    "earth",
+    "Earth",
+    "Do it again?"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "A solar superstorm hits Earth",
+   "sun"
+  ],
+  "main": [
+   "sun"
+  ],
+  "info": [
+   "CARRINGTON EVENT",
+   "{TELEGRAPHS} SPARKED IN 1859",
+   "TODAY: POWER GRIDS AT RISK"
+  ],
+  "q": [
+   "COULD YOU LIVE",
+   "WITHOUT {POWER}?"
+  ]
+ },
+ {
+  "n": 317,
+  "punch": true,
+  "remake": true,
+  "fx": "stages",
+  "title": "The rain on this planet is acid ☠️ #space #venus #shorts",
+  "tags": [
+   "venus",
+   "acid rain",
+   "sulfuric acid",
+   "venus clouds",
+   "planets",
+   "space facts"
+  ],
+  "desc": "It rains acid on Venus. The clouds of Venus are made of sulfuric acid, but the rain evaporates before it ever hits the hot ground.",
+  "source": "https://science.nasa.gov/venus/facts/",
+  "hook": [
+   "THE RAIN HERE",
+   "IS {ACID}"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "My rain is water."
+   ],
+   [
+    "venus",
+    "Venus",
+    "Mine is acid."
+   ],
+   [
+    "earth",
+    "Earth",
+    "...Gross."
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "It rains on Venus",
+   "venus"
+  ],
+  "main": [
+   "venus"
+  ],
+  "info": [
+   "VENUS",
+   "SULFURIC ACID {CLOUDS}",
+   "RAIN THAT NEVER HITS THE GROUND"
+  ],
+  "q": [
+   "WOULD YOU",
+   "{STEP OUTSIDE}?"
+  ]
+ },
+ {
+  "n": 318,
+  "punch": true,
+  "remake": true,
+  "fx": "stages",
+  "title": "Time slows down near a black hole ⏳ #space #blackhole #shorts",
+  "tags": [
+   "black hole",
+   "time dilation",
+   "time slows down",
+   "gravity",
+   "einstein",
+   "space facts"
+  ],
+  "desc": "Time slows down near a black hole. Strong gravity bends time, so a clock close to a black hole ticks slower than one far away.",
+  "source": "https://science.nasa.gov/universe/black-holes/",
+  "hook": [
+   "TIME RUNS",
+   "{SLOWER} HERE"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "My clocks are normal."
+   ],
+   [
+    "blackhole",
+    "Black hole",
+    "Mine slow down."
+   ],
+   [
+    "earth",
+    "Earth",
+    "Wait... what?"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "Time near a black hole",
+   "blackhole"
+  ],
+  "main": [
+   "blackhole"
+  ],
+  "info": [
+   "BLACK HOLES",
+   "GRAVITY {SLOWS TIME}",
+   "CLOSER = SLOWER CLOCK"
+  ],
+  "q": [
+   "WOULD YOU",
+   "{GO NEAR}?"
+  ]
+ },
+ {
+  "n": 319,
+  "punch": true,
+  "remake": true,
+  "fx": "classic",
+  "title": "10 seconds of this beats the Sun's whole life ☠️ #space #gammarayburst #shorts",
+  "tags": [
+   "gamma ray burst",
+   "biggest explosion",
+   "universe",
+   "exploding stars",
+   "space facts",
+   "scariest things in space"
+  ],
+  "desc": "A gamma-ray burst is the biggest explosion in the universe. In about 10 seconds it can release more energy than the Sun will give off in its entire 10-billion-year life.",
+  "source": "https://science.nasa.gov/universe/",
+  "hook": [
+   "{10 SECONDS} OF THIS",
+   "BEATS THE SUN'S WHOLE LIFE"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "What's that flash?"
+   ],
+   [
+    "bluestar",
+    "Star",
+    "Just me exploding."
+   ],
+   [
+    "earth",
+    "Earth",
+    "...Point it away!"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "A gamma-ray burst points at Earth",
+   "bluestar"
+  ],
+  "main": [
+   "bluestar"
+  ],
+  "info": [
+   "GAMMA-RAY BURST",
+   "THE BIGGEST {EXPLOSIONS} KNOWN",
+   "COULD STRIP OUR OZONE"
+  ],
+  "q": [
+   "WHAT IF ONE",
+   "HITS {EARTH}?"
+  ]
+ },
+ {
+  "n": 320,
+  "punch": true,
+  "remake": true,
+  "fx": "stages",
+  "title": "Space is completely silent 🤫 #space #universe #shorts",
+  "tags": [
+   "space is silent",
+   "no sound in space",
+   "vacuum",
+   "sound",
+   "universe",
+   "space facts"
+  ],
+  "desc": "Space is completely silent. Sound needs air to travel, and space is a near vacuum, so even a huge explosion makes no sound there.",
+  "source": "https://science.nasa.gov/universe/",
+  "hook": [
+   "{ZERO} SOUND",
+   "IN SPACE"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "Can you hear me?"
+   ],
+   [
+    "sun",
+    "Sun",
+    "Not out here."
+   ],
+   [
+    "earth",
+    "Earth",
+    "Hello?!"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "You scream in space",
+   "sun"
+  ],
+  "main": [
+   "sun"
+  ],
+  "info": [
+   "SPACE",
+   "{NO AIR} = NO SOUND",
+   "EVEN EXPLOSIONS ARE SILENT"
+  ],
+  "q": [
+   "COULD YOU HANDLE",
+   "{TOTAL} SILENCE?"
+  ]
+ },
+ {
+  "n": 321,
+  "punch": true,
+  "remake": true,
+  "fx": "classic",
+  "title": "Our galaxy is one of billions 🌌 #space #universe #shorts",
+  "tags": [
+   "milky way",
+   "galaxies",
+   "how big is the universe",
+   "stars",
+   "universe",
+   "space facts"
+  ],
+  "desc": "Our galaxy, the Milky Way, has about 100 billion stars or more. And the universe has billions of galaxies like it.",
+  "source": "https://science.nasa.gov/universe/galaxies/",
+  "hook": [
+   "{100 BILLION} STARS",
+   "IN OUR GALAXY"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "We're special."
+   ],
+   [
+    "galaxy",
+    "Galaxy",
+    "I'm one of billions."
+   ],
+   [
+    "earth",
+    "Earth",
+    "...Oh."
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "How big the universe is",
+   "galaxy"
+  ],
+  "main": [
+   "galaxy"
+  ],
+  "info": [
+   "THE UNIVERSE",
+   "{BILLIONS} OF GALAXIES",
+   "EACH WITH BILLIONS OF STARS"
+  ],
+  "q": [
+   "ARE WE",
+   "{ALONE}?"
+  ]
+ },
+ {
+  "n": 322,
+  "punch": true,
+  "remake": true,
+  "fx": "classic",
+  "title": "This storm is over 150 years old 🌪️ #space #jupiter #shorts",
+  "tags": [
+   "great red spot",
+   "jupiter storm",
+   "biggest storm",
+   "jupiter",
+   "planets",
+   "space facts"
+  ],
+  "desc": "Jupiter's Great Red Spot is a storm wider than Earth. This giant storm on Jupiter has been raging for more than 150 years.",
+  "source": "https://science.nasa.gov/jupiter/facts/",
+  "hook": [
+   "THIS STORM IS",
+   "{150 YEARS} OLD"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "My storms last days."
+   ],
+   [
+    "jupiter",
+    "Jupiter",
+    "Mine: 150+ years."
+   ],
+   [
+    "earth",
+    "Earth",
+    "Wait... what?"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "You fly into Jupiter's storm",
+   "jupiter"
+  ],
+  "main": [
+   "jupiter"
+  ],
+  "info": [
+   "GREAT RED SPOT",
+   "{WIDER THAN EARTH}",
+   "STILL SPINNING TODAY"
+  ],
+  "q": [
+   "WILL IT EVER",
+   "{STOP}?"
+  ]
+ },
+ {
+  "n": 323,
+  "punch": true,
+  "remake": true,
+  "fx": "stages",
+  "title": "42 years without sunlight 💀 #space #uranus #shorts",
+  "tags": [
+   "uranus",
+   "42 years of darkness",
+   "uranus tilt",
+   "uranus seasons",
+   "planets",
+   "space facts"
+  ],
+  "desc": "On Uranus each pole gets about 42 years of darkness. Uranus is tilted on its side, so one pole faces away from the Sun for half of its 84-year orbit.",
+  "source": "https://science.nasa.gov/uranus/facts/",
+  "hook": [
+   "{42 YEARS}",
+   "WITHOUT SUNLIGHT"
+  ],
+  "chat": [
+   [
+    "earth",
+    "Earth",
+    "My nights last hours."
+   ],
+   [
+    "uranus",
+    "Uranus",
+    "Mine last 42 years."
+   ],
+   [
+    "earth",
+    "Earth",
+    "Wait... what?"
+   ]
+  ],
+  "pov": [
+   "POV:",
+   "Night falls on Uranus",
+   "uranus"
+  ],
+  "main": [
+   "uranus"
+  ],
+  "info": [
+   "URANUS",
+   "EACH POLE: {42 YEARS} OF DARK",
+   "IT SPINS ON ITS SIDE"
+  ],
+  "q": [
+   "COULD YOU WAIT",
+   "{42 YEARS} FOR SUNRISE?"
   ]
  }
 ]
