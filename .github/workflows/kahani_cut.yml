@@ -31,7 +31,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 >/dev/null
-          pip install --quiet pillow requests
+          pip install --quiet pillow requests numpy
           gh run download "${{ inputs.run_id }}" -R "${{ github.repository }}" -n "${{ inputs.artifact }}" -D dl
           v=$(ls dl/*.mp4 | head -1)
           if [ "${{ inputs.mode }}" = "probe" ]; then python3 kahani/cut_short.py probe "$v"; exit 0; fi
