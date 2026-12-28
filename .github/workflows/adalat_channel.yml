@@ -2,7 +2,7 @@ name: Sher Ki Adalat channel (brand / schedule one approved video)
 on:
   workflow_dispatch:
     inputs:
-      mode: {description: "brand | settings | upload", default: "brand"}
+      mode: {description: "brand | settings | upload | move (name + publish_at)", default: "brand"}
       name: {description: "video name, e.g. machhar (only after Claude checked it)", default: ""}
       run_id: {description: "adalat.yml run that built the video", default: ""}
       publish_at: {description: "UTC, e.g. 2026-12-24T16:00:00Z", default: ""}
@@ -47,3 +47,11 @@ jobs:
           git push -q || (git pull -q --rebase origin main && git push -q)
           python3 kahani/adalat/channel.py local "$NAME" "$VID" || echo "::warning::Hindi/Roman title not set"
           python3 kahani/adalat/channel.py verify "$VID"
+      - if: inputs.mode == 'move'
+        run: |
+          python3 kahani/adalat/channel.py move "$NAME" "$AT"
+          git config user.name "kahani-bot"; git config user.email "actions@github.com"
+          git add kahani/adalat/uploaded.json && git commit -qm "adalat: $NAME moved to $AT"
+          git push -q || (git pull -q --rebase origin main && git push -q)
+          sleep 60
+          python3 kahani/adalat/channel.py verify "$(jq -r --arg n "$NAME" '.[$n].id' kahani/adalat/uploaded.json)"

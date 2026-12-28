@@ -4,7 +4,8 @@
     python kahani/adalat/channel.py meta NAME                  writes /tmp/meta_NAME.json for yt_upload.py
     python kahani/adalat/channel.py record NAME VIDEO_ID AT    remembers the upload
     python kahani/adalat/channel.py local NAME VIDEO_ID         Hindi and Roman title + description
-    python kahani/adalat/channel.py verify VIDEO_ID            prints language, privacy and publish time"""
+    python kahani/adalat/channel.py verify VIDEO_ID            prints language, privacy and publish time
+    python kahani/adalat/channel.py move NAME AT               new publish time for a scheduled video (language untouched)"""
 import json, os, sys
 import requests
 D = os.path.dirname(os.path.abspath(__file__))
@@ -76,6 +77,20 @@ elif cmd == "record":
     up = J("uploaded.json") if os.path.exists(UP) else {}
     up[sys.argv[2]] = {"id": sys.argv[3], "at": sys.argv[4]}
     json.dump(up, open(UP, "w"), indent=1)
+elif cmd == "move":
+    own()
+    up = J("uploaded.json")
+    vid, at = up[sys.argv[2]]["id"], sys.argv[3]
+    st = call("GET", "/youtube/v3/videos", part="status", id=vid)["items"][0]["status"]
+    if st["privacyStatus"] != "private" or not st.get("publishAt"):
+        raise SystemExit("not a scheduled video, left alone")
+    keep = {k: st[k] for k in ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in st}
+    st = call("PUT", "/youtube/v3/videos", part="status", body={"id": vid, "status": {**keep, "privacyStatus": "private", "publishAt": at}})["status"]
+    if st.get("publishAt", "")[:16] != at[:16]:
+        raise SystemExit(f"time not changed: {st}")
+    up[sys.argv[2]]["at"] = at
+    json.dump(up, open(UP, "w"), indent=1)
+    print("MOVED", sys.argv[2], vid, at)
 elif cmd == "verify":
     own()
     v = call("GET", "/youtube/v3/videos", part="snippet,status,contentDetails", id=sys.argv[2])["items"][0]
