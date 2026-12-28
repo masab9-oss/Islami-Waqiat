@@ -55,7 +55,7 @@ def short(key):
     """meta of a Short: what it tells, the link of the whole video, credits of its photos"""
     x, m = J("shorts.json")[key], J("yt_meta.json"); full = m[x["from"]]; vid = J("uploaded.json")[x["from"]]["id"]; cr = []
     for v in x["v"]:
-        if not v.startswith("ai_"):
+        if not v.startswith(("ai_", "pic_")):
             s, n = v.rsplit("_", 1); p = J(f"probe/{s}.json")[int(n)]; c = f"{p['title']}, {p['by'] or 'autor desconhecido'}, {p['lic']}"; cr += [c] if c not in cr else []
     text = (f"{x['title']}.\n\n▶ Vídeo completo no canal: https://youtu.be/{vid}\n🇵🇹 Subscreva: https://www.youtube.com/@veredictoportugal\n\n#Portugal #CrimesReais #Shorts\n\n"
             f"A narração usa voz sintética. As imagens criadas com IA estão assinaladas no ecrã.\nFotografias (Wikimedia Commons, recortadas): " + "; ".join(cr))
