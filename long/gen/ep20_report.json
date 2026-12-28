@@ -1,57 +1,30 @@
 {
  "ep": "20",
  "test": false,
- "made": 3,
- "checks": 6,
+ "made": 1,
+ "checks": 4,
  "placed": [
-  27
- ],
- "failed": [
   6
  ],
- "still_missing": [
-  6
- ],
+ "failed": [],
+ "still_missing": [],
  "report": {
   "6": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "people in robes standing near a glowing doorway at night",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: figure_in_light"
-     ],
-     "pass": false
-    },
-    {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "Three robed figures stand before a radiant light in a courtyard",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: figure_in_light"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "27": {
    "placed": true,
    "tries": [
     {
      "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "desert landscape with small village and fires",
+     "seen": "people in robes standing in a courtyard at night",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked C, right C (desert valley, wells, dusk, dust cloud, tense mood)",
+      "3 blind: picked B, right B (stars, mosque, calm mood)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
      "pass": true
     }
    ],
-   "file": "library/gen/ep20/b27.jpg"
+   "file": "library/gen/ep20/b06.jpg"
   }
  }
 }
