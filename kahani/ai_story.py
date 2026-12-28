@@ -449,7 +449,10 @@ def main():
         for m, n in enumerate(idx):
             vt.append((a + (b - a) * m / len(idx), a + (b - a) * (m + 1) / len(idx), k))
 
-    fx = sfx.mix(len(full), segs, story["shots"], story.get("ambient"))
+    # Masab, 28 Dec: no "tik tik" and no music. These effects tick (short sharp hits) or play notes, so they are left out.
+    muted = {"plop", "heartbeat", "walk", "run", "flap", "birds", "chicks", "crickets", "lock", "win", "drone"}
+    keep = lambda fxs: [x for x in fxs or [] if x[0] not in muted]
+    fx = sfx.mix(len(full), segs, [{**s, "sfx": keep(s.get("sfx"))} for s in story["shots"]], keep(story.get("ambient")))
     for n in range(1, len(vt)):            # whoosh on every cut
         w = sfx.whoosh(SR) * (0.16 if vt[n][2] == vt[n - 1][2] else 0.1)
         s0 = max(0, int((vt[n][0] - 0.35) * SR))
