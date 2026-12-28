@@ -1325,5 +1325,215 @@
   ],
   "exact": true,
   "trend": "claude-2026-12-27 one animal + one number"
+ },
+ {
+  "n": 76,
+  "animal": "Dog",
+  "title": "This nose has 300 million sensors 😳",
+  "hook": "300 million smell sensors!",
+  "keywords": [
+   "dog nose",
+   "dog sense of smell",
+   "how good is a dog's nose",
+   "dog facts"
+  ],
+  "script": "A dog's nose has up to 300 million scent receptors. You have about 6 million. That is why a dog can smell things buried underground, or a person who walked by hours ago. Part of its brain built just for smell is about 40 times bigger than ours. Your dog knows where you've been.",
+  "tags": [
+   "dog",
+   "dog nose",
+   "dog smelling",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "claude-2026-12-28 one animal + one number"
+ },
+ {
+  "n": 77,
+  "animal": "Cat",
+  "title": "This animal sleeps 16 hours a day 😴",
+  "hook": "16 hours of sleep. Every day.",
+  "keywords": [
+   "how much do cats sleep",
+   "cat sleep",
+   "lazy cat",
+   "cat facts"
+  ],
+  "script": "A cat can sleep 12 to 16 hours every day. That is about two thirds of its life spent asleep. Cats are hunters, and hunting burns a lot of energy, so they rest whenever they can. Most of it is light sleep, ready to jump up in a second. Professional nappers.",
+  "tags": [
+   "cat",
+   "cat sleeping",
+   "sleepy cat",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "claude-2026-12-28 one animal + one number"
+ },
+ {
+  "n": 78,
+  "animal": "Cow",
+  "title": "This animal drinks 100 liters a day 😳",
+  "hook": "100 liters of water in one day!",
+  "keywords": [
+   "how much water does a cow drink",
+   "cow facts",
+   "dairy cow",
+   "cow drinking water"
+  ],
+  "script": "A milking cow can drink around 100 liters of water in a single day. That is like drinking a full bathtub every two days. Milk is mostly water, so the more milk a cow makes, the more it needs to drink. On hot days it can drink even more. Thirsty giants.",
+  "tags": [
+   "cow",
+   "cow drinking",
+   "dairy cow",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "claude-2026-12-28 one animal + one number"
+ },
+ {
+  "n": 79,
+  "animal": "Dolphin",
+  "title": "This smile has 100 teeth 😳",
+  "hook": "Up to 100 teeth in one smile!",
+  "keywords": [
+   "dolphin teeth",
+   "how many teeth does a dolphin have",
+   "bottlenose dolphin",
+   "dolphin facts"
+  ],
+  "script": "A bottlenose dolphin can have up to 100 teeth. But it does not chew with them at all. It uses them only to grab fish, then swallows the fish whole, head first. And a dolphin gets only one set of teeth for its whole life. So it never loses them.",
+  "tags": [
+   "dolphin",
+   "bottlenose dolphin",
+   "dolphin swimming",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "claude-2026-12-28 one animal + one number"
+ },
+ {
+  "n": 80,
+  "animal": "Bee",
+  "title": "A whole life for 1/12 teaspoon of honey 🍯",
+  "hook": "One whole life. 1/12 of a teaspoon.",
+  "keywords": [
+   "how much honey does a bee make",
+   "honey bee facts",
+   "bee honey",
+   "bees"
+  ],
+  "script": "One honey bee makes only about one twelfth of a teaspoon of honey in its entire life. To fill one jar, bees fly about as far as going around the Earth three times. So every spoon of honey is the life work of a dozen bees. Respect the bee.",
+  "tags": [
+   "bee",
+   "honey bee",
+   "bees on flowers",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "claude-2026-12-28 one animal + one number"
+ },
+ {
+  "n": 81,
+  "animal": "Penguin",
+  "title": "This bird dives 500 meters deep 😳",
+  "hook": "500 meters under the sea!",
+  "keywords": [
+   "emperor penguin dive",
+   "how deep can penguins dive",
+   "emperor penguin",
+   "penguin facts"
+  ],
+  "script": "An emperor penguin can dive more than 500 meters under the ocean. That is deeper than most submarines in the movies. It can hold its breath for over 20 minutes, slowing its heart down to save oxygen. A bird that cannot fly, but it can almost fly underwater.",
+  "tags": [
+   "penguin",
+   "emperor penguin",
+   "penguin swimming",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "claude-2026-12-28 one animal + one number"
+ },
+ {
+  "n": 82,
+  "animal": "Tiger",
+  "title": "You can hear this 3 km away 😳",
+  "hook": "Heard 3 kilometers away!",
+  "keywords": [
+   "tiger roar",
+   "how loud is a tiger roar",
+   "tiger facts",
+   "bengal tiger"
+  ],
+  "script": "A tiger's roar can be heard up to 3 kilometers away. It is so deep that part of the sound is too low for us to hear, but you can feel it in your body. Tigers roar to tell other tigers: this place is mine. Message received.",
+  "tags": [
+   "tiger",
+   "tiger roar",
+   "bengal tiger",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "claude-2026-12-28 one animal + one number"
+ },
+ {
+  "n": 83,
+  "animal": "Owl",
+  "title": "This bird turns its head 270 degrees 😳",
+  "hook": "270 degrees. Without moving its body.",
+  "keywords": [
+   "owl head turn",
+   "how far can an owl turn its head",
+   "owl facts",
+   "owls"
+  ],
+  "script": "An owl can turn its head 270 degrees. Its eyes cannot move inside its head, so the whole head has to turn instead. Owls have 14 neck bones, twice as many as you, and special blood vessels so the blood keeps flowing while it twists. Always watching.",
+  "tags": [
+   "owl",
+   "owl head",
+   "owl turning head",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "claude-2026-12-28 one animal + one number"
+ },
+ {
+  "n": 84,
+  "animal": "Chicken",
+  "title": "This bird lays 300 eggs a year 🥚",
+  "hook": "Almost one egg every single day!",
+  "keywords": [
+   "how many eggs does a chicken lay",
+   "chicken eggs",
+   "hen facts",
+   "chicken facts"
+  ],
+  "script": "A good laying hen can lay around 300 eggs in one year. That is almost one egg every day. Each egg takes about 25 hours to form inside her, so the next one starts right after the last. And she does it with or without a rooster. Breakfast champion.",
+  "tags": [
+   "chicken",
+   "hen",
+   "chicken eggs",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "claude-2026-12-28 one animal + one number"
+ },
+ {
+  "n": 85,
+  "animal": "Kangaroo",
+  "title": "One jump. 8 meters. 😳",
+  "hook": "8 meters in one jump!",
+  "keywords": [
+   "how far can a kangaroo jump",
+   "kangaroo jump",
+   "red kangaroo",
+   "kangaroo facts"
+  ],
+  "script": "A red kangaroo can jump about 8 meters in a single leap. That is longer than a car. Its big tail works like a fifth leg for balance, and its legs act like springs, so hopping fast actually saves energy. And a kangaroo cannot walk backwards. Only forward.",
+  "tags": [
+   "kangaroo",
+   "kangaroo jumping",
+   "red kangaroo",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "claude-2026-12-28 one animal + one number"
  }
 ]
