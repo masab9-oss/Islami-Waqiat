@@ -134,6 +134,32 @@ class Graphic:
                 d.text((130, y - 4), l, font=font("text", 40, 700), fill=WHITE + (int(255 * min(1, o * 3)),)); d.rounded_rectangle((130, y + 54, X(max(1, v * o)), y + 134), 8, fill=GOLD + (255,)); d.text((X(max(4.6, v * o)) - 24, y + 94), f"{v:g} anos".replace(".", ","), font=font("text", 54, 900), fill=INK + (255,), anchor="rm")
             n += 1
 
+    def acoes(s, d, t):
+        """amounts against a goal, the last row: number;label"""
+        q = [x.split(";") for x in s.a[1:]]; top = float(q[-1][0])
+        for n, (v, l) in enumerate(q):
+            v = float(v); o = out3((t - .5 - n * .9) / 1.1); y = 290 + n * 178; last = n == len(q) - 1
+            if o > 0:
+                d.text((130, y), l, font=font("text", 42, 700), fill=WHITE + (int(255 * min(1, o * 3)),)); e = 130 + 1580 * v / top * o; d.rounded_rectangle((130, y + 60, 1710, y + 142), 8, fill=(255, 255, 255, 22)); d.rounded_rectangle((130, y + 60, max(150, e), y + 142), 8, fill=(RED if last else GOLD) + (255,))
+                w = f"{round(v * o):,}".replace(",", " "); d.text((e - 26, y + 101) if last else (e + 24, y + 101), w, font=font("text", 58, 900), fill=WHITE + (255,), anchor="rm" if last else "lm")
+
+    def notas(s, d, t):
+        """two drawn notes with the same number (an illustration, not a copy of a real note): number|left label|right label"""
+        k, (g, l, r) = out3((t - .5) / .5), s.a[1:4]
+        d.text((1830, 1010), "Ilustração, não é uma nota real", font=font("text", 26, 500), fill=(190, 200, 204, 255), anchor="ra")
+        for n, (x, tx) in enumerate(((90, l), (990, r))):
+            y = 330; w, h = 840, 470; d.rounded_rectangle((x + 10, y + 16, x + w + 10, y + h + 16), 12, fill=(0, 0, 0, 120)); d.rounded_rectangle((x, y, x + w, y + h), 12, fill=(222, 208, 172, 255)); d.rounded_rectangle((x + 20, y + 20, x + w - 20, y + h - 20), 8, outline=(96, 74, 52, 255), width=5); d.rounded_rectangle((x + 32, y + 32, x + w - 32, y + h - 32), 6, outline=(150, 122, 84, 255), width=2)
+            for i in range(26):                               # engraved waves
+                Y = y + 60 + i * 14; d.line([(X_, Y + 7 * math.sin(X_ / 34 + i * .7)) for X_ in range(x + 44, x + w - 44, 6)], fill=(170, 140, 96, 110), width=2)
+            cx, cy = x + 190, y + 235; d.ellipse((cx - 118, cy - 140, cx + 118, cy + 140), fill=(206, 188, 148, 255), outline=(96, 74, 52, 255), width=5); K = (92, 70, 50, 255)
+            d.polygon([(cx - 76, cy + 40), (cx + 76, cy + 40), (cx + 48, cy + 82), (cx - 48, cy + 82)], fill=K); d.line((cx, cy + 40, cx, cy - 100), fill=K, width=7); d.polygon([(cx - 58, cy - 72), (cx + 58, cy - 72), (cx + 70, cy + 22), (cx - 70, cy + 22)], fill=(236, 224, 192, 255), outline=K)      # a ship under sail
+            d.line((cx, cy - 66, cx, cy + 16), fill=(178, 50, 40, 255), width=9); d.line((cx - 44, cy - 26, cx + 44, cy - 26), fill=(178, 50, 40, 255), width=9)
+            d.text((x + 560, y + 88), "500", font=font("title", 150, 800), fill=K, anchor="ma"); d.text((x + 560, y + 262), "ESCUDOS", font=font("text", 46, 800), fill=K, anchor="ma")
+            d.text((x + 560, y + 346), g, font=font("text", 62, 900), fill=(150, 26, 24, 255), anchor="ma")
+            if k > 0:
+                q = 1.5 - .5 * k; d.rounded_rectangle((x + 560 - 215 * q, y + 384 - 50 * q, x + 560 + 215 * q, y + 384 + 50 * q), 46, outline=RED + (int(255 * k),), width=10)
+            d.text((x + w / 2, y + h + 44), tx, font=font("text", 44, 700), fill=(GOLD if n else WHITE) + (255,), anchor="ma")
+
     def dias(s, d, t):
         """days of the hunt from left to right: day;date;place"""
         X = lambda v: 190 + 1540 * (v - 1) / 28; y = 610; g = ease((t - .4) / 4); e = 190 + 1540 * g; d.rectangle((190, y - 5, 1730, y + 5), fill=(255, 255, 255, 50)); d.rectangle((190, y - 5, e, y + 5), fill=RED + (255,))
