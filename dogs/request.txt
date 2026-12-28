@@ -1,2 +1,3 @@
-move barber 2026-12-29T17:00:00Z
-move catdriver 2026-12-30T17:00:00Z
+verify lazysofa
+verify barber
+verify catdriver
