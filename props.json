@@ -1,0 +1,127 @@
+{
+ "fps": 30,
+ "dur": 363,
+ "drop": 153,
+ "beat": 12.538775510204083,
+ "fx": "stages",
+ "bar": [
+  "POV:",
+  "Earth is racing through space"
+ ],
+ "shots": [
+  {
+   "s": 0,
+   "d": 45,
+   "k": "hook",
+   "img": "img_earth_own.jpg",
+   "lines": [
+    "EARTH:",
+    "{107,000 KM/H}",
+    "RIGHT NOW"
+   ]
+  },
+  {
+   "s": 45,
+   "d": 36,
+   "k": "chat",
+   "img": "img_earth_own.jpg",
+   "who": "You",
+   "l1": "I am sitting still.",
+   "td": "earth"
+  },
+  {
+   "s": 81,
+   "d": 36,
+   "k": "chat",
+   "img": "img_earth_own.jpg",
+   "who": "Earth",
+   "l1": "No. Hold on.",
+   "td": "earth"
+  },
+  {
+   "s": 117,
+   "d": 36,
+   "k": "chat",
+   "img": "img_earth_own.jpg",
+   "who": "You",
+   "l1": "How fast?",
+   "td": "earth"
+  },
+  {
+   "s": 153,
+   "d": 24,
+   "k": "pov",
+   "img": "img_earth_own.jpg",
+   "l1": "Earth is racing through space"
+  },
+  {
+   "s": 177,
+   "d": 25,
+   "k": "zoom",
+   "img": "img_earth_own.jpg",
+   "name": "EARTH",
+   "td": "earth",
+   "lines": [
+    "EARTH AROUND THE SUN",
+    "{107,000 KM/H}"
+   ]
+  },
+  {
+   "s": 202,
+   "d": 25,
+   "k": "close",
+   "img": "img_earth_own.jpg",
+   "name": "EARTH",
+   "lines": [
+    "EARTH AROUND THE SUN",
+    "{107,000 KM/H}"
+   ]
+  },
+  {
+   "s": 227,
+   "d": 25,
+   "k": "spin",
+   "img": "img_earth_own.jpg",
+   "name": "EARTH",
+   "td": "earth",
+   "lines": [
+    "EARTH AROUND THE SUN",
+    "{107,000 KM/H}"
+   ]
+  },
+  {
+   "s": 252,
+   "d": 60,
+   "k": "info",
+   "img": "img_earth_own.jpg",
+   "lines": [
+    "EARTH AROUND THE SUN",
+    "{107,000 KM/H}",
+    "AND YOU FEEL NOTHING"
+   ]
+  },
+  {
+   "s": 312,
+   "d": 36,
+   "k": "q",
+   "img": "img_earth_own.jpg",
+   "lines": [
+    "HOW FAST DID YOU THINK",
+    "YOU WERE MOVING?"
+   ]
+  },
+  {
+   "s": 348,
+   "d": 15,
+   "k": "hookend",
+   "img": "img_earth_own.jpg",
+   "lines": [
+    "EARTH:",
+    "{107,000 KM/H}",
+    "RIGHT NOW"
+   ]
+  }
+ ],
+ "part": 0,
+ "full": true
+}
