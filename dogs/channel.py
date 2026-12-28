@@ -67,6 +67,11 @@ elif cmd == "upload":
         raise SystemExit(f"upload not started: {r['status']} {str(r['data'])[:400]}")
     vid = Y.put_file(h["location"], f)["id"]; u[name] = {"id": vid, "at": at}
     json.dump(u, open(D + "/uploaded.json", "w"), indent=1); print("UPLOADED", name, vid, at); verify(vid)
+elif cmd == "label":                                      # says again that the video is AI-made; time and privacy stay as they are
+    own(True); i = done()[a[0]]["id"]; t = call("GET", "/youtube/v3/videos", part="status", id=i)["data"]["items"][0]["status"]
+    b = {k: t[k] for k in ("license", "embeddable", "publicStatsViewable", "privacyStatus", "publishAt") if k in t}
+    r = call("PUT", "/youtube/v3/videos", part="status", body={"id": i, "status": dict(b, selfDeclaredMadeForKids=False, containsSyntheticMedia=True)})
+    print("RAW answer", json.dumps(r["data"].get("status"))); verify(i)
 elif cmd == "verify":
     own(); verify(done()[a[0]]["id"])
 else:
