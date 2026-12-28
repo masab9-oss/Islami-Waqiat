@@ -1,19 +1,17 @@
 {
  "ep": "20",
  "test": false,
- "made": 7,
- "checks": 22,
+ "made": 5,
+ "checks": 12,
  "placed": [
-  15
+  7
  ],
  "failed": [
   6,
-  7,
   27
  ],
  "still_missing": [
   6,
-  7,
   27
  ],
  "report": {
@@ -21,8 +19,8 @@
    "placed": false,
    "tries": [
     {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "a person in brown robe standing in ancient stone room",
+     "model": "hf-flux-2-klein-4b",
+     "seen": "people in robes standing in a courtyard with a bright light",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: figure_in_light"
@@ -30,8 +28,8 @@
      "pass": false
     },
     {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "a stone courtyard with figures in robes and a beam of light",
+     "model": "hf-flux-2-klein-4b",
+     "seen": "people in robes around a bright light in a courtyard",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: figure_in_light"
@@ -41,70 +39,42 @@
    ]
   },
   "7": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "a desert village at night with people by a fire",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (Night sky with stars, no people visible.)",
-      "4 second: prompt says no people, but a person is in the picture"
-     ],
-     "pass": false
-    },
-    {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "people in robes around a fire in a desert village at night",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked B, right B (Night sky full of stars, faint glow, no people.)",
-      "4 second: prompt says no people, but a person is in the picture"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "15": {
    "placed": true,
    "tries": [
     {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "a desert village at night with a fire and palm trees",
+     "model": "hf-flux-2-klein-4b",
+     "seen": "a desert village under a starry night sky",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked B, right B (No people, crescent moon, stars, palm oasis.)",
+      "3 blind: picked D, right D (The image shows a night sky with stars and an oasis with pal)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
      "pass": true
     }
    ],
-   "file": "library/gen/ep20/b15.jpg"
+   "file": "library/gen/ep20/b07.jpg"
   },
   "27": {
    "placed": false,
    "tries": [
     {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "Ancient desert village with people in traditional robes",
+     "model": "hf-flux-2-klein-4b",
+     "seen": "Ancient desert village with people in robes and water wells",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked C, right C (desert valley, wells, dusk, dust cloud)",
-      "4 second: prompt says no people, but a person is in the picture"
+      "3 blind: picked D, right A (Abandoned houses, no people, scattered belongings.)"
      ],
      "pass": false
     },
     {
-     "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "Ancient village with wells and buildings, two robed figures in corner",
+     "model": "hf-flux-2-klein-4b",
+     "seen": "desert village with people in robes and smoke rising",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked A, right A (Wells, desert, dust cloud, tense mood)",
+      "3 blind: picked D, right D (desert valley, wells, dusk, dust cloud)",
       "4 second: prompt says no people, but a person is in the picture"
      ],
      "pass": false
