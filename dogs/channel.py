@@ -1,7 +1,7 @@
 """Funny dogs channel (own login YT_REFRESH_PAWS).
     check | brand | upload NAME UTC-TIME | verify NAME | label NAME | hold NAME (unschedule, keep private)
 dogs/id.txt holds the channel id once Masab confirmed it; nothing is changed without it."""
-import json, os, sys
+import json, os, sys, time
 import requests
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(D))
 import yt_upload as Y  # noqa: E402
@@ -78,7 +78,10 @@ elif cmd == "hold":                                       # takes the date off a
         raise SystemExit("already public: not touched")
     b = {k: t[k] for k in ("license", "embeddable", "publicStatsViewable") if k in t}
     call("PUT", "/youtube/v3/videos", part="status", body={"id": i, "status": dict(b, privacyStatus="private", selfDeclaredMadeForKids=False, containsSyntheticMedia=True)})
-    n = call("GET", "/youtube/v3/videos", part="status", id=i)["data"]["items"][0]["status"]
+    for _ in range(6):                                      # YouTube can show the old date for some seconds
+        time.sleep(10); n = call("GET", "/youtube/v3/videos", part="status", id=i)["data"]["items"][0]["status"]
+        if not n.get("publishAt"):
+            break
     if n.get("publishAt") or n["privacyStatus"] != "private":
         raise SystemExit("still scheduled: " + json.dumps(n))
     u[f"{a[0]}_held_{i}"] = u.pop(a[0]); json.dump(u, open(D + "/uploaded.json", "w"), indent=1); print("HELD", i, json.dumps(n))
