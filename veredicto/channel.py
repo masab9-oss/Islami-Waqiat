@@ -58,7 +58,7 @@ def short(key):
         if not v.startswith(("ai_", "pic_")):
             s, n = v.rsplit("_", 1); p = J(f"probe/{s}.json")[int(n)]; c = f"{p['title']}, {p['by'] or 'autor desconhecido'}, {p['lic']}"; cr += [c] if c not in cr else []
     text = (f"{x['title']}.\n\n▶ Vídeo completo no canal: https://youtu.be/{vid}\n🇵🇹 Subscreva: https://www.youtube.com/@veredictoportugal\n\n#Portugal #CrimesReais #Shorts\n\n"
-            f"A narração usa voz sintética. As imagens criadas com IA estão assinaladas no ecrã.\nFotografias (Wikimedia Commons, recortadas): " + "; ".join(cr))
+            f"A narração usa voz sintética. As imagens criadas com IA estão assinaladas no ecrã." + ("\nFotografias (Wikimedia Commons, recortadas): " + "; ".join(cr) if cr else ""))
     json.dump({"yt_title": x["title"], "yt_description": text.replace("<", "").replace(">", ""), "yt_tags": full["tags"] + m["_tags"]}, open(f"/tmp/meta_{key}.json", "w"), ensure_ascii=False); print(x["at"])
 
 
@@ -84,7 +84,7 @@ elif cmd == "hold":                                       # hold NAME: a schedul
     x["at"] = "held"; u[a[0] + "_held_" + x["id"]] = u.pop(a[0]); json.dump(u, open(D + "/uploaded.json", "w"), indent=1); print("HELD", a[0], x["id"], t["privacyStatus"], t.get("publishAt"))
 elif cmd == "relink":                                     # relink SHORT: its description points to the video that now has the name
     own(); u = J("uploaded.json"); new = u[J("shorts.json")[a[0]]["from"]]["id"]
-    s = call("GET", "/youtube/v3/videos", part="snippet", id=u[a[0]]["id"])["items"][0]["snippet"]; s["description"] = re.sub(r"https://youtu\.be/[\w-]{11}", "https://youtu.be/" + new, s["description"])
+    s = call("GET", "/youtube/v3/videos", part="snippet", id=u[a[0]]["id"])["items"][0]["snippet"]; s["description"] = re.sub(r"https://youtu\.be/[\w-]{11}", "https://youtu.be/" + new, s["description"]); s["description"] = re.sub(r"\n[^\n]*recortadas\):\s*$", "", s["description"])  # no credits line without photos
     b = {k: s[k] for k in ("title", "description", "categoryId", "tags", "defaultLanguage", "defaultAudioLanguage") if k in s}
     call("PUT", "/youtube/v3/videos", part="snippet", body={"id": u[a[0]]["id"], "snippet": b}); s = call("GET", "/youtube/v3/videos", part="snippet", id=u[a[0]]["id"])["items"][0]["snippet"]
     print("RELINKED", new in s["description"], s.get("defaultLanguage"), s.get("defaultAudioLanguage"))
