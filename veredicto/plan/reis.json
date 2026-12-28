@@ -47,7 +47,21 @@
   "cafe": "Old jute sacks of coffee beans in a dim 1950s Lisbon warehouse, one sack open and empty, light from a small window.",
   "velho": "Back view of an old man in a worn dark coat and hat walking alone down a steep Lisbon alley in the evening, 1950s, long shadow, face not visible.",
   "gaveta": "An old wooden drawer half open, inside a few faded plain paper notes, a key and an old photograph turned face down, warm afternoon light.",
-  "thumb": "Dramatic low-key picture: a pair of black-gloved hands spreading a big fan of old beige and brown paper money notes towards the camera, red wax seal stamp and a brass lamp behind, 1920s, notes blurred without writing, strong golden light, dark red background."
+  "thumb": "Dramatic low-key picture: a pair of black-gloved hands spreading a big fan of old beige and brown paper money notes towards the camera, red wax seal stamp and a brass lamp behind, 1920s, notes blurred without writing, strong golden light, dark red background.",
+  "haia": "A quiet canal street in The Hague, Netherlands, 1925, brick houses, bare trees, a parked black car, soft grey daylight, nobody near.",
+  "portodia": "Wide view of the old city of Porto and the river Douro in the 1920s in pale winter daylight, tiled houses on the hillside, wooden boats, light mist.",
+  "lisboadia": "Wide view over the roofs of old Lisbon and the river Tagus in the 1920s, bright morning light, steamships on the river.",
+  "fachada": "Front of a grand stone bank building in Lisbon in the 1920s in soft daylight, tall columns, closed iron doors, a tram passing, people small and far away.",
+  "mesaangola": "A large old map of Africa spread on a wooden desk with a brass compass and a small steam engine model, 1920s, daylight from a window, map unreadable.",
+  "luanda": "A harbour crowd seen from behind waving hats at an arriving steamship in a tropical colonial port, 1925, bright sunlight, palm trees.",
+  "redacao": "A 1920s newspaper newsroom in the evening, typewriters, piles of paper, green lamps, journalists only as silhouettes seen from behind.",
+  "cafe1925": "An elegant 1920s Lisbon coffee house in the afternoon, marble tables, an open newspaper lying on a table, blurred unreadable, customers far away seen from behind.",
+  "loja": "A small 1920s Portuguese grocery shop in daylight, wooden counter, scales and jars, the shopkeeper's hands holding one plain beige note up to the light, face not visible.",
+  "rua1926": "An empty wide Lisbon avenue in the early morning of 1926, tram rails, closed shutters, papers blowing over the cobblestones, pale light.",
+  "palaciosala": "A luxurious 1920s drawing room in a Lisbon palace in daylight, chandelier, velvet chairs, gold mirrors, a silver tray, nobody visible.",
+  "tribunalfora": "The stone steps of an old courthouse in Lisbon in 1930, people in dark coats walking up seen from behind, spring daylight.",
+  "tinta": "Extreme close-up of steel printing plates with fine wave engraving being wiped with dark ink by a gloved hand, 1920s workshop, daylight.",
+  "martelo": "A wooden judge's gavel lying on a closed leather book on a bench, warm daylight, dust in the air, nobody visible."
  },
  "thumb": {
   "v": "a:thumb",
@@ -198,11 +212,11 @@
   [
    "m:41.15,-8.61,Porto",
    "a:lupa",
-   "a:cofremesa"
+   "a:portodia"
   ],
   [
    "a:prensa",
-   "a:pilhas",
+   "a:tinta",
    "a:cela"
   ],
   [
@@ -215,7 +229,7 @@
   ],
   [
    "m:38.72,-9.14,Lisboa",
-   "a:sombra@.5,.6"
+   "a:lisboadia"
   ],
   [
    "a:mala",
@@ -225,7 +239,7 @@
   [
    "c:angola:7",
    "a:comboio",
-   "a:diploma@.5,.6"
+   "a:mesaangola"
   ],
   [
    "c:angola:1",
@@ -240,7 +254,7 @@
    "a:pilhas@.5,.6"
   ],
   [
-   "a:prensa@.5,.6"
+   "a:tinta@.5,.6"
   ],
   [
    "a:contrato",
@@ -253,7 +267,7 @@
   ],
   [
    "a:socios",
-   "m:52.08,4.31,Haia",
+   "a:haia",
    "a:socios@.5,.6"
   ],
   [
@@ -269,7 +283,7 @@
    "a:telefone@.5,.5"
   ],
   [
-   "a:londres@.5,.6"
+   "a:mesaangola@.5,.6"
   ],
   [
    "a:cartaescrita",
@@ -279,12 +293,13 @@
    "a:correio"
   ],
   [
-   "m:51.507,-0.142,Hotel Ritz Londres",
+   "c:londres:31",
+   "c:londres:17",
    "a:malas"
   ],
   [
-   "g:rota:O caminho das malas|51.51;-0.14;Londres;fábrica|52.08;4.31;Haia;malas diplomáticas|38.72;-9.14;Lisboa;notas em circulação",
-   "a:fronteira"
+   "a:fronteira",
+   "a:haia@.5,.6"
   ],
   [
    "a:numeros@.5,.6",
@@ -298,24 +313,25 @@
   [
    "t:",
    "a:pilhas@.4,.4",
-   "a:prensa@.4,.4"
+   "a:tinta@.4,.4"
   ],
   [
    "a:cambio",
-   "a:sombra@.5,.5",
+   "a:cafe1925",
    "a:banco"
   ],
   [
    "a:banco@.5,.6",
-   "a:cambio@.5,.6"
+   "a:lisboadia@.5,.6"
   ],
   [
    "a:palacio",
+   "a:palaciosala",
    "a:taxis"
   ],
   [
    "a:cofre",
-   "a:assembleia"
+   "a:fachada"
   ],
   [
    "a:acoes",
@@ -326,15 +342,16 @@
   ],
   [
    "a:navio",
-   "a:multidao@.5,.6"
+   "a:luanda"
   ],
   [
+   "a:redacao",
    "a:jornal",
    "a:ardina"
   ],
   [
    "m:41.146,-8.611,Porto",
-   "a:cambio@.4,.4",
+   "a:portodia@.5,.5",
    "a:caixa"
   ],
   [
@@ -350,7 +367,7 @@
   ],
   [
    "a:ardina@.5,.5",
-   "a:jornal@.5,.6"
+   "a:cafe1925@.5,.6"
   ],
   [
    "a:navio@.5,.6",
@@ -363,18 +380,19 @@
   ],
   [
    "a:multidao@.5,.5",
-   "a:balcao",
+   "a:loja",
    "a:cofre@.4,.6"
   ],
   [
-   "a:tropas",
-   "a:tropas@.5,.6"
+   "a:rua1926",
+   "a:tropas"
   ],
   [
    "a:celanoite",
    "a:celanoite@.5,.6"
   ],
   [
+   "a:tribunalfora",
    "a:tribunal",
    "a:cadeiras"
   ],
@@ -385,11 +403,12 @@
   [
    "c:prisao:17",
    "a:corredor",
-   "a:socios@.4,.4"
+   "a:martelo",
+   "a:haia@.4,.5"
   ],
   [
    "a:lordes",
-   "a:londres@.4,.5"
+   "c:londres:43"
   ],
   [
    "a:gabinete@.4,.4"
@@ -407,8 +426,8 @@
    "a:gaveta"
   ],
   [
-   "a:velho@.5,.5",
-   "a:sombra"
+   "a:fachada@.5,.5",
+   "a:martelo@.5,.5"
   ]
  ]
 }
