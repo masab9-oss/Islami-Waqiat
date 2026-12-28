@@ -1,0 +1,55 @@
+name: Seerah live on YouTube
+
+# Seerah ki public qisten ek hi baar tarteeb se live (24/7 loop nahi). Sirf haath se chalta hai.
+# start se kam az kam 60-90 minute pehle chalao (tayyari ka waqt); job ki had 6 ghante hai.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "Shuru ka waqt UTC, jaise 2026-12-30T16:00:00Z (= 9 PM PKT). Khali = sirf tayyari ki jaanch, live nahi"
+        default: ""
+      last:
+        description: "Aakhri qist"
+        default: "18"
+      test_minutes:
+        description: "0 = asli public live. 5 = private test, sirf 5 minute"
+        default: "5"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seerah-live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
+      START: ${{ inputs.start }}
+      LAST: ${{ inputs.last }}
+      TEST: ${{ inputs.test_minutes }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 >/dev/null
+          pip install --quiet requests pillow
+      - name: Prepare one file
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 live/seerah_live.py prep "$LAST" "$TEST"
+      - name: Go live
+        if: inputs.start != ''
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 live/seerah_live.py run "$START" "$([ "$TEST" = 0 ] && echo public || echo private)"
+      - name: Close the broadcast if something broke
+        if: always()
+        run: python3 live/seerah_live.py finish
