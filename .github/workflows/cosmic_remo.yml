@@ -11,6 +11,8 @@ on:
       music:
         description: "mp3 URL (NCS); empty = music.json rotation"
         default: ""
+      notg:
+        description: "1 = only preview frames, no Telegram"
       loop:
         description: "27 Dec loop format: number from spacefacts/loops.json (then n is ignored)"
         default: ""
@@ -49,6 +51,7 @@ jobs:
           npx remotion render src/index.ts $([ -n "${{ inputs.loop }}" ] && echo Loop || echo Edit) ../out/video.mp4 --props=public/props.json --concurrency=4 --crf=19 --gl=swangle
           echo "render took $(( $(date +%s) - START )) s"
       - name: Send to Telegram
+        if: ${{ inputs.notg != '1' }}
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
