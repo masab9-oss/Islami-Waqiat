@@ -1,26 +1,24 @@
 {
  "ep": "20",
  "test": false,
- "made": 5,
- "checks": 12,
+ "made": 3,
+ "checks": 6,
  "placed": [
-  7
+  27
  ],
  "failed": [
-  6,
-  27
+  6
  ],
  "still_missing": [
-  6,
-  27
+  6
  ],
  "report": {
   "6": {
    "placed": false,
    "tries": [
     {
-     "model": "hf-flux-2-klein-4b",
-     "seen": "people in robes standing in a courtyard with a bright light",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in robes standing near a glowing doorway at night",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: figure_in_light"
@@ -28,8 +26,8 @@
      "pass": false
     },
     {
-     "model": "hf-flux-2-klein-4b",
-     "seen": "people in robes around a bright light in a courtyard",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "Three robed figures stand before a radiant light in a courtyard",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: figure_in_light"
@@ -38,48 +36,22 @@
     }
    ]
   },
-  "7": {
+  "27": {
    "placed": true,
    "tries": [
     {
-     "model": "hf-flux-2-klein-4b",
-     "seen": "a desert village under a starry night sky",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "desert landscape with small village and fires",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked D, right D (The image shows a night sky with stars and an oasis with pal)",
+      "3 blind: picked C, right C (desert valley, wells, dusk, dust cloud, tense mood)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
      "pass": true
     }
    ],
-   "file": "library/gen/ep20/b07.jpg"
-  },
-  "27": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "hf-flux-2-klein-4b",
-     "seen": "Ancient desert village with people in robes and water wells",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked D, right A (Abandoned houses, no people, scattered belongings.)"
-     ],
-     "pass": false
-    },
-    {
-     "model": "hf-flux-2-klein-4b",
-     "seen": "desert village with people in robes and smoke rising",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked D, right D (desert valley, wells, dusk, dust cloud)",
-      "4 second: prompt says no people, but a person is in the picture"
-     ],
-     "pass": false
-    }
-   ]
+   "file": "library/gen/ep20/b27.jpg"
   }
  }
 }
