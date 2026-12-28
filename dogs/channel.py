@@ -1,5 +1,5 @@
 """Funny dogs channel (own login YT_REFRESH_PAWS).
-    check | brand | upload NAME UTC-TIME | verify NAME
+    check | brand | upload NAME UTC-TIME | verify NAME | label NAME | hold NAME (unschedule, keep private)
 dogs/id.txt holds the channel id once Masab confirmed it; nothing is changed without it."""
 import json, os, sys
 import requests
@@ -72,6 +72,16 @@ elif cmd == "label":                                      # says again that the 
     b = {k: t[k] for k in ("license", "embeddable", "publicStatsViewable", "privacyStatus", "publishAt") if k in t}
     r = call("PUT", "/youtube/v3/videos", part="status", body={"id": i, "status": dict(b, selfDeclaredMadeForKids=False, containsSyntheticMedia=True)})
     print("RAW answer", json.dumps(r["data"].get("status"))); verify(i)
+elif cmd == "hold":                                       # takes the date off and keeps the video private; nothing is deleted
+    own(True); u = done(); i = u[a[0]]["id"]; t = call("GET", "/youtube/v3/videos", part="status", id=i)["data"]["items"][0]["status"]
+    if t["privacyStatus"] != "private":
+        raise SystemExit("already public: not touched")
+    b = {k: t[k] for k in ("license", "embeddable", "publicStatsViewable") if k in t}
+    call("PUT", "/youtube/v3/videos", part="status", body={"id": i, "status": dict(b, privacyStatus="private", selfDeclaredMadeForKids=False, containsSyntheticMedia=True)})
+    n = call("GET", "/youtube/v3/videos", part="status", id=i)["data"]["items"][0]["status"]
+    if n.get("publishAt") or n["privacyStatus"] != "private":
+        raise SystemExit("still scheduled: " + json.dumps(n))
+    u[f"{a[0]}_held_{i}"] = u.pop(a[0]); json.dump(u, open(D + "/uploaded.json", "w"), indent=1); print("HELD", i, json.dumps(n))
 elif cmd == "verify":
     own(); verify(done()[a[0]]["id"])
 else:
