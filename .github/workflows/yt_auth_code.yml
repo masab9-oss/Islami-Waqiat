@@ -23,7 +23,6 @@ jobs:
       - env:
           ID: ${{ secrets.YT_CLIENT_ID }}
           SEC: ${{ secrets.YT_CLIENT_SECRET }}
-          CODE: ${{ inputs.code }}
           CH: ${{ inputs.channel }}
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
         run: |
@@ -32,7 +31,7 @@ jobs:
           import os, json, base64, urllib.parse, requests
           from nacl import encoding, public
           from yt_upload import tool
-          code = urllib.parse.unquote(os.environ["CODE"].strip())
+          code = urllib.parse.unquote(json.load(open(os.environ["GITHUB_EVENT_PATH"]))["inputs"]["code"].strip())
           r = requests.post("https://oauth2.googleapis.com/token", timeout=30, data={
               "client_id": os.environ["ID"].strip(), "client_secret": os.environ["SEC"].strip(), "code": code,
               "grant_type": "authorization_code", "redirect_uri": "https://developers.google.com/oauthplayground"})
