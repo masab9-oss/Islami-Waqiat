@@ -195,6 +195,14 @@ class Shot:
         return f
 
 
+for w_ in words:                                              # nothing is written over a title card (YouTube may take it as the thumbnail)
+    for s in shots:
+        if "card" in s and w_.a < s["b"] and w_.b > s["a"]:
+            if w_.a < s["a"] - 1:
+                w_.b = s["a"] - .1
+            else:
+                w_.b += s["b"] + .1 - w_.a; w_.a = s["b"] + .1
+            log("words moved off the card", w_.big, round(w_.a, 1), round(w_.b, 1))
 hook = next(i for i, x in enumerate(SC) if x[1]) - 1; LOGO = logo(); lt = par[hook]        # "Esta é a história de ..."
 raw = f"{O}/{NAME}_v.mp4"
 if "--stills" not in sys.argv:
