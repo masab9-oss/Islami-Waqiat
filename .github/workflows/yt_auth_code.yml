@@ -11,8 +11,8 @@ on:
       channel:
         description: "Kis channel ka login"
         type: choice
-        options: [islami, hairat, animal, space, kahani, adalat, usdin, portugal, veredicto]
-        default: islami
+        options: [islami, hairat, animal, space, kahani, adalat, usdin, portugal, veredicto, paws]
+        default: paws
 jobs:
   save:
     runs-on: ubuntu-latest
@@ -46,6 +46,12 @@ jobs:
           ch = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet,brandingSettings", "mine": "true"},
                             headers={"Authorization": "Bearer " + j["access_token"]}, timeout=30).json()
           print("CHANNEL:", [(c["snippet"]["title"], c["snippet"].get("customUrl"), c["id"]) for c in ch.get("items", [])])
+          from yt_upload import CHANNELS
+          got = [c["id"] for c in ch.get("items", [])]
+          known = dict(CHANNELS, veredicto="UCc87NWAltpfKFjfKjCvIO3A")
+          wrong = [k for k, v in known.items() if v in got and k != os.environ["CH"]]
+          if wrong or not got:
+              raise SystemExit(f"GHALAT CHANNEL chuna gaya: {wrong or 'koi channel nahi'}. Kuch save nahi hua.")
           def run(slug, args):
               out = tool("COMPOSIO_MULTI_EXECUTE_TOOL", {"tools": [{"tool_slug": slug, "account": "github_henry-rue",
                          "arguments": args}], "sync_response_to_workbench": False})
