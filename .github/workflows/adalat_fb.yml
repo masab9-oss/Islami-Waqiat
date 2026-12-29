@@ -33,7 +33,7 @@ jobs:
             gh run download "$r" -R "$GITHUB_REPOSITORY" -n adalat -D "dl/$n"
             python3 -B $F "$MODE" "$n" "dl/$n/adalat.mp4" || { bad=1; [ "$MODE" = post ] && break; }
             if [ "$MODE" = post ]; then
-              git add kahani/adalat/uploaded_fb.json && git commit -qm "adalat: $n scheduled on Facebook"
+              git add kahani/adalat/uploaded_fb.json fb_calendar.json && git commit -qm "adalat: $n scheduled on Facebook"
               git push -q || (git pull -q --rebase origin main && git push -q)
             fi
           done

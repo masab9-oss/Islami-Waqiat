@@ -31,7 +31,7 @@ jobs:
             gh run download "$r" -R "$GITHUB_REPOSITORY" -n kahani_ai -D "dl/$n"
             python3 -B $F "$MODE" "$n" "$(find "dl/$n" -name '*.mp4' | head -1)" || { bad=1; [ "$MODE" = post ] && break; }
             if [ "$MODE" = post ]; then
-              git add kahani/brand/us_din/uploaded_fb.json && git commit -qm "usdin: $n scheduled on Facebook"
+              git add kahani/brand/us_din/uploaded_fb.json fb_calendar.json && git commit -qm "usdin: $n scheduled on Facebook"
               git push -q || (git pull -q --rebase origin main && git push -q)
             fi
           done

@@ -4,17 +4,18 @@
     fb.py check NAME VIDEO     fb_gate.py and duplicate checks, posts nothing
     fb.py post NAME VIDEO      the same checks, then schedules it FB_DELAY_MIN minutes after its YouTube time
     fb.py list                 what the page has, scheduled posts included
-    fb.py links [NAME..]       puts the caption, with its YouTube link, on posts already on the page (edits in place)
+    fb.py links [NAME..]       puts the caption from fb_captions.json on posts already on the page (edits in place)
     fb.py cover                sets fb_cover.jpg as the page's cover picture (Composio has no tool for this)
 
-Captions: fb_captions.json; each video's own YouTube link is added under the first line (Masab, 24 Dec).
+Rules of 29 Dec (Masab): 30-40 s, big question first, no YouTube link, AI label, at most 2 a day (fb_gate.py, fb_calendar.py).
+The short cut is made with fb_cut.py; the usual way to post it is fb_shorts.json + fb_shorts.yml. Captions: fb_captions.json.
 YouTube ids and times: uploaded.json. Finished posts: uploaded_fb.json.
 """
 import datetime as dt, json, os, re, subprocess, sys, time
 
 sys.path.insert(0, os.getcwd())
 import requests
-import dup_guard, fb_gate, yt_upload as Y
+import dup_guard, fb_calendar, fb_gate, yt_upload as Y
 
 PAGE, NAME_ON_FB = "1589723437550167", "Us Din Kya Hua Tha"
 D = "kahani/brand/us_din/"
@@ -52,20 +53,18 @@ def on_page(tok):
     return have + [get(tok, d["id"], fields=f) for d in load("uploaded_fb.json", {}).values() if d["id"] not in ids]
 
 
-def caption(name):
-    """The first line stays first: dup_guard and Facebook's preview both go by it."""
-    first, rest = load("fb_captions.json")[name]["text"].split("\n\n", 1)
-    import re   # 27 Dec (Masab): zyada se zyada 3 hashtags (Urdu wale pehle)
-    hs = re.findall(r"#\w+", rest)
-    for h in hs[3:]:
-        rest = rest.replace(" " + h, "").replace(h, "")
-    rest = rest.rstrip()
-    # 27 Dec (Masab): search keywords on every Facebook post too, from the video's YouTube title
+def keywords(name):
+    """27 Dec (Masab): search keywords on every Facebook post, from the video's YouTube title."""
     segs = [x.strip() for x in load("yt_meta.json")[name]["title"].split("|")[1:] if not re.search(r"part", x, re.I)]
-    kw = " | ".join(segs + ["اردو کہانی", "Us Din Kya Hua Tha"])
-    text = f"{first}\n\n▶ YouTube par dekhein: https://youtu.be/{load('uploaded.json')[name]['id']}\n{kw}\n\n{rest}"
-    if len(text) >= 400:
-        raise SystemExit(f"{name}: caption is {len(text)} characters, 400 is the limit")
+    return " | ".join(segs + ["اردو کہانی", "Us Din Kya Hua Tha"])
+
+
+def caption(name):
+    """29 Dec (Masab): one question, keywords, 2-3 hashtags, no YouTube link. fb_captions.json text = question line, blank line, hashtags."""
+    text = load("fb_captions.json")[name]["text"].strip()
+    if "|" not in text:
+        head, tags = text.rsplit("\n\n", 1)
+        text = f"{head}\n\n{keywords(name)}\n\n{tags}"
     return text
 
 
@@ -158,6 +157,8 @@ def main():
     if at.timestamp() < time.time() + 20 * 60:
         bad.append(f"{at.isoformat()} is too soon to schedule")
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]))
+    if len([k for k in fb_calendar.names(PAGE, at.timestamp()) if k != name]) >= fb_calendar.MAX:
+        bad.append("page already has 2 that day")
     print("CHECK", name, f"{dur:.1f}s", at.isoformat(), "caption", len(cap["text"]), "->", "; ".join(bad) or "OK")
     if bad:
         sys.exit(1)
@@ -165,13 +166,11 @@ def main():
         return
     a = {"page_id": PAGE, "file_url": host(video, name), "description": cap["text"], "title": cap["title"],
          "scheduled_publish_time": int(at.timestamp())}
-    if dur <= 90:
-        r = execute("FACEBOOK_PUBLISH_PAGE_REEL", {**a, "video_state": "SCHEDULED"})
-    else:
-        r = execute("FACEBOOK_CREATE_VIDEO_POST", {**a, "published": False})
+    r = execute("FACEBOOK_PUBLISH_PAGE_REEL", {**a, "video_state": "SCHEDULED", "is_ai_generated": True})
     vid = r.get("id") or r.get("video_id") or (r.get("data") or {}).get("id")
     if not vid:
         raise SystemExit("no video id: " + json.dumps(r)[:300])
+    fb_calendar.add(PAGE, at.timestamp(), name)
     done[name] = {"id": vid, "at": at.isoformat().replace("+00:00", "Z")}
     json.dump(done, open(D + "uploaded_fb.json", "w"), indent=1)
     print("SCHEDULED", name, vid, done[name]["at"])
