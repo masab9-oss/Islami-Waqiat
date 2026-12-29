@@ -13,6 +13,7 @@ d = {k: v for k, v in d.items() if v not in ids}
 for vid, at in pairs:
     body = {"id": vid, "status": {"privacyStatus": "private", "publishAt": at, "selfDeclaredMadeForKids": False}}
     r = proxy("PUT", "/youtube/v3/videos?part=status", body=body)
+    print("PUT", vid, r.get("status"), str(r.get("data"))[:300])
     if at in d and d[at] != vid:
         sys.exit(f"::error::slot {at} already has {d[at]}")
     d[at] = vid
