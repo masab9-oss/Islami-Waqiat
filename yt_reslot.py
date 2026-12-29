@@ -6,7 +6,7 @@ from yt_upload import proxy
 
 ch, pairs = sys.argv[1], [a.split("=", 1) for a in sys.argv[2:]]
 yt_upload.CUR[0] = ch
-SLOTS = {"space": "spacefacts/slots.json", "animal": "animalfacts/slots.json", "hairat": "hairatfacts/slots.json"}[ch]
+SLOTS = {"space": "spacefacts/slots.json", "animal": "animalfacts/slots.json", "hairat": "hairatfacts/slots.json", "islami": "shorts_slots.json"}[ch]
 d = json.load(open(SLOTS))
 ids = {v for v, _ in pairs}
 d = {k: v for k, v in d.items() if v not in ids}

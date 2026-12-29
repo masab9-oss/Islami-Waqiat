@@ -15,11 +15,11 @@ from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CH = {  # channel -> (slot file, daily UTC slots)
-    "islami": ("shorts_slots.json", [(15, 43), (17, 43)]),          # 8:43 PM + 10:43 PM PKT (27 Dec Masab: Pakistan/India evening), max 2/day
-    "islami_anbiya": ("shorts_slots.json", [(15, 43)]),             # Anbiya qissa fills 15:43; Seerah Short then gets 17:43
-    "animal": ("animalfacts/slots.json", [(19, 30), (23, 30)]),     # Wild Fact Zoo: 2:30 PM + 6:30 PM US Eastern (27 Dec Masab: US time)
+    "islami": ("shorts_slots.json", [(15, 43)]),          # 8:43 PM PKT; 29 Dec Masab: ONE strong Short a day per channel (2 close together split the views)
+    "islami_anbiya": ("shorts_slots.json", [(15, 43)]),             # Anbiya and Seerah Shorts share the one daily slot
+    "animal": ("animalfacts/slots.json", [(23, 30)]),     # Wild Fact Zoo: 6:30 PM US Eastern; 1/day (29 Dec Masab)
     "space": ("spacefacts/slots.json", [(19, 0)]),  # Cosmic Fact Zone (27 Dec Masab/Muse review: 1/day)
-    "hairat": ("hairatfacts/slots.json", [(13, 0), (15, 30)]),      # Hairat Shorts 6 PM + 8:30 PM PKT (27 Dec Masab: Pakistan/India evening)
+    "hairat": ("hairatfacts/slots.json", [(15, 30)]),      # Hairat Short 8:30 PM PKT; 1/day (29 Dec Masab)
 }
 
 
