@@ -1,6 +1,6 @@
 name: Keep old long Facebook videos on hold
 on:
-  schedule: [{cron: "20 7 */3 * *"}]
+  schedule: [{cron: "20 7 * * *"}]
   workflow_dispatch:
     inputs:
       mode: {description: "list (changes nothing) or empty", default: ""}
@@ -19,3 +19,11 @@ jobs:
         run: |
           pip install --quiet requests
           python3 -B fb_hold.py $M
+      - name: Tell Telegram if something broke
+        if: failure()
+        env:
+          T: ${{ secrets.TELEGRAM_TOKEN }}
+          C: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -n "$T" ] || exit 0
+          curl -s -o /dev/null "https://api.telegram.org/bot${T}/sendMessage" --data-urlencode "chat_id=${C}" --data-urlencode "text=❌ Purani lambi Facebook videos ki tareekh aage nahi hui. Claude ko batayein. https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
