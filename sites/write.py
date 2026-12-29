@@ -170,7 +170,7 @@ def article(task, src, words):
         n, cp = len(body.split()), copied(body, src)
         ok, why = check(m[1] + "\n" + m[2] + "\n" + body, src)
         print(f"  {turn}: {n} lafz, copy {len(cp)}, sahi {ok}")
-        if ok and n >= words[0] * .75 and len(cp) < 3:
+        if ok and n >= words[0] * .6 and len(cp) < 3:
             return {"title": m[1].strip('" '), "desc": m[2], "labels": [x.strip() for x in m[3].split(",")][:3], "body": body}
         if turn == 2:
             return None
@@ -196,7 +196,7 @@ def make(site):
         a = article(f'Write an article that answers the question "{t[0]}". Keep that question (or nearly) as the title.', src, (800, 1000))
     else:
         people = json.load(open(os.path.join(d, "people.json")))
-        n = news(people, done)
+        n = news(people, done) if os.environ.get("NEWS") else None   # khabar purani ho jati hai: site live hone ke baad hi
         if n:
             who, items = n
             print("KHABAR:", who, [i["title"] for i in items])
