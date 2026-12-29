@@ -1,0 +1,23 @@
+name: Live broadcast ki language aur keywords
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Broadcast (video) id"
+        required: true
+permissions:
+  contents: read
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
+          ID: ${{ inputs.id }}
+        run: |
+          pip install --quiet requests
+          python3 live/seerah_live.py remeta "$ID"

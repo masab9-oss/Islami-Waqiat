@@ -131,6 +131,28 @@ def life(bid):
     return api("GET", "liveBroadcasts", part="status", id=bid)["items"][0]["status"]["lifeCycleStatus"]
 
 
+def set_meta(bid, title, desc, tags):
+    """Urdu video + audio language, keywords, category Education. Nayi broadcast par YouTube kabhi kabhi
+    pehle 403 ya purana jawab deta hai, is liye 2 minute tak dobara koshish."""
+    body = {"id": bid, "snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "27",
+                                   "defaultLanguage": "ur", "defaultAudioLanguage": "ur"}}
+    lang, sn = None, {}
+    for i in range(12):
+        try:
+            if i % 4 == 0 or lang is None:
+                api("PUT", "videos", part="snippet", body=body)
+            time.sleep(10)
+            sn = api("GET", "videos", part="snippet", id=bid)["items"][0]["snippet"]
+            lang = (sn.get("defaultLanguage"), sn.get("defaultAudioLanguage"))
+            if lang == ("ur", "ur") and sn.get("tags"):
+                break
+        except (RuntimeError, IndexError) as e:
+            print("dobara:", str(e)[:200], flush=True)
+            time.sleep(10)
+    print("language", lang, "tags", len(sn.get("tags", [])), flush=True)
+    assert lang == ("ur", "ur"), "language Urdu nahi lagi"
+
+
 def create(start, privacy):
     from yt_upload import direct, CHANNELS
     if not direct("islami"):
@@ -149,11 +171,15 @@ def create(start, privacy):
             print("intezar, abhi public nahi:", bad, flush=True)
             time.sleep(300)
         assert not bad, f"public nahi: {bad}"
-    b = api("POST", "liveBroadcasts", part="snippet,status,contentDetails", body={
-        "snippet": {"title": title, "description": desc, "scheduledStartTime": start.strftime("%Y-%m-%dT%H:%M:%SZ")},
-        "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False},
-        "contentDetails": {"enableAutoStart": True, "enableAutoStop": False, "enableDvr": True, "recordFromStart": True,
-                           "latencyPreference": "normal", "monitorStream": {"enableMonitorStream": False}}})
+    reuse = os.environ.get("REUSE", "").strip()   # pehle se bani broadcast (ek hi live do dafa na dikhe)
+    if reuse:
+        b = {"id": reuse}
+    else:
+        b = api("POST", "liveBroadcasts", part="snippet,status,contentDetails", body={
+            "snippet": {"title": title, "description": desc, "scheduledStartTime": start.strftime("%Y-%m-%dT%H:%M:%SZ")},
+            "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False},
+            "contentDetails": {"enableAutoStart": True, "enableAutoStop": False, "enableDvr": True, "recordFromStart": True,
+                               "latencyPreference": "normal", "monitorStream": {"enableMonitorStream": False}}})
     bid = b["id"]
     json.dump({"id": bid}, open(STATE, "w"))
     print("broadcast", bid, flush=True)
@@ -162,19 +188,7 @@ def create(start, privacy):
         "cdn": {"ingestionType": "rtmp", "resolution": "1080p", "frameRate": "30fps"}})
     api("POST", "liveBroadcasts/bind", part="id", id=bid, streamId=s["id"])
     # Urdu video + audio language, keywords, category Education
-    body = {"id": bid, "snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "27",
-                                   "defaultLanguage": "ur", "defaultAudioLanguage": "ur"}}
-    api("PUT", "videos", part="snippet", body=body)
-    for i in range(12):   # nayi broadcast par YouTube kuch second purana jawab deta hai
-        time.sleep(5)
-        sn = api("GET", "videos", part="snippet", id=bid)["items"][0]["snippet"]
-        lang = (sn.get("defaultLanguage"), sn.get("defaultAudioLanguage"))
-        if lang == ("ur", "ur") and sn.get("tags"):
-            break
-        if i == 5:
-            api("PUT", "videos", part="snippet", body=body)
-    print("language", lang, "tags", len(sn.get("tags", [])), flush=True)
-    assert lang == ("ur", "ur"), "language Urdu nahi lagi"
+    set_meta(bid, title, desc, tags)
     from yt_thumbs import set_thumb
     set_thumb(bid, THUMB)
     i = s["cdn"]["ingestionInfo"]
@@ -262,5 +276,8 @@ if __name__ == "__main__":
         prep(int(a[1]), int(a[2]) if len(a) > 2 else 0)
     elif a[0] == "run":
         run(dt.datetime.fromisoformat(a[1].replace("Z", "+00:00")), a[2])
+    elif a[0] == "remeta":   # sirf bani hui broadcast ki language + keywords
+        old = api("GET", "videos", part="snippet", id=a[1])["items"][0]["snippet"]
+        set_meta(a[1], old["title"], old["description"], meta({"last": 1, "chapters": []}, False)[2])
     elif a[0] == "finish":
         finish()

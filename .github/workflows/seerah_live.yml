@@ -14,6 +14,9 @@ on:
       test_minutes:
         description: "0 = asli public live. 5 = private test, sirf 5 minute"
         default: "5"
+      reuse:
+        description: "Pehle se bani broadcast ki id (khali = nayi)"
+        default: ""
 
 permissions:
   contents: read
@@ -33,6 +36,7 @@ jobs:
       START: ${{ inputs.start }}
       LAST: ${{ inputs.last }}
       TEST: ${{ inputs.test_minutes }}
+      REUSE: ${{ inputs.reuse }}
     steps:
       - uses: actions/checkout@v4
       - name: Tools
