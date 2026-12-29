@@ -1,0 +1,12 @@
+name: Websites - namune ki tasveerein
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  pics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q pillow; python3 sites/pics.py
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add sites/preview; git commit -qm "sites: namune ki tasveerein"; git pull -q --rebase; git push -q
