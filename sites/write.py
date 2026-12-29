@@ -193,6 +193,7 @@ def make(site):
             print("TOPICS KHATAM: topics.json mein naye daalo"); return False
         key, (src, url) = t[0], source(t[1])
         used, sources, pic = [key], [["Wikipedia: " + t[1], url]], picture(t[1])
+        cat = ["Animals", "Space"][json.load(open(os.path.join(d, "topics.json"))).index(t) % 2]   # list bari bari hai
         a = article(f'Write an article that answers the question "{t[0]}". Keep that question (or nearly) as the title.', src, (800, 1000))
     else:
         people = json.load(open(os.path.join(d, "people.json")))
@@ -217,11 +218,15 @@ def make(site):
             used, sources, pic = [key], [["Wikipedia: " + who, url]], picture(who)
             a = article(f"Write a career story of {who}: how he started, the turning points, the biggest successes and setbacks in his work, and what "
                         "stands out about his path. Work only: nothing about relationships, health, religion, legal matters or allegations.", src, (800, 1000))
+    if site == "stars":
+        i = people.index(who)
+        cat = "Film" if i < 29 else "Sport" if i < 35 else "Music"      # people.json ki tarteeb
     if a and site == "stars" and BAD.search(a["title"] + " " + a["body"]):
         print("  mamnoo lafz:", BAD.search(a["title"] + " " + a["body"])[0]); a = None
     if not a:
         json.dump(skip + [key], open(skipf, "w"), indent=0, ensure_ascii=False)
         print("CHHOR DIYA:", key); return False
+    a["labels"] = [cat] + [x for x in a["labels"] if x.lower() != cat.lower()][:2]   # pehla label = menu
     a.update(used=used, sources=sources, picture=pic, made=dt.date.today().isoformat())
     slug = re.sub(r"[^a-z0-9]+", "-", a["title"].lower()).strip("-")[:60]
     json.dump(a, open(os.path.join(d, "posts", f"{len(posts)+1:03d}-{slug}.json"), "w"), indent=1, ensure_ascii=False)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tayyar article Blogger par daalta hai (API v3) aur About/Contact/Privacy pages banata hai.
 Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, BLOGGER_REFRESH. Run: publish.py facts|stars [check]"""
-import json, os, sys, urllib.parse, urllib.request
+import html, json, os, sys, urllib.parse, urllib.request
 from render import HERE, SITES, post_html
 API = "https://www.googleapis.com/blogger/v3/"
 
@@ -56,7 +56,7 @@ def main(site, mode=""):
     for f in sorted(os.listdir(d)):
         p = f.endswith(".json") and json.load(open(os.path.join(d, f)))
         if p and not p.get("live"):
-            r = api(tok, f"blogs/{b['id']}/posts/", {"title": p["title"], "content": post_html(p), "labels": p["labels"]})
+            r = api(tok, f"blogs/{b['id']}/posts/", {"title": p["title"], "content": f'<p class="desc">{html.escape(p["desc"])}</p>' + post_html(p), "labels": p["labels"]})
             p["live"] = r["url"]
             json.dump(p, open(os.path.join(d, f), "w"), indent=1, ensure_ascii=False)
             print("LIVE:", r["url"]); return
