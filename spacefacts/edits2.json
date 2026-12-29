@@ -2988,12 +2988,12 @@
    "space facts",
    "astronomy"
   ],
-  "desc": "Saturn could float in water. It is the only planet in our solar system that is less dense than water, so in a bathtub big enough to hold it, Saturn would float.",
+  "desc": "Saturn could float in water. It is the only planet in our solar system that is less dense than water, so in a bathtub big enough to hold it, Saturn would float. It still has about 95 times Earth's mass.",
   "source": "https://science.nasa.gov/saturn/facts/",
   "hook": [
    "SATURN:",
-   "IT COULD",
-   "{FLOAT}"
+   "{95X} EARTH'S MASS",
+   "YET IT COULD FLOAT"
   ],
   "chat": [
    [
@@ -3035,7 +3035,7 @@
   "punch": true,
   "remake": true,
   "fx": "stages",
-  "title": "The stars you see might be the past 👁️ #space #stars #shorts",
+  "title": "The stars you see might be the past 👁️ #space #shorts",
   "tags": [
    "star light",
    "starlight",
@@ -3091,7 +3091,7 @@
   "punch": true,
   "remake": true,
   "fx": "classic",
-  "title": "Our Sun in 5 billion years ☀️ #space #sun #shorts",
+  "title": "Our Sun in 5 billion years ☀️ #space #shorts",
   "tags": [
    "sun",
    "red giant",
@@ -3147,7 +3147,7 @@
   "punch": true,
   "remake": true,
   "fx": "classic",
-  "title": "Get 1,000 km close to this and you die ☠️ #space #magnetar #shorts",
+  "title": "Get 1,000 km close to this and you die ☠️ #space #shorts",
   "tags": [
    "magnetar",
    "strongest magnet",
@@ -3203,7 +3203,7 @@
   "punch": true,
   "remake": true,
   "fx": "stages",
-  "title": "A monster lives at our galaxy's center 🕳️ #space #blackhole #shorts",
+  "title": "A monster lives at our galaxy's center 🕳️ #space #shorts",
   "tags": [
    "black hole",
    "sagittarius a*",
@@ -3259,7 +3259,7 @@
   "punch": true,
   "remake": true,
   "fx": "classic",
-  "title": "It might rain diamonds here 💎 #space #neptune #shorts",
+  "title": "It might rain diamonds here 💎 #space #shorts",
   "tags": [
    "neptune",
    "diamond rain",
@@ -3268,12 +3268,12 @@
    "planets",
    "space facts"
   ],
-  "desc": "It might rain diamonds on Neptune. Deep inside Neptune, huge pressure may crush methane into diamonds that sink like rain.",
+  "desc": "It might rain diamonds on Neptune. Deep inside Neptune, huge pressure may crush methane into diamonds that sink like rain. Scientists think it could happen about 7,000 km below the cloud tops.",
   "source": "https://science.nasa.gov/neptune/facts/",
   "hook": [
    "NEPTUNE:",
-   "IT RAINS",
-   "{DIAMONDS}"
+   "{7,000 KM} DEEP",
+   "DIAMOND RAIN?"
   ],
   "chat": [
    [
@@ -3315,7 +3315,7 @@
   "punch": true,
   "remake": true,
   "fx": "classic",
-  "title": "In 1859 the Sun set telegraphs on fire ☀️ #space #sun #shorts",
+  "title": "In 1859 the Sun set telegraphs on fire ☀️ #space #shorts",
   "tags": [
    "solar storm",
    "solar superstorm",
@@ -3370,7 +3370,7 @@
   "punch": true,
   "remake": true,
   "fx": "stages",
-  "title": "The rain on this planet is acid ☠️ #space #venus #shorts",
+  "title": "The rain on this planet is acid ☠️ #space #shorts",
   "tags": [
    "venus",
    "acid rain",
@@ -3379,12 +3379,12 @@
    "planets",
    "space facts"
   ],
-  "desc": "It rains acid on Venus. The clouds of Venus are made of sulfuric acid, but the rain evaporates before it ever hits the hot ground.",
+  "desc": "It rains acid on Venus. The clouds of Venus are made of sulfuric acid, but the rain evaporates before it ever hits the hot ground. The surface is about 465°C.",
   "source": "https://science.nasa.gov/venus/facts/",
   "hook": [
    "VENUS:",
-   "THE RAIN IS",
-   "{ACID}"
+   "{465°C}",
+   "AND ACID RAIN"
   ],
   "chat": [
    [
@@ -3426,7 +3426,7 @@
   "punch": true,
   "remake": true,
   "fx": "stages",
-  "title": "Time slows down near a black hole ⏳ #space #blackhole #shorts",
+  "title": "Time slows down near a black hole ⏳ #space #shorts",
   "tags": [
    "black hole",
    "time dilation",
@@ -3435,12 +3435,12 @@
    "einstein",
    "space facts"
   ],
-  "desc": "Time slows down near a black hole. Strong gravity bends time, so a clock close to a black hole ticks slower than one far away.",
+  "desc": "Time slows down near a black hole. Strong gravity bends time, so a clock close to a black hole ticks slower than one far away. Hovering just 1% above the edge of a black hole, your time would run about 10 times slower.",
   "source": "https://science.nasa.gov/universe/black-holes/",
   "hook": [
    "BLACK HOLE:",
-   "TIME",
-   "{SLOWS DOWN}"
+   "{10X}",
+   "SLOWER TIME"
   ],
   "chat": [
    [
@@ -3482,7 +3482,7 @@
   "punch": true,
   "remake": true,
   "fx": "classic",
-  "title": "10 seconds of this beats the Sun's whole life ☠️ #space #gammarayburst #shorts",
+  "title": "10 seconds of this beats the Sun's whole life ☠️ #space #shorts",
   "tags": [
    "gamma ray burst",
    "biggest explosion",
@@ -3538,7 +3538,7 @@
   "punch": true,
   "remake": true,
   "fx": "stages",
-  "title": "Space is completely silent 🤫 #space #universe #shorts",
+  "title": "Space is completely silent 🤫 #space #shorts",
   "tags": [
    "space is silent",
    "no sound in space",
@@ -3551,8 +3551,8 @@
   "source": "https://science.nasa.gov/universe/",
   "hook": [
    "SPACE:",
-   "{ZERO}",
-   "SOUND"
+   "{0 SOUND}",
+   "EVEN EXPLOSIONS"
   ],
   "chat": [
    [
@@ -3594,7 +3594,7 @@
   "punch": true,
   "remake": true,
   "fx": "classic",
-  "title": "Our galaxy is one of billions 🌌 #space #universe #shorts",
+  "title": "Our galaxy is one of billions 🌌 #space #shorts",
   "tags": [
    "milky way",
    "galaxies",
@@ -3650,7 +3650,7 @@
   "punch": true,
   "remake": true,
   "fx": "classic",
-  "title": "This storm is over 150 years old 🌪️ #space #jupiter #shorts",
+  "title": "This storm is over 150 years old 🌪️ #space #shorts",
   "tags": [
    "great red spot",
    "jupiter storm",
@@ -3706,7 +3706,7 @@
   "punch": true,
   "remake": true,
   "fx": "stages",
-  "title": "42 years without sunlight 💀 #space #uranus #shorts",
+  "title": "42 years without sunlight 💀 #space #shorts",
   "tags": [
    "uranus",
    "42 years of darkness",

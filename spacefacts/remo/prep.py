@@ -194,6 +194,13 @@ def fetch(body, k, edit):
         img = np.zeros((E2.H, E2.W, 3), np.float32)   # renderers expect the full frame
         E2.draw_body(img, body, E2.W // 2, E2.H // 2, 380, 1.0)
         img = img[E2.H // 2 - 540:E2.H // 2 + 540]
+        if edit.get("punch") and (body == "sun" or body in E2.SPECIAL):
+            # 29 Dec: the glow / beams / arms must end before the screen edge (picture is shown at up to ~1.25x),
+            # otherwise the square edge of the picture shows and the object looks cut off
+            r0 = {"sun": 384, "redgiant": 346, "bluestar": 346, "galaxy": 280, "blackhole": 300, "pulsar": 200}.get(body, 300)
+            yy, xx = np.mgrid[0:1080, 0:E2.W]
+            k = np.clip((425 - np.hypot(xx - E2.W // 2, yy - 540)) / (425 - r0), 0, 1)
+            img = img * (k * k * (3 - 2 * k))[..., None]
         fn = f"img_{body}_own.jpg"
         Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).save(os.path.join(PUB, fn), quality=92)
         files = files + [fn]
