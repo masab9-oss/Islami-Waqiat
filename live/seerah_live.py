@@ -141,8 +141,13 @@ def create(start, privacy):
     if privacy == "public":   # koi qist chhupi ya scheduled ho to live na lage
         eps = json.load(open(os.path.join(ROOT, "long", "youtube.json")))["episodes"]
         ids = [eps[f"{n:02d}"] for n, _ in json.load(open(CHAP))["chapters"]]
-        got = {v["id"]: v["status"]["privacyStatus"] for v in api("GET", "videos", part="status", id=",".join(ids))["items"]}
-        bad = [i for i in ids if got.get(i) != "public"]
+        while True:   # aaj ki qist 7 PM PKT par public hoti hai: us ka intezar, live se 15 minute pehle tak
+            got = {v["id"]: v["status"]["privacyStatus"] for v in api("GET", "videos", part="status", id=",".join(ids))["items"]}
+            bad = [i for i in ids if got.get(i) != "public"]
+            if not bad or dt.datetime.now(dt.timezone.utc) > start - dt.timedelta(minutes=15):
+                break
+            print("intezar, abhi public nahi:", bad, flush=True)
+            time.sleep(300)
         assert not bad, f"public nahi: {bad}"
     b = api("POST", "liveBroadcasts", part="snippet,status,contentDetails", body={
         "snippet": {"title": title, "description": desc, "scheduledStartTime": start.strftime("%Y-%m-%dT%H:%M:%SZ")},
