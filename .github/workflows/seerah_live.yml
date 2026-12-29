@@ -10,7 +10,7 @@ on:
         default: ""
       last:
         description: "Aakhri qist"
-        default: "18"
+        default: "19"
       test_minutes:
         description: "0 = asli public live. 5 = private test, sirf 5 minute"
         default: "5"

@@ -24,7 +24,8 @@ NAMES = {1: "Ashab-ul-Feel | اصحابِ فیل", 2: "Nabi ﷺ ka bachpan | ن�
          10: "Hijrat-e-Habasha | ہجرتِ حبشہ", 11: "Hazrat Hamza aur Umar | حضرت حمزہ اور عمر",
          12: "Shib-e-Abi Talib | شعبِ ابی طالب", 13: "Safar-e-Taif | سفرِ طائف", 14: "Isra o Miraj | اسرا و معراج",
          15: "Musab bin Umair | مصعب بن عمیر", 16: "Umm Salamah, Bait-e-Aqaba | بیعتِ عقبہ",
-         17: "Hijrat ki raat | ہجرت کی رات", 18: "Madinah mein aamad | مدینہ میں آمد"}
+         17: "Hijrat ki raat | ہجرت کی رات", 18: "Madinah mein aamad | مدینہ میں آمد",
+         19: "Ansar ka bhai chara, pehli azan | پہلی اذان"}
 
 
 def sh(cmd, **k):
@@ -46,13 +47,13 @@ def prep(last, test_min=0):
     os.makedirs(OUT, exist_ok=True)
     make(last, THUMB)
     y = json.load(open(os.path.join(ROOT, "long", "youtube.json")))
-    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    go = os.environ.get("START") or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     parts, chap, t = [os.path.join(OUT, "intro.mp4")], [], INTRO
     still(INTRO, parts[0])
     for n in range(1, last + 1):
         ep = f"{n:02d}"
         # sirf woh qist jo YouTube par public ho chuki
-        assert ep in y["episodes"] and y["dates"].get(ep, "2026-12-01") < today, f"Ep{ep} abhi public nahi"
+        assert ep in y["episodes"] and y["dates"].get(ep, "2026-12-01") + "T14:00:00Z" <= go, f"Ep{ep} abhi public nahi"
         src, out = os.path.join(OUT, f"src{ep}.mp4"), os.path.join(OUT, f"n{ep}.mp4")
         sh(["gh", "release", "download", "seerah", "-p", f"ep{ep}.mp4", "-O", src, "--clobber"])
         left = ["-t", str(min(150, test_min * 60 - (t - INTRO)))] if test_min else []
@@ -87,12 +88,12 @@ def ts(s):
 
 def meta(c, test):
     n = c["last"]
-    title = f"سیرت النبی ﷺ: ولادت سے ہجرت تک | Seerat un Nabi in Urdu | Qist 1-{n} Ek Saath"
+    title = f"سیرت النبی ﷺ: ولادت سے مدینہ تک | Seerat un Nabi in Urdu | Qist 1-{n} Ek Saath"
     if test:
         title = "Test (private) Seerah live"
     rows = [f"{ts(s if i else 0)} Qist {k}: {NAMES.get(k, '')}".rstrip(": ") for i, (k, s) in enumerate(c["chapters"])]
     desc = "\n".join([
-        f"Seerat un Nabi ﷺ in Urdu: wiladat se hijrat tak, qist 1 se {n} tarteeb se ek saath.",
+        f"Seerat un Nabi ﷺ in Urdu: wiladat se Madinah tak, qist 1 se {n} tarteeb se ek saath.",
         "سیرت النبی ﷺ اردو میں: اصحابِ فیل، غارِ حرا، معراج اور ہجرتِ مدینہ، ترتیب کے ساتھ۔", "",
         "Yeh hamari pehle se tayyar ki hui qisten hain jo live mein ek saath chalai ja rahi hain.",
         "Aap kahan se dekh rahe hain? Chat mein zaroor likhein.", "", *rows, "",
@@ -137,6 +138,12 @@ def create(start, privacy):
     me = api("GET", "channels", part="id", mine="true")["items"][0]["id"]
     assert me == CHANNELS["islami"], "ghalat channel"
     title, desc, tags = meta(json.load(open(CHAP)), privacy != "public")
+    if privacy == "public":   # koi qist chhupi ya scheduled ho to live na lage
+        eps = json.load(open(os.path.join(ROOT, "long", "youtube.json")))["episodes"]
+        ids = [eps[f"{n:02d}"] for n, _ in json.load(open(CHAP))["chapters"]]
+        got = {v["id"]: v["status"]["privacyStatus"] for v in api("GET", "videos", part="status", id=",".join(ids))["items"]}
+        bad = [i for i in ids if got.get(i) != "public"]
+        assert not bad, f"public nahi: {bad}"
     b = api("POST", "liveBroadcasts", part="snippet,status,contentDetails", body={
         "snippet": {"title": title, "description": desc, "scheduledStartTime": start.strftime("%Y-%m-%dT%H:%M:%SZ")},
         "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False},

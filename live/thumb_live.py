@@ -17,7 +17,7 @@ def line(d, t, f, y, fill, stroke=9):
 def make(last, out):
     im = pop(Image.open(os.path.join(HERE, "scene.jpg")).convert("RGB").resize((W, H)))
     d = ImageDraw.Draw(im)
-    rows = [("ولادت سے ہجرت تک", WHITE), (f"{last} قسطیں ایک ساتھ", YELLOW)]
+    rows = [("ولادت سے مدینہ تک", WHITE), (f"{last} قسطیں ایک ساتھ", YELLOW)]
     f = fit([r[0] for r in rows], W - 120, int(H * 0.52))
     hs = [d.textbbox((0, 0), t, font=f, direction="rtl") for t, _ in rows]
     y = H - 34 - sum(b[3] - b[1] for b in hs)
