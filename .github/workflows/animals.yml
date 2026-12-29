@@ -19,6 +19,9 @@ on:
       remo:
         description: "1 = new Remotion editing (big word-by-word captions, punch-in cuts), 0 = old; empty = channel.json"
         default: ""
+      ahead:
+        description: "Build even if the buffer is full: look this many hours ahead for a free slot (empty = 120)"
+        default: ""
   schedule:   # 17 Dec Masab: Shorts pehle se bana kar schedule; har run max 1 Short, sirf jab 2 din ka buffer poora na ho
     - cron: "17 0 * * *"
     - cron: "17 6 * * *"
@@ -50,7 +53,7 @@ jobs:
           fi
           # 17 Dec: every Short goes PRIVATE with publishAt = earliest free slot (next_slot.py --ch animal); YouTube publishes it itself
           if [ -z "${{ inputs.n }}" ] && [ "${{ inputs.now }}" != "1" ]; then
-            SLOT=$(python3 next_slot.py --ch animal --ahead 120)
+            SLOT=$(python3 next_slot.py --ch animal --ahead ${{ inputs.ahead || '120' }})
             if [ "$SLOT" = "FULL" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "buffer full (2+ days scheduled): skipping"
             else echo "slot=$SLOT" >> "$GITHUB_OUTPUT"; echo "will be scheduled for $SLOT"; fi
           fi

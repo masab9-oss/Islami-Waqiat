@@ -1390,6 +1390,52 @@
   "trend": "claude-2026-12-28 one animal + one number"
  },
  {
+  "n": 86,
+  "animal": "Horseshoe crab",
+  "title": "This real sea monster is older than dinosaurs 😱",
+  "hook": "Older than the dinosaurs!",
+  "keywords": [
+   "horseshoe crab",
+   "horseshoe crab beach",
+   "horseshoe crab underwater",
+   "horseshoe crab facts"
+  ],
+  "script": "This real sea monster is older than the dinosaurs. Horseshoe crabs have been around for about 445 million years. They have ten eyes, blue blood, and no jaws, so they crush food with their legs. And here's the twist: a horseshoe crab is not even a crab. It's closer to spiders and scorpions.",
+  "tags": [
+   "horseshoe crab",
+   "prehistoric sea creatures",
+   "sea monsters",
+   "living fossil",
+   "sea creatures"
+  ],
+  "exact": true,
+  "trend": "claude-2026-12-29 sea monsters",
+  "trend_topic": "5 REAL Sea Creatures That Look Like Prehistoric Monsters"
+ },
+ {
+  "n": 87,
+  "animal": "Moray eel",
+  "title": "This real sea monster has two sets of jaws 😱",
+  "hook": "Two sets of jaws!",
+  "keywords": [
+   "moray eel",
+   "moray eel mouth",
+   "moray eel reef",
+   "moray eel facts"
+  ],
+  "script": "This real sea monster has two sets of jaws. The first set grabs the fish. Then a second set shoots forward from the moray eel's throat and drags the meal down, like something from an alien movie. And that scary open mouth? Most of the time, the moray eel is just breathing. So relax. Unless you're a fish.",
+  "tags": [
+   "moray eel",
+   "sea monsters",
+   "prehistoric sea creatures",
+   "moray eel jaws",
+   "sea creatures"
+  ],
+  "exact": true,
+  "trend": "claude-2026-12-29 sea monsters",
+  "trend_topic": "5 REAL Sea Creatures That Look Like Prehistoric Monsters"
+ },
+ {
   "n": 79,
   "animal": "Dolphin",
   "title": "This smile has 100 teeth 😳",
