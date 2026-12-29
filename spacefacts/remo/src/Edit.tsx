@@ -131,7 +131,7 @@ const ShotView: React.FC<{sh: Shot; p: Props; idx: number}> = ({sh, p, idx}) => 
     if (sh.k === 'pov') { sc = interpolate(spring({frame: t, fps, config: {damping: 14}}), [0, 1], [1.5, 1.05]); }
     if (sh.k === 'zoom') sc = 0.85 + 0.45 * ease(pr);
     if (sh.k === 'spin') { sc = 1.15; rot = (rnd('r') > 0 ? 1 : -1) * 14 * pr; }
-    if (sh.k === 'close') { sc = FULL.v ? 1.15 + 0.1 * pr : 1.9 + 0.3 * pr; tx = rnd('x') * 140; ty = rnd('y') * 120; }
+    if (sh.k === 'close') { sc = FULL.v ? 1.15 + 0.1 * pr : 1.9 + 0.3 * pr; tx = rnd('x') * (FULL.v ? 25 : 140); ty = rnd('y') * (FULL.v ? 40 : 120); }
     if (sh.k === 'warp') { sc = 1 + 2.6 * pr * pr; blur = 14 * pr; }
     if (sh.k === 'stage') sc = 1 + 0.12 * (sh.stage ?? 1) + 0.1 * ease(pr);
     if (sh.k === 'info') { sc = 1.1 + 0.08 * pr; dim = FULL.v ? 0.6 : 0.42; }
