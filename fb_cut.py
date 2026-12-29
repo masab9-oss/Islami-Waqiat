@@ -20,9 +20,9 @@ CUTS = {
  "adalat": {
   "gadha": ([0, 2, 3, 4, 8, 9], ["کیا گدھا واقعی", "ضدی ہوتا ہے؟"]),
   "kutta": ([0, 2, 4, 6, 8, 9], ["آدھا صوفہ", "کس نے کھایا؟"]),
-  "machhli": ([0, 2, 3, 4, 8, 9], ["کیا مچھلی واقعی", "سب بھول جاتی ہے؟"]),
-  "chooha": ([0, 2, 3, 4, 8, 9], ["کیا چوہے کو پنیر", "واقعی پسند ہے؟"]),
-  "bakri": ([0, 2, 3, 4, 8, 9], ["کیا بکری واقعی", "سب کچھ کھا جاتی ہے؟"]),
+  "machhli": ([0, 2, 3, 4, 8, 9], ["کیا مچھلی واقعی", "سب بھول جاتی ہے؟"], 0.1),
+  "chooha": ([0, 2, 3, 4, 8, 9], ["کیا چوہے کو پنیر", "واقعی پسند ہے؟"], 0.17),
+  "bakri": ([0, 2, 3, 4, 8, 9], ["کیا بکری واقعی", "سب کچھ کھا جاتی ہے؟"], 0.2),
  },
  "zara": {
   "lakdi": ([2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 20], ["Bina kashti ke", "qarz kaise", "wapas kiya?"], "Qarz kaise wapas kiya?"),
@@ -80,10 +80,14 @@ def usdin(n):
     finish(f"{w}/v.mp4", q, f"/tmp/fb/out/{n}.mp4", True, 420)
 
 def adalat(n):
-    keep, q = CUTS["adalat"][n]; A = IW + "/kahani/adalat"; w = f"/tmp/fb/raw/{n}"
+    keep, q, *down = CUTS["adalat"][n]; A = IW + "/kahani/adalat"; w = f"/tmp/fb/raw/{n}"
     shutil.rmtree(w, ignore_errors=True); shutil.copytree(f"{A}/{n}", w)
     st = json.load(open(f"{A}/{n}.json"))
     for i, k in enumerate(keep): shutil.copy(f"{A}/{n}/v{k:02d}.mp3", f"{w}/v{i:02d}.mp3")
+    if down:                       # third value: opening picture this much lower, so the question card does not hide the face
+        p = f"{w}/{st['lines'][keep[0]]['pics'][0]}.jpg"; im = Image.open(p).convert("RGB"); h = int(im.height * down[0])
+        new = Image.new("RGB", im.size); new.paste(im.crop((0, 0, im.width, 12)).resize((im.width, h + 12), Image.BICUBIC), (0, 0))
+        new.paste(im.crop((0, 6, im.width, im.height - h)), (0, h + 6)); new.save(p, quality=93)
     st.update(lines=[st["lines"][k] for k in keep], max_seconds=40, min_seconds=28); json.dump(st, open(w + ".json", "w"), ensure_ascii=False)
     subprocess.run([sys.executable, A + "/render.py", w + ".json", f"{w}/v.mp4"], check=True)
     finish(f"{w}/v.mp4", q, f"/tmp/fb/out/{n}.mp4", True, 330)
