@@ -157,11 +157,17 @@ def create(start, privacy):
         "cdn": {"ingestionType": "rtmp", "resolution": "1080p", "frameRate": "30fps"}})
     api("POST", "liveBroadcasts/bind", part="id", id=bid, streamId=s["id"])
     # Urdu video + audio language, keywords, category Education
-    api("PUT", "videos", part="snippet", body={"id": bid, "snippet": {
-        "title": title, "description": desc, "tags": tags, "categoryId": "27",
-        "defaultLanguage": "ur", "defaultAudioLanguage": "ur"}})
-    sn = api("GET", "videos", part="snippet", id=bid)["items"][0]["snippet"]
-    lang = (sn.get("defaultLanguage"), sn.get("defaultAudioLanguage"))
+    body = {"id": bid, "snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "27",
+                                   "defaultLanguage": "ur", "defaultAudioLanguage": "ur"}}
+    api("PUT", "videos", part="snippet", body=body)
+    for i in range(12):   # nayi broadcast par YouTube kuch second purana jawab deta hai
+        time.sleep(5)
+        sn = api("GET", "videos", part="snippet", id=bid)["items"][0]["snippet"]
+        lang = (sn.get("defaultLanguage"), sn.get("defaultAudioLanguage"))
+        if lang == ("ur", "ur") and sn.get("tags"):
+            break
+        if i == 5:
+            api("PUT", "videos", part="snippet", body=body)
     print("language", lang, "tags", len(sn.get("tags", [])), flush=True)
     assert lang == ("ur", "ur"), "language Urdu nahi lagi"
     from yt_thumbs import set_thumb
