@@ -1,0 +1,21 @@
+name: Keep old long Facebook videos on hold
+on:
+  schedule: [{cron: "20 7 */3 * *"}]
+  workflow_dispatch:
+    inputs:
+      mode: {description: "list (changes nothing) or empty", default: ""}
+concurrency: {group: fb-shorts, cancel-in-progress: false}
+permissions: {contents: read}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          M: ${{ inputs.mode }}
+        run: |
+          pip install --quiet requests
+          python3 -B fb_hold.py $M
