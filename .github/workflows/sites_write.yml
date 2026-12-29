@@ -1,0 +1,25 @@
+name: Websites - articles likho
+on:
+  workflow_dispatch:
+    inputs:
+      site: {type: choice, options: [facts, stars], default: facts}
+      n: {default: "1"}
+permissions: {contents: write}
+concurrency: {group: sites, cancel-in-progress: false}
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GROQ_KEY: ${{ secrets.GROQ_KEY }}
+          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          SITE: ${{ inputs.site }}
+          N: ${{ inputs.n }}
+        run: python3 -u sites/write.py "$SITE" "$N"
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add sites; git commit -qm "sites: naya article" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1
