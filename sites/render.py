@@ -35,13 +35,13 @@ def post_html(p, img=None):
     return f'{fig or ""}<div class="txt">{md(p["body"])}</div><div class="src"><h2>Sources</h2><ul>{src}</ul></div>'
 
 
-def preview(site, out):
+def preview(site, out, ps=None):
     from PIL import Image
     s, d = SITES[site], os.path.join(HERE, site, "posts")
-    ps = [json.load(open(os.path.join(d, f))) for f in sorted(os.listdir(d)) if f.endswith(".json")]
+    ps = ps or [json.load(open(os.path.join(d, f))) for f in sorted(os.listdir(d)) if f.endswith(".json")]
     os.makedirs(out, exist_ok=True)
     for n, p in enumerate(ps):
-        if p["picture"]:
+        if p["picture"] and not os.path.exists(f"{out}/{n}.jpg"):
             raw = f"{out}/{n}.raw"
             open(raw, "wb").write(urllib.request.urlopen(urllib.request.Request(p["picture"]["url"], headers={"User-Agent": "FactSiteBot/1.0"})).read())
             im = Image.open(raw).convert("RGB"); im.thumbnail((1280, 1280)); im.save(f"{out}/{n}.jpg", quality=82); os.remove(raw)
