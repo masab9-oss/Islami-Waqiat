@@ -240,11 +240,11 @@
    null
   ],
   "judge_rod": [
-   "{judge} behind the wooden bench sweating nervously with a fake innocent smile, trying to hide a long fishing rod behind his back, the rod clearly visible, very funny",
+   "{judge} behind the wooden bench, sweating, fake innocent smile, eyes looking sideways, holding a long bamboo fishing rod with a string and a hook that sticks up behind his shoulder, no gavel, no fire, very funny",
    "judge_gavel"
   ],
   "trio": [
-   "{man} in the middle, {fish} on the left on a wooden railing and {turtle} on the right, side by side in a wooden courtroom, very funny",
+   "{man} in the middle with both arms crossed, {fish} on the wooden railing on the left and {turtle} on the right, close together in a wooden courtroom, everyone looking annoyed, very funny",
    "../kawwa/ref_man"
   ]
  },

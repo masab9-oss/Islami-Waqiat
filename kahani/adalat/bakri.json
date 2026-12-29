@@ -222,11 +222,11 @@
    "goat_angry"
   ],
   "goat_biryani": [
-   "{goat} in a home kitchen turning her nose up in disgust at a big plate of biryani held out by {man}, no courtroom, very funny",
-   "../kawwa/ref_man"
+   "{man} on the left in a home kitchen holding out a plate of biryani with both hands, {goat} with horns and long hanging ears on the right turning her head away with closed eyes and nose in the air, refusing it, very funny",
+   "goat_angry"
   ],
   "goat_sheep": [
-   "{goat} in a wooden courtroom pointing one hoof at {sheep} standing next to her, very funny",
+   "{goat} on the left in a wooden courtroom pointing one black hoof at {sheep} who stands on the right, no fire, no light on the hoof, very funny",
    "goat_angry"
   ],
   "sheep_innocent": [
