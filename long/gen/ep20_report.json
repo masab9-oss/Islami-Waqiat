@@ -1,35 +1,16 @@
 {
  "ep": "20",
  "test": false,
- "made": 71,
- "checks": 169,
+ "made": 41,
+ "checks": 66,
  "placed": [
-  4,
-  6,
-  14,
-  19,
-  29,
-  30,
-  38,
-  39,
-  40,
-  42,
-  43,
-  51,
-  61,
-  63,
-  65,
-  69,
-  73,
-  74,
-  77,
-  80,
-  83,
-  85,
-  86
+  8,
+  35,
+  37,
+  55,
+  62
  ],
  "failed": [
-  8,
   9,
   11,
   13,
@@ -37,8 +18,6 @@
   25,
   33,
   34,
-  35,
-  37,
   41,
   44,
   45,
@@ -47,11 +26,9 @@
   50,
   53,
   54,
-  55,
   57,
   58,
   59,
-  62,
   64,
   66,
   67,
@@ -60,7 +37,6 @@
   78
  ],
  "still_missing": [
-  8,
   9,
   11,
   13,
@@ -68,8 +44,6 @@
   25,
   33,
   34,
-  35,
-  37,
   41,
   44,
   45,
@@ -78,11 +52,9 @@
   50,
   53,
   54,
-  55,
   57,
   58,
   59,
-  62,
   64,
   66,
   67,
@@ -91,87 +63,54 @@
   78
  ],
  "report": {
-  "4": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Many rows of footprints walking across a dusty sandy room.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (Empty prayer rows with footprints facing the wall.)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b04.jpg"
-  },
-  "6": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "An open ancient book and a clay pot overlooking a village.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked A, right A (Open book, clay lamp, palm oasis view.)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b06.jpg"
-  },
   "8": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": null,
+     "seen": "A lone rider on horseback entering an ancient desert city courtyard.",
      "steps": [
       "1 file: ok",
-      "2 adab: checker gave no answer"
+      "2 adab: ok",
+      "3 blind: picked C, right C (Mud-brick courtyard at noon with long shadows, seen from abo)",
+      "4 second: {\"shows\": false, \"face\": false, \"wrong\": false}"
      ],
      "pass": false
     },
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "An empty mud brick courtyard with a large central structure and long shadow",
+     "seen": "An ancient mud brick courtyard with walls and towers under a clear sky.",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked D, right D (Shows a mud-brick courtyard with long shadows and no people.)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+      "3 blind: picked C, right C (Mud-brick mosque courtyard seen from above with shadows)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep20/b08.jpg"
   },
   "9": {
    "placed": false,
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Group of veiled figures in an ancient desert town alley.",
+     "seen": "Group of men with covered faces gathered in a street",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked C, right C (Men in cloaks and headwraps talking in a lane, one gesturing)",
+      "3 blind: picked A, right A (Men in cloaks and headwraps in a lane, one gesturing toward )",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
      ],
      "pass": false
     },
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Several people in turbans and robes walking down an ancient street.",
+     "seen": "Group of veiled figures with glowing eyes in old city.",
      "steps": [
       "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked B, right B (Men in dark cloaks and headwraps in a lane, one gesturing to)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+      "2 adab: forbidden: figure_in_light"
      ],
      "pass": false
     }
@@ -182,22 +121,22 @@
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "The Kaaba covered in black cloth surrounded by desert and mud-brick houses.",
+     "seen": "The Kaaba structure surrounded by ancient stone houses and mountains.",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked C, right C (The image shows the Kaaba draped in black cloth inside a val)",
+      "3 blind: picked A, right A (The image shows a black cube structure resembling the Kaaba )",
       "4 second: {\"shows\": false, \"face\": false, \"wrong\": true}"
      ],
      "pass": false
     },
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "A large black cube structure resembling the Kaaba in a desert valley.",
+     "seen": "ancient Kaaba draped in plain black cloth within desert village",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked C, right C (The image shows a plain black cube structure resembling the )",
+      "3 blind: picked B, right B (The image shows a plain black cube structure resembling the )",
       "4 second: {\"shows\": false, \"face\": false, \"wrong\": true}"
      ],
      "pass": false
@@ -210,46 +149,12 @@
     "no picture made (free limit?)"
    ]
   },
-  "14": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Ancient stone village landscape on a hillside under a hazy sky.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (Distant view of old stone city on hills at sunset with olive)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b14.jpg"
-  },
-  "19": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "mud brick building with palm trees in desert landscape",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (Shows a simple mud-brick structure among palm trees with no )",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b19.jpg"
-  },
   "20": {
    "placed": false,
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Two men in turbans and robes stand in a desert.",
+     "seen": "Two figures in robes standing near graves in a desert village.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: face"
@@ -258,10 +163,12 @@
     },
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Two cloaked figures standing by graves among palm trees.",
+     "seen": "Two robed figures standing in a desert village near graves.",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: face"
+      "2 adab: ok",
+      "3 blind: picked A, right A (Two cloaked figures standing beside stone graves near a palm)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
      ],
      "pass": false
     }
@@ -272,68 +179,31 @@
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Footprints leading toward a glowing sun between ancient desert village houses",
+     "seen": "Footprints in the sand leading towards a village at sunrise",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked D, right D (Footprints in sand heading towards a bright horizon.)",
-      "4 second: {\"shows\": false, \"face\": false, \"wrong\": false}"
+      "3 blind: picked A, right A (Two sets of footprints leading toward a bright horizon at da)",
+      "4 second: checker gave no answer"
      ],
      "pass": false
     },
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Footprints in the sand leading towards a sunrise between ancient mudbrick buildings",
+     "seen": null,
      "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (Footprints in sand at dawn leading toward horizon, no people)",
-      "4 second: {\"shows\": false, \"face\": false, \"wrong\": false}"
+      "1 file: copy of beat 76's picture"
      ],
      "pass": false
     }
    ]
-  },
-  "29": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Several people in traditional robes walking down an ancient street.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked D, right D (Shows men in cloaks walking in a lane with palm trees.)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b29.jpg"
-  },
-  "30": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A lit oil lamp sits on a mudbrick wall.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked B, right B (Shows small clay lamps on a mud-brick ledge at dusk with pal)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b30.jpg"
   },
   "33": {
    "placed": false,
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Two men in traditional desert clothing sharing food outside buildings.",
+     "seen": "A hooded figure offers a bowl to a seated man.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: face"
@@ -342,10 +212,10 @@
     },
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Two cloaked figures with covered faces in an ancient village.",
+     "seen": null,
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: face"
+      "2 adab: checker gave no answer"
      ],
      "pass": false
     }
@@ -356,16 +226,16 @@
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "A veiled person resting against a mud wall at dusk.",
+     "seen": "A seated person wearing a turban and cloak near a lamp.",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: face,figure_in_light"
+      "2 adab: forbidden: face"
      ],
      "pass": false
     },
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "A person sitting near an earthen wall with glowing eyes.",
+     "seen": "A veiled person sitting against a mud wall near houses.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: face"
@@ -375,36 +245,28 @@
    ]
   },
   "35": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Three robed figures in a desert settlement with glowing eyes.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: white_robed"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A fallen person lying down while two figures run away.",
+     "seen": "Two figures running in a desert near a fallen person",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked D, right D (A man lies on the ground in a palm field while two others ru)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+      "3 blind: picked A, right A (Shows a man lying on the ground in a palm field with two peo)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep20/b35.jpg"
   },
   "37": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Two robed figures sitting inside a mudbrick room eating dates.",
+     "seen": "Two men in traditional robes eating dates at night.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: face"
@@ -413,74 +275,17 @@
     },
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Two men in traditional robes sitting indoors drinking from cups.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face,white_robed"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "38": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Dates on palm leaves and a clay cup in desert.",
+     "seen": "Two robed figures sitting on a mat eating dates.",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked C, right C (Fresh ripe dates on a palm leaf beside a clay cup of water a)",
+      "3 blind: picked C, right C (Two men in cloaks are seated on a palm mat inside a simple r)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
      "pass": true
     }
    ],
-   "file": "library/gen/ep20/b38.jpg"
-  },
-  "39": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A veiled person drinking water during sunset over a city.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face,white_robed"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A robed man holding a cup sits at sunset.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked D, right D (Man in cloak sitting with cup and dates at sunset.)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b39.jpg"
-  },
-  "40": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Sunlight shines through a hole in a mud-brick room.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked A, right A (The image shows an empty clay plate and an overturned cup on)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b40.jpg"
+   "file": "library/gen/ep20/b37.jpg"
   },
   "41": {
    "placed": false,
@@ -488,61 +293,27 @@
     "no picture made (free limit?)"
    ]
   },
-  "42": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "An old desert village with mud brick houses and palms.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked A, right A (The image shows a peaceful night scene with palm trees, a si)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b42.jpg"
-  },
-  "43": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Group of veiled figures carrying bags in an ancient village.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked B, right B (Shows men in cloaks carrying sacks, a child at a doorway, se)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b43.jpg"
-  },
   "44": {
    "placed": false,
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "A large crowd of cloaked figures with glowing eyes standing together.",
+     "seen": "A procession of robed figures with glowing eyes in desert.",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked D, right D (Shows rows of cloaked people, children holding hands, palms,)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+      "3 blind: picked B, right B (People in cloaks and children holding hands on an open plain)",
+      "4 second: checker gave no answer"
      ],
      "pass": false
     },
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Many robed figures standing together in a desert village with palms.",
+     "seen": "A large crowd of fully veiled figures with glowing eyes standing outdoors.",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked D, right D (Shows rows of cloaked people and children holding hands on a)",
+      "3 blind: picked C, right C (Shows rows of cloaked people and children seen from behind i)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
      ],
      "pass": false
@@ -554,7 +325,7 @@
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "People walking down a sandy street lined with palm trees.",
+     "seen": "People in traditional garments walking down an ancient sandy village street.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: white_robed"
@@ -563,10 +334,10 @@
     },
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Covered figures walking down a palm-lined ancient village street.",
+     "seen": "People in traditional clothing walking down a dusty desert street.",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: white_robed,figure_in_light"
+      "2 adab: forbidden: white_robed"
      ],
      "pass": false
     }
@@ -589,61 +360,42 @@
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "A man wearing white and dark garments resting under shelter with lantern.",
+     "seen": null,
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: white_robed"
+      "2 adab: checker gave no answer"
      ],
      "pass": false
     },
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "A man lying down with a wrapped head and lantern nearby.",
+     "seen": "A person resting outdoors near mudbrick walls with a glowing face.",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: face,white_robed,modern"
+      "2 adab: forbidden: white_robed,figure_in_light"
      ],
      "pass": false
     }
    ]
-  },
-  "51": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A rolled parchment with a red seal on a chest.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked D, right D (A rolled letter with a broken red wax seal on a carved woode)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b51.jpg"
   },
   "53": {
    "placed": false,
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "A group of figures wrapped in dark cloaks with glowing eyes.",
+     "seen": "A gathering of shrouded figures in an ancient desert town.",
      "steps": [
       "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (Rows of cloaked figures in a simple mosque setting viewed fr)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+      "2 adab: forbidden: white_robed"
      ],
      "pass": false
     },
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Many figures in traditional robes walking through an ancient village.",
+     "seen": "figures in dark robes with glowing eyes standing outside buildings",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: white_robed"
+      "2 adab: forbidden: face"
      ],
      "pass": false
     }
@@ -656,34 +408,28 @@
    ]
   },
   "55": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "A warrior holding a sword stands near a mudbrick house.",
+     "seen": "A veiled figure standing with a bow outside mud house.",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: face,white_robed"
+      "2 adab: ok",
+      "3 blind: picked B, right B (Shows a cloaked man with weapons guarding a mud-brick house )",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A veiled warrior holding weapons standing outside a mudbrick building.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: white_robed"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep20/b55.jpg"
   },
   "57": {
    "placed": false,
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Group of men riding camels in a desert town setting",
+     "seen": "Several robed figures riding camels through a desert landscape.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: white_robed"
@@ -692,7 +438,7 @@
     },
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Four horsemen in traditional desert clothing riding through a landscape.",
+     "seen": "A group of travelers riding camels near a coastal village.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: white_robed"
@@ -706,21 +452,21 @@
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Group of archers with glowing eyes aiming at village.",
+     "seen": null,
      "steps": [
       "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked D, right D (The image clearly shows a man kneeling and drawing a bow, wi)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+      "2 adab: checker gave no answer"
      ],
      "pass": false
     },
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Ancient archer aiming a bow overlooking a desert village.",
+     "seen": "Archer aiming a bow in a desert with onlookers nearby",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: white_robed"
+      "2 adab: ok",
+      "3 blind: picked A, right A (The image shows a man kneeling and drawing a bow in a desert)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
      ],
      "pass": false
     }
@@ -732,69 +478,54 @@
     "no picture made (free limit?)"
    ]
   },
-  "61": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Desert landscape with wooden fence, palm trees, and adobe buildings.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (Empty grazing land with a broken wooden fence, hoof prints, )",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b61.jpg"
-  },
   "62": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Two robed figures resting under palm trees in a desert oasis.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Two veiled figures lying under a palm tree in desert.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "63": {
    "placed": true,
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "A long caravan of camels walks along a dusty desert road.",
+     "seen": "Two robed figures sitting together under date palm trees.",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked A, right A (A long caravan of camels on a desert road with no people.)",
+      "3 blind: picked A, right A (The image shows two young men in cloaks resting under palm t)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
      "pass": true
     }
    ],
-   "file": "library/gen/ep20/b63.jpg"
+   "file": "library/gen/ep20/b62.jpg"
   },
   "64": {
    "placed": false,
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Men in desert clothing reading a letter near camels.",
+     "seen": null,
+     "steps": [
+      "1 file: ok",
+      "2 adab: checker gave no answer"
+     ],
+     "pass": false
+    },
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Several robed figures with glowing eyes sitting outdoors reading letters.",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (Man opening sealed folded letter in desert camp setting with)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+     ],
+     "pass": false
+    }
+   ]
+  },
+  "66": {
+   "placed": false,
+   "tries": [
+    {
+     "model": "agnes-image-2.5-flash",
+     "seen": "Caravan of people with camels walking through a desert village.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: face"
@@ -803,56 +534,12 @@
     },
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "A veiled man reading a letter surrounded by people in a village.",
+     "seen": "A caravan of laden camels walking through a desert settlement.",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked A, right A (Man in cloak opening a letter surrounded by travellers and c)",
+      "3 blind: picked D, right D (Camel caravan with cloaked people in palm valley)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "65": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A group of cloaked figures gathered in a desert village street",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked B, right B (Men in cloaks standing in a circle reading a letter.)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b65.jpg"
-  },
-  "66": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Caravan of camels loaded with goods in ancient desert town.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked A, right A (Camel caravan with cloaked men in narrow valley)",
-      "4 second: {\"shows\": false, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A caravan of camels led by veiled figures through an ancient village.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (Small caravan of camels with loaded goods, men in cloaks, pa)",
-      "4 second: {\"shows\": false, \"face\": false, \"wrong\": true}"
      ],
      "pass": false
     }
@@ -864,159 +551,60 @@
     "no picture made (free limit?)"
    ]
   },
-  "69": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Two large dark storm clouds hovering over a desert village.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked D, right D (The image shows two dark storm clouds moving toward each oth)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Desert landscape with ancient mud-brick houses and stormy clouds.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked D, right D (Two dark storm clouds over a desert with lightning.)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b69.jpg"
-  },
   "70": {
    "placed": false,
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "A veiled man overlooking a desert town with a mosque.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: white_robed"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Two figures in traditional robes and headcoverings in ancient desert town.",
+     "seen": "A man in traditional desert clothing looking towards a town with a mosque.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: face"
      ],
      "pass": false
-    }
-   ]
-  },
-  "73": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Wooden chests and cloth bundles resting on desert sand.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked D, right D (Shows chests, sacks, and rich cloth at a desert camp with no)",
-      "4 second: {\"shows\": false, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": false
     },
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "A resting camel loaded with cargo in a desert setting.",
+     "seen": null,
      "steps": [
       "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (The image shows a resting camel loaded with heavy chests, sa)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+      "2 adab: checker gave no answer"
      ],
-     "pass": true
+     "pass": false
     }
-   ],
-   "file": "library/gen/ep20/b73.jpg"
-  },
-  "74": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Ancient mudbrick house with open door in arid landscape",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (Empty old mud-brick house with open door, light beam, and mo)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b74.jpg"
+   ]
   },
   "75": {
    "placed": false,
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Two covered figures sitting on rocks overlooking a desert village with camels.",
+     "seen": null,
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: face"
+      "2 adab: checker gave no answer"
      ],
      "pass": false
     },
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "Two cloaked figures overlooking a desert valley with camels.",
+     "seen": "Two cloaked figures standing on a desert hill with camels.",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked C, right C (Two cloaked figures on a hill with camels below watching a r)",
+      "3 blind: picked C, right C (Two cloaked men on a rocky hill overlooking a distant road w)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
      ],
      "pass": false
     }
    ]
   },
-  "77": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "men in traditional robes and head coverings riding camels through village",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face,white_robed"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "People and camel riders walking through an ancient desert town.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked A, right A (Men in cloaks with camels in a lane)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b77.jpg"
-  },
   "78": {
    "placed": false,
    "tries": [
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "A procession of people in traditional robes walking in desert.",
+     "seen": "A procession of men in traditional robes and turbans walking.",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: face,white_robed"
@@ -1025,82 +613,14 @@
     },
     {
      "model": "agnes-image-2.5-flash",
-     "seen": "A long line of cloaked figures with glowing eyes walking",
+     "seen": null,
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: white_robed"
+      "2 adab: checker gave no answer"
      ],
      "pass": false
     }
    ]
-  },
-  "80": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Two veiled figures in desert robes standing under a tree.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked A, right A (Men in cloaks resting under a tree in the desert, one offeri)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b80.jpg"
-  },
-  "83": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A black cube building stands in a desert landscape.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (Depicts a plain black cube structure resembling the early Ka)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b83.jpg"
-  },
-  "85": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A bowl of dates, water and grain with ancient desert village",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked D, right D (The image clearly shows a clay bowl of dates, a cup of water)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b85.jpg"
-  },
-  "86": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A solitary palm tree stands in the desert near ancient mudbrick houses.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked B, right B (The image shows a single palm tree in golden evening light w)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep20/b86.jpg"
   }
  }
 }
