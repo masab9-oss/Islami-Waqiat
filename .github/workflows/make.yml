@@ -188,6 +188,7 @@ jobs:
         run: |
           pip install --quiet requests
           python3 fb_caption.py out/meta.json fb_caption.txt
+          export FB_HOOK="$(python3 -c "import json;print(json.load(open('/tmp/fb_src/info.json')).get('hook') or '')" 2>/dev/null || true)"
           # 15 Dec: Facebook ke liye Seerah Short alag cut (bari tasveer + upar sawal, 9:16 jaisa)
           V=out/video.mp4
           EP=$(python3 -c "import json;print(json.load(open('out/meta.json')).get('episode',''))")
@@ -199,10 +200,10 @@ jobs:
             if SHORTS_DONE=/tmp/fbdone.json FB_REEL=1 python3 long/ep_short.py; then cp out/video.mp4 /tmp/fb_reel.mp4 && V=/tmp/fb_reel.mp4; fi
             rm -rf out && cp -r /tmp/yt_out out
           fi
-          # 23 Dec (Masab OK): Anbiya qisse ka FB reel alag: 45-55 s, dramatic lamha pehle, upar peela sawal,
+          # 23 Dec (Masab OK): Anbiya qisse ka FB reel alag: 29 Dec se 30-40 s, sirf jab us din page par Seerah clip na ho, dramatic lamha pehle, upar peela sawal,
           # wahi awaz (koi nayi awaz nahi). Na ban sake to purani poori video hi jati hai. YouTube Short wahi.
           if [ -z "$EP" ] && [ -f /tmp/fb_src/info.json ]; then
-            if PYTHONUNBUFFERED=1 timeout 420 python3 fb_anbiya.py /tmp/fb_src /tmp/fb_anbiya.mp4; then V=/tmp/fb_anbiya.mp4; else echo "FB naya cut nahi bana: poori video"; ffmpeg -y -v error -i "$V" -vf "eq=brightness='0.16*max(0\\,1-t/1.5)':eval=frame" -c:v libx264 -preset veryfast -crf 21 -c:a copy -movflags +faststart /tmp/fb_full.mp4 && V=/tmp/fb_full.mp4; fi
+            if PYTHONUNBUFFERED=1 timeout 420 python3 fb_anbiya.py /tmp/fb_src /tmp/fb_anbiya.mp4; then V=/tmp/fb_anbiya.mp4; else echo "FB ka 30-40 s cut nahi bana: is din Facebook par yeh nahi jati"; exit 0; fi
           fi
           # Reel usi waqt public ho jab YouTube Short (AT), warna abhi
           FB_AT="${AT:-}" bash fb_send.sh "$V" fb_caption.txt

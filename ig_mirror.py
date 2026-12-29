@@ -77,12 +77,12 @@ def main():
     import fb_gate
     tmp = "/tmp/ig_check.mp4"
     open(tmp, "wb").write(requests.get(v["source"], timeout=300).content)
-    bad = fb_gate.check(tmp, cap)
+    bad = fb_gate.check(tmp, cap, strict=v["at"] >= 1798502400)   # 29 Dec se naye usool
     if bad:
         done.append(v["id"]); json.dump(done, open(DONE, "w"))
         raise SystemExit("jaanch fail, Instagram par NAHI dali: " + "; ".join(bad))
     c = run("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": "me", "video_url": v["source"], "media_type": "REELS",
-            "caption": cap[:2100], "share_to_feed": True, "thumb_offset": 1500})
+            "caption": cap[:2100], "share_to_feed": True, "thumb_offset": 1500, "is_ai_generated": True})
     cid = c.get("id") or (c.get("data") or {}).get("id")
     if not cid:
         raise SystemExit("Instagram container id nahi mili: " + json.dumps(c)[:300])

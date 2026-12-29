@@ -7,7 +7,7 @@ id 1560061957181011). Composio's Facebook connection (Masab's account) manages i
 python fb_composio.py <video.mp4> <caption_file> [title]
   env COMPOSIO_API_KEY (required), FB_AT = ISO UTC time to schedule (optional, else now),
       FB_URL = already public direct URL of the video (optional, e.g. Seerah release asset).
-Short vertical video (<=90s) -> Reel. Longer -> normal page video.
+29 Dec: only vertical Reels up to 40 s, with AI label; 1 a day (fb_calendar.py).
 Without FB_URL the file is put on release "fbtmp" (public repo) so Facebook can fetch it;
 assets older than 7 days (IG queue posts days later) there are deleted on every run.
 """
@@ -76,26 +76,14 @@ def run(slug, args):
 
 
 def short_caption(c):
-    """Pehli line + YouTube links + sawal (comments ke liye) + follow + 3 Urdu hashtags, 400 se kam.
-    27 Dec (Masab, Pakistan/India audience): caption Urdu mein, 2-3 Urdu hashtags, aakhir mein sawal."""
-    ls = [l.strip() for l in c.splitlines() if l.strip()]
-    first = ls[0] if ls else TITLE
-    links, seen = [], set()
-    for l in ls[1:]:
-        u = re.search(r"https?://\S*youtu\S*", l)
-        if u and u.group(0) not in seen:
-            seen.add(u.group(0)); links.append(l)
-    links = links[:2]
-    seerah = re.search(r"سیرت|seerat|seerah|qist|قسط", c, re.I)
-    tags = "#SeeratUnNabi #UrduIslamicStory #IslamicWaqiat" if seerah else "#IslamicWaqiat #UrduIslamicStory #HadithUrdu"
-    kw = ("Seerat un Nabi ﷺ Urdu | سیرت النبی | Islami waqiat" if seerah else "Islami waqiat Urdu | اسلامی واقعات | Sahaba ke waqiat")
-    ask = "کیا آپ نے یہ واقعہ پہلے سنا تھا؟ کمنٹ میں بتائیں 👇\nFollow karein, roz naya waqia 🌙"
-    build = lambda: "\n\n".join([first] + (["\n".join(links)] if links else []) + [kw, ask, tags])   # 27 Dec: search keywords (Urdu + Roman)
-    out = build()
-    while len(out) > 400 and links:
-        links = links[:-1]
-        out = build()
-    return out[:400]
+    """29 Dec (Masab): ek sawal + keywords + 2-3 hashtags, YouTube link nahi. Jo caption pehle se sahi ho woh waisa hi."""
+    if not fb_gate.caption_check(c):
+        return c
+    first = (os.environ.get("FB_HOOK") or next((l.strip() for l in c.splitlines() if l.strip()), TITLE)).split(" | ")[0]
+    first = re.sub(r"https?://\S+|#\w+", "", first).strip()
+    parts = re.findall(r"[^؟?]+[؟?]?", first)
+    first = next((x.strip() for x in parts if x.strip()[-1:] in "؟?"), first.rstrip("۔ ") + "، کیا آپ یہ واقعہ جانتے ہیں؟")
+    return f"{first}\n\nIslami waqiat Urdu | اسلامی واقعات | Sahaba ke waqiat\n\n#IslamicWaqiat #UrduIslamicStory #HadithUrdu"
 
 
 def ig_queue(url, ts):
@@ -130,6 +118,11 @@ def main():
     bad = fb_gate.check(V, CAP) if os.path.exists(V) else ["video file nahi"]
     if bad:
         raise SystemExit("jaanch fail, post NAHI ki: " + "; ".join(bad))
+    import fb_calendar   # 29 Dec (Masab): is page par roz 1, zyada se zyada 2
+    day_ts, kind_ = ts or time.time(), os.environ.get("FB_KIND", "waqia")
+    today = fb_calendar.names(PAGE, day_ts)
+    if len(today) >= (fb_calendar.MAX if kind_ == "seerah" else 1):
+        print("us din page par pehle se video hai, yeh nahi dali:", today); sys.exit(0)
     import dup_guard   # Masab 20 Dec: duplicate Reel/video kabhi nahi
     why = dup_guard.duplicate("fb", TITLE, CAP, V)
     if why:
@@ -139,21 +132,21 @@ def main():
     print(f"duration {dur:.0f}s {w}x{h}, url {url}, at {ts}")
     if dur <= 90 and h > w:
         a = {"page_id": PAGE, "file_url": url, "description": CAP, "title": TITLE[:250],
-             "video_state": "SCHEDULED" if ts else "PUBLISHED"}
+             "video_state": "SCHEDULED" if ts else "PUBLISHED", "is_ai_generated": True}
         if ts:
             a["scheduled_publish_time"] = ts
         d = run("FACEBOOK_PUBLISH_PAGE_REEL", a)
         kind = "Reel"
     else:
-        a = {"page_id": PAGE, "file_url": url, "description": CAP, "title": TITLE[:250]}
-        if ts:
-            a.update(published=False, scheduled_publish_time=ts)
-        d = run("FACEBOOK_CREATE_VIDEO_POST", a)
-        kind = "Video"
+        raise SystemExit("sirf khari Reel (40 s tak) ja sakti hai")
     vid = d.get("id") or d.get("video_id") or (d.get("data") or {}).get("id") or ""
     if not vid:
         raise SystemExit("Facebook: video id nahi mili: " + json.dumps(d)[:300])
     dup_guard.record("fb", TITLE, CAP, V)
+    fb_calendar.add(PAGE, day_ts, kind_ + ": " + TITLE[:60])
+    for c in (["git", "add", "fb_calendar.json"], ["git", "-c", "user.name=bot", "-c", "user.email=bot@users.noreply.github.com",
+              "commit", "-qm", "fb calendar"], ["git", "pull", "-q", "--rebase"], ["git", "push", "-q"]):
+        subprocess.run(c, capture_output=True)
     if kind == "Reel":
         ig_queue(url, ts)
     when = dt.datetime.utcfromtimestamp(ts).strftime("%d %b %H:%M UTC") if ts else "abhi"

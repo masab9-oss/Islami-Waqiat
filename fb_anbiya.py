@@ -18,7 +18,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "trends"))
 import make  # noqa: E402  (chunks, ts, W, H, URDU_FONT)
 
-MAX_LEN, MIN_LEN, TEASER_MAX = 55.0, 38.0, 12.0
+MAX_LEN, MIN_LEN, TEASER_MAX = 39.5, 28.0, 7.0   # 29 Dec (Masab): 30-40 s
 
 
 def dur(p):
@@ -98,7 +98,7 @@ reuse whole sentences (units). Numbered units with seconds:
 {units}
 
 Units marked CTA are always removed. Choose:
-1. "teaser": ONE unit index that is the most dramatic / emotional / surprising moment (usually the climax), shown FIRST
+1. "teaser": ONE unit index that is the most dramatic / emotional / surprising moment (a tense moment, NOT the outcome: it must not give away how the story ends or the answer to the title question), shown FIRST
    as a cold open, then the story plays from the beginning. It must be at most {tmax:.0f} s and make sense on its own.
 2. "drop": story units to leave out so that teaser + remaining story is {mn:.0f}-{mx:.0f} s. Drop as little as possible
    (none if it already fits). Never drop the first story unit, the climax, the ending/lesson, names, who did what,
@@ -144,7 +144,7 @@ def plan(us, cta_i):
     lines = "\n".join(f"{i}. ({us[i]['d']:.1f}s){' CTA' if i in cta_i else ''} {us[i]['text']}" for i in range(len(us)))
     orig = " ".join(us[i]["text"] for i in story)
     for _ in range(2):
-        j = ask(PICK.format(units=lines, tmax=TEASER_MAX, mn=45, mx=MAX_LEN))
+        j = ask(PICK.format(units=lines, tmax=TEASER_MAX, mn=30, mx=MAX_LEN))
         print("AI pick:", j)
         try:
             t, drop = int(j["teaser"]), {int(x) for x in j.get("drop", [])}
@@ -206,8 +206,8 @@ Style: End,{make.URDU_FONT},70,&H0000FFFF,&H0000FFFF,&H00000000,&HC8000000,1,0,0
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 2,{make.ts(0)},{make.ts(cur)},Q,,0,0,0,,{{\\t(0,300,\\fscx108\\fscy108)\\t(300,500,\\fscx100\\fscy100)}}{hk}
-Dialogue: 2,{make.ts(max(cur - 4, 0))},{make.ts(cur)},End,,0,0,0,,{{\\fad(200,0)}}پورا واقعہ یوٹیوب پر دیکھیں
+Dialogue: 2,{make.ts(0)},{make.ts(2.4)},Q,,0,0,0,,{{\\fscx135\\fscy135}}{hk}
+Dialogue: 2,{make.ts(2.4)},{make.ts(cur)},Q,,0,0,0,,{hk}
 """ + "\n".join(ass_rows) + "\n")
     n = len(pieces)
     from logo import make_logo

@@ -5,10 +5,7 @@ name: Facebook extra Reel (purani Seerah qist ka Short)
 # us qist ka 45s hook Reel daalta hai jis ki POORI video pichli raat page par aa chuki (Masab 15 Dec).
 # Agli qist = release epNN.mp4 jo long/fb_reels_done.json mein nahi (aur YouTube par ho).
 on:
-  workflow_dispatch:
-  schedule:
-    - cron: "20 14 * * *"   # Reel 1 (shuru ka hook) 15:00 UTC = 8 PM PKT
-    - cron: "20 16 * * *"   # Reel 2 (beech ka hissa) 17:00 UTC = 10 PM PKT (27 Dec Masab: PK/IN prime time)
+  workflow_dispatch:   # 29 Dec (Masab): roz ki Reels band, ab seerah_fb.yml roz EK 30-40 s clip dalta hai
 
 permissions:
   contents: write
@@ -20,6 +17,7 @@ concurrency:
 
 jobs:
   reel:
+    if: false   # 29 Dec: replaced by seerah_fb.yml
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

@@ -1,11 +1,12 @@
-name: Seerah episode to Facebook
+name: Seerah clip to Facebook (30-40 s, 1 a day)
 
-# Roz ek Seerah qist Facebook page par (normal page video, kyun ke lambi hai).
-# Agli qist = "seerah" release mein epNN.mp4 jo long/fb_posted.json mein nahi.
+# 29 Dec (Masab): Islamic Waqiat page par bohat zyada videos ja rahi thin. Ab poori qist aur 2 Reels ki jagah roz EK clip:
+# pehle 2 s mein bara sawal, jawab aakhir mein (long/fb_clip.py). Clips = "fb_clips" long/epNN.json mein, qist ki tarteeb se.
+# Har run agle khali din (4 din aage tak) ki ek clip 15:00 UTC (8 PM PKT) par schedule karta hai, phir khud dobara chalta hai.
 on:
-  workflow_dispatch:   # 17 Dec Masab: Monday tak sab schedule -> har run agle khali din ki qist 11:00 UTC par schedule, 4 din aage tak (khud dobara chalta hai)
+  workflow_dispatch:
   schedule:
-    - cron: "10 10 * * *"   # 15 Dec Masab: qist 4 PM PKT (11:00 UTC), us ki 2 Reels 8 PM + 11 PM PKT (fb_reels.yml)
+    - cron: "10 10 * * *"
 
 permissions:
   contents: write
@@ -18,143 +19,35 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Install tools
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
-          pip install --quiet requests
-      - name: Pick next episode
-        id: pick
+        with: {ref: main}
+      - name: Pick the next clip and day
+        run: python3 long/fb_clip_next.py
+      - name: Build and schedule
+        if: env.EP != ''
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
         run: |
-          gh release view seerah --json assets -q '.assets[].name' > assets.txt 2>/dev/null || true
-          # Fallback: final episode video from ep_trim ("fixed-video") made after Ep1,
-          # but only once it is on YouTube (the temporary tmp-ep-upload branch is deleted after upload).
-          if gh api "repos/${GH_REPO}/branches/tmp-ep-upload" >/dev/null 2>&1; then
-            echo "tmp-ep-upload still there: new episode not on YouTube yet"; : > arts.txt; : > assets.txt
-          else
-          gh api "repos/${GH_REPO}/actions/artifacts?name=fixed-video&per_page=20" \
-            -q '.artifacts[]|select(.expired|not)|select(.created_at > "2026-12-02T16:00:00Z")|"\(.id) \(.created_at)"' > arts.txt || true
-          fi
-          python3 - <<'PY'
-          import json, os, re, datetime
-          # roz sirf EK qist (15 Dec: naya page, Ep1 khud schedule ki gai)
-          # 16 Dec: qisto mein Jawad Syed nasheed par Meta copyright claim (awaz band). Jab tak
-          # bina-nasheed version na ho, FB par nayi qist nahi (long/fb_pause.txt hata kar chalu).
-          if os.path.exists("long/fb_pause.txt"):
-              open(os.environ["GITHUB_OUTPUT"], "a").write("ep=\nart=\ntoday=1\n"); raise SystemExit(0)
-          last = open("long/fb_last.txt").read().strip() if os.path.exists("long/fb_last.txt") else ""
-          # 17 Dec: fb_last = aakhri din jis ki qist schedule ho chuki. Agla din = us ke baad (ya aaj); 4 din se aage nahi.
-          today = datetime.datetime.utcnow().date()
-          day = today
-          if last and datetime.date.fromisoformat(last) >= today:
-              day = datetime.date.fromisoformat(last) + datetime.timedelta(days=1)
-          if day > today + datetime.timedelta(days=4):
-              print("4 din tak ki qisten pehle se schedule hain"); open(os.environ["GITHUB_OUTPUT"], "a").write("ep=\nart=\ntoday=1\n"); raise SystemExit(0)
-          open(os.environ["GITHUB_OUTPUT"], "a").write(f"day={day}\nmore={1 if day < today + datetime.timedelta(days=4) else 0}\n")
-          done = json.load(open("long/fb_posted.json")) if os.path.exists("long/fb_posted.json") else []
-          eps = sorted(m.group(1) for a in open("assets.txt").read().split() if (m := re.match(r"ep(\d+)\.mp4$", a)))
-          nxt = next((e for e in eps if "ep" + e not in done), "")
-          art = ""
-          # 16 Dec: qist 3-13 sirf bina-nasheed copy ke baad (ep_voiceonly.yml ep{NN}_nasheed.mp4 bachata hai)
-          if nxt and 3 <= int(nxt) <= 13 and f"ep{nxt}_nasheed.mp4" not in open("assets.txt").read().split():
-              print("qist", nxt, "ka bina-nasheed version abhi nahi"); open("wait.txt", "w").write(nxt); nxt = ""
-          if not nxt and not os.path.exists("wait.txt"):
-              arts = sorted((l.split() for l in open("arts.txt").read().splitlines() if l.strip()), key=lambda x: x[1])
-              new = [a for a in arts if "art:" + a[0] not in done]
-              if new:
-                  art = new[-1][0]   # newest final version
-                  nxt = "%02d" % (1 + max([int(d[2:]) for d in done if re.match(r"ep\d+$", d)] or [0]))
-          # artifacts to mark as used after posting (so the same video never goes twice)
-          allarts = [a for a in (l.split() for l in open("arts.txt").read().splitlines() if l.strip())]
-          cut = next((a[1] for a in allarts if a[0] == art), None)
-          mark = [a[0] for a in allarts if cut is None or a[1] <= cut]
-          open("mark.txt", "w").write(" ".join(mark))
-          out = open(os.environ["GITHUB_OUTPUT"], "a")
-          out.write(f"ep={nxt}\nart={art}\n")
-          if nxt:
-              f = f"long/ep{nxt}.json"
-              j = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {
-                  "title": f"سیرت النبی ﷺ قسط {int(nxt)} | Islami Waqiat",
-                  "description": f"Seerah un-Nabi ﷺ series, episode {int(nxt)}.\n\n#Seerah #IslamicHistory #IslamiWaqiat"}
-              open("title.txt", "w", encoding="utf-8").write(j.get("title") or j.get("yt_title") or "")
-              yt = (json.load(open("long/youtube.json")).get("episodes") or {}).get(nxt, "") if os.path.exists("long/youtube.json") else ""
-              link = (f"YouTube par dekhein: https://youtu.be/{yt}\n" if yt else "") + "Poori Seerah series: https://www.youtube.com/playlist?list=PLU5OqG9bXwYs\nYouTube channel: https://www.youtube.com/@islamiwaqiat-w3l"
-              desc = re.sub(r"\n*Background nasheed:.*?(?=\n\n#|$)", "", j.get("description") or j.get("yt_description") or "", flags=re.S)
-              top = f"▶ YouTube par poori qist dekhein: https://youtu.be/{yt}\n\n" if yt else ""
-              open("caption.txt", "w", encoding="utf-8").write(j["title"] + "\n\n" + top + desc
-                  + "\n\n" + link + "\n\nLike, share aur page follow karein taake agli qist aap tak pahunche.")
-          PY
-      - name: Waiting for nasheed-free copy
-        if: hashFiles('wait.txt') != ''
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 >/dev/null
+          pip install --quiet requests numpy pillow
+          gh release download seerah -p "ep${EP}.mp4" -O ep.mp4
+          python3 long/fb_clip.py ep.mp4 "$EP" clip.mp4 "$SLOT"
+          FB_KIND=seerah FB_AT="$AT" python3 fb_composio.py clip.mp4 caption.txt "$(head -1 caption.txt)"
+          python3 -c "import json;p='long/fb_clips_done.json';d=json.load(open(p));d.append('$EP:$SLOT');json.dump(d,open(p,'w'))"
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add long/fb_clips_done.json && git commit -qm "Seerah clip ep$EP:$SLOT on Facebook, $AT"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          [ "$MORE" = "1" ] && gh api -X POST "repos/${GH_REPO}/actions/workflows/seerah_fb.yml/dispatches" -f ref=main || true
+      - name: Tell Telegram if something broke
+        if: failure()
         run: |
           [ -n "$TELEGRAM_TOKEN" ] || exit 0
           curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-            --data-urlencode "text=⏳ Facebook: qist $(cat wait.txt) ka bina-nasheed version abhi tayyar nahi, is liye aaj qist nahi gai (tarteeb nahi tooti)."
-      - name: No new episode
-        if: steps.pick.outputs.ep == '' && steps.pick.outputs.today != '1' && hashFiles('wait.txt') == ''
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          [ -n "$TELEGRAM_TOKEN" ] || exit 0
-          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-            --data-urlencode "text=ℹ️ Aaj Facebook ke liye Seerah ki koi nai qist tayyar nahi thi, is liye kuch post nahi hua."
-      - name: Download and post
-        if: steps.pick.outputs.ep != ''
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          pip install --quiet requests
-          [ -n "$COMPOSIO_API_KEY" ] || { echo "no COMPOSIO_API_KEY"; exit 0; }
-          EP=${{ steps.pick.outputs.ep }}
-          ART=${{ steps.pick.outputs.art }}
-          if [ -n "$ART" ]; then
-            gh api "repos/${GH_REPO}/actions/artifacts/${ART}/zip" > art.zip && unzip -q art.zip -d art
-            mv "$(find art -name '*.mp4' | head -1)" ep.mp4
-          else
-            gh release download seerah -p "ep${EP}.mp4" -O ep.mp4 || curl -sSL -o ep.mp4 "https://github.com/${GH_REPO}/releases/download/seerah/ep${EP}.mp4"
-          fi
-          # 15 Dec: FB har video ko Reel ki tarah dikhata hai -> 9:16 version, kala pehla second nahi
-          HOOK=$(python3 -c "import json,os;f='long/ep${EP}.json';print(json.load(open(f,encoding='utf-8')).get('short_title','') if os.path.exists(f) else '')")
-          python3 long/fb_long.py ep.mp4 ep_fb.mp4 "$((10#$EP))" "$HOOK" && mv ep_fb.mp4 ep.mp4
-          DAY=${{ steps.pick.outputs.day }}
-          AT="${DAY}T13:30:00Z"; [ "$(date -u -d "$AT" +%s)" -lt $(( $(date +%s) + 900 )) ] && AT=""   # aaj ka waqt guzar gaya -> abhi. 27 Dec Masab: 13:30 UTC = 6:30 PM PKT (Pakistan/India dekhne ka waqt)
-          FB_AT="$AT" bash fb_send.sh ep.mp4 caption.txt "$(cat title.txt)"
-          echo "$DAY" > long/fb_last.txt
-          python3 -c "import json,os;p='long/fb_days.json';d=json.load(open(p)) if os.path.exists(p) else {};d['$EP']='$DAY';json.dump(d,open(p,'w'),indent=0)"
-          git add long/fb_days.json
-          python3 -c "import json,os;p='long/fb_posted.json';d=json.load(open(p)) if os.path.exists(p) else [];d+=['ep$EP']+['art:'+a for a in open('mark.txt').read().split()];json.dump(d,open(p,'w'))"
-          git config user.name "islami-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add long/fb_posted.json long/fb_last.txt
-          git commit -m "Seerah ep$EP scheduled on Facebook for $DAY"
-          git pull --rebase && git push
-          # 4 din poore nahi -> agli qist ke liye khud dobara (reels bhi us din ke liye)
-          [ "${{ steps.pick.outputs.more }}" = "1" ] && gh api -X POST "repos/${GH_REPO}/actions/workflows/seerah_fb.yml/dispatches" -f ref=main || true
-          gh api -X POST "repos/${GH_REPO}/actions/workflows/fb_reels.yml/dispatches" -f ref=main || true
-      - name: Tell Telegram if something broke
-        if: failure()
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          [ -n "$TELEGRAM_TOKEN" ] || exit 0
-          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-            --data-urlencode "text=❌ Seerah qist Facebook par nahi gai. Details: ${RUN_URL}"
+            --data-urlencode "text=❌ Seerah clip Facebook par nahi gai. Details: https://github.com/${GH_REPO}/actions/runs/${GITHUB_RUN_ID}"
