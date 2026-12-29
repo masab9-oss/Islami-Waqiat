@@ -1,0 +1,252 @@
+{
+ "title": "Sher Ki Adalat 8: Machhli banam Insaan",
+ "case": "مچھلی بنام انسان",
+ "case_no": 8,
+ "look": "funny expressive 3D animated movie style, warm wood courtroom, cinematic lighting, rich detail, vertical composition, main character large in the frame, no text, no letters, no watermark",
+ "cast": {
+  "judge": "a majestic lion judge with a big golden mane wearing a black judge robe and small round glasses",
+  "man": "a sleepy angry young Pakistani man with messy black hair, dark circles under his eyes and a light blue shalwar kameez",
+  "fish": "a cute proud orange goldfish with big expressive eyes and long eyelashes inside a round glass fish bowl full of water",
+  "turtle": "a very old sleepy green turtle with a wrinkled face, thick round glasses and a tiny grey woolen cap"
+ },
+ "voices": {
+  "judge": {
+   "name": "Charon",
+   "pitch": 0.94,
+   "speed": 1.24,
+   "color": "#FFD34D",
+   "label": "جج صاحب",
+   "style": "You are a grand, booming, self-important lion judge in a very funny Urdu cartoon courtroom. Commanding, dramatic, brisk pace, comic timing. When shocked, sound really shocked. Human speech only, no animal sounds."
+  },
+  "man": {
+   "name": "Fenrir",
+   "pitch": 1.0,
+   "speed": 1.12,
+   "color": "#7FD6FF",
+   "label": "انسان",
+   "style": "You are a sleepless, furious, sarcastic young Pakistani man in a very funny Urdu cartoon courtroom. Fast, exasperated, natural Pakistani Urdu."
+  },
+  "fish": {
+   "name": "Leda",
+   "pitch": 1.16,
+   "speed": 1.16,
+   "color": "#FF9E6B",
+   "label": "مچھلی",
+   "style": "You are a sharp, sassy, insulted little lady with a perfect memory in a very funny Urdu cartoon courtroom. Natural Pakistani Urdu. Fast, taunting, comic timing. Human speech only, no animal sounds."
+  },
+  "turtle": {
+   "name": "Orus",
+   "pitch": 0.95,
+   "speed": 1.08,
+   "color": "#9EFFB0",
+   "label": "کچھوا",
+   "style": "You are a very old, confused, forgetful grandfather in a very funny Urdu cartoon courtroom. Natural Pakistani Urdu. Slow, puzzled, deadpan. Human speech only, no animal sounds."
+  }
+ },
+ "options": [
+  "1 انسان",
+  "2 مچھلی",
+  "3 کچھوا"
+ ],
+ "lines": [
+  {
+   "who": "fish",
+   "text": "جج صاحب! یہ کہتا ہے میری یادداشت تین سیکنڈ کی ہے! اور میرا کھانا یہ خود بھول جاتا ہے!",
+   "pics": [
+    "fish_angry"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "judge",
+   "text": "آرڈر! آرڈر! مقدمہ نمبر آٹھ، مچھلی بنام انسان!",
+   "pics": [
+    "judge_gavel",
+    "court_wide"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.9
+    ]
+   ],
+   "stamp": true
+  },
+  {
+   "who": "man",
+   "text": "جناب! یہ ہر چکر کے بعد مجھے ایسے دیکھتی ہے، جیسے پہلی بار ملی ہو!",
+   "pics": [
+    "man_angry",
+    "man_bowl"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "fish",
+   "text": "وہ میں حیران ہوتی ہوں، کہ یہ آج پھر وہی گندی قمیض پہن کر آ گیا!",
+   "pics": [
+    "fish_shirt"
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "who": "judge",
+   "text": "کتاب کہتی ہے، مچھلی کی یادداشت تین سیکنڈ کی نہیں! اسے مہینوں پرانی بات بھی یاد رہتی ہے!",
+   "pics": [
+    "judge_book"
+   ],
+   "sfx": [
+    [
+     "page",
+     -0.3,
+     0.6
+    ]
+   ],
+   "fact": true
+  },
+  {
+   "who": "man",
+   "text": "مہینوں؟ یعنی اسے یاد ہے، کہ میں شیشے کے سامنے اکیلا ناچتا ہوں؟",
+   "pics": [
+    "man_shock",
+    "man_dance"
+   ],
+   "sfx": [
+    [
+     "boom",
+     -0.1,
+     0.6
+    ],
+    [
+     "gasp",
+     -0.1,
+     0.7,
+     "end"
+    ]
+   ]
+  },
+  {
+   "who": "fish",
+   "text": "سب یاد ہے! اور یہ جھوٹ اس کچھوے نے مشہور کیا تھا!",
+   "pics": [
+    "fish_turtle"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "turtle",
+   "text": "میں نے؟ کب؟ ویسے، میں یہاں آیا کس لیے تھا؟",
+   "pics": [
+    "turtle_confused"
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "who": "fish",
+   "text": "اور جج صاحب، پچھلی گرمیوں میں، کانٹا لے کر میری خالہ کے گھر کون آیا تھا؟",
+   "pics": [
+    "judge_rod"
+   ],
+   "sfx": [
+    [
+     "gasp",
+     0.0,
+     0.7,
+     "end"
+    ]
+   ]
+  },
+  {
+   "who": "judge",
+   "text": "خاموش! مجھے کچھ یاد نہیں! مجرم کون ہے؟ انسان، مچھلی، یا کچھوا؟ کمنٹس میں فیصلہ سنائیں، اور اگلی پیشی کے لیے چینل سبسکرائب کریں!",
+   "pics": [
+    "judge_point",
+    "trio"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.9
+    ]
+   ],
+   "vote": true
+  }
+ ],
+ "pics": {
+  "judge_gavel": [
+   "{judge} sitting behind a tall wooden bench, slamming a big wooden gavel down, roaring with open mouth",
+   null
+  ],
+  "court_wide": [
+   "wide view of a grand wooden courtroom full of animals sitting on benches, a monkey, a donkey, a hen, a goat and a cat, {judge} sitting high behind the bench in the center",
+   "judge_gavel"
+  ],
+  "man_angry": [
+   "{man} standing in a wooden courtroom, shouting angrily and pointing his index finger straight at the viewer, mouth wide open, very funny",
+   "ref_man"
+  ],
+  "judge_book": [
+   "{judge} behind the wooden bench reading a huge old dusty open book, one paw raised as if making an important point",
+   "judge_gavel"
+  ],
+  "crowd_gasp": [
+   "a crowd of animals on wooden courtroom benches gasping in shock with wide open mouths and huge eyes, a monkey, a donkey, a hen and a goat, very funny",
+   "court_wide"
+  ],
+  "judge_point": [
+   "{judge} behind the wooden bench pointing one paw straight at the viewer, serious dramatic face",
+   "judge_gavel"
+  ],
+  "man_shock": [
+   "{man} standing in a wooden courtroom in total shock, both hands on his head, mouth and eyes wide open, very funny",
+   "ref_man"
+  ],
+  "fish_angry": [
+   "{fish}, the bowl standing on a wooden courtroom witness stand, the fish shouting angrily with fins on her hips, very funny",
+   null
+  ],
+  "man_bowl": [
+   "{man} at home bending down with his face very close to {fish}, both staring at each other in confusion, living room, no courtroom, very funny",
+   "../kawwa/ref_man"
+  ],
+  "fish_shirt": [
+   "close up of {fish} in a wooden courtroom, holding her nose with one fin in disgust and pointing with the other fin, very funny",
+   "fish_angry"
+  ],
+  "man_dance": [
+   "{man} dancing wildly alone in front of a tall bedroom mirror, arms up, eyes closed, happy, while {fish} on the shelf behind him watches in horror, no courtroom, very funny",
+   "../kawwa/ref_man"
+  ],
+  "fish_turtle": [
+   "{fish} on a wooden courtroom railing pointing one fin at {turtle} who stands beside the bowl, very funny",
+   "fish_angry"
+  ],
+  "turtle_confused": [
+   "{turtle} standing on two legs in a wooden courtroom scratching his head, totally confused, looking around, very funny",
+   null
+  ],
+  "judge_rod": [
+   "{judge} behind the wooden bench sweating nervously with a fake innocent smile, trying to hide a long fishing rod behind his back, the rod clearly visible, very funny",
+   "judge_gavel"
+  ],
+  "trio": [
+   "{man} in the middle, {fish} on the left on a wooden railing and {turtle} on the right, side by side in a wooden courtroom, very funny",
+   "../kawwa/ref_man"
+  ]
+ },
+ "max_seconds": 58
+}

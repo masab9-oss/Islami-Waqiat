@@ -17,5 +17,7 @@ Check the fact at a good source before building; no guessed numbers.
 | test | Lal Baig banam Insaan | "Chappal se pehle baat to sun lo!" | A cockroach can live for weeks without its head (scientificamerican.com, fact-or-fiction-cockroach-can-live-without-head) | Judge jumps on the bench in fear |
 | 8 | Machhli banam Insaan | "Sab kehte hain meri yaad-dasht teen second ki hai!" | Goldfish remember for months, the 3-second story is a myth (livescience.com/goldfish-memory.html) | She remembers the judge's fishing trip |
 | 9 | Chooha banam Insaan | "Har dafa paneer! Koi meri pasand bhi pooche!" | Cheese is not a mouse's favourite food (livescience.com/do-mice-really-like-cheese) | He has nibbled the judge's law book |
+| 10 | Bakri banam Insaan | "Main koi kooray-daan hoon?" | Goats are picky; they explore new things with the mouth but don't eat everything (modernfarmer.com goats-eat-tin-cans) | She nibbles the judge's mane |
 
-Built up to 7, plus the short YouTube-only test (Lal Baig, 28 Dec). Next: 8, 9.
+Built up to 10, plus the short YouTube-only test (Lal Baig, 28 Dec). Next: pick new topics.
+Ideas, facts still to be checked: ullu (owl: "mera naam gaali kyun?"), oont (camel's hump is fat, not water), bandar (monkeys and bananas), chamgadar (bats are not blind).

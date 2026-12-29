@@ -1,0 +1,242 @@
+{
+ "title": "Sher Ki Adalat 9: Chooha banam Insaan",
+ "case": "چوہا بنام انسان",
+ "case_no": 9,
+ "look": "funny expressive 3D animated movie style, warm wood courtroom, cinematic lighting, rich detail, vertical composition, main character large in the frame, no text, no letters, no watermark",
+ "cast": {
+  "judge": "a majestic lion judge with a big golden mane wearing a black judge robe and small round glasses",
+  "man": "a sleepy angry young Pakistani man with messy black hair, dark circles under his eyes and a light blue shalwar kameez",
+  "mouse": "a small clever grey cartoon mouse with big round ears, a long tail and a tiny red waistcoat",
+  "elephant": "a huge timid blue-grey cartoon elephant with a tiny yellow tie"
+ },
+ "voices": {
+  "judge": {
+   "name": "Charon",
+   "pitch": 0.94,
+   "speed": 1.24,
+   "color": "#FFD34D",
+   "label": "جج صاحب",
+   "style": "You are a grand, booming, self-important lion judge in a very funny Urdu cartoon courtroom. Commanding, dramatic, brisk pace, comic timing. When shocked, sound really shocked. Human speech only, no animal sounds."
+  },
+  "man": {
+   "name": "Fenrir",
+   "pitch": 1.0,
+   "speed": 1.12,
+   "color": "#7FD6FF",
+   "label": "انسان",
+   "style": "You are a sleepless, furious, sarcastic young Pakistani man in a very funny Urdu cartoon courtroom. Fast, exasperated, natural Pakistani Urdu."
+  },
+  "mouse": {
+   "name": "Puck",
+   "pitch": 1.2,
+   "speed": 1.16,
+   "color": "#D9D2FF",
+   "label": "چوہا",
+   "style": "You are a tiny, fussy, theatrical food critic in a very funny Urdu cartoon courtroom. Natural Pakistani Urdu. Fast, offended, cheeky. Human speech only, no animal sounds."
+  },
+  "elephant": {
+   "name": "Orus",
+   "pitch": 0.88,
+   "speed": 1.14,
+   "color": "#8FC7FF",
+   "label": "ہاتھی",
+   "style": "You are a huge man with a deep voice who is scared to death and almost crying in a very funny Urdu cartoon courtroom. Natural Pakistani Urdu. Trembling, panicked, quick. Human speech only, no animal sounds."
+  }
+ },
+ "options": [
+  "1 انسان",
+  "2 چوہا",
+  "3 ہاتھی"
+ ],
+ "lines": [
+  {
+   "who": "mouse",
+   "text": "جج صاحب! ہر بار پنجرے میں وہی سوکھا پنیر! کبھی کسی نے میری پسند پوچھی؟",
+   "pics": [
+    "mouse_cheese"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "judge",
+   "text": "آرڈر! آرڈر! مقدمہ نمبر نو، چوہا بنام انسان!",
+   "pics": [
+    "judge_gavel",
+    "court_wide"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.9
+    ]
+   ],
+   "stamp": true
+  },
+  {
+   "who": "man",
+   "text": "پسند؟ جناب! اس نے میری شادی کا سوٹ کتر دیا! اب اس میں کھڑکیاں بن گئی ہیں!",
+   "pics": [
+    "man_angry",
+    "man_suit"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "mouse",
+   "text": "وہ سوٹ تنگ تھا! میں نے تو بس ہوا کا راستہ بنایا ہے!",
+   "pics": [
+    "mouse_scissors"
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "who": "judge",
+   "text": "کتاب کہتی ہے، پنیر چوہے کی پسندیدہ چیز ہے ہی نہیں! مونگ پھلی کا مکھن اسے زیادہ اچھا لگتا ہے!",
+   "pics": [
+    "judge_book"
+   ],
+   "sfx": [
+    [
+     "page",
+     -0.3,
+     0.6
+    ]
+   ],
+   "fact": true
+  },
+  {
+   "who": "man",
+   "text": "کیا؟ یعنی دس سال سے میں پنیر پر پیسے برباد کر رہا ہوں؟",
+   "pics": [
+    "man_shock",
+    "crowd_gasp"
+   ],
+   "sfx": [
+    [
+     "boom",
+     -0.1,
+     0.6
+    ],
+    [
+     "gasp",
+     -0.1,
+     0.7,
+     "end"
+    ]
+   ]
+  },
+  {
+   "who": "mouse",
+   "text": "اور بڑا چور تو یہ ہاتھی ہے! پورے کھیت کا گنا اکیلا کھا گیا!",
+   "pics": [
+    "mouse_elephant"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "elephant",
+   "text": "پہلے اس چوہے کو دور کریں! مجھے اس سے ڈر لگتا ہے!",
+   "pics": [
+    "elephant_chair"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "mouse",
+   "text": "ویسے جج صاحب، آپ کی کتاب کا آخری صفحہ بڑا مزیدار تھا! سزا اسی پر لکھی تھی!",
+   "pics": [
+    "mouse_book"
+   ],
+   "sfx": [
+    [
+     "gasp",
+     0.0,
+     0.7,
+     "end"
+    ]
+   ]
+  },
+  {
+   "who": "judge",
+   "text": "خاموش! اب سزا عوام سنائے گی! مجرم کون ہے؟ انسان، چوہا، یا ہاتھی؟ کمنٹس میں فیصلہ سنائیں، اور اگلی پیشی کے لیے چینل سبسکرائب کریں!",
+   "pics": [
+    "judge_point",
+    "trio"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.9
+    ]
+   ],
+   "vote": true
+  }
+ ],
+ "pics": {
+  "judge_gavel": [
+   "{judge} sitting behind a tall wooden bench, slamming a big wooden gavel down, roaring with open mouth",
+   null
+  ],
+  "court_wide": [
+   "wide view of a grand wooden courtroom full of animals sitting on benches, a monkey, a donkey, a hen, a goat and a cat, {judge} sitting high behind the bench in the center",
+   "judge_gavel"
+  ],
+  "man_angry": [
+   "{man} standing in a wooden courtroom, shouting angrily and pointing his index finger straight at the viewer, mouth wide open, very funny",
+   "ref_man"
+  ],
+  "judge_book": [
+   "{judge} behind the wooden bench reading a huge old dusty open book, one paw raised as if making an important point",
+   "judge_gavel"
+  ],
+  "crowd_gasp": [
+   "a crowd of animals on wooden courtroom benches gasping in shock with wide open mouths and huge eyes, a monkey, a donkey, a hen and a goat, very funny",
+   "court_wide"
+  ],
+  "judge_point": [
+   "{judge} behind the wooden bench pointing one paw straight at the viewer, serious dramatic face",
+   "judge_gavel"
+  ],
+  "man_shock": [
+   "{man} standing in a wooden courtroom in total shock, both hands on his head, mouth and eyes wide open, very funny",
+   "ref_man"
+  ],
+  "mouse_cheese": [
+   "{mouse} standing on a wooden courtroom railing holding up a dry piece of yellow cheese in disgust, shouting in protest, very funny",
+   null
+  ],
+  "man_suit": [
+   "a young Pakistani man with messy black hair and dark circles under his eyes, wearing a cream wedding sherwani full of big round bite holes over a white shirt, looking down at it in horror, bedroom, no courtroom, very funny",
+   "../kawwa/ref_man"
+  ],
+  "mouse_scissors": [
+   "{mouse} in a wooden courtroom proudly holding a tiny pair of scissors and a measuring tape around his neck like a fashion designer, very funny",
+   "mouse_cheese"
+  ],
+  "mouse_elephant": [
+   "{mouse} standing on a wooden courtroom railing pointing one paw up at {elephant} who stands beside him with a guilty face and a piece of sugarcane in his trunk, very funny",
+   "mouse_cheese"
+  ],
+  "elephant_chair": [
+   "{elephant} standing on top of a tiny wooden chair in a courtroom, trembling with fear, trunk wrapped around himself, looking down at a tiny grey mouse on the floor, very funny",
+   null
+  ],
+  "mouse_book": [
+   "{mouse} sitting on a huge old open law book on the judge's wooden bench, chewing a torn piece of paper with full cheeks, the page has big bite holes, {judge} behind it staring in shock, very funny",
+   "judge_gavel"
+  ],
+  "trio": [
+   "{man} in the middle, {elephant} on the right and {mouse} on the wooden railing on the left, together in a wooden courtroom glaring at each other, very funny",
+   "../kawwa/ref_man"
+  ]
+ },
+ "max_seconds": 58
+}
