@@ -5,18 +5,40 @@ Fail = post NAHI hogi, Telegram par wajah.
  - awaz ho
  - pehla frame kala na ho (aur shuru ke 1 s mein kala hissa nahi)
  - caption 10-400 harf
+29 Dec (Masab), chaaron Facebook pages ke 5 usool:
+ - video 40 s se lambi nahi (MAX_S)
+ - caption: YouTube link nahi, sirf EK sawal, keywords wali line ("a | b | c"), 2-3 hashtags
+ - (pehle 2 s mein bara sawal: qcard.py / long/fb_clip.py; AI label: is_ai_generated; roz ki tadaad: fb_calendar.py)
 python fb_gate.py <video.mp4> <caption_file>   -> exit 0 ok, 1 fail (wajah stdout par)
 """
 import json, re, subprocess, sys
 
+MAX_S = 41.0      # 40 s + rounding
 
-def check(video, caption):
-    bad = []
+
+def caption_check(c):
+    bad, tags, text = [], set(re.findall(r"#\w+", c)), re.sub(r"#\w+", "", c)
+    if re.search(r"https?://|youtu\.?be|www\.", c, re.I):
+        bad.append("caption mein link hai")
+    if len(re.findall(r"[؟?]+", text)) != 1:
+        bad.append(f"caption mein {len(re.findall(r'[؟?]+', text))} sawal (sirf 1 hona chahiye)")
+    if not 2 <= len(tags) <= 3:
+        bad.append(f"{len(tags)} hashtags (2-3 hone chahiye)")
+    if "|" not in text:
+        bad.append("keywords wali line nahi")
+    return bad
+
+
+def check(video, caption, strict=True):      # strict=False: only reels made before 29 Dec, still in the Instagram queue
+    bad = caption_check(caption) if strict else []
     try:
         j = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
-            "stream=codec_type,width,height", "-of", "json", video]))
+            "stream=codec_type,width,height:format=duration", "-of", "json", video]))
     except Exception as e:
         return [f"video parhi nahi ja saki: {e}"]
+    sec = float((j.get("format") or {}).get("duration") or 0)
+    if strict and sec > MAX_S:
+        bad.append(f"video {sec:.0f} s lambi (30-40 s honi chahiye)")
     v = [s for s in j.get("streams", []) if s.get("codec_type") == "video"]
     a = [s for s in j.get("streams", []) if s.get("codec_type") == "audio"]
     if not v:

@@ -47,7 +47,7 @@ if sys.argv[1] == "post":     # schedules the approved video; only after Masab's
     if bad: sys.exit(1)
     a = {"page_id": PAGE, "file_url": f"https://raw.githubusercontent.com/masab9-oss/Islami-Waqiat/{os.environ['GITHUB_SHA']}/kahani/sabaq/{ST}/video.mp4",
          "description": cap, "title": cap.split("\n")[0], "scheduled_publish_time": int(at.timestamp())}
-    slug, a = ("FACEBOOK_PUBLISH_PAGE_REEL", {**a, "video_state": "SCHEDULED"}) if dur <= 90 else ("FACEBOOK_CREATE_VIDEO_POST", {**a, "published": False})
+    slug, a = "FACEBOOK_PUBLISH_PAGE_REEL", {**a, "video_state": "SCHEDULED", "is_ai_generated": True}   # 29 Dec (Masab): 30-40 s, AI label; use fb_shorts.yml on main (it also counts 1-2 a day)
     out = Y.tool("COMPOSIO_MULTI_EXECUTE_TOOL", {"tools": [{"tool_slug": slug, "arguments": a}], "sync_response_to_workbench": False, "thought": "Schedule the video on its page"})
     r = (((out.get("data") or {}).get("results") or [{}])[0]).get("response") or {}
     print("RESULT post", json.dumps(r)[:400], flush=True)
