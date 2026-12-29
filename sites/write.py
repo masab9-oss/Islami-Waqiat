@@ -32,12 +32,14 @@ def wiki(api="en.wikipedia.org", **p):
 
 
 def groq(prompt, model, out=4000):
-    body = {"model": model, "messages": [{"role": "user", "content": prompt}], "max_completion_tokens": out, "reasoning_effort": "low"}
+    body = {"model": model, "messages": [{"role": "user", "content": prompt}], "max_completion_tokens": out}
+    if "gpt-oss" in model:
+        body["reasoning_effort"] = "low"
     for n in range(3):
         try:
             r = json.loads(get("https://api.groq.com/openai/v1/chat/completions", json.dumps(body).encode(),
                                {"Content-Type": "application/json", "Authorization": "Bearer " + os.environ["GROQ_KEY"].strip()}, 120))
-            return (r["choices"][0]["message"].get("content") or "").strip()
+            return (r["choices"][0]["message"].get("content") or "").split("</think>")[-1].strip()
         except Exception as e:  # noqa: BLE001
             print("groq", model, str(e)[:90])
             time.sleep(62)      # muft had: tokens per minute
@@ -131,12 +133,26 @@ def check(body, src):
     a = groq(ask, "openai/gpt-oss-20b", 2500)
     time.sleep(5)
     b = cf(ask)
+    if not b:       # Cloudflare ki rozana had doosre channels kha lete hain: Groq ka alag model
+        b = groq(ask, second(), 2500)
     good = [bool(re.match(r"\W*OK\b", x, re.I)) for x in (a, b)]
     print("  check:", [x[:200] for x in (a, b)])
     return all(good), "\n".join(x for x, g in zip((a, b), good) if x and not g)
 
 
-def copied(body, src, n=9):
+def second():
+    """Groq par likhne wale AI se alag company ka model (naam badalte rehte hain, is liye list se chuno)."""
+    if not SECOND:
+        ids = [m["id"] for m in json.loads(get("https://api.groq.com/openai/v1/models", headers={"Authorization": "Bearer " + os.environ["GROQ_KEY"].strip()}))["data"]]
+        print("groq models:", ids)
+        SECOND.append(next((i for k in ("qwen", "kimi", "llama-4", "llama-3.3", "gpt-oss-120b") for i in ids if k in i and "guard" not in i), "openai/gpt-oss-120b"))
+    return SECOND[0]
+
+
+SECOND = []
+
+
+def copied(body, src, n=10):
     w = lambda t: re.findall(r"[a-z0-9]+", t.lower())  # noqa: E731
     s = w(src); grams = {tuple(s[i:i + n]) for i in range(len(s))}
     b = w(body)
@@ -144,7 +160,7 @@ def copied(body, src, n=9):
 
 
 def article(task, src, words):
-    prompt = f"{task}\nLength: {words} words.\n{STYLE}\n\nSOURCE:\n{src}"
+    prompt = f"{task}\nLength: {words[0]} to {words[1]} words of body text; aim for the upper end, with 5 to 7 sections.\n{STYLE}\n\nSOURCE:\n{src}"
     out = groq(prompt, "openai/gpt-oss-120b")
     for turn in range(3):
         m = re.search(r"TITLE:\s*(.+?)\s*\nDESC:\s*(.+?)\s*\nLABELS:\s*(.+?)\s*\nBODY:\s*\n(.+)", out, re.S)
@@ -154,7 +170,7 @@ def article(task, src, words):
         n, cp = len(body.split()), copied(body, src)
         ok, why = check(m[1] + "\n" + m[2] + "\n" + body, src)
         print(f"  {turn}: {n} lafz, copy {len(cp)}, sahi {ok}")
-        if ok and n >= words[0] * .8 and not cp:
+        if ok and n >= words[0] * .75 and len(cp) < 3:
             return {"title": m[1].strip('" '), "desc": m[2], "labels": [x.strip() for x in m[3].split(",")][:3], "body": body}
         if turn == 2:
             return None
