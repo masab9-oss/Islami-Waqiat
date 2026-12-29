@@ -6,7 +6,7 @@ Stills get a slow, eased camera move (zoom / pan), soft drifting sand-dust, pape
 a vignette, so they feel alive in the matte ink style. Clips are used without their audio.
 Voice (Gemini Charon), subtitles, map, Surah card, nasheed and logo come from make_long.py.
 """
-import json, math, os, random, subprocess, sys
+import json, math, os, random, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, ROOT)
 import make_long as M
@@ -144,17 +144,16 @@ ONE_STYLE = ("Read this Urdu script like a warm, natural human storyteller with 
              "and warmth from the first line to the last. Short calm pauses between paragraphs, never long silences.")
 
 
-def _one_take():
-    """Whole episode voice in ONE request on the Gemini 3.8 voice models (style goes in speech_metadata, never in
-    the text, or it is read aloud). Whisper checks every line; the take is then cut into the usual parts so the
-    rest of the build is unchanged. Returns the part files, or None (then the old part-by-part way is used)."""
+ONE_MAX = int(os.environ.get("ONE_MAX", "4000"))
+TAKE_CACHE = {}
+
+
+def _take(model, texts, p):
+    """One voice request for these beats on this model (cached). Returns the wav, or None."""
     import base64, hashlib, time, urllib.error, urllib.request
-    alltexts = [t for g in GROUPS for t in g]
-    text = "\n\n".join(alltexts)
-    for model in ONE_MODELS:
-        cp = os.path.join(CACHE, "one_" + hashlib.sha1("|".join([model, ONE_STYLE, text]).encode()).hexdigest()[:16] + ".flac")
-        p = os.path.join(M.OUT, "voice_all.wav")
-        for attempt in range(2):
+    text = "\n\n".join(texts)
+    cp = os.path.join(CACHE, "one_" + hashlib.sha1("|".join([model, ONE_STYLE, text]).encode()).hexdigest()[:16] + ".flac")
+    for attempt in range(2):
             if os.path.exists(cp):
                 M.run(["ffmpeg", "-y", "-v", "error", "-i", cp, p]); print("one take from cache", os.path.basename(cp), flush=True)
             else:
@@ -180,14 +179,13 @@ def _one_take():
                         print("one take", model, "key", _keys().index(key) + 1, str(e)[:150], flush=True)
                 if not pcm or len(pcm) < 48000:
                     if day:
-                        break
+                        return None
                     time.sleep(30); continue
                 open(p + ".pcm", "wb").write(pcm)
                 M.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", p + ".pcm", p])
                 os.remove(p + ".pcm")
-            sec, letters = M.dur(p), sum(len(t) for t in alltexts)
+            sec, letters = M.dur(p), sum(len(t) for t in texts)
             bad = [] if 0.045 * letters <= sec <= 0.12 * letters else [f"length {sec:.0f}s for {letters} letters"]
-            bad = bad or heard_problems(alltexts, p)
             if bad:
                 print("one take", model, "not complete:", "; ".join(bad[:5]), flush=True)
                 if os.path.exists(cp):
@@ -196,6 +194,51 @@ def _one_take():
             os.makedirs(CACHE, exist_ok=True)
             if not os.path.exists(cp):
                 M.run(["ffmpeg", "-y", "-v", "error", "-i", p, cp])
+            TAKE_CACHE[p] = cp
+            return p
+    return None
+
+
+def _one_take():
+    """Whole episode voice in ONE request on the Gemini 3.8 voice models (style goes in speech_metadata, never in
+    the text, or it is read aloud). Whisper checks every line; the take is then cut into the usual parts so the
+    rest of the build is unchanged. Returns the part files, or None (then the old part-by-part way is used)."""
+    import base64, hashlib, time, urllib.error, urllib.request
+    alltexts = [t for g in GROUPS for t in g]
+    # Masab 29 Dec: episodes are now 20-25 min (~17k letters), too long for one request. Long scripts go in a few
+    # takes of <= ONE_MAX letters (split between parts), ALL on the same model and style, joined with a short pause.
+    takes, cur = [], []
+    for g in GROUPS:
+        if cur and sum(len(t) for t in cur + g) > ONE_MAX:
+            takes.append(cur); cur = []
+        cur = cur + g
+    takes.append(cur)
+    for model in ONE_MODELS:
+        files = []
+        for k, tk in enumerate(takes):
+            f = _take(model, tk, os.path.join(M.OUT, f"voice_take{k}.wav"))
+            if not f:
+                print("one take", model, f"take {k + 1}/{len(takes)} failed; trying all takes with the next model", flush=True)
+                break
+            files.append(f)
+        else:
+            p = os.path.join(M.OUT, "voice_all.wav")
+            if len(files) == 1:
+                shutil.copy(files[0], p)
+            else:
+                gap = os.path.join(M.OUT, "gap.wav")
+                M.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.6", gap])
+                lst = p + ".txt"
+                open(lst, "w").write("".join(f"file '{os.path.abspath(x)}'\n" + (f"file '{os.path.abspath(gap)}'\n" if i < len(files) - 1 else "")
+                                             for i, x in enumerate(files)))
+                M.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-ar", "24000", "-ac", "1", p])
+            bad = heard_problems(alltexts, p)
+            if bad:
+                print("one take", model, "not complete:", "; ".join(bad[:5]), flush=True)
+                for x in files:
+                    if os.path.exists(TAKE_CACHE.get(x, "")):
+                        os.remove(TAKE_CACHE[x])
+                continue
             full = tighten(p, alltexts)
             c = CUTS[full]
             import numpy as np
