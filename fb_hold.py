@@ -33,4 +33,12 @@ for x in json.load(open("fb_shorts.json", encoding="utf-8")):
             if t != to:
                 bad += 1; print("PROBLEM", i, r)
         print("HOLD", i, x["name"], dt.datetime.fromtimestamp(t, dt.timezone.utc))
+if len(sys.argv) > 1:         # anything else still waiting on the pages
+    known = {i for x in json.load(open("fb_shorts.json", encoding="utf-8")) for i in [x.get("id"), *x["old"]]}
+    for p in sorted({x["page"] for x in json.load(open("fb_shorts.json", encoding="utf-8"))}):
+        for e in ("scheduled_posts?fields=id,scheduled_publish_time,message,attachments{target{id}}", "video_reels?fields=id,description,status,scheduled_publish_time"):
+            for v in requests.get(G + p + "/" + e, params={"access_token": tok[p], "limit": 100}, timeout=60).json().get("data", []):
+                ids = {v["id"], v["id"].split("_")[-1], *[(a.get("target") or {}).get("id") for a in (v.get("attachments") or {}).get("data", [])]}
+                if v.get("scheduled_publish_time"):
+                    print("WAITING", p, "known" if ids & known else "OTHER", e.split("?")[0], ids, v["scheduled_publish_time"], (v.get("message") or v.get("description") or "")[:50].replace("\n", " "))
 sys.exit(1 if bad else 0)
