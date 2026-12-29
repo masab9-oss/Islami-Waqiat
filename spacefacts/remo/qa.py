@@ -6,6 +6,7 @@ so space.yml never uploads it. Reasons go to spacefacts/out/qa_fail.txt for the 
 usage: python spacefacts/remo/qa.py [video] [props] [meta]
 """
 import json
+import math
 import os
 import re
 import subprocess
@@ -40,6 +41,13 @@ def hard_edge(f):
     return bool((d.mean(1) > 0.8).any())
 
 
+def flash_at(props, shot, i):
+    """Opacity of the approved white cut flash at frame i (same formula as Edit.tsx motion(), fx "classic")."""
+    if props.get("fx") != "classic" or not shot or shot["k"] in ("chat", "pov", "hookend") or shot["s"] < props.get("drop", 0) - 1:
+        return 0.0
+    return 0.55 * math.exp(-(i - shot["s"]) / 3)
+
+
 def words(s):
     return set(re.findall(r"[a-z0-9]+", s.lower())) - {"the", "a", "of", "is", "in", "this", "here", "space", "shorts", "you", "your"}
 
@@ -68,7 +76,7 @@ def main():
     kind = {}
     for s in shots:
         for k in range(s["s"], s["s"] + s["d"]):
-            kind[k] = s["k"]
+            kind[k] = s
     bad_text, bad_side, bad_edge = [], [], []
     for i in range(0, n, 3):
         if any(0 <= i - st < 3 for st in starts):   # words pop in on the 2nd frame of a shot
@@ -77,9 +85,12 @@ def main():
         if text_pixels(f) < 800:
             bad_text.append(i)
         side = max(f[PLANET_ROWS[0]:PLANET_ROWS[1], :4].mean(), f[PLANET_ROWS[0]:PLANET_ROWS[1], -4:].mean())
+        # 29 Dec: the white cut flash lights the whole frame and was mistaken for a cut-off planet: take it out first
+        a = flash_at(props, kind.get(i), i)
+        side = (side - 255 * a) / (1 - a)
         if side > 15:
             bad_side.append(i)
-        if kind.get(i) != "pov" and hard_edge(f):
+        if (kind.get(i) or {}).get("k") != "pov" and hard_edge(f):
             bad_edge.append(i)
     if bad_text:
         fail.append(f"no fact text on screen at {len(bad_text)} moments (first {bad_text[0] / fps:.1f} s)")
