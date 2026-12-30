@@ -18,7 +18,7 @@ CH = {  # channel -> (slot file, daily UTC slots)
     "islami": ("shorts_slots.json", [(15, 43)]),          # 8:43 PM PKT; 29 Dec Masab: ONE strong Short a day per channel (2 close together split the views)
     "islami_anbiya": ("shorts_slots.json", [(15, 43)]),             # Anbiya and Seerah Shorts share the one daily slot
     "animal": ("animalfacts/slots.json", [(23, 30)]),     # Wild Fact Zoo: 6:30 PM US Eastern; 1/day (29 Dec Masab)
-    "space": ("spacefacts/slots.json", [(19, 0)]),  # Cosmic Fact Zone (27 Dec Masab/Muse review: 1/day)
+    "space": ("spacefacts/slots.json", [(0, 30)]),  # Cosmic: 1/day, 7:30 PM US Eastern (30 Dec Masab: best US time)
     "hairat": ("hairatfacts/slots.json", [(15, 30)]),      # Hairat Short 8:30 PM PKT; 1/day (29 Dec Masab)
 }
 
