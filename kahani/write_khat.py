@@ -25,14 +25,14 @@ w("khat0", "cards", [{"text": "-", "sfx": [], "prompt": "character portrait, wai
 w("khat1", "Abu ka aakhri khat (Qist 1)", [
  s("ایک باپ نے اپنے بیٹے سے، صرف دس منٹ مانگے تھے۔ مگر بیٹے کے پاس، وہ دس منٹ بھی نہیں تھے!",
    "wide shot: {hamid} sitting all alone at a dining table laid with food for two, looking sadly at the empty wooden chair opposite him, " + R + ", night",
-   "close-up of {ali} walking away through a dark hallway, his face lit blue by the mobile phone in his hand, not looking up; far behind him out of focus a white-haired old man in cream clothes sits alone at a lit table", sfx=[("boom", .3, .2)], f=["صرف"]),
+   "close-up of {ali} walking away through a dark hallway, his face lit blue by the mobile phone in his hand, not looking up; far behind him through an open doorway {hamid} sits alone at a dining table under a warm hanging lamp", sfx=[("boom", .3, .2)], f=["صرف"]),
  s("حامد صاحب کھانے کی میز پر بیٹھے تھے۔ بولے، علی بیٹا، آج میرے ساتھ کھانا کھا لو۔ بہت دن ہو گئے، تمہارے ساتھ بیٹھے ہوئے۔",
    "{hamid} sitting at a dining table with plates of roti and curry, looking up with a hopeful warm smile, one hand inviting someone to the empty chair beside him, " + R,
    "close-up of {hamid} speaking softly with hopeful wet eyes, " + R),
  s("علی موبائل دیکھتے ہوئے بولا، ابو! پلیز، ابھی بہت کام ہے۔ کل بیٹھتے ہیں۔",
    "{ali} standing beside the dining table with a laptop bag on his shoulder, staring down at the mobile phone in one hand, impatient, other hand raised to say not now, " + R),
  s("حامد صاحب مسکرائے۔ کوئی بات نہیں بیٹا، کل سہی۔",
-   "close-up of {hamid} with a small sad smile hiding his pain, eyes lowered, " + R,
+   "tight close-up of the face of {hamid}, seated at the dining table, a gentle forgiving smile with raised cheeks but wet sad eyes looking down, " + R,
    "still life, no people: one empty wooden chair at a dining table, an untouched plate of food and a full glass of water in front of it, warm hanging lamp above, dark room, turquoise wall, lonely mood"),
  s("رات کو انہوں نے اپنی پرانی الماری کھولی۔ وہاں ایک ڈائری تھی، کچھ تصویریں، اور ایک بند لفافہ۔",
    "seen from the side: {hamid} opening the doors of an old dark wooden wardrobe, " + B,
@@ -53,5 +53,5 @@ w("khat1", "Abu ka aakhri khat (Qist 1)", [
    "seen from behind: {ali} standing in a dark hallway in front of a half-open wooden bedroom door, warm light coming out through the gap, he hesitates, suspense",
    "still life, no people: one sealed cream paper envelope with blank front standing on a wooden desk beside a closed brown leather diary, moonlight, deep shadows, mysterious"),
  s("کہانی ابھی ختم نہیں ہوئی۔ اگلی قسط میں، ایک نیا راز کھلے گا!",
-   "still life, no people: one empty wooden chair in a dark dining room, a single beam of moonlight on it, turquoise wall, deep shadows, mysterious lonely mood", sfx=[("boom", .3, .3)]),
+   "still life, no people: one empty wooden chair at the end of a wooden dining table in a dark room, cool blue moonlight from a window falls on the chair, no lamp anywhere, turquoise wall, deep shadows, mysterious lonely mood", sfx=[("boom", .3, .3)]),
 ], True)

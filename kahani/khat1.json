@@ -23,7 +23,7 @@
    ],
    "prompts": [
     "wide shot: {hamid} sitting all alone at a dining table laid with food for two, looking sadly at the empty wooden chair opposite him, in the dining room of a modest Pakistani family home, wooden dining table, turquoise wall, framed pattern tiles, hanging brass lamp, night; the expression, pose and background must be completely different from the reference image",
-    "close-up of {ali} walking away through a dark hallway, his face lit blue by the mobile phone in his hand, not looking up; far behind him out of focus a white-haired old man in cream clothes sits alone at a lit table; the expression, pose and background must be completely different from the reference image"
+    "close-up of {ali} walking away through a dark hallway, his face lit blue by the mobile phone in his hand, not looking up; far behind him through an open doorway {hamid} sits alone at a dining table under a warm hanging lamp; the expression, pose and background must be completely different from the reference image"
    ]
   },
   {
@@ -43,7 +43,7 @@
    "text": "حامد صاحب مسکرائے۔ کوئی بات نہیں بیٹا، کل سہی۔",
    "sfx": [],
    "prompts": [
-    "close-up of {hamid} with a small sad smile hiding his pain, eyes lowered, in the dining room of a modest Pakistani family home, wooden dining table, turquoise wall, framed pattern tiles, hanging brass lamp; the expression, pose and background must be completely different from the reference image",
+    "tight close-up of the face of {hamid}, seated at the dining table, a gentle forgiving smile with raised cheeks but wet sad eyes looking down, in the dining room of a modest Pakistani family home, wooden dining table, turquoise wall, framed pattern tiles, hanging brass lamp; the expression, pose and background must be completely different from the reference image",
     "still life, no people: one empty wooden chair at a dining table, an untouched plate of food and a full glass of water in front of it, warm hanging lamp above, dark room, turquoise wall, lonely mood"
    ]
   },
@@ -112,7 +112,7 @@
      0.3
     ]
    ],
-   "prompt": "still life, no people: one empty wooden chair in a dark dining room, a single beam of moonlight on it, turquoise wall, deep shadows, mysterious lonely mood"
+   "prompt": "still life, no people: one empty wooden chair at the end of a wooden dining table in a dark room, cool blue moonlight from a window falls on the chair, no lamp anywhere, turquoise wall, deep shadows, mysterious lonely mood"
   }
  ],
  "refs": {
