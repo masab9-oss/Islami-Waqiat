@@ -101,6 +101,10 @@ elif cmd == "verify":
     own(); v = call("GET", "/youtube/v3/videos", part="snippet,status,contentDetails", id=a[0])["items"][0]; s, t = v["snippet"], v["status"]
     print("VERIFY", s["channelTitle"], "|", s["title"], "|", s.get("defaultLanguage"), s.get("defaultAudioLanguage"), "|", t["privacyStatus"], t.get("publishAt"), t.get("uploadStatus"),
           "| kids", t.get("madeForKids"), "| AI label", t.get("containsSyntheticMedia"), "| thumb", "maxres" in s["thumbnails"])
+elif cmd == "stats":                                      # stats: views, likes and comments of every uploaded video (read only)
+    own(); u = J("uploaded.json"); it = {x["id"]: x for x in call("GET", "/youtube/v3/videos", part="statistics,status", id=",".join(x["id"] for x in u.values()))["items"]}
+    for k, x in u.items():
+        s = it.get(x["id"], {}); n = s.get("statistics", {}); print("STATS", k, s.get("status", {}).get("privacyStatus"), x["at"], "views", n.get("viewCount"), "likes", n.get("likeCount"), "comments", n.get("commentCount"))
 elif cmd == "thumb":
     own(); upload("thumbnails/set", f"{D}/out/{a[0]}_thumb.jpg", "image/jpeg", videoId=a[1])
 elif cmd == "brand":
