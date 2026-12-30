@@ -59,9 +59,8 @@ def main(out):
     total = t + .5; n = int(total * SR); voice = np.zeros(n, np.float32)
     for a, v in tr:
         k = int(a * SR); voice[k:k + len(v)] += v[:n - k]
-    fx = sfx.mix(n, segs, [{**s, "sfx": [x for x in s.get("sfx", []) if x[0] not in MUTED]} for s in st["shots"]])
-    env = np.convolve(np.abs(voice) > .02, np.ones(SR // 5) / (SR // 5), "same")
-    mix = np.clip(voice + fx * (1 - .35 * np.clip(env * 3, 0, 1)) * .7, -1, 1)
+    # Masab, 30 Dec: no effects at all (whooshes sound like a page being turned); the low nasheed comes afterwards (nasheed_bed.py on main)
+    mix = np.clip(voice, -1, 1)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", f"/tmp/mix_{os.environ['STORY']}.wav"], input=mix.astype(np.float32).tobytes(), check=True)
     # pictures over time
     cuts = []
