@@ -1,0 +1,122 @@
+{
+ "title": "Abu ka aakhri khat (Qist 1)",
+ "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical. The father's lines are gentle and tired, the son's line is quick and distracted. Hushed when the diary falls, quiet suspense in the last two lines. Short natural pauses.",
+ "look": "modern hand-drawn anime film still, clean dark ink outlines, cel shading, detailed painterly background, warm golden lamplight, strong rim light, soft shadows, rich colours, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 88,
+ "cast": {
+  "hamid": "a gentle 68-year-old Pakistani father with neat short white hair, a short white beard, thin round glasses, a cream shalwar kameez and a brown knitted sleeveless vest",
+  "ali": "a 36-year-old Pakistani man with short neat black hair, a short trimmed black beard, a light blue office shirt with rolled-up sleeves and dark grey trousers"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "ایک باپ نے اپنے بیٹے سے، صرف دس منٹ مانگے تھے۔ مگر بیٹے کے پاس، وہ دس منٹ بھی نہیں تھے!",
+   "sfx": [
+    [
+     "boom",
+     0.3,
+     0.2
+    ]
+   ],
+   "f_words": [
+    "صرف"
+   ],
+   "prompts": [
+    "wide shot: {hamid} sitting all alone at a dining table laid with food for two, looking sadly at the empty wooden chair opposite him, in the dining room of a modest Pakistani family home, wooden dining table, turquoise wall, framed pattern tiles, hanging brass lamp, night; the expression, pose and background must be completely different from the reference image",
+    "close-up of {ali} walking away through a dark hallway, his face lit blue by the mobile phone in his hand, not looking up; far behind him out of focus a white-haired old man in cream clothes sits alone at a lit table; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "حامد صاحب کھانے کی میز پر بیٹھے تھے۔ بولے، علی بیٹا، آج میرے ساتھ کھانا کھا لو۔ بہت دن ہو گئے، تمہارے ساتھ بیٹھے ہوئے۔",
+   "sfx": [],
+   "prompts": [
+    "{hamid} sitting at a dining table with plates of roti and curry, looking up with a hopeful warm smile, one hand inviting someone to the empty chair beside him, in the dining room of a modest Pakistani family home, wooden dining table, turquoise wall, framed pattern tiles, hanging brass lamp; the expression, pose and background must be completely different from the reference image",
+    "close-up of {hamid} speaking softly with hopeful wet eyes, in the dining room of a modest Pakistani family home, wooden dining table, turquoise wall, framed pattern tiles, hanging brass lamp; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "علی موبائل دیکھتے ہوئے بولا، ابو! پلیز، ابھی بہت کام ہے۔ کل بیٹھتے ہیں۔",
+   "sfx": [],
+   "prompt": "{ali} standing beside the dining table with a laptop bag on his shoulder, staring down at the mobile phone in one hand, impatient, other hand raised to say not now, in the dining room of a modest Pakistani family home, wooden dining table, turquoise wall, framed pattern tiles, hanging brass lamp; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "حامد صاحب مسکرائے۔ کوئی بات نہیں بیٹا، کل سہی۔",
+   "sfx": [],
+   "prompts": [
+    "close-up of {hamid} with a small sad smile hiding his pain, eyes lowered, in the dining room of a modest Pakistani family home, wooden dining table, turquoise wall, framed pattern tiles, hanging brass lamp; the expression, pose and background must be completely different from the reference image",
+    "still life, no people: one empty wooden chair at a dining table, an untouched plate of food and a full glass of water in front of it, warm hanging lamp above, dark room, turquoise wall, lonely mood"
+   ]
+  },
+  {
+   "text": "رات کو انہوں نے اپنی پرانی الماری کھولی۔ وہاں ایک ڈائری تھی، کچھ تصویریں، اور ایک بند لفافہ۔",
+   "sfx": [],
+   "f_words": [
+    "لفافہ"
+   ],
+   "prompts": [
+    "seen from the side: {hamid} opening the doors of an old dark wooden wardrobe, in his small old bedroom at night, one warm table lamp, dark wooden wardrobe, turquoise wall, moonlight through a lattice window; the expression, pose and background must be completely different from the reference image",
+    "still life, no people: on a shelf inside an old wooden wardrobe lie a worn brown leather diary, a few old faded photographs face down and one sealed cream paper envelope with blank front, warm lamp light"
+   ]
+  },
+  {
+   "text": "ایک تصویر میں، ننھا علی، ان کے کندھوں پر بیٹھا تھا۔",
+   "sfx": [],
+   "prompt": "close-up of an old man's wrinkled hands holding one old faded photograph with white border; in the photograph a young black-haired bearded Pakistani father laughs with his happy little 4-year-old son sitting on his shoulders, warm lamp light"
+  },
+  {
+   "text": "وہ آہستہ سے بولے، وقت بھی کتنا بدل جاتا ہے۔ کبھی یہ بچہ میرے بغیر نہیں سوتا تھا۔ اور آج میرے لیے، اس کے پاس وقت نہیں۔",
+   "sfx": [],
+   "prompts": [
+    "{hamid} sitting on the edge of his bed looking down at a small old photograph in his hands, tears in his eyes, in his small old bedroom at night, one warm table lamp, dark wooden wardrobe, turquoise wall, moonlight through a lattice window; the expression, pose and background must be completely different from the reference image",
+    "a warm memory scene: a young black-haired bearded Pakistani father in a cream shalwar kameez sitting on a bed, his little 4-year-old son in blue pyjamas sleeping peacefully against his arm, soft golden light, old bedroom"
+   ]
+  },
+  {
+   "text": "پھر ڈائری کھول کر لکھا، آج سے میں اپنے بچوں کے لیے، کچھ چھوڑ کر جاؤں گا۔ مگر دولت نہیں۔",
+   "sfx": [],
+   "prompt": "{hamid} sitting at a small wooden desk writing with a fountain pen in an open brown leather diary, thoughtful determined face, the pages are blurred and unreadable, in his small old bedroom at night, one warm table lamp, dark wooden wardrobe, turquoise wall, moonlight through a lattice window; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "اچانک، ان کی طبیعت خراب ہوئی، اور ڈائری ہاتھ سے گر گئی۔",
+   "sfx": [
+    [
+     "boom",
+     0.35,
+     0.6
+    ]
+   ],
+   "prompts": [
+    "{hamid} leaning on a small wooden desk with one hand pressed on his chest, eyes tightly closed in discomfort, dramatic side light, in his small old bedroom at night, one warm table lamp, dark wooden wardrobe, turquoise wall, moonlight through a lattice window; the expression, pose and background must be completely different from the reference image",
+    "still life, no people: an open brown leather diary falling onto a dark wooden floor beside a fountain pen, loose pages in the air, motion, one beam of lamp light, dramatic low angle"
+   ]
+  },
+  {
+   "text": "آخری ورق پر لکھا تھا۔ جب میں نہیں رہوں گا، تب انہیں میری بات سمجھ آئے گی۔",
+   "sfx": [],
+   "prompt": "extreme close-up, no people: the last page of an open old diary lying on a dark wooden floor, faint soft blurred unreadable ink lines, round glasses lying beside it, one narrow beam of warm light, deep shadows"
+  },
+  {
+   "text": "لیکن حامد صاحب نے اپنی ڈائری میں، ایسا کیا لکھا تھا، جس نے پورے خاندان کی زندگی بدل دینی تھی؟",
+   "sfx": [],
+   "prompts": [
+    "seen from behind: {ali} standing in a dark hallway in front of a half-open wooden bedroom door, warm light coming out through the gap, he hesitates, suspense; the expression, pose and background must be completely different from the reference image",
+    "still life, no people: one sealed cream paper envelope with blank front standing on a wooden desk beside a closed brown leather diary, moonlight, deep shadows, mysterious"
+   ]
+  },
+  {
+   "text": "کہانی ابھی ختم نہیں ہوئی۔ اگلی قسط میں، ایک نیا راز کھلے گا!",
+   "sfx": [
+    [
+     "boom",
+     0.3,
+     0.3
+    ]
+   ],
+   "prompt": "still life, no people: one empty wooden chair in a dark dining room, a single beam of moonlight on it, turquoise wall, deep shadows, mysterious lonely mood"
+  }
+ ],
+ "refs": {
+  "hamid": "khat0/p00",
+  "ali": "khat0/p01"
+ }
+}

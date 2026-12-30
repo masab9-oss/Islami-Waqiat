@@ -1,0 +1,23 @@
+{
+ "title": "cards",
+ "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical. The father's lines are gentle and tired, the son's line is quick and distracted. Hushed when the diary falls, quiet suspense in the last two lines. Short natural pauses.",
+ "look": "modern hand-drawn anime film still, clean dark ink outlines, cel shading, detailed painterly background, warm golden lamplight, strong rim light, soft shadows, rich colours, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 88,
+ "cast": {
+  "hamid": "a gentle 68-year-old Pakistani father with neat short white hair, a short white beard, thin round glasses, a cream shalwar kameez and a brown knitted sleeveless vest",
+  "ali": "a 36-year-old Pakistani man with short neat black hair, a short trimmed black beard, a light blue office shirt with rolled-up sleeves and dark grey trousers"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {hamid}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {ali}, only one person"
+  }
+ ]
+}
