@@ -18,6 +18,9 @@ Check the fact at a good source before building; no guessed numbers.
 | 8 | Machhli banam Insaan | "Sab kehte hain meri yaad-dasht teen second ki hai!" | Goldfish remember for months, the 3-second story is a myth (livescience.com/goldfish-memory.html) | She remembers the judge's fishing trip |
 | 9 | Chooha banam Insaan | "Har dafa paneer! Koi meri pasand bhi pooche!" | Cheese is not a mouse's favourite food (livescience.com/do-mice-really-like-cheese) | He has nibbled the judge's law book |
 | 10 | Bakri banam Insaan | "Main koi kooray-daan hoon?" | Goats are picky; they explore new things with the mouth but don't eat everything (modernfarmer.com goats-eat-tin-cans) | She nibbles the judge's mane |
+| 11 | Oont banam Insaan | "Yeh meri peeth mein nalka laga raha tha!" | The hump is fat, not water (nhm.ac.uk how-do-camels-survive-in-deserts) | The judge bought swimming tickets too |
+| 12 | Saanp banam Insaan | "Yeh mere munh ke saamne danda ghumata hai!" | A snake follows the moving flute, not the tune (npr.org 139086119) | The judge's nagin dance at a wedding |
+| 13 | Ullu banam Insaan | "Har bewaqoof ko mera naam!" | Owls' eyes are fixed, so they turn the whole neck (audubon.org why-do-owls-bob-their-heads) | The judge caught with a cake at night |
 
-Built up to 10, plus the short YouTube-only test (Lal Baig, 28 Dec). Next: pick new topics.
-Ideas, facts still to be checked: ullu (owl: "mera naam gaali kyun?"), oont (camel's hump is fat, not water), bandar (monkeys and bananas), chamgadar (bats are not blind).
+Built up to 13, plus the short YouTube-only test (Lal Baig, 28 Dec). Next: pick new topics.
+Ideas, facts still to be checked: bandar (monkeys and bananas), chamgadar (bats are not blind), shutar murgh (ostrich and the sand), magarmachh (crocodile tears), girgit (chameleon colours).

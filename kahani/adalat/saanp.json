@@ -1,0 +1,242 @@
+{
+ "title": "Sher Ki Adalat 12: Saanp banam Insaan",
+ "case": "سانپ بنام انسان",
+ "case_no": 12,
+ "look": "funny expressive 3D animated movie style, warm wood courtroom, cinematic lighting, rich detail, vertical composition, main character large in the frame, no text, no letters, no watermark",
+ "cast": {
+  "judge": "a majestic lion judge with a big golden mane wearing a black judge robe and small round glasses",
+  "man": "a sleepy angry young Pakistani man with messy black hair, dark circles under his eyes and a light blue shalwar kameez",
+  "snake": "a slim friendly green cartoon cobra with an open hood, big worried eyes and a small golden bow tie",
+  "mongoose": "a slick brown cartoon mongoose in a shiny purple waistcoat with a mobile phone in his hand, like a wedding event manager"
+ },
+ "voices": {
+  "judge": {
+   "name": "Charon",
+   "pitch": 0.94,
+   "speed": 1.24,
+   "color": "#FFD34D",
+   "label": "جج صاحب",
+   "style": "You are a grand, booming, self-important lion judge in a very funny Urdu cartoon courtroom. Commanding, dramatic, brisk pace, comic timing. When shocked, sound really shocked. Human speech only, no animal sounds."
+  },
+  "man": {
+   "name": "Fenrir",
+   "pitch": 1.0,
+   "speed": 1.12,
+   "color": "#7FD6FF",
+   "label": "انسان",
+   "style": "You are a sleepless, furious, sarcastic young Pakistani man in a very funny Urdu cartoon courtroom. Fast, exasperated, natural Pakistani Urdu."
+  },
+  "snake": {
+   "name": "Puck",
+   "pitch": 1.05,
+   "speed": 1.16,
+   "color": "#A8FF9E",
+   "label": "سانپ",
+   "style": "You are a nervous, fed-up, dramatic performer who never wanted to be an artist in a very funny Urdu cartoon courtroom. Natural Pakistani Urdu. Fast, anxious, sarcastic. Do not hiss. Human speech only, no animal sounds."
+  },
+  "mongoose": {
+   "name": "Orus",
+   "pitch": 1.08,
+   "speed": 1.18,
+   "color": "#E0B8FF",
+   "label": "نیولا",
+   "style": "You are a smooth, shameless wedding event manager always in a hurry in a very funny Urdu cartoon courtroom. Natural Pakistani Urdu. Very fast, businesslike. Human speech only, no animal sounds."
+  }
+ },
+ "options": [
+  "1 انسان",
+  "2 سانپ",
+  "3 نیولا"
+ ],
+ "lines": [
+  {
+   "who": "snake",
+   "text": "جج صاحب! یہ روز میرے منہ کے سامنے ڈنڈا گھماتا ہے! اور لوگ کہتے ہیں، واہ، کیا ناچ ہے!",
+   "pics": [
+    "snake_cry"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "judge",
+   "text": "آرڈر! آرڈر! مقدمہ نمبر بارہ، سانپ بنام انسان!",
+   "pics": [
+    "judge_gavel",
+    "court_wide"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.9
+    ]
+   ],
+   "stamp": true
+  },
+  {
+   "who": "man",
+   "text": "جناب! یہ میری بین کی دھن پر جھومتا ہے! میں بہت بڑا استاد ہوں!",
+   "pics": [
+    "man_angry",
+    "man_been"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "snake",
+   "text": "کون سی دھن؟ میں تو ڈر کے مارے ہل رہا تھا، کہ ڈنڈا میرے سر پر نہ لگ جائے!",
+   "pics": [
+    "snake_dodge"
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "who": "judge",
+   "text": "کتاب کہتی ہے، سانپ بین کی دھن پر نہیں ناچتا! وہ بین کو ہلتا دیکھ کر، اس کے ساتھ ساتھ ہلتا ہے!",
+   "pics": [
+    "judge_book"
+   ],
+   "sfx": [
+    [
+     "page",
+     -0.3,
+     0.6
+    ]
+   ],
+   "fact": true
+  },
+  {
+   "who": "man",
+   "text": "کیا؟ یعنی بیس سال سے، میرا گانا کسی نے سنا ہی نہیں؟",
+   "pics": [
+    "man_shock",
+    "crowd_gasp"
+   ],
+   "sfx": [
+    [
+     "boom",
+     -0.1,
+     0.6
+    ],
+    [
+     "gasp",
+     -0.1,
+     0.7,
+     "end"
+    ]
+   ]
+  },
+  {
+   "who": "snake",
+   "text": "اور اس نیولے نے تو، شادیوں میں میرے ناگن ڈانس کی بکنگ بھی کر لی!",
+   "pics": [
+    "snake_mongoose"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "mongoose",
+   "text": "ایڈوانس لے چکا ہوں جناب! بارات آٹھ بجے ہے!",
+   "pics": [
+    "mongoose_phone"
+   ],
+   "sfx": []
+  },
+  {
+   "who": "snake",
+   "text": "ویسے جج صاحب، پچھلی شادی میں، ناگن ڈانس کرتے ہوئے زمین پر کون لیٹا تھا؟",
+   "pics": [
+    "judge_dance"
+   ],
+   "sfx": [
+    [
+     "gasp",
+     0.0,
+     0.7,
+     "end"
+    ]
+   ]
+  },
+  {
+   "who": "judge",
+   "text": "خاموش! میرا پاؤں پھسلا تھا! مجرم کون ہے؟ انسان، سانپ، یا نیولا؟ کمنٹس میں فیصلہ سنائیں، اور اگلی پیشی کے لیے چینل سبسکرائب کریں!",
+   "pics": [
+    "judge_point",
+    "trio"
+   ],
+   "sfx": [
+    [
+     "gavel",
+     -0.35,
+     0.9
+    ]
+   ],
+   "vote": true
+  }
+ ],
+ "pics": {
+  "judge_gavel": [
+   "{judge} sitting behind a tall wooden bench, slamming a big wooden gavel down, roaring with open mouth",
+   null
+  ],
+  "court_wide": [
+   "wide view of a grand wooden courtroom full of animals sitting on benches, a monkey, a donkey, a hen, a goat and a cat, {judge} sitting high behind the bench in the center",
+   "judge_gavel"
+  ],
+  "man_angry": [
+   "{man} standing in a wooden courtroom, shouting angrily and pointing his index finger straight at the viewer, mouth wide open, very funny",
+   "ref_man"
+  ],
+  "judge_book": [
+   "{judge} behind the wooden bench reading a huge old dusty open book, one paw raised as if making an important point",
+   "judge_gavel"
+  ],
+  "crowd_gasp": [
+   "a crowd of animals on wooden courtroom benches gasping in shock with wide open mouths and huge eyes, a monkey, a donkey, a hen and a goat, very funny",
+   "court_wide"
+  ],
+  "judge_point": [
+   "{judge} behind the wooden bench pointing one paw straight at the viewer, serious dramatic face",
+   "judge_gavel"
+  ],
+  "man_shock": [
+   "{man} standing in a wooden courtroom in total shock, both hands on his head, mouth and eyes wide open, very funny",
+   "ref_man"
+  ],
+  "snake_cry": [
+   "{snake} rising up in a wooden courtroom witness box, crying with big tears, mouth open in protest, very funny",
+   null
+  ],
+  "man_been": [
+   "outdoors in a sunny Pakistani street, {man} sitting cross-legged, blowing with full puffed cheeks into a snake charmer's gourd flute, eyes closed like a great artist, a round wicker basket in front of him, no courtroom, no crow, very funny",
+   "../kawwa/crow_roof"
+  ],
+  "snake_dodge": [
+   "{snake} leaning far to one side in panic to dodge a wooden snake charmer flute swinging right in front of his face, sweat drops flying, very funny",
+   "snake_cry"
+  ],
+  "snake_mongoose": [
+   "{snake} in a wooden courtroom glaring at {mongoose} who stands beside him counting colorful blank banknotes, very funny",
+   "snake_cry"
+  ],
+  "mongoose_phone": [
+   "{mongoose} in a wooden courtroom talking on his phone and pointing at his wrist watch, in a hurry, very funny",
+   null
+  ],
+  "judge_dance": [
+   "{judge} at a colorful Pakistani wedding hall with fairy lights, lying on the dance floor on his belly doing a funny snake dance, both paws joined above his head like a cobra hood, joyful face, wedding guests are animals clapping around him, no courtroom, very funny",
+   "judge_gavel"
+  ],
+  "trio": [
+   "{man} in the middle, {snake} on the left and {mongoose} on the right, side by side in a wooden courtroom glaring at each other, very funny",
+   "../kawwa/ref_man"
+  ]
+ },
+ "max_seconds": 58
+}
