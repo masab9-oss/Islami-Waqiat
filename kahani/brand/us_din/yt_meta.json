@@ -70,6 +70,14 @@
     "title": "उम्र क़ैद | सभी पार्ट",
     "description": "एक पोती जो अपने दादा को जेल भिजवाना चाहती थी, और एक उस्ताद जिन्हें सब के नाम याद थे। सभी पार्ट तरतीब से।"
    }
+  },
+  "nani": {
+   "title": "گمشدہ نانی | Gumshuda Nani | Urdu Kahani (3 Parts)",
+   "desc": "نانی نے اپنی ہی گمشدگی کا اشتہار دیا، اور ساٹھ سال پرانا بھائی مل گیا۔ تینوں پارٹ ترتیب سے۔",
+   "hi": {
+    "title": "गुमशुदा नानी | Hindi Kahani (3 Parts)",
+    "description": "नानी ने अपनी ही गुमशुदगी का इश्तिहार दिया, और साठ साल बाद बिछड़ा भाई मिल गया। तीनों पार्ट क्रम से।"
+   }
   }
  },
  "ammi2": {
@@ -298,6 +306,69 @@
   "en": {
    "title": "Har Mahine Chor Aata, Aur Hazaar Rupay Rakh Jata! 🔑 | Ajeeb Chor Ki Kahani #shorts",
    "desc": "Na taala toota, na khirki khuli. Phir raat ke do baje, taale mein chaabi ghoomi. Magar woh chaabi to abbu ki thi!\n\nPart 2 ke liye comment mein likhein: Chaabi"
+  }
+ },
+ "nani1": {
+  "title": "نانی نے اپنی ہی گمشدگی کا اشتہار دے دیا! 📰 | Gumshuda Nani | Part 1 | Urdu Kahani",
+  "desc": "نانی گھر پر تھیں، پھر بھی اخبار میں ان کی گمشدگی کا اشتہار چھپ گیا۔ اشتہار نانی نے خود دیا تھا۔ مگر دروازے پر جو آدمی جلیبی لے کر آیا، وہ کون تھا؟\nNani ne apni hi gumshudgi ka ishtihar diya, taake bachay milne aa jayen. Magar darwaze par koi aur bhi aa gaya.\n\nPart 2 ke liye comment mein likhein: جلیبی",
+  "tags": [
+   "akhbar ka ishtihar",
+   "gumshuda nani",
+   "nani ki kahani",
+   "behan bhai ki kahani",
+   "bichray behan bhai",
+   "jalebi wali kahani"
+  ],
+  "playlist": "nani",
+  "hi": {
+   "title": "नानी ने अपनी ही गुमशुदगी का इश्तिहार दे दिया! 📰 | Part 1 | Emotional Hindi Kahani #shorts",
+   "desc": "नानी घर पर थीं, फिर भी अख़बार में उनकी गुमशुदगी का इश्तिहार छप गया। इश्तिहार नानी ने ख़ुद दिया था। मगर दरवाज़े पर जो आदमी जलेबी लेकर आया, वह कौन था?\n\nपार्ट 2 के लिए कमेंट में लिखें: जलेबी"
+  },
+  "en": {
+   "title": "Nani Ne Apni Hi Gumshudgi Ka Ishtihar De Diya! 📰 | Part 1 | Urdu Hindi Kahani #shorts",
+   "desc": "Nani ghar par thin, phir bhi akhbar mein un ki gumshudgi ka ishtihar chhap gaya. Ishtihar nani ne khud diya tha. Magar darwaze par jo aadmi jalebi le kar aaya, woh kaun tha?\n\nPart 2 ke liye comment mein likhein: Jalebi"
+  }
+ },
+ "nani2": {
+  "title": "نانی نے اپنے ہی بھائی پر دروازہ کیوں بند کیا؟ 🚪 | Gumshuda Nani | Part 2 | Urdu Kahani",
+  "desc": "ساٹھ سال پہلے ریل کے اسٹیشن پر کریم نے کہا تھا، ایک منٹ میں آیا۔ وہ آج آیا ہے، اور نانی نے دروازہ بند کر دیا۔\nSaath saal pehle station par bichray behan bhai. Phir darwaze ke neeche se ek laal chappal andar aayi.\n\nPart 3 ke liye comment mein likhein: چپل",
+  "tags": [
+   "station par bichray",
+   "gumshuda nani",
+   "nani ki kahani",
+   "behan bhai ki kahani",
+   "bichray behan bhai",
+   "jalebi wali kahani"
+  ],
+  "playlist": "nani",
+  "hi": {
+   "title": "नानी ने अपने ही भाई पर दरवाज़ा क्यों बंद किया? 🚪 | Part 2 | Emotional Hindi Kahani #shorts",
+   "desc": "साठ साल पहले रेल के स्टेशन पर करीम ने कहा था, एक मिनट में आया। वह आज आया है, और नानी ने दरवाज़ा बंद कर दिया।\n\nपार्ट 3 के लिए कमेंट में लिखें: चप्पल"
+  },
+  "en": {
+   "title": "Nani Ne Apne Hi Bhai Par Darwaza Kyun Band Kiya? 🚪 | Part 2 | Urdu Hindi Kahani #shorts",
+   "desc": "Saath saal pehle station par Kareem ne kaha tha, ek minute mein aaya. Woh aaj aaya hai, aur nani ne darwaza band kar diya.\n\nPart 3 ke liye comment mein likhein: Chappal"
+  }
+ },
+ "nani3": {
+  "title": "ساٹھ سال ایک ہی بینچ پر بہن کا انتظار! 😭 | Gumshuda Nani | Last Part | Urdu Kahani",
+  "desc": "کریم جلیبی لے کر لوٹا تو بینچ خالی تھا۔ پھر اس نے ساٹھ سال وہیں گزار دیے، کہ کہیں بہن واپس آئے اور وہ نہ ملے۔\nBhai ne saath saal usi station par behan ka intezar kiya. Do laal chappalon ne sach bata diya.\n\nAap apni nani ya dadi se aakhri baar kab mile thay? Comment mein likhein.",
+  "tags": [
+   "bhai behan ka pyar",
+   "gumshuda nani",
+   "nani ki kahani",
+   "behan bhai ki kahani",
+   "bichray behan bhai",
+   "jalebi wali kahani"
+  ],
+  "playlist": "nani",
+  "hi": {
+   "title": "साठ साल एक ही बेंच पर बहन का इंतज़ार! 😭 | Last Part | Emotional Hindi Kahani #shorts",
+   "desc": "करीम जलेबी लेकर लौटा तो बेंच ख़ाली थी। फिर उसने साठ साल वहीं गुज़ार दिए, कि कहीं बहन वापस आए और वह न मिले।\n\nआप अपनी नानी या दादी से आख़िरी बार कब मिले थे? कमेंट में लिखें।"
+  },
+  "en": {
+   "title": "Saath Saal Ek Hi Bench Par Behan Ka Intezar! 😭 | Last Part | Urdu Hindi Kahani #shorts",
+   "desc": "Kareem jalebi le kar lauta to bench khali tha. Phir us ne saath saal wahin guzar diye, ke kahin behan wapas aaye aur woh na mile.\n\nAap apni nani ya dadi se aakhri baar kab mile thay? Comment mein likhein."
   }
  }
 }
