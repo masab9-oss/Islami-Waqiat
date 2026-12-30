@@ -1,17 +1,28 @@
+## abu-khat: build + nasheed (listening sample only) -> Telegram
 name: Sample visuals (free FLUX)
-on: {workflow_dispatch: {}}
-permissions: {contents: read}
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: {required: true}
+      caption: {default: "Abu ka Aakhri Khat, sample. Kahin upload nahi hui."}
+permissions: {contents: read, actions: read}
 jobs:
   s:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: kahani/pics/khatprofile}
-      - env: {TELEGRAM_TOKEN: "${{ secrets.TELEGRAM_TOKEN }}", CHAT: "${{ secrets.TELEGRAM_CHAT_ID }}"}
+        with: {sparse-checkout: kahani/khat_mix.py, sparse-checkout-cone-mode: false}
+      - uses: actions/download-artifact@v4
+        with: {name: kahani_ai, path: art, run-id: "${{ inputs.run_id }}", github-token: "${{ secrets.GITHUB_TOKEN }}"}
+      - env: {TELEGRAM_TOKEN: "${{ secrets.TELEGRAM_TOKEN }}", CHAT: "${{ secrets.TELEGRAM_CHAT_ID }}", CAPTION: "${{ inputs.caption }}"}
         run: |
-          for i in 1 2; do
-            curl -s --max-time 100 -o r.json "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendPhoto" --form-string "chat_id=${CHAT}" \
-              --form-string "caption=Kahani Ghar profile picture $i" -F "photo=@kahani/pics/khatprofile/final$i.png"
-            grep -q '"ok":true' r.json
-          done
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg)
+          python3 -c 'import numpy' || pip install -q --break-system-packages numpy
+          mv "$(find art -name '*.mp4' | head -1)" khat1_voice.mp4
+          curl -sSf -o pv.mp3 "https://aswati.co/background%20nasheeds/Preview.mp3"
+          python3 kahani/khat_mix.py
+          ls -l out.mp4; ffmpeg -hide_banner -i out.mp4 2>&1 | grep -E 'Duration|Stream'
+          curl -s --max-time 600 -o r.json "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" --form-string "chat_id=${CHAT}" \
+            --form-string supports_streaming=true --form-string "caption=${CAPTION}" -F "video=@out.mp4"
+          grep -o '"ok":true' r.json
