@@ -1,0 +1,52 @@
+"""Low nasheed behind the serious story videos (Masab 30 Dec): Us Din Kya Hua Tha, Zara Socho / Dimag Lagao. Not Sher Ki Adalat.
+    nasheed_bed.py IN.mp4 OUT.mp4       the picture is copied untouched, the voice stays as it is
+The MP3 is licensed (aswati.co "Morning Serenity") and must NEVER be committed: this repo is public. It lives in the project files.
+Level Masab approved on "Abu ka Aakhri Khat": 12.5 dB under the voice, a little fuller in the pauses.
+OUT carries the tag comment=nasheed; fb_shorts.py refuses a story-page video without it."""
+import os, subprocess, sys
+import numpy as np
+MP3 = os.environ.get("NASHEED", "/mnt/project-files/abu-ka-aakhri-khat/nasheed/aswati-Morning-Serenity.mp3")
+S, UNDER, TAG = 48000, 12.5, "nasheed"
+db = lambda q: 20 * np.log10(np.sqrt((q ** 2).mean()) + 1e-9)
+
+
+def pcm(f):
+    return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-vn", "-f", "f32le", "-ac", "1", "-ar", str(S), "-"],
+                                        capture_output=True, check=True).stdout, np.float32).copy()
+
+
+def mix(v, s):
+    """voice v, nasheed s -> (mix, bed). The nasheed repeats with a 3 s crossfade when the video is longer than it."""
+    s = s[int(.05 * S):int(43.2 * S)]; n, X = len(v), 3 * S
+    w = np.sin(np.linspace(0, np.pi / 2, X)); step = len(s) - X; bed = np.zeros(n + 2 * len(s), np.float32); k = 0
+    while k * step < n:
+        y = s.copy(); y[-X:] *= w[::-1]
+        if k: y[:X] *= w
+        bed[k * step:k * step + len(s)] += y; k += 1
+    bed = bed[:n]; a, z = int(.8 * S), int(2.5 * S)
+    bed[:a] *= np.linspace(0, 1, a); bed[-z:] *= np.linspace(1, 0, z)
+    act = np.convolve((abs(v) > .02).astype(np.float32), np.ones(S // 4) / (S // 4), "same") > .1
+    bed *= 10 ** ((db(v[act]) - UNDER - db(bed)) / 20)
+    h = np.hanning(S // 4); e = np.convolve(act[::4].astype(np.float32), h / h.sum(), "same").repeat(4)[:n]
+    bed *= 1.35 - .35 * np.pad(e, (0, n - len(e)), "edge")
+    m = v + bed; g = min(1, .95 / abs(m).max())
+    print(f"voice {db(v[act]):.1f} dB, nasheed {db(bed[act]):.1f} dB, in pauses {db(bed[~act]):.1f} dB, gain {g:.2f}")
+    return m * g, bed * g
+
+
+def add(src, out):
+    if not os.path.exists(MP3):
+        raise SystemExit("nasheed MP3 not found: " + MP3)
+    m, _ = mix(pcm(src), pcm(MP3))
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-f", "f32le", "-ar", str(S), "-ac", "1", "-i", "-", "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-metadata", "comment=" + TAG, "-movflags", "+faststart", out],
+                   input=m.astype(np.float32).tobytes(), check=True)
+
+
+def has(f):
+    t = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format_tags=comment", "-of", "csv=p=0", f], capture_output=True, text=True).stdout
+    return t.strip() == TAG
+
+
+if __name__ == "__main__":
+    add(*sys.argv[1:3])

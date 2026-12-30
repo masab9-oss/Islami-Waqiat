@@ -60,11 +60,15 @@ def card(rows, out, urdu):
         y += b[3] - b[1] + gap
     im.save(out); return h
 
-def finish(raw, rows, out, urdu, ycenter):
+def finish(raw, rows, out, urdu, ycenter, nasheed=True):
+    """nasheed=True: low nasheed behind the voice (Masab 30 Dec, serious story pages; not the funny Adalat)."""
     png = raw + ".png"; h = card(rows, png, urdu)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-i", png, "-filter_complex",
         f"[0:v][1:v]overlay=(W-w)/2:{int(ycenter - h / 2)}:enable='lt(t,2.4)'[v]", "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-preset", "medium",
         "-crf", "20", "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", out], check=True)
+    if nasheed:
+        import nasheed_bed
+        os.replace(out, raw + ".voice.mp4"); nasheed_bed.add(raw + ".voice.mp4", out)
     print("DONE", out, round(dur(out), 1))
 
 def usdin(n):
@@ -96,7 +100,7 @@ def adalat(n):
         new.paste(im.crop((0, 6, im.width, im.height - h)), (0, h + 6)); new.save(p, quality=93)
     st.update(lines=[st["lines"][k] for k in keep], max_seconds=40, min_seconds=28); json.dump(st, open(w + ".json", "w"), ensure_ascii=False)
     subprocess.run([sys.executable, A + "/render.py", w + ".json", f"{w}/v.mp4"], check=True)
-    finish(f"{w}/v.mp4", q, f"/tmp/fb/out/{n}.mp4", True, 330)
+    finish(f"{w}/v.mp4", q, f"/tmp/fb/out/{n}.mp4", True, 330, nasheed=False)
 
 def zara(n):
     keep, q, title = CUTS["zara"][n]; S = SB + "/kahani/sabaq"; new = "fbs_" + n; d = f"{S}/{new}"

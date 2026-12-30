@@ -5,9 +5,12 @@ Nothing is deleted: the long versions still waiting are only moved to HOLD, far 
 One item: old posts must still be unpublished -> fb_gate -> old ones to HOLD -> new Reel with AI label -> read back."""
 import datetime as dt, json, os, subprocess, sys, time
 import requests
-import dup_guard, fb_calendar, fb_gate, yt_upload as Y
+import dup_guard, fb_calendar, fb_gate, nasheed_bed, yt_upload as Y
 G, HOLD = dup_guard.G, "2027-01-22T15:00:00Z"
-RAW = "https://raw.githubusercontent.com/masab9-oss/Islami-Waqiat/fb-shorts/"
+# the exact commit, not the branch name: GitHub serves a replaced file from its cache for some minutes
+HEAD = subprocess.check_output(["git", "ls-remote", "origin", "refs/heads/fb-shorts"], text=True).split()[0]
+RAW = f"https://raw.githubusercontent.com/masab9-oss/Islami-Waqiat/{HEAD}/"
+NASHEED = {"1589723437550167", "1598469720011874"}      # Us Din, Dimag Lagao: never without the low nasheed (Masab 30 Dec)
 ts = lambda x: int(dt.datetime.fromisoformat(x.replace("Z", "+00:00")).timestamp())
 mode, only = sys.argv[1], sys.argv[2:]
 acc = dup_guard._proxy("facebook", G + "me/accounts?fields=id,name,access_token&limit=100")
@@ -39,6 +42,8 @@ for x in plan:
     print("##", n, x["at"], flush=True)
     f = f"/tmp/{n}.mp4"; open(f, "wb").write(requests.get(RAW + n + ".mp4", timeout=300).content)
     bad = fb_gate.check(f, x["caption"])
+    if p in NASHEED and not nasheed_bed.has(f):
+        bad.append("no nasheed behind it (nasheed_bed.py)")
     if ts(x["at"]) < time.time() + 15 * 60:
         bad.append("time is too soon")
     if len([k for k in fb_calendar.names(p, ts(x["at"])) if k.split()[-1] != n]) >= fb_calendar.MAX:
