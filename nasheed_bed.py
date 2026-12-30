@@ -15,6 +15,13 @@ def pcm(f):
                                         capture_output=True, check=True).stdout, np.float32).copy()
 
 
+def smooth(x, w):
+    """moving average with window w, same length as x (by FFT: np.convolve needs minutes here)"""
+    n = len(x) + len(w) - 1; L = 1 << n.bit_length()
+    y = np.fft.irfft(np.fft.rfft(x, L) * np.fft.rfft(w / w.sum(), L), L)
+    return y[(len(w) - 1) // 2:][:len(x)].astype(np.float32)
+
+
 def mix(v, s):
     """voice v, nasheed s -> (mix, bed). The nasheed repeats with a 3 s crossfade when the video is longer than it."""
     s = s[int(.05 * S):int(43.2 * S)]; n, X = len(v), 3 * S
@@ -25,9 +32,9 @@ def mix(v, s):
         bed[k * step:k * step + len(s)] += y; k += 1
     bed = bed[:n]; a, z = int(.8 * S), int(2.5 * S)
     bed[:a] *= np.linspace(0, 1, a); bed[-z:] *= np.linspace(1, 0, z)
-    act = np.convolve((abs(v) > .02).astype(np.float32), np.ones(S // 4) / (S // 4), "same") > .1
+    act = smooth((abs(v) > .02).astype(np.float32), np.ones(S // 4)) > .1
     bed *= 10 ** ((db(v[act]) - UNDER - db(bed)) / 20)
-    h = np.hanning(S // 4); e = np.convolve(act[::4].astype(np.float32), h / h.sum(), "same").repeat(4)[:n]
+    e = smooth(act[::4].astype(np.float32), np.hanning(S // 4)).repeat(4)[:n]
     bed *= 1.35 - .35 * np.pad(e, (0, n - len(e)), "edge")
     m = v + bed; g = min(1, .95 / abs(m).max())
     print(f"voice {db(v[act]):.1f} dB, nasheed {db(bed[act]):.1f} dB, in pauses {db(bed[~act]):.1f} dB, gain {g:.2f}")
