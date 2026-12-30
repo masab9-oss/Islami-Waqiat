@@ -18,7 +18,7 @@
    "text": "حامد صاحب کے کمرے سے ایک ایسا خط ملا، جسے پڑھ کر ان کا بیٹا، پہلی بار بچوں کی طرح رو پڑا!",
    "sfx": [],
    "prompts": [
-    "close-up of {ali} crying hard like a child, tears on his cheeks, holding an open handwritten letter with blurred unreadable lines, in the modest family living room, old brown sofa, turquoise wall, warm lamp light, evening; the expression, pose and background must be completely different from the reference image",
+    "tight close-up of the face of a 36-year-old Pakistani man with short neat black hair, a short trimmed black beard and a light blue office shirt, sobbing like a child, eyes squeezed shut, big tears streaming down both cheeks, pressing a crumpled letter to his chest, in the modest family living room, old brown sofa, turquoise wall, warm lamp light, evening",
     "still life, no people: a sealed cream paper envelope with blank front inside an old dark wooden wardrobe, one beam of warm light, mysterious"
    ]
   },
@@ -40,7 +40,7 @@
    "sfx": [],
    "prompts": [
     "{hamid} lying asleep with closed eyes in a hospital bed, covered by a white blanket, in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light; the expression, pose and background must be completely different from the reference image",
-    "a middle-aged Pakistani male doctor in a white coat speaking seriously to {ali} in a hospital corridor, worried faces; the expression, pose and background must be completely different from the reference image"
+    "a 60-year-old bald clean-shaven Pakistani doctor with grey eyebrows, square glasses, a white coat and a green tie speaking seriously to {ali} in a hospital corridor, worried faces, two clearly different men; the expression, pose and background must be completely different from the reference image"
    ]
   },
   {
@@ -48,7 +48,7 @@
    "sfx": [],
    "prompts": [
     "{ali} sitting beside a hospital bed holding the hand of {hamid} who lies asleep under a white blanket, in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light; the expression, pose and background must be completely different from the reference image",
-    "extreme close-up: a younger man's hand tightly holding an old man's wrinkled hand on a white hospital blanket, warm light"
+    "extreme close-up of exactly two hands on a white hospital blanket: the smooth strong hand of a young man in a light blue shirt sleeve clasping from above the thin wrinkled hand of an old man in a cream sleeve, warm light"
    ]
   },
   {

@@ -69,7 +69,7 @@ O = "in the courtyard of an old brick orphanage building with arches and a big t
 N = "still life, no people: "
 w("khat2", "Abu ka aakhri khat (Qist 2)", [
  s("حامد صاحب کے کمرے سے ایک ایسا خط ملا، جسے پڑھ کر ان کا بیٹا، پہلی بار بچوں کی طرح رو پڑا!",
-   "close-up of {ali} crying hard like a child, tears on his cheeks, holding an open handwritten letter with blurred unreadable lines, " + L,
+   "tight close-up of the face of a 36-year-old Pakistani man with short neat black hair, a short trimmed black beard and a light blue office shirt, sobbing like a child, eyes squeezed shut, big tears streaming down both cheeks, pressing a crumpled letter to his chest, " + L,
    N + "a sealed cream paper envelope with blank front inside an old dark wooden wardrobe, one beam of warm light, mysterious"),
  s("صبح علی کام پر جانے کے لیے تیار ہو رہا تھا۔ زین نے پوچھا، ابو! دادا جان کہاں ہیں؟ علی بولا، بیٹا، شاید سو رہے ہیں۔",
    "{ali} hurriedly putting on his wristwatch in a bright morning hallway while {zain} stands beside him looking up and asking a question",
@@ -78,10 +78,10 @@ w("khat2", "Abu ka aakhri khat (Qist 2)", [
    "{zain} standing in a bedroom doorway, frightened wide eyes, calling out for help, morning light"),
  s("حامد صاحب کو اسپتال لے جایا گیا۔ ڈاکٹر نے کہا، حالت نازک ہے۔",
    "{hamid} lying asleep with closed eyes in a hospital bed, covered by a white blanket, " + H,
-   "a middle-aged Pakistani male doctor in a white coat speaking seriously to {ali} in a hospital corridor, worried faces"),
+   "a 60-year-old bald clean-shaven Pakistani doctor with grey eyebrows, square glasses, a white coat and a green tie speaking seriously to {ali} in a hospital corridor, worried faces, two clearly different men"),
  s("علی نے پہلی بار، اپنے والد کا ہاتھ مضبوطی سے پکڑا۔ ابو! آپ کو کچھ نہیں ہوگا۔ میں آپ کے ساتھ ہوں۔",
    "{ali} sitting beside a hospital bed holding the hand of {hamid} who lies asleep under a white blanket, " + H,
-   "extreme close-up: a younger man's hand tightly holding an old man's wrinkled hand on a white hospital blanket, warm light"),
+   "extreme close-up of exactly two hands on a white hospital blanket: the smooth strong hand of a young man in a light blue shirt sleeve clasping from above the thin wrinkled hand of an old man in a cream sleeve, warm light"),
  s("گھر آ کر سارہ کو الماری سے، ایک لفافہ ملا۔ لکھا تھا، میرے بچوں کے نام۔ میرے جانے کے بعد کھولنا۔",
    "{sara} standing at an open old wooden wardrobe, holding a sealed cream envelope with blank front, surprised, " + BD,
    "close-up of {sara} looking down at a cream envelope in her hands, tears in her eyes, " + BD, f=["لفافہ"]),
