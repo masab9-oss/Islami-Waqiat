@@ -18,7 +18,6 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path[:0] = [HERE, ROOT, os.path.join(ROOT, "long")]
-import sfx  # noqa: E402
 
 OW, OH, FPS, SR = 1080, 1920, 30, 24000
 PW, PH = 768, 1344            # FLUX picture size (9:16, multiple of 16)
@@ -449,17 +448,9 @@ def main():
         for m, n in enumerate(idx):
             vt.append((a + (b - a) * m / len(idx), a + (b - a) * (m + 1) / len(idx), k))
 
-    # Masab, 28 Dec: no "tik tik" and no music. These effects tick (short sharp hits) or play notes, so they are left out.
-    muted = {"plop", "heartbeat", "walk", "run", "flap", "birds", "chicks", "crickets", "lock", "win", "drone"}
-    keep = lambda fxs: [x for x in fxs or [] if x[0] not in muted]
-    fx = sfx.mix(len(full), segs, [{**s, "sfx": keep(s.get("sfx"))} for s in story["shots"]], keep(story.get("ambient")))
-    for n in range(1, len(vt)):            # whoosh on every cut
-        w = sfx.whoosh(SR) * (0.16 if vt[n][2] == vt[n - 1][2] else 0.1)
-        s0 = max(0, int((vt[n][0] - 0.35) * SR))
-        fx[s0:s0 + len(w)] += w[:len(fx) - s0]
-    talking = np.convolve((np.abs(full) > 0.02).astype(np.float32), np.ones(SR // 5) / (SR // 5), mode="same")
-    fx *= 1 - 0.4 * np.clip(talking * 3, 0, 1)
-    mix = np.clip(full + fx * 0.8, -1, 1)
+    # Masab, 28 + 30 Dec: no "tik tik", no music, and no whoosh at a new picture (it sounds like a page being turned).
+    # Voice only; the low nasheed is mixed in afterwards (nasheed_bed.py on main).
+    mix = np.clip(full, -1, 1)
     wav = os.path.join(work, "mix.wav")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", wav],
                    input=mix.astype(np.float32).tobytes(), check=True)
@@ -503,7 +494,7 @@ def main():
             if tt >= a:
                 n = i
         frame = view(n, tt)
-        # crossfade only when the story line changes; hard cut (with whoosh) inside a line
+        # crossfade only when the story line changes; hard cut inside a line
         if n + 1 < len(vt) and vt[n + 1][2] != vt[n][2] and tt > vt[n][1] - XF / 2:
             w = min(1.0, (tt - (vt[n][1] - XF / 2)) / XF)
             frame = (frame.astype(np.uint16) * int((1 - w) * 256) + view(n + 1, tt).astype(np.uint16) * int(w * 256) >> 8).astype(np.uint8)
