@@ -81,10 +81,25 @@ def trending(tok, searches, keep_lang, days=14, keep=25):
         r = yt(tok, "videos", part="snippet,statistics", id=",".join(ids[k:k + 50]))
         for v in r.get("items", []):
             vids.append({"title": v["snippet"]["title"], "channel": v["snippet"]["channelTitle"],
+                         "cid": v["snippet"].get("channelId", ""),
                          "views": int(v.get("statistics", {}).get("viewCount", 0)),
                          "desc": v["snippet"].get("description", "")[:200]})
     vids = [v for v in vids if keep_lang(v["title"])]
-    vids.sort(key=lambda v: -v["views"])
+    # 30 Dec (Masab: views 1,000-1,200 par ruk jaate hain): raw views pick topics that work only for giant
+    # channels. Rank by "outlier" score instead = views / the channel's subscribers, so a topic that blew up
+    # on a SMALL channel (what YouTube pushes to new viewers, not to fans) comes first.
+    cids = list(dict.fromkeys(v["cid"] for v in vids if v["cid"]))
+    subs = {}
+    for k in range(0, len(cids), 50):
+        try:
+            r = yt(tok, "channels", part="statistics", id=",".join(cids[k:k + 50]))
+            subs.update({c["id"]: int(c.get("statistics", {}).get("subscriberCount", 0) or 0) for c in r.get("items", [])})
+        except Exception as e:  # noqa: BLE001
+            print("channel stats failed", e)
+    for v in vids:
+        v["subs"] = subs.get(v["cid"], 0)
+        v["ratio"] = round(v["views"] / max(v["subs"], 1000), 1)
+    vids.sort(key=lambda v: (-(v["views"] >= 100000 and v["ratio"] >= 3), -v["ratio"], -v["views"]))
     return vids[:keep]
 
 
