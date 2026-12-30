@@ -453,7 +453,10 @@ def main():
     muted = {"plop", "heartbeat", "walk", "run", "flap", "birds", "chicks", "crickets", "lock", "win", "drone"}
     keep = lambda fxs: [x for x in fxs or [] if x[0] not in muted]
     fx = sfx.mix(len(full), segs, [{**s, "sfx": keep(s.get("sfx"))} for s in story["shots"]], keep(story.get("ambient")))
-    for n in range(1, len(vt)):            # whoosh on every cut
+    # Masab, 30 Dec: the whoosh at each new picture sounds like a page being turned; stories with "quiet" get voice only (nasheed is mixed in later)
+    if story.get("quiet"):
+        fx = np.zeros(len(full), np.float32)
+    for n in range(1, len(vt) if not story.get("quiet") else 0):   # whoosh on every cut
         w = sfx.whoosh(SR) * (0.16 if vt[n][2] == vt[n - 1][2] else 0.1)
         s0 = max(0, int((vt[n][0] - 0.35) * SR))
         fx[s0:s0 + len(w)] += w[:len(fx) - s0]

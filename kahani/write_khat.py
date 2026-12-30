@@ -17,7 +17,7 @@ def s(t, *p, sfx=(), f=()):
     d.update({"prompts": p} if len(p) > 1 else {"prompt": p[0]})
     return d
 def w(n, title, shots, refs):
-    o = {"title": title, "voice_style": V, "look": look, "max_seconds": 88, "cast": cast, "ambient": [], "shots": shots}
+    o = {"title": title, "voice_style": V, "look": look, "max_seconds": 88, "quiet": True, "cast": cast, "ambient": [], "shots": shots}
     if refs: o["refs"] = {k: f"khat0/p{i:02d}" for i, k in enumerate(cast)}
     json.dump(o, open(f"kahani/{n}.json", "w"), ensure_ascii=False, indent=1)
     print(n, sum(len(x["text"]) for x in shots), len(shots))
