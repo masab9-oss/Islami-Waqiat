@@ -35,7 +35,7 @@
    "sfx": [],
    "prompts": [
     "{zain} sitting on the edge of a bed reading a letter with blurred unreadable lines, touched, wet eyes, in his small old bedroom at night, one warm table lamp, dark wooden wardrobe, turquoise wall, moonlight through a lattice window; the expression, pose and background must be completely different from the reference image",
-    "a happy memory scene: {hamid} and {zain} sitting together on a garden bench laughing, golden evening light; the expression, pose and background must be completely different from the reference image"
+    "a happy memory scene: a gentle 68-year-old Pakistani father with neat short white hair, a short white beard, thin round glasses, a cream shalwar kameez and a brown knitted sleeveless vest and a 10-year-old Pakistani boy with messy short black hair, big brown eyes and a navy blue sweater over a white collared shirt, both laughing out loud with open smiling mouths and eyes closed from laughter, sitting together on a garden bench, golden sunset light"
    ]
   },
   {
@@ -51,13 +51,13 @@
    ],
    "prompts": [
     "{ali} kissing the hand of {hamid}, who sits up in a hospital bed under a white blanket, in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light; the expression, pose and background must be completely different from the reference image",
-    "tight close-up of {ali}, tears on his cheeks, asking for forgiveness, in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light; the expression, pose and background must be completely different from the reference image"
+    "tight close-up of the face of a 36-year-old Pakistani man with short neat black hair, a short trimmed black beard and a light blue office shirt, crying with regret, wet red eyes, tears on both cheeks, eyebrows raised in pleading, lips trembling, in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light"
    ]
   },
   {
    "text": "حامد صاحب مسکرائے۔ بیٹا، باپ کی خوشی اولاد کی کامیابی میں نہیں، اولاد کی محبت میں ہوتی ہے۔",
    "sfx": [],
-   "prompt": "close-up of {hamid} sitting up in a hospital bed, smiling lovingly with wet eyes, in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light; the expression, pose and background must be completely different from the reference image"
+   "prompt": "tight close-up of the face of a gentle 68-year-old Pakistani father with neat short white hair, a short white beard, thin round glasses, a cream shalwar kameez and a brown knitted sleeveless vest, a wide loving smile with raised cheeks, shining wet eyes, a white pillow behind him, in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light"
   },
   {
    "text": "پھر زین نے وہ لفافہ دیا۔ لکھا تھا، دادا جان، روز کے دس منٹ، آپ کے!",
