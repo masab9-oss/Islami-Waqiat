@@ -9,6 +9,9 @@ on:
       now:
         description: "1 = missed slot: publish right away (no schedule)"
         default: ""
+      slot:
+        description: "UTC slot to schedule this reel at, e.g. 2027-01-03T00:30:00Z (with one=1)"
+        default: ""
       one:
         description: "1 = build exactly ONE reel even while upload is off (30 Dec Masab: one reel at a time, Claude checks views first)"
         default: ""
@@ -44,6 +47,7 @@ jobs:
           # 17 Dec: every Short goes PRIVATE with publishAt = earliest free slot (next_slot.py --ch space); YouTube publishes it itself
           if [ -z "${{ inputs.n }}" ] && [ "${{ inputs.now }}" != "1" ]; then
             SLOT=$(python3 next_slot.py --ch space --ahead 110)
+            [ -n "${{ inputs.slot }}" ] && SLOT="${{ inputs.slot }}"
             if [ "$SLOT" = "FULL" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "buffer full (2+ days scheduled): skipping"
             else echo "slot=$SLOT" >> "$GITHUB_OUTPUT"; echo "will be scheduled for $SLOT"; fi
           fi
@@ -117,7 +121,7 @@ jobs:
           [ -n "$COMPOSIO_API_KEY" ] || exit 0
           [ -z "${{ inputs.n }}" ] || { echo "test run (fact number given): not uploading"; exit 0; }
           # channel.json "upload": true only after the channel is connected in Composio (alias animal-facts)
-          python3 -c "import json,sys;sys.exit(0 if json.load(open('spacefacts/channel.json')).get('upload') else 1)" || { echo "upload off (test mode)"; exit 0; }
+          [ "${{ inputs.one }}" = "1" ] || python3 -c "import json,sys;sys.exit(0 if json.load(open('spacefacts/channel.json')).get('upload') else 1)" || { echo "upload off (test mode)"; exit 0; }
           pip install --quiet requests
           B="tmp-space-${{ github.run_id }}"
           mkdir hf && cp spacefacts/out/video.mp4 hf/ && cd hf && git init -q -b "$B" && git add . \
