@@ -1,0 +1,120 @@
+{
+ "title": "Gumshuda Nani (Part 1)",
+ "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering the day that changed his family: intimate, natural pace, never theatrical. The narrator is a young man talking about his grandmother. Amused and light at the newspaper notice and the grandmother's sharp answers; a small warm pause when the family lowers their heads; hushed and slow when the old stranger speaks. Short natural pauses.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 84,
+ "cast": {
+  "nani": "a 66-year-old Pakistani grandmother with a round wrinkled face, grey hair covered by a white cotton dupatta, a plain sea-green shalwar kameez",
+  "karim": "a thin 70-year-old Pakistani railway porter with a short white beard, a deeply lined sun-browned face, a plain old red cotton kurta, a small red turban and a worn brass armband on his left arm",
+  "ali": "a 22-year-old Pakistani young man with messy black hair, light stubble, a dark blue shalwar kameez",
+  "bare": "a tall serious 45-year-old Pakistani man with short greying hair, a thick black moustache, a light brown shalwar kameez and a black waistcoat",
+  "chote": "a chubby cheerful 38-year-old Pakistani man with curly black hair, clean shaven, a maroon shalwar kameez",
+  "khala": "a 42-year-old Pakistani woman with a kind face, her hair covered by a purple dupatta, a modest loose purple shalwar kameez"
+ },
+ "refs": {
+  "nani": "nani0/p00",
+  "karim": "nani0/p01",
+  "ali": "nani0/p02",
+  "bare": "nani0/p03",
+  "chote": "nani0/p04",
+  "khala": "nani0/p05"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "میری نانی نے، اخبار میں، اپنی ہی گمشدگی کا اشتہار دے دیا۔",
+   "sfx": [
+    [
+     "boom",
+     0.3,
+     0.2
+    ]
+   ],
+   "prompts": [
+    "{nani} sitting cross-legged on a charpai, calmly holding a big open newspaper in both hands with a proud mischievous little smile, the newspaper page is blurred and unreadable, in the sunny brick courtyard of a small old Pakistani house with potted plants and a wooden charpai; the expression and the background must be completely different from the reference image",
+    "close-up of {ali} staring at a newspaper with wide shocked eyes and open mouth, morning light in a small student hostel room, newspaper blurred and unreadable; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "لکھا تھا، تلاش ہے ایک نانی کی۔ عمر چھیاسٹھ سال، زبان تیز، گھٹنے کمزور۔ نشانی یہ ہے، کہ جلیبی دیکھ کر رو پڑتی ہیں۔",
+   "sfx": [],
+   "prompts": [
+    "{nani} scolding someone with one raised finger and a sharp funny expression, one hand on her hip, in the sunny brick courtyard of a small old Pakistani house with potted plants and a wooden charpai; the expression and the background must be completely different from the reference image",
+    "{nani} looking down sadly at a plate of bright orange spiral jalebi sweets on a small table, eyes wet, closed mouth, dim room by a window; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "میں ننگے پاؤں ان کے گھر بھاگا۔ نانی صحن میں بیٹھی، آرام سے مالٹے کھا رہی تھیں۔",
+   "sfx": [
+    [
+     "whoosh",
+     0.2,
+     0
+    ]
+   ],
+   "prompts": [
+    "{ali} running barefoot through a narrow old Pakistani street, worried face, morning light, motion; the expression and the background must be completely different from the reference image",
+    "{nani} sitting relaxed on a charpai, peeling an orange, a small basket of oranges beside her, completely calm, in the sunny brick courtyard of a small old Pakistani house with potted plants and a wooden charpai; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "میں نے کہا، نانی! آپ تو گھر پر ہیں! بولیں، مجھے تو پتا ہے بیٹا۔ تم لوگوں کو یاد نہیں تھا۔",
+   "sfx": [],
+   "prompt": "seen from the side: {ali} standing out of breath on the left with both arms spread in disbelief, {nani} sitting on a charpai on the right holding an orange, looking up at him with one raised eyebrow, in the sunny brick courtyard of a small old Pakistani house with potted plants and a wooden charpai; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "ایک گھنٹے میں سب پہنچ گئے۔ بڑے ماموں، چھوٹے ماموں، خالہ۔ سب روتے ہوئے۔ چھوٹے ماموں تو پولیس بھی ساتھ لے آئے۔",
+   "sfx": [],
+   "prompts": [
+    "{bare} and {khala} rushing in together through an open courtyard door, crying with worry, in the sunny brick courtyard of a small old Pakistani house with potted plants and a wooden charpai; the expression and the background must be completely different from the reference image",
+    "{chote} crying loudly in a funny way, standing next to a confused Pakistani policeman in a plain olive-green uniform with a moustache, in the sunny brick courtyard of a small old Pakistani house with potted plants and a wooden charpai; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "نانی نے سب کو گنا۔ بولیں، آٹھ مہینے بعد پورے ہوئے ہو۔ اشتہار کے پانچ سو روپے لگے ہیں، آپس میں بانٹ لو۔",
+   "sfx": [],
+   "prompt": "{nani} standing and pointing with one finger as if counting people, strict face, one hand on her hip, in the sunny brick courtyard of a small old Pakistani house with potted plants and a wooden charpai; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "سب ہنس پڑے۔ مگر کسی نے، نانی سے آنکھ نہیں ملائی۔",
+   "sfx": [],
+   "prompt": "{bare}, {khala} and {chote} standing side by side with lowered heads and ashamed sad faces, looking at the ground, in the brick courtyard of a small old Pakistani house, golden evening light; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "تبھی دروازے پر دستک ہوئی۔ باہر ایک بوڑھا آدمی کھڑا تھا۔ ایک ہاتھ میں وہی اخبار، دوسرے میں گرم جلیبیاں۔",
+   "sfx": [],
+   "prompts": [
+    "{karim} standing alone outside, seen from inside through the open door, a folded newspaper in one hand and a small open brown paper bag with orange jalebi sweets in the other, nervous hopeful face, at an old wooden double door of a small Pakistani brick house, golden evening light; the expression and the background must be completely different from the reference image",
+    "close-up of an old man's trembling wrinkled hands holding an open brown paper bag full of steaming bright orange spiral jalebi sweets, red sleeves, golden evening light"
+   ]
+  },
+  {
+   "text": "اس نے نانی کو دیکھا، اور کانپتی آواز میں بولا۔ دیر ہو گئی۔ جلیبی والے کے پاس، رش بہت تھا۔",
+   "sfx": [
+    [
+     "boom",
+     0.35,
+     0.5
+    ]
+   ],
+   "prompt": "close-up of the face of {karim}, eyes full of tears, a small trembling smile, golden evening light; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "نانی کے ہاتھ سے پلیٹ گر گئی۔ یہ بات سننے میں، انہیں ساٹھ سال لگے تھے۔ پارٹ ٹو کے لیے، کمنٹ میں لکھیں، جلیبی۔",
+   "sfx": [],
+   "prompts": [
+    "a broken white plate and orange slices scattered on a brick floor beside an old woman's feet in simple sandals, golden evening light, dramatic low angle",
+    "close-up of the shocked face of {nani}, wide wet eyes, one hand over her mouth, in the brick courtyard of a small old Pakistani house, golden evening light; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
+   "say": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
+   "f_words": [
+    "follow"
+   ],
+   "sfx": [],
+   "prompt": "an open brown paper bag of bright orange jalebi sweets lying on a folded blurred newspaper on a wooden charpai, golden evening light, no people"
+  }
+ ]
+}

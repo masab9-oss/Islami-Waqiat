@@ -1,0 +1,47 @@
+{
+ "title": "cards",
+ "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering the day that changed his family: intimate, natural pace, never theatrical. The narrator is a young man talking about his grandmother.  Short natural pauses.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 84,
+ "cast": {
+  "nani": "a 66-year-old Pakistani grandmother with a round wrinkled face, grey hair covered by a white cotton dupatta, a plain sea-green shalwar kameez",
+  "karim": "a thin 70-year-old Pakistani railway porter with a short white beard, a deeply lined sun-browned face, a plain old red cotton kurta, a small red turban and a worn brass armband on his left arm",
+  "ali": "a 22-year-old Pakistani young man with messy black hair, light stubble, a dark blue shalwar kameez",
+  "bare": "a tall serious 45-year-old Pakistani man with short greying hair, a thick black moustache, a light brown shalwar kameez and a black waistcoat",
+  "chote": "a chubby cheerful 38-year-old Pakistani man with curly black hair, clean shaven, a maroon shalwar kameez",
+  "khala": "a 42-year-old Pakistani woman with a kind face, her hair covered by a purple dupatta, a modest loose purple shalwar kameez"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {nani}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {karim}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {ali}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {bare}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {chote}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {khala}, only one person"
+  }
+ ]
+}

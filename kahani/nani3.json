@@ -1,0 +1,111 @@
+{
+ "title": "Gumshuda Nani (Last Part)",
+ "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering the day that changed his family: intimate, natural pace, never theatrical. The narrator is a young man talking about his grandmother. Hushed and tender at the two sandals; simple and steady when the old brother speaks; the jalebi moment is tearful but smiling; playful and warm at the last newspaper notice; sincere at the closing question. Short natural pauses.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 84,
+ "cast": {
+  "nani": "a 66-year-old Pakistani grandmother with a round wrinkled face, grey hair covered by a white cotton dupatta, a plain sea-green shalwar kameez",
+  "karim": "a thin 70-year-old Pakistani railway porter with a short white beard, a deeply lined sun-browned face, a plain old red cotton kurta, a small red turban and a worn brass armband on his left arm",
+  "ali": "a 22-year-old Pakistani young man with messy black hair, light stubble, a dark blue shalwar kameez",
+  "bare": "a tall serious 45-year-old Pakistani man with short greying hair, a thick black moustache, a light brown shalwar kameez and a black waistcoat",
+  "chote": "a chubby cheerful 38-year-old Pakistani man with curly black hair, clean shaven, a maroon shalwar kameez",
+  "khala": "a 42-year-old Pakistani woman with a kind face, her hair covered by a purple dupatta, a modest loose purple shalwar kameez"
+ },
+ "refs": {
+  "nani": "nani0/p00",
+  "karim": "nani0/p01",
+  "ali": "nani0/p02",
+  "bare": "nani0/p03",
+  "chote": "nani0/p04",
+  "khala": "nani0/p05"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "نانی کے صندوق میں، ساٹھ سال سے، ایک ننھی سی لال چپل رکھی تھی۔ آج دروازے کے نیچے سے، دوسری آ گئی۔",
+   "sfx": [
+    [
+     "boom",
+     0.3,
+     0.6
+    ]
+   ],
+   "prompts": [
+    "close-up of one tiny worn red leather child's sandal lying on a folded white cloth inside an old tin trunk, soft warm light",
+    "close-up of an old woman's two wrinkled open palms side by side, each palm holding one tiny worn red leather child's sandal, a matching pair, warm light"
+   ]
+  },
+  {
+   "text": "نانی نے دروازہ کھولا۔ پوچھا، یہ تمہیں کہاں ملی؟",
+   "sfx": [],
+   "prompt": "seen from the side: {nani} on the left standing in an open doorway holding a tiny red child's sandal, {karim} on the right standing outside, both looking at each other with wet eyes, at an old wooden double door of a small Pakistani brick house, golden evening light; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "کریم بولے، میں جلیبی لے کر آیا، تو بینچ خالی تھا۔ یہ پٹری پر پڑی تھی۔ میں ریل کے پیچھے بھاگا، جب تک وہ نظر آتی رہی۔",
+   "sfx": [
+    [
+     "whoosh",
+     0.25,
+     0.6
+    ]
+   ],
+   "prompts": [
+    "a thin 10-year-old Pakistani boy with short black hair, a patched beige shalwar kameez standing frozen in front of an empty wooden bench, a paper bag of orange jalebi falling from his hand, shocked face, an old Pakistani railway station platform in the 1960s, warm hazy light, a green and cream passenger train",
+    "a thin 10-year-old Pakistani boy with short black hair, a patched beige shalwar kameez running along the railway tracks after a distant train, seen from behind, one tiny red sandal in his hand, sunset, dust"
+   ]
+  },
+  {
+   "text": "پھر سوچا، بہن واپس آئی، اور میں نہ ملا، تو؟ اس لیے میں، وہیں رک گیا۔",
+   "sfx": [],
+   "prompt": "a thin 10-year-old Pakistani boy with short black hair, a patched beige shalwar kameez sitting alone at night on a wooden bench of an empty old railway station, hugging his knees, one lamp shining above him"
+  },
+  {
+   "text": "بڑے ماموں نے پوچھا، کتنے دن رکے؟ کریم نے اپنی لال قمیض پر ہاتھ رکھا۔ بولے، قلی بن گیا۔ ساٹھ سال، اسی بینچ کے سامنے۔",
+   "sfx": [],
+   "prompts": [
+    "{karim} standing with one hand on his chest over his red kurta, brass armband visible, gentle humble smile, wet eyes, at an old wooden double door of a small Pakistani brick house, golden evening light; the expression and the background must be completely different from the reference image",
+    "{karim} sitting alone on an old wooden bench on a railway platform, a train passing behind him, looking at the passengers, morning light; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "میں روز اخبار میں، گم ہونے والوں کے اشتہار پڑھتا تھا۔ آج لکھا تھا، جلیبی دیکھ کر رو پڑتی ہیں۔ میں سمجھ گیا، یہ میری بہن ہے۔",
+   "sfx": [],
+   "prompt": "close-up of {karim} reading a newspaper on a railway platform bench, one hand over his mouth, tears in his eyes, newspaper blurred and unreadable, morning light; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "نانی نے، ساٹھ سال بعد، جلیبی کا پہلا ٹکڑا کھایا۔ روتے ہوئے بولیں، ٹھنڈی ہو گئی ہے۔",
+   "sfx": [],
+   "prompt": "close-up of {nani} eating a small piece of an orange jalebi, tears running down her cheeks and a trembling smile, in the brick courtyard of a small old Pakistani house, golden evening light; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "کریم اٹھے۔ یہیں بیٹھنا، ایک منٹ میں گرم لاتا ہوں۔ نانی نے ان کا ہاتھ پکڑ لیا۔ خبردار، جو اب کہیں گئے!",
+   "sfx": [],
+   "prompts": [
+    "{karim} getting up from a charpai with one raised finger and a playful loving smile, a paper bag in his other hand, in the brick courtyard of a small old Pakistani house, golden evening light; the expression and the background must be completely different from the reference image",
+    "{nani} sitting on a charpai and holding tightly with both hands the hand of {karim}, who stands beside her; she looks up at him, bossy and tearful at the same time, he laughs, in the brick courtyard of a small old Pakistani house, golden evening light; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "اگلے ہفتے، اخبار میں نیا اشتہار آیا۔ نانی مل گئی ہیں۔ ساتھ ایک بھائی بھی ملا ہے۔ بچے ہر اتوار آئیں، ورنہ اس بار، ہم دونوں گم ہو جائیں گے۔",
+   "sfx": [],
+   "prompts": [
+    "{nani} and {karim} sitting side by side on a charpai holding one open newspaper together, both with mischievous happy smiles, newspaper blurred and unreadable, in the sunny brick courtyard of a small old Pakistani house with potted plants and a wooden charpai; the expression and the background must be completely different from the reference image",
+    "a happy Pakistani family lunch: {nani} and {karim} in the middle, {bare}, {khala} and {chote} around them, laughing, a big plate of orange jalebi in front, in the sunny brick courtyard of a small old Pakistani house with potted plants and a wooden charpai; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "آپ اپنی نانی یا دادی سے، آخری بار کب ملے تھے؟ کمنٹ میں لکھیں، اور آج ہی ان سے مل لیں۔",
+   "sfx": [],
+   "prompt": "an elderly Pakistani grandmother with a white dupatta waiting alone at the open door of a small house, looking down an empty street with hope, seen from the side, golden evening light"
+  },
+  {
+   "text": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
+   "say": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
+   "f_words": [
+    "follow"
+   ],
+   "sfx": [],
+   "prompt": "a matching pair of tiny worn red leather child's sandals beside a plate of orange jalebi on a wooden charpai, golden light, no people"
+  }
+ ]
+}

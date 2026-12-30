@@ -1,0 +1,120 @@
+{
+ "title": "Gumshuda Nani (Part 2)",
+ "voice_style": "Read this Urdu story like a gifted Pakistani storyteller remembering the day that changed his family: intimate, natural pace, never theatrical. The narrator is a young man talking about his grandmother. Surprised at the closed door; playful at the younger uncle's line; soft and childlike in the railway station memory; hurt and quiet when the grandmother speaks through the door; hushed at the end. Short natural pauses.",
+ "look": "cinematic hand-painted anime film style, dramatic lighting, rich warm colors, detailed background, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 84,
+ "cast": {
+  "nani": "a 66-year-old Pakistani grandmother with a round wrinkled face, grey hair covered by a white cotton dupatta, a plain sea-green shalwar kameez",
+  "karim": "a thin 70-year-old Pakistani railway porter with a short white beard, a deeply lined sun-browned face, a plain old red cotton kurta, a small red turban and a worn brass armband on his left arm",
+  "ali": "a 22-year-old Pakistani young man with messy black hair, light stubble, a dark blue shalwar kameez",
+  "bare": "a tall serious 45-year-old Pakistani man with short greying hair, a thick black moustache, a light brown shalwar kameez and a black waistcoat",
+  "chote": "a chubby cheerful 38-year-old Pakistani man with curly black hair, clean shaven, a maroon shalwar kameez",
+  "khala": "a 42-year-old Pakistani woman with a kind face, her hair covered by a purple dupatta, a modest loose purple shalwar kameez"
+ },
+ "refs": {
+  "nani": "nani0/p00",
+  "karim": "nani0/p01",
+  "ali": "nani0/p02",
+  "bare": "nani0/p03",
+  "chote": "nani0/p04",
+  "khala": "nani0/p05"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "ایک اجنبی جلیبی لے کر آیا، اور میری نانی نے، اس کے منہ پر دروازہ بند کر دیا۔",
+   "sfx": [
+    [
+     "boom",
+     0.35,
+     0.6
+    ]
+   ],
+   "prompts": [
+    "seen from the side: {nani} pushing an old wooden door shut with both hands, angry tearful face, inside the house, evening light; the expression and the background must be completely different from the reference image",
+    "{karim} standing outside in front of a closed old wooden door, holding a brown paper bag, shocked sad face, golden evening light; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "ہم سب حیران۔ چھوٹے ماموں بولے، اماں، جلیبی تو لے لیتیں!",
+   "sfx": [],
+   "prompt": "{chote} pointing at a closed old wooden door with a disappointed hungry funny face, other hand on his belly, in the brick courtyard of a small old Pakistani house, golden evening light; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "نانی کے ہاتھ کانپ رہے تھے۔ بولیں، یہ کریم ہے۔ میرا بڑا بھائی۔ ہم حیران رہ گئے۔ نانی کا تو، کوئی بھائی تھا ہی نہیں۔",
+   "sfx": [],
+   "prompts": [
+    "{nani} leaning with her back against a closed old wooden door, eyes closed, a tear on her cheek, evening light; the expression and the background must be completely different from the reference image",
+    "{bare}, {khala} and {ali} standing close together with very surprised faces, looking at the viewer, in the brick courtyard of a small old Pakistani house, golden evening light; the expression and the background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "ساٹھ سال پہلے، نانی چھ سال کی تھیں، اور کریم دس کا۔ دونوں ریل کے اسٹیشن پر تھے۔ نانی نے ضد کی، جلیبی کھانی ہے۔",
+   "sfx": [],
+   "prompts": [
+    "a tiny 6-year-old Pakistani girl with two short black braids, a faded pink frock over white shalwar and a thin 10-year-old Pakistani boy with short black hair, a patched beige shalwar kameez standing hand in hand on an old Pakistani railway station platform in the 1960s, warm hazy light, a green and cream passenger train, seen from the front, wide view",
+    "a tiny 6-year-old Pakistani girl with two short black braids, a faded pink frock over white shalwar pulling the sleeve of a thin 10-year-old Pakistani boy with short black hair, a patched beige shalwar kameez and pointing excitedly at a sweet seller's stall with a big pan of orange jalebi, an old Pakistani railway station platform in the 1960s, warm hazy light, a green and cream passenger train"
+   ]
+  },
+  {
+   "text": "کریم نے انہیں بینچ پر بٹھایا۔ بولا، یہیں بیٹھنا۔ میں ایک منٹ میں آیا۔",
+   "sfx": [],
+   "prompt": "a thin 10-year-old Pakistani boy with short black hair, a patched beige shalwar kameez bending down to a tiny 6-year-old Pakistani girl with two short black braids, a faded pink frock over white shalwar who sits on a big wooden bench wearing small bright red sandals, he raises one finger with a kind smile, an old Pakistani railway station platform in the 1960s, warm hazy light, a green and cream passenger train"
+  },
+  {
+   "text": "اتنے میں ریل آ گئی۔ بھیڑ کا ایک ریلا آیا، اور چھ سال کی بچی کو، ڈبے کے اندر لے گیا۔",
+   "sfx": [
+    [
+     "whoosh",
+     0.3,
+     0.4
+    ]
+   ],
+   "prompts": [
+    "a huge crowd of travellers with bundles and trunks pushing into the doors of an old green and cream train, a tiny 6-year-old Pakistani girl with two short black braids, a faded pink frock over white shalwar lost and scared in the middle of the crowd, dramatic light, 1960s Pakistan",
+    "a tiny 6-year-old Pakistani girl with two short black braids, a faded pink frock over white shalwar crying at the barred window of a moving old train, one small hand reaching out, motion, dusk light"
+   ]
+  },
+  {
+   "text": "ریل چل پڑی۔ سینکڑوں میل دور، ایک نیک عورت نے انہیں پال لیا۔ وہ روز پوچھتیں، بھائی آیا؟ پھر ایک دن، پوچھنا چھوڑ دیا۔",
+   "sfx": [],
+   "prompts": [
+    "a kind Pakistani village woman fully covered in a brown shawl kneeling and hugging a tiny 6-year-old Pakistani girl with two short black braids, a faded pink frock over white shalwar, in front of a small mud house, soft evening light",
+    "a tiny 6-year-old Pakistani girl with two short black braids, a faded pink frock over white shalwar sitting alone on the doorstep of a small mud house at sunset, looking at an empty road, seen from behind"
+   ]
+  },
+  {
+   "text": "نانی بند دروازے سے بولیں۔ تم جلیبی لینے نہیں گئے تھے، کریم۔ تم مجھے چھوڑ کر گئے تھے۔",
+   "sfx": [],
+   "prompt": "close-up of {nani} speaking to a closed old wooden door, her palm and forehead against the wood, tears on her cheeks, hurt face, evening light; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "باہر خاموشی رہی۔ پھر دروازے کے نیچے سے، ایک چیز اندر سرکی۔ ایک ننھی سی، لال چپل۔",
+   "sfx": [
+    [
+     "boom",
+     0.35,
+     0.75
+    ]
+   ],
+   "prompts": [
+    "close-up of the gap under an old wooden door, an old wrinkled hand pushing one tiny worn red child's sandal through the gap onto a brick floor, light streaming in from under the door",
+    "close-up of one single tiny worn red leather child's sandal on a brick floor in a beam of golden light, dark background"
+   ]
+  },
+  {
+   "text": "نانی نے وہ چپل دیکھی، اور دوڑ کر، اپنا پرانا صندوق کھول دیا۔ پارٹ تھری کے لیے، کمنٹ میں لکھیں، چپل۔",
+   "sfx": [],
+   "prompt": "{nani} kneeling in front of an old painted tin trunk, lifting its lid with both hands, tense tearful face, warm light coming from inside the trunk, dim room; the expression and the background must be completely different from the reference image"
+  },
+  {
+   "text": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور فالو کریں۔",
+   "say": "کمنٹ ضرور کریں۔ اور ایسی کہانیوں کے لیے، ہمیں سبسکرائب اور follow کریں۔",
+   "f_words": [
+    "follow"
+   ],
+   "sfx": [],
+   "prompt": "an old painted tin trunk half open in a dim room, warm light, folded old clothes inside, no people"
+  }
+ ]
+}
