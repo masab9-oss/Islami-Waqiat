@@ -50,7 +50,7 @@
     ]
    ],
    "prompts": [
-    "a thin 10-year-old Pakistani boy with short black hair, a patched beige shalwar kameez standing frozen in front of an empty wooden bench, a paper bag of orange jalebi falling from his hand, shocked face, an old Pakistani railway station platform in the 1960s, warm hazy light, a green and cream passenger train",
+    "wide view from the side: a thin 10-year-old Pakistani boy with short black hair, a patched beige shalwar kameez stands frozen, staring at a long empty wooden bench, a paper bag slipping from his hand and orange jalebi falling to the ground, an old empty Pakistani railway station platform in the 1960s, no train, empty tracks, warm hazy light",
     "a thin 10-year-old Pakistani boy with short black hair, a patched beige shalwar kameez running along the railway tracks after a distant train, seen from behind, one tiny red sandal in his hand, sunset, dust"
    ]
   },
@@ -90,7 +90,7 @@
    "sfx": [],
    "prompts": [
     "{nani} and {karim} sitting side by side on a charpai holding one open newspaper together, both with mischievous happy smiles, newspaper blurred and unreadable, in the sunny brick courtyard of a small old Pakistani house with potted plants and a wooden charpai; the expression and the background must be completely different from the reference image",
-    "a happy Pakistani family lunch: {nani} and {karim} in the middle, {bare}, {khala} and {chote} around them, laughing, a big plate of orange jalebi in front, in the sunny brick courtyard of a small old Pakistani house with potted plants and a wooden charpai; the expression and the background must be completely different from the reference image"
+    "a happy Pakistani family sitting together around a cloth on the floor for lunch, everybody laughing: in the middle a 66-year-old grandmother with a white dupatta over her grey hair and a sea-green shalwar kameez, beside her a thin 70-year-old man with a short white beard, a red kurta and a small red turban, around them a tall man with a black moustache and black waistcoat, a woman with a purple dupatta over her hair, a chubby man in yellow with curly black hair, and two small children, a big plate of orange jalebi in the middle, in the sunny brick courtyard of a small old Pakistani house with potted plants and a wooden charpai"
    ]
   },
   {

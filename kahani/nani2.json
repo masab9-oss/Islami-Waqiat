@@ -32,7 +32,7 @@
    ],
    "prompts": [
     "seen from the side: {nani} pushing an old wooden door shut with both hands, angry tearful face, inside the house, evening light; the expression and the background must be completely different from the reference image",
-    "{karim} standing outside in front of a closed old wooden door, holding a brown paper bag, shocked sad face, golden evening light; the expression and the background must be completely different from the reference image"
+    "seen from behind over his shoulder: a thin old man in a plain red cotton kurta and a small red turban standing alone facing a tightly closed old wooden double door of a brick house, head bowed, a brown paper bag hanging in his hand, golden evening light, long shadow"
    ]
   },
   {
@@ -52,7 +52,7 @@
    "text": "ساٹھ سال پہلے، نانی چھ سال کی تھیں، اور کریم دس کا۔ دونوں ریل کے اسٹیشن پر تھے۔ نانی نے ضد کی، جلیبی کھانی ہے۔",
    "sfx": [],
    "prompts": [
-    "a tiny 6-year-old Pakistani girl with two short black braids, a faded pink frock over white shalwar and a thin 10-year-old Pakistani boy with short black hair, a patched beige shalwar kameez standing hand in hand on an old Pakistani railway station platform in the 1960s, warm hazy light, a green and cream passenger train, seen from the front, wide view",
+    "a tiny 6-year-old Pakistani girl with two short black braids, a faded pink frock over white shalwar, wearing small bright red leather shoes, and a thin 10-year-old Pakistani boy with short black hair, a patched beige shalwar kameez walking hand in hand on an old Pakistani railway station platform in the 1960s, warm hazy light, a green and cream passenger train, seen from the front, wide view, she smiles happily",
     "a tiny 6-year-old Pakistani girl with two short black braids, a faded pink frock over white shalwar pulling the sleeve of a thin 10-year-old Pakistani boy with short black hair, a patched beige shalwar kameez and pointing excitedly at a sweet seller's stall with a big pan of orange jalebi, an old Pakistani railway station platform in the 1960s, warm hazy light, a green and cream passenger train"
    ]
   },
@@ -72,14 +72,14 @@
    ],
    "prompts": [
     "a huge crowd of travellers with bundles and trunks pushing into the doors of an old green and cream train, a tiny 6-year-old Pakistani girl with two short black braids, a faded pink frock over white shalwar lost and scared in the middle of the crowd, dramatic light, 1960s Pakistan",
-    "a tiny 6-year-old Pakistani girl with two short black braids, a faded pink frock over white shalwar crying at the barred window of a moving old train, one small hand reaching out, motion, dusk light"
+    "inside a crowded old train compartment: a tiny 6-year-old Pakistani girl with two short black braids, a faded pink frock over white shalwar kneeling on a wooden seat, crying, both hands on the bars of the window, looking out at a station platform that is moving away, dusk light"
    ]
   },
   {
    "text": "ریل چل پڑی۔ سینکڑوں میل دور، ایک نیک عورت نے انہیں پال لیا۔ وہ روز پوچھتیں، بھائی آیا؟ پھر ایک دن، پوچھنا چھوڑ دیا۔",
    "sfx": [],
    "prompts": [
-    "a kind Pakistani village woman fully covered in a brown shawl kneeling and hugging a tiny 6-year-old Pakistani girl with two short black braids, a faded pink frock over white shalwar, in front of a small mud house, soft evening light",
+    "a kind Pakistani village woman fully covered in a brown shawl kneeling and hugging a tiny 6-year-old Pakistani girl with two short black braids, a faded pink frock over white shalwar, the girl wears one red shoe and her other foot is bare, in front of a small mud house, soft evening light",
     "a tiny 6-year-old Pakistani girl with two short black braids, a faded pink frock over white shalwar sitting alone on the doorstep of a small mud house at sunset, looking at an empty road, seen from behind"
    ]
   },
@@ -98,7 +98,7 @@
     ]
    ],
    "prompts": [
-    "close-up of the gap under an old wooden door, an old wrinkled hand pushing one tiny worn red child's sandal through the gap onto a brick floor, light streaming in from under the door",
+    "floor level view inside a dark room: a tightly closed old wooden door, a bright strip of golden light under it, only the fingertips of an old hand reach in through the narrow gap at the bottom and push one tiny worn red leather child's shoe with a strap onto the brick floor",
     "close-up of one single tiny worn red leather child's sandal on a brick floor in a beam of golden light, dark background"
    ]
   },

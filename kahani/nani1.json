@@ -53,7 +53,7 @@
     ]
    ],
    "prompts": [
-    "{ali} running barefoot through a narrow old Pakistani street, worried face, morning light, motion; the expression and the background must be completely different from the reference image",
+    "a 22-year-old Pakistani young man with messy black hair and light stubble in a dark blue shalwar kameez sprinting barefoot at full speed towards the viewer through a narrow old Pakistani street, leaning forward, arms pumping, hair and clothes flying, panicked worried face, dust, morning light",
     "{nani} sitting relaxed on a charpai, peeling an orange, a small basket of oranges beside her, completely calm, in the sunny brick courtyard of a small old Pakistani house with potted plants and a wooden charpai; the expression and the background must be completely different from the reference image"
    ]
   },
@@ -67,7 +67,7 @@
    "sfx": [],
    "prompts": [
     "{bare} and {khala} rushing in together through an open courtyard door, crying with worry, in the sunny brick courtyard of a small old Pakistani house with potted plants and a wooden charpai; the expression and the background must be completely different from the reference image",
-    "{chote} crying loudly in a funny way, standing next to a confused Pakistani policeman in a plain olive-green uniform with a moustache, in the sunny brick courtyard of a small old Pakistani house with potted plants and a wooden charpai; the expression and the background must be completely different from the reference image"
+    "a chubby 38-year-old Pakistani man with curly black hair, clean shaven, in a mustard yellow shalwar kameez, sobbing with big tears, mouth corners turned down, wiping his eyes with a handkerchief; behind him a thin tall confused Pakistani policeman with a big moustache in a plain olive-green uniform scratches his head, in the sunny brick courtyard of a small old Pakistani house with potted plants and a wooden charpai"
    ]
   },
   {
@@ -97,13 +97,13 @@
      0.5
     ]
    ],
-   "prompt": "close-up of the face of {karim}, eyes full of tears, a small trembling smile, golden evening light; the expression and the background must be completely different from the reference image"
+   "prompt": "extreme close-up portrait of a thin 70-year-old Pakistani man with a short white beard, deeply lined sun-browned face and a small red turban, plain red cotton kurta, tears running down his cheeks, lips pressed in a trembling hopeful smile, golden evening light"
   },
   {
    "text": "نانی کے ہاتھ سے پلیٹ گر گئی۔ یہ بات سننے میں، انہیں ساٹھ سال لگے تھے۔ پارٹ ٹو کے لیے، کمنٹ میں لکھیں، جلیبی۔",
    "sfx": [],
    "prompts": [
-    "a broken white plate and orange slices scattered on a brick floor beside an old woman's feet in simple sandals, golden evening light, dramatic low angle",
+    "still life, no people: a broken white plate in pieces and orange slices scattered on a red brick floor, golden evening light, dramatic low angle, long shadows",
     "close-up of the shocked face of {nani}, wide wet eyes, one hand over her mouth, in the brick courtyard of a small old Pakistani house, golden evening light; the expression and the background must be completely different from the reference image"
    ]
   },
