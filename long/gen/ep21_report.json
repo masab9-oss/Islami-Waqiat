@@ -1,833 +1,681 @@
 {
  "ep": "21",
  "test": false,
- "made": 60,
- "checks": 121,
+ "made": 55,
+ "checks": 129,
  "placed": [
-  4,
-  6,
-  17,
-  28,
-  43,
-  48,
-  49,
-  54,
-  60,
-  61,
-  66,
-  70,
-  78,
-  85,
-  87,
-  93
+  1,
+  2,
+  3,
+  7,
+  8,
+  9,
+  11,
+  13,
+  14,
+  15,
+  23,
+  24,
+  27,
+  29,
+  30,
+  31,
+  35,
+  36,
+  39,
+  42,
+  44,
+  45,
+  65,
+  69,
+  73,
+  79,
+  80,
+  81,
+  83,
+  88
  ],
  "failed": [
-  1,
-  2,
-  3,
-  7,
-  8,
-  9,
   10,
-  11,
-  13,
-  14,
-  15,
   20,
   22,
-  23,
-  24,
   25,
-  27,
-  29,
-  30,
-  31,
-  35,
-  36,
-  39,
-  42,
-  44,
-  45,
   46,
   57,
   62,
-  65,
-  69,
-  73,
-  76,
-  79,
-  80,
-  81,
-  83,
-  88
+  76
  ],
  "still_missing": [
-  1,
-  2,
-  3,
-  7,
-  8,
-  9,
   10,
-  11,
-  13,
-  14,
-  15,
   20,
   22,
-  23,
-  24,
   25,
-  27,
-  29,
-  30,
-  31,
-  35,
-  36,
-  39,
-  42,
-  44,
-  45,
   46,
   57,
   62,
-  65,
-  69,
-  73,
-  76,
-  79,
-  80,
-  81,
-  83,
-  88
+  76
  ],
  "report": {
   "1": {
-   "placed": false,
+   "placed": true,
    "tries": [
-    "no picture made (free limit?)"
-   ]
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a group of people in robes gathered around a glowing hut",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: figure_in_light"
+     ],
+     "pass": false
+    },
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in robes looking at a lit hut in desert",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked D, right D (Matches all key elements: night, desert, shelter, light, sle)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep21/b01.jpg"
   },
   "2": {
-   "placed": false,
+   "placed": true,
    "tries": [
-    "no picture made (free limit?)"
-   ]
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "three robed figures under palm trees at night",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (Shows shelter, light, cloak, stars.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep21/b02.jpg"
   },
   "3": {
-   "placed": false,
-   "tries": [
-    "no picture made (free limit?)"
-   ]
-  },
-  "4": {
    "placed": true,
    "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "An ancient desert settlement with mudbrick houses and tents lit by fire.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a person in brown robe under trees looking at light",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked D, right D (Shows a dawn desert valley with a small camp and a huge camp)",
+      "3 blind: picked A, right A (matches all details)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
      "pass": true
     }
    ],
-   "file": "library/gen/ep21/b04.jpg"
-  },
-  "6": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A man in traditional clothing looks at others walking past.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked A, right A (The image depicts a person holding a walking stick at a mud-)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep21/b06.jpg"
+   "file": "library/gen/ep21/b03.jpg"
   },
   "7": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Two cloaked figures sitting in a bare mud-brick room next to a small oil lamp.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a person sitting in a dimly lit room with a candle",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked B, right B (Shows a man sitting in a dim room beside a sleeping mat, a c)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+      "3 blind: picked D, right D (matches the scene, characters, and mood)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Two figures indoors, one seated watching another lying down sleeping.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face,white_robed"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep21/b07.jpg"
   },
   "8": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A procession of hooded figures walking through a desert oasis.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in robes walking near a pool and buildings",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: face,hair"
+      "2 adab: ok",
+      "3 blind: picked C, right C (Boys walking away from the oasis, men leaving into the deser)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "wrapped figures with glowing eyes walking through a desert village",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face"
-     ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep21/b08.jpg"
   },
   "9": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A figure on a camel looks towards men in ancient village.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a group of people sitting around a fire in a desert village",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: face"
+      "2 adab: ok",
+      "3 blind: picked A, right C (Matches the scene and description.)"
      ],
      "pass": false
     },
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A man in a dark cloak beside a camel, with men in robes nearby.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a man sitting next to a camel in a desert scene",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: face,white_robed"
+      "2 adab: ok",
+      "3 blind: picked B, right B (matches the scene and description.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep21/b09.jpg"
   },
   "10": {
    "placed": false,
    "tries": [
-    "no picture made (free limit?)"
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people walking in desert with camel and light beam",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: figure_in_light"
+     ],
+     "pass": false
+    },
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in robes walking in desert with light beam",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: figure_in_light"
+     ],
+     "pass": false
+    }
    ]
   },
   "11": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Group of hooded people running forward in a dusty landscape.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face,white_robed"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A shouting central figure surrounded by glowing-eyed running warriors.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face,hair"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "13": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A veiled figure sitting on the ground outside mud brick buildings.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: white_robed"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A veiled man sitting near a torch in a desert village.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "14": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Two men standing in an ancient desert street with a camel.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face,figure_in_light"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Two men in traditional desert clothing standing with a camel",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "15": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A veiled man with a camel near a well outdoors.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (Man crouching near a well with a camel behind him.)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A person kneeling near a well in a desert settlement.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "17": {
    "placed": true,
    "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A camel rider and men in traditional desert garb standing nearby.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a man in brown robe addressing a crowd in a desert village",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked C, right C (Shows a camel rider facing a group of armed, cloaked men in )",
+      "3 blind: picked B, right B (crowd, lane, shouting, camel saddle, mountains)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
      "pass": true
     }
    ],
-   "file": "library/gen/ep21/b17.jpg"
+   "file": "library/gen/ep21/b11.jpg"
+  },
+  "13": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a person sitting on a bench in a courtyard",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (matches setting, mood, and details.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep21/b13.jpg"
+  },
+  "14": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "Two people in robes pet a camel in a desert street",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (matches scene, characters, and camel.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep21/b14.jpg"
+  },
+  "15": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a person in desert with camel and well",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (matches the scene and details.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep21/b15.jpg"
   },
   "20": {
    "placed": false,
    "tries": [
-    "no picture made (free limit?)"
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in robes sitting in desert looking at light",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: figure_in_light"
+     ],
+     "pass": false
+    },
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in robes sitting in desert with light shining",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: figure_in_light"
+     ],
+     "pass": false
+    }
    ]
   },
   "22": {
    "placed": false,
    "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A central robed figure addressing a group of seated men.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a man in dark robes speaking to a group of people in a courtyard",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: white_robed"
+      "2 adab: forbidden: face"
      ],
      "pass": false
     },
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A central veiled figure standing surrounded by seated people in a village.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a man in dark robes speaking to four others in a courtyard",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: white_robed"
+      "2 adab: forbidden: face"
      ],
      "pass": false
     }
    ]
   },
   "23": {
-   "placed": false,
+   "placed": true,
    "tries": [
-    "no picture made (free limit?)"
-   ]
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "three robed figures looking at a bright light",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (matches the scene with light, desert, calm atmosphere)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep21/b23.jpg"
   },
   "24": {
-   "placed": false,
+   "placed": true,
    "tries": [
-    "no picture made (free limit?)"
-   ]
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a group of people in robes standing in a desert",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked D, right D (Men in cloaks, circle, light, seen from behind.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep21/b24.jpg"
   },
   "25": {
    "placed": false,
    "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A crowd of people with covered faces raising hands towards a leader.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a man in brown robe talking to a group of people in robes",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: white_robed"
+      "2 adab: forbidden: face"
      ],
      "pass": false
     },
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A veiled figure raising hand in front of a crowd.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a man in brown robe talking to people sitting around fires",
      "steps": [
       "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (A dignified man in a cloak is standing with one hand raised,)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+      "2 adab: forbidden: face"
      ],
      "pass": false
     }
    ]
   },
   "27": {
-   "placed": false,
-   "tries": [
-    "no picture made (free limit?)"
-   ]
-  },
-  "28": {
    "placed": true,
    "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Group of people walking in a desert near a well.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in robes with camels in a cave",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked B, right B (Three cloaked men leading two children away from a stone wel)",
+      "3 blind: picked D, right D (Men, camels, cave, light.)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
      "pass": true
     }
    ],
-   "file": "library/gen/ep21/b28.jpg"
+   "file": "library/gen/ep21/b27.jpg"
   },
   "29": {
-   "placed": false,
-   "tries": [
-    "no picture made (free limit?)"
-   ]
-  },
-  "30": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "An ancient desert town illuminated by fires at night.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked D, right D (Distant view of glowing campfires in a desert valley at nigh)",
-      "4 second: {\"shows\": false, \"face\": false, \"wrong\": true}"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A wide desert landscape showing a settlement of mud houses at night.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked B, right B (The image shows a distant view across a dark desert landscap)",
-      "4 second: {\"shows\": false, \"face\": false, \"wrong\": true}"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "31": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "men in traditional robes and turbans near ancient desert wells",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked A, right A (The image shows a man pointing toward stone wells with camel)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Figures in desert village with camels near stone wells.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (The image shows a cloaked man pointing toward stone wells in)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "35": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A person in robes and turban with a sword holding camels",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: white_robed"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Men in desert attire with glowing eyes traveling on camels.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: white_robed"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "36": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A leader holding a white flag before an army outdoors.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face,white_robed"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A group of cloaked figures holding a white banner outdoors.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: white_robed"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "39": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A horseman riding through a crowded desert village street.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: white_robed"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A horseman in white robes arriving at a desert village gathering.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: white_robed"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "42": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Several robed figures with covered faces and turbans standing outdoors.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "several men with glowing eyes in a desert village setting",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: face"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "43": {
    "placed": true,
    "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Two cloaked warriors in a desert village with a well.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in robes looking at a glowing light in desert",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: figure_in_light"
+     ],
+     "pass": false
+    },
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in robes looking at smoke or light in desert",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked A, right A (Warrior with shield standing near a stone well and water bas)",
+      "3 blind: picked A, right A (matches all elements in the image)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
      "pass": true
     }
    ],
-   "file": "library/gen/ep21/b43.jpg"
+   "file": "library/gen/ep21/b29.jpg"
+  },
+  "30": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a desert village at night with mountains in the background",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (Night scene with campfires and mountains.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep21/b30.jpg"
+  },
+  "31": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in traditional clothing in a desert village scene",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (matches the scene and details)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep21/b31.jpg"
+  },
+  "35": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a person in dark robes standing with a camel at night",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (matches all elements in the image)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep21/b35.jpg"
+  },
+  "36": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a man with a flag leading a group of robed people in a desert town",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: hair"
+     ],
+     "pass": false
+    },
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a group of people in robes following a flag bearer in desert",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (Matches the scene and details.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep21/b36.jpg"
+  },
+  "39": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a desert camp with tents and people in robes",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (Matches the scene with a rider, tents, and cloaked men.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep21/b39.jpg"
+  },
+  "42": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "An illustration of people in robes in a desert courtyard",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (Two men in cloaks facing each other, others watching with to)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep21/b42.jpg"
   },
   "44": {
-   "placed": false,
+   "placed": true,
    "tries": [
-    "no picture made (free limit?)"
-   ]
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a group of people in robes standing in a line",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (matches all elements in the image)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep21/b44.jpg"
   },
   "45": {
-   "placed": false,
+   "placed": true,
    "tries": [
-    "no picture made (free limit?)"
-   ]
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a group of people in robes standing in a desert",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: figure_in_light"
+     ],
+     "pass": false
+    },
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a group of people in robes standing in the desert",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (Row of soldiers, man stepping back, white light.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep21/b45.jpg"
   },
   "46": {
    "placed": false,
    "tries": [
-    "no picture made (free limit?)"
-   ]
-  },
-  "48": {
-   "placed": true,
-   "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Desert village with mudbrick houses at sunrise or sunset.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a group of men in robes and headscarves standing in a room",
      "steps": [
       "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked D, right D (Golden sunrise over a desert settlement with no people.)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep21/b48.jpg"
-  },
-  "49": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A person holding dates in front of a crowd with glowing eyes.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked B, right B (Man holding dates in front of soldiers)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+      "2 adab: forbidden: face"
      ],
      "pass": false
     },
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A veiled man offering dates with a group of people behind.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "people in robes looking at a bright light",
      "steps": [
       "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked B, right B (Man holding dates in open palm, row of soldiers, sunrise, se)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+      "2 adab: forbidden: figure_in_light"
      ],
-     "pass": true
+     "pass": false
     }
-   ],
-   "file": "library/gen/ep21/b49.jpg"
-  },
-  "54": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Three robed figures walking together across a desert landscape.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (The image shows two cloaked figures carrying a wounded compa)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep21/b54.jpg"
+   ]
   },
   "57": {
    "placed": false,
    "tries": [
-    "no picture made (free limit?)"
-   ]
-  },
-  "60": {
-   "placed": true,
-   "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A massive army of warriors with covered faces and shields marching.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a group of people in desert robes standing in line",
      "steps": [
       "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (Two armies clashing in a desert valley with shields and dust)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep21/b60.jpg"
-  },
-  "61": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Three figures in traditional garb walking through a desert village.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked B, right B (One grown man in a cloak flanked by two smaller figures in c)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+      "2 adab: forbidden: figure_in_light"
      ],
      "pass": false
     },
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Three figures in desert garments and head coverings walking through town.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": null,
      "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked A, right A (Shows three cloaked figures from behind in a desert setting )",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+      "1 file: copy of beat 24's picture"
      ],
-     "pass": true
+     "pass": false
     }
-   ],
-   "file": "library/gen/ep21/b61.jpg"
+   ]
   },
   "62": {
    "placed": false,
    "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Two figures with glowing eyes whispering in a desert settlement.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a man and boy in robes in a desert town",
      "steps": [
       "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (A young cloaked person whispering to a tall man with a battl)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
+      "2 adab: forbidden: hair"
      ],
      "pass": false
     },
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Two cloaked men whispering in an ancient desert town street.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "two men in ancient robes facing each other in a desert town",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: face"
+      "2 adab: forbidden: face,hair"
      ],
      "pass": false
     }
    ]
   },
   "65": {
-   "placed": false,
-   "tries": [
-    "no picture made (free limit?)"
-   ]
-  },
-  "66": {
    "placed": true,
    "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A warrior with covered face holding a sword in desert town.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "two robed figures in desert landscape with smoke and rubble",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked C, right C (Warrior with cloaked arm, sword, seen from behind.)",
+      "3 blind: picked D, right D (Battlefield, cloaks, swords, white light.)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
      "pass": true
     }
    ],
-   "file": "library/gen/ep21/b66.jpg"
+   "file": "library/gen/ep21/b65.jpg"
   },
   "69": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Three figures in traditional desert garments looking over a town.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked A, right C (Three warriors in cloaks and headwraps seen from behind in a)"
-     ],
-     "pass": false
-    },
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Three figures in desert robes seen from behind in an arid settlement.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked A, right A (Three men in cloaks seen from behind walking away from a dus)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": true}"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "70": {
    "placed": true,
    "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Two robed figures facing each other in ancient village street.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "three people in robes walking away in desert landscape",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked A, right A (Man pointing at another man outdoors in a dusty dusty desert)",
+      "3 blind: picked C, right C (People walking away from a battlefield.)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
      "pass": true
     }
    ],
-   "file": "library/gen/ep21/b70.jpg"
+   "file": "library/gen/ep21/b69.jpg"
   },
   "73": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A person in dark robes standing outside an adobe house.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a person in dark robes standing in a doorway of a desert building",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: face"
@@ -835,173 +683,152 @@
      "pass": false
     },
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A veiled person standing in front of a mudbrick building.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a person in black robes standing in an archway in a desert village",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: face"
+      "2 adab: ok",
+      "3 blind: picked B, right B (Cloaked figure, mud-brick house, evening, solitary.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep21/b73.jpg"
   },
   "76": {
    "placed": false,
    "tries": [
-    "no picture made (free limit?)"
-   ]
-  },
-  "78": {
-   "placed": true,
-   "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Two cloaked men with covered faces in a desert town.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a person in dark robes standing in a stone room",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: face"
+      "2 adab: forbidden: light_missing_or_human_shaped"
      ],
      "pass": false
     },
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Two men in traditional desert clothing sharing bread outdoors.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a person in brown robe standing before a glowing stone structure",
      "steps": [
       "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked A, right A (The image clearly shows a man handing bread to a seated capt)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+      "2 adab: forbidden: figure_in_light"
      ],
-     "pass": true
+     "pass": false
     }
-   ],
-   "file": "library/gen/ep21/b78.jpg"
+   ]
   },
   "79": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Three veiled figures with glowing eyes in a desert village.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a man and woman standing over a kneeling figure in a desert village",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked C, right C (Man pointing at a captive with tied hands in a desert camp.)",
-      "4 second: checker gave no answer"
+      "3 blind: picked D, right D (The image shows an evening desert camp with a captive and tw)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
-    },
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep21/b79.jpg"
+  },
+  "80": {
+   "placed": true,
+   "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Three men in traditional desert clothing with head coverings and turbans.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "men in robes sitting by a campfire at night",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: face"
      ],
      "pass": false
+    },
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "two people sitting by a campfire in the desert",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (The image shows a night scene with a tent, a dying fire, and)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
     }
-   ]
-  },
-  "80": {
-   "placed": false,
-   "tries": [
-    "no picture made (free limit?)"
-   ]
+   ],
+   "file": "library/gen/ep21/b80.jpg"
   },
   "81": {
-   "placed": false,
+   "placed": true,
    "tries": [
-    "no picture made (free limit?)"
-   ]
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "two men in robes sitting in a tent",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked A, right A (matches all elements in the image)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep21/b81.jpg"
   },
   "83": {
-   "placed": false,
-   "tries": [
-    "no picture made (free limit?)"
-   ]
-  },
-  "85": {
    "placed": true,
    "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Ancient desert village with mud houses and writing tools",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": null,
      "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: text"
+      "1 file: copy of beat 27's picture"
      ],
      "pass": false
     },
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "Palm frond, bone, pot and pen on desert village background.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "three robed figures in a tent with rosary",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked D, right D (Shows a palm-leaf stalk, a bone, inkpot, and reed pen on a p)",
+      "3 blind: picked A, right A (Light, cloth, beads, tent, mood)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
      "pass": true
     }
    ],
-   "file": "library/gen/ep21/b85.jpg"
-  },
-  "87": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A desert landscape at sunset featuring a palm tree and stone structure.",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked D, right D (The image clearly shows a single palm tree, a grave, and a s)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep21/b87.jpg"
+   "file": "library/gen/ep21/b83.jpg"
   },
   "88": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A robed figure addresses a gathering of people with glowing eyes.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a man in brown robe stands before seated crowd near Kaaba",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: white_robed"
+      "2 adab: forbidden: hair"
      ],
      "pass": false
     },
     {
-     "model": "agnes-image-2.5-flash",
-     "seen": "A person in light robes standing before seated people with glowing faces",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: white_robed"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "93": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "agnes-image-2.5-flash",
-     "seen": "An oil lamp and bread on a mat before desert mudbrick houses.",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "Prophet teaching near Kaaba, people in robes sitting",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked B, right B (The image shows a clay lamp burning on a palm mat alongside )",
+      "3 blind: picked D, right D (Kaaba and seated men in cloaks)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
      "pass": true
     }
    ],
-   "file": "library/gen/ep21/b93.jpg"
+   "file": "library/gen/ep21/b88.jpg"
   }
  }
 }
