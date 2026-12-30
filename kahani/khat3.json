@@ -19,7 +19,7 @@
    "sfx": [],
    "prompts": [
     "{hamid} walking alone on an empty old street at dusk with a small cloth bag in his hand, seen from the front, tired gentle face, long shadows; the expression, pose and background must be completely different from the reference image",
-    "still life, no people: a small framed photograph of a woman in a maroon shawl on a wooden table beside an old brown leather diary, warm lamp light"
+    "a small wooden photo frame standing on a wooden table beside an old brown leather diary, warm lamp light, dark room; the framed photograph shows {ammi} smiling; nobody else in the room; the expression, pose and background must be completely different from the reference image"
    ]
   },
   {
@@ -33,7 +33,7 @@
   {
    "text": "سارہ بولی، علی بھائی، یہ بچی کون ہے؟ علی نے کہا، مجھے تو نہیں معلوم۔",
    "sfx": [],
-   "prompt": "close-up of {sara} holding up an old photograph seen from the back, puzzled, looking at {ali} who shakes his head, in the modest family living room, old brown sofa, turquoise wall, warm lamp light, evening; the expression, pose and background must be completely different from the reference image"
+   "prompt": "{sara} with a puzzled raised eyebrow turning to {ali}, who shrugs with both palms up and shakes his head, an open old box on the floor, nothing in their hands, in the modest family living room, old brown sofa, turquoise wall, warm lamp light, evening; the expression, pose and background must be completely different from the reference image"
   },
   {
    "text": "پھر ڈائری میں لکھا ملا، تمہاری ماں چاہتی تھی، کہ ہماری بیٹی، کبھی خود کو اکیلا محسوس نہ کرے۔",
@@ -65,7 +65,7 @@
    "text": "علی نے اپنی ماں کی تصویر دکھائی۔ مریم دیکھتے ہی رونے لگی۔ بولی، آپ کی والدہ، ہر سال مجھ سے ملنے آتی تھیں۔",
    "sfx": [],
    "prompts": [
-    "close-up of {maryam} holding a small old photograph seen from the back, tears running down her cheeks, in the courtyard of an old brick orphanage building with arches and a big tree, late afternoon light; the expression, pose and background must be completely different from the reference image",
+    "tight close-up of {maryam} crying, tears running down her cheeks, pressing a small card to her chest with both hands so that only its blank white back is visible, in the courtyard of an old brick orphanage building with arches and a big tree, late afternoon light; the expression, pose and background must be completely different from the reference image",
     "a warm memory scene: {ammi} kneeling and giving a small wrapped gift to a happy 6-year-old girl in a yellow frock with two short braids, in the courtyard of an old brick orphanage building with arches and a big tree, late afternoon light; the expression, pose and background must be completely different from the reference image"
    ]
   },
@@ -74,7 +74,7 @@
    "sfx": [],
    "prompts": [
     "{maryam} wiping her tears with the edge of her white dupatta, serious face, in the courtyard of an old brick orphanage building with arches and a big tree, late afternoon light; the expression, pose and background must be completely different from the reference image",
-    "tight close-up of {ali}, worried and stunned, evening light on his face, in the courtyard of an old brick orphanage building with arches and a big tree, late afternoon light; the expression, pose and background must be completely different from the reference image"
+    "extreme close-up of the face of a 36-year-old Pakistani man with short neat black hair, a short trimmed black beard and a light blue office shirt, stunned, wide eyes, mouth slightly open, raised eyebrows, orange evening light on one side of his face, in the courtyard of an old brick orphanage building with arches and a big tree, late afternoon light"
    ]
   },
   {

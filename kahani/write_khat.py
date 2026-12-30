@@ -98,12 +98,12 @@ w("khat2", "Abu ka aakhri khat (Qist 2)", [
 w("khat3", "Abu ka aakhri khat (Qist 3)", [
  s("ماں کے مرنے کے بعد، باپ نے ایک وعدہ نبھایا۔ مگر اس وعدے کی قیمت، وہ اکیلے ادا کرتے رہے!",
    "{hamid} walking alone on an empty old street at dusk with a small cloth bag in his hand, seen from the front, tired gentle face, long shadows",
-   N + "a small framed photograph of a woman in a maroon shawl on a wooden table beside an old brown leather diary, warm lamp light"),
+   "a small wooden photo frame standing on a wooden table beside an old brown leather diary, warm lamp light, dark room; the framed photograph shows {ammi} smiling; nobody else in the room"),
  s("علی اور سارہ پرانی تصویریں دیکھ رہے تھے۔ ایک تصویر میں، ان کی ماں کی گود میں، ایک ننھی سی بچی تھی۔",
    "{ali} and {sara} sitting on the floor beside an old open box, looking at old photographs together, " + L,
    "an old faded photograph with white border lying on a wooden table; in the photograph {ammi} smiles and holds a little toddler girl in a yellow frock in her arms"),
  s("سارہ بولی، علی بھائی، یہ بچی کون ہے؟ علی نے کہا، مجھے تو نہیں معلوم۔",
-   "close-up of {sara} holding up an old photograph seen from the back, puzzled, looking at {ali} who shakes his head, " + L),
+   "{sara} with a puzzled raised eyebrow turning to {ali}, who shrugs with both palms up and shakes his head, an open old box on the floor, nothing in their hands, " + L),
  s("پھر ڈائری میں لکھا ملا، تمہاری ماں چاہتی تھی، کہ ہماری بیٹی، کبھی خود کو اکیلا محسوس نہ کرے۔",
    "{ali} reading an open brown leather diary with blurred unreadable pages by lamp light, frowning with surprise, " + L, f=[]),
  s("سارہ حیران رہ گئی۔ لیکن ہم تو، دو ہی بہن بھائی ہیں!",
@@ -115,11 +115,11 @@ w("khat3", "Abu ka aakhri khat (Qist 3)", [
    "{ali} standing and talking to {maryam} at a respectful distance, " + O,
    "close-up of {maryam}, curious and a little shy, " + O),
  s("علی نے اپنی ماں کی تصویر دکھائی۔ مریم دیکھتے ہی رونے لگی۔ بولی، آپ کی والدہ، ہر سال مجھ سے ملنے آتی تھیں۔",
-   "close-up of {maryam} holding a small old photograph seen from the back, tears running down her cheeks, " + O,
+   "tight close-up of {maryam} crying, tears running down her cheeks, pressing a small card to her chest with both hands so that only its blank white back is visible, " + O,
    "a warm memory scene: {ammi} kneeling and giving a small wrapped gift to a happy 6-year-old girl in a yellow frock with two short braids, " + O),
  s("پھر آنسو پونچھ کر کہا۔ لیکن آپ کے والد نے، مجھے ایک بات بتائی تھی۔ جو شاید، آپ کو کبھی معلوم نہیں ہونی چاہیے تھی!",
    "{maryam} wiping her tears with the edge of her white dupatta, serious face, " + O,
-   "tight close-up of {ali}, worried and stunned, evening light on his face, " + O),
+   "extreme close-up of the face of a 36-year-old Pakistani man with short neat black hair, a short trimmed black beard and a light blue office shirt, stunned, wide eyes, mouth slightly open, raised eyebrows, orange evening light on one side of his face, " + O),
  s(NEXT, N + "one folded old cream paper letter lying on an old wooden bench under a big tree at dusk, cool blue light, one dry leaf beside it, deep shadows, mysterious"),
 ], True, V0 + "The sister is astonished, the young woman is shy and then tearful. Quiet suspense in the last two lines. Short natural pauses.")
 w("khat4", "Abu ka aakhri khat (Qist 4)", [
