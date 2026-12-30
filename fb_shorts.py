@@ -14,8 +14,9 @@ NASHEED = {"1589723437550167", "1598469720011874"}      # Us Din, Dimag Lagao: n
 ts = lambda x: int(dt.datetime.fromisoformat(x.replace("Z", "+00:00")).timestamp())
 mode, only = sys.argv[1], sys.argv[2:]
 acc = dup_guard._proxy("facebook", G + "me/accounts?fields=id,name,access_token&limit=100")
-acc = acc if isinstance(acc, list) else (acc or {}).get("data", [])
-tok = {a["id"]: a["access_token"] for a in acc}
+raw, acc = acc, acc if isinstance(acc, list) else (acc or {}).get("data", [])
+tok = {a["id"]: a["access_token"] for a in acc if a.get("access_token")}
+print("pages:", [(a["id"], a.get("name")) for a in acc] or ("none", (raw.get("error") or list(raw)) if isinstance(raw, dict) else type(raw).__name__), flush=True)
 plan = json.load(open("fb_shorts.json", encoding="utf-8"))
 F = "published,scheduled_publish_time,description,length,status"
 get = lambda i, p: requests.get(G + i, params={"access_token": tok[p], "fields": F}, timeout=60).json()
