@@ -122,7 +122,9 @@ const FAR = (body: string) => (body === 'blackhole' ? 2.3 : body === 'saturn' ? 
 
 /** One 3D shot. kind: zoom = fly in, spin = orbit around, anything else = slow drift. */
 export const Shot3D: React.FC<{body: string; kind: string; d: number; seed: number; full?: boolean}> = ({body, kind, d, seed, full}) => {
-  const f = useCurrentFrame();
+  const f0 = useCurrentFrame();
+  // the loop end plays the opening shot backwards, so the very last frame is the very first frame
+  const f = kind === 'hookend' ? Math.max(0, d - 1 - f0) : f0;
   const pr = f / Math.max(1, d), t = f / 30;
   let cam: [number, number, number] = [0, 0, 9];
   // full screen (28 Dec): the camera ends close enough that the body fills the frame

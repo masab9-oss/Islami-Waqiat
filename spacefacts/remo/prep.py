@@ -336,6 +336,9 @@ def main():
         sh = {"s": round(s * FPS), "d": max(1, round(d * FPS)), "k": k}
         if k in ("hook", "hookend"):
             sh.update(img=imgs[a[0]][0], lines=a[1])
+            # 30 Dec Masab card: question opening on the strongest whole-planet 3D shot (5-video test)
+            if edit.get("hook3d") and a[0] in HAS_3D and not os.environ.get("NO_3D"):
+                sh["td"] = a[0]
         elif k == "q":   # same picture as the first frame, so the end runs into the start again
             sh.update(img=imgs[a[0]][0], lines=a[1])
         elif k == "chat" and edit.get("punch"):

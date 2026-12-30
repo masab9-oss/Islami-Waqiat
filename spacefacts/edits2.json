@@ -3048,8 +3048,8 @@
   "source": "https://science.nasa.gov/universe/stars/",
   "hook": [
    "STARLIGHT:",
-   "{1,000 YEARS}",
-   "OLD"
+   "{1,000 YEARS} OLD?",
+   "IS THE STAR STILL THERE?"
   ],
   "chat": [
    [
@@ -3084,7 +3084,9 @@
   "q": [
    "IS THAT STAR",
    "STILL {THERE}?"
-  ]
+  ],
+  "hook3d": true,
+  "hook_test": "2026-12-30 Masab card: question opening, test on 5 videos"
  },
  {
   "n": 312,
@@ -3104,8 +3106,8 @@
   "source": "https://science.nasa.gov/sun/facts/",
   "hook": [
    "THE SUN:",
-   "{100X}",
-   "BIGGER ONE DAY"
+   "{100X} BIGGER?",
+   "WHAT HAPPENS TO EARTH?"
   ],
   "chat": [
    [
@@ -3140,7 +3142,9 @@
   "q": [
    "WILL EARTH",
    "{SURVIVE}?"
-  ]
+  ],
+  "hook3d": true,
+  "hook_test": "2026-12-30 Masab card: question opening, test on 5 videos"
  },
  {
   "n": 313,
@@ -3160,8 +3164,8 @@
   "source": "https://science.nasa.gov/universe/stars/types/",
   "hook": [
    "MAGNETAR:",
-   "{1,000 KM}",
-   "= DEAD"
+   "{1,000 KM} = DEAD?",
+   "HOW IS THAT POSSIBLE?"
   ],
   "chat": [
    [
@@ -3196,7 +3200,9 @@
   "q": [
    "WOULD YOU GO",
    "{CLOSER}?"
-  ]
+  ],
+  "hook3d": true,
+  "hook_test": "2026-12-30 Masab card: question opening, test on 5 videos"
  },
  {
   "n": 314,
@@ -3216,8 +3222,8 @@
   "source": "https://science.nasa.gov/universe/black-holes/",
   "hook": [
    "BLACK HOLE:",
-   "{4 MILLION}",
-   "SUNS"
+   "{4 MILLION} SUNS?",
+   "IN OUR OWN GALAXY?"
   ],
   "chat": [
    [
@@ -3252,7 +3258,9 @@
   "q": [
    "ARE WE",
    "{SAFE}?"
-  ]
+  ],
+  "hook3d": true,
+  "hook_test": "2026-12-30 Masab card: question opening, test on 5 videos"
  },
  {
   "n": 315,
@@ -3272,8 +3280,8 @@
   "source": "https://science.nasa.gov/neptune/facts/",
   "hook": [
    "NEPTUNE:",
-   "{7,000 KM} DEEP",
-   "DIAMOND RAIN?"
+   "IT RAINS {DIAMONDS}?",
+   "4.5 BILLION KM AWAY?"
   ],
   "chat": [
    [
@@ -3308,7 +3316,9 @@
   "q": [
    "WOULD YOU GO",
    "DIAMOND {HUNTING}?"
-  ]
+  ],
+  "hook3d": true,
+  "hook_test": "2026-12-30 Masab card: question opening, test on 5 videos"
  },
  {
   "n": 316,
