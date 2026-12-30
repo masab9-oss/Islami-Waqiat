@@ -1,0 +1,19 @@
+{
+ "title": "profile",
+ "look": "modern hand-drawn anime style emblem illustration, clean dark ink outlines, cel shading, very simple bold shapes readable at tiny size, warm golden glow against a deep teal night background, subject large and exactly centered in the middle of the picture with empty plain teal space above and below, no people, no text, no letters, no watermark",
+ "cast": {},
+ "shots": [
+  {
+   "text": "-",
+   "prompt": "a cosy little brick house with a glowing golden arched window and door rising out of a big open storybook, warm light spilling over the pages"
+  },
+  {
+   "text": "-",
+   "prompt": "one big open storybook whose two pages lift up to form the roof of a tiny house, one glowing golden heart-shaped window in the middle"
+  },
+  {
+   "text": "-",
+   "prompt": "a small old Pakistani haveli house with an arched wooden door and one glowing window standing on top of an open old book, a thin crescent of golden sparkles around it"
+  }
+ ]
+}
