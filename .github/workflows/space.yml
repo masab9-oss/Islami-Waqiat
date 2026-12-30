@@ -9,6 +9,9 @@ on:
       now:
         description: "1 = missed slot: publish right away (no schedule)"
         default: ""
+      one:
+        description: "1 = build exactly ONE reel even while upload is off (30 Dec Masab: one reel at a time, Claude checks views first)"
+        default: ""
   schedule:   # 17 Dec Masab: Shorts pehle se bana kar schedule; har run max 1 Short, sirf jab 2 din ka buffer poora na ho
     - cron: "47 2 * * *"
     - cron: "47 8 * * *"
@@ -35,7 +38,7 @@ jobs:
       - name: Channel ready? (scheduled runs wait until channel.json upload is true)
         id: gate
         run: |
-          if [ -z "${{ inputs.n }}" ] && ! python3 -c "import json,sys;sys.exit(0 if json.load(open('spacefacts/channel.json')).get('upload') else 1)"; then
+          if [ -z "${{ inputs.n }}" ] && [ "${{ inputs.one }}" != "1" ] && ! python3 -c "import json,sys;sys.exit(0 if json.load(open('spacefacts/channel.json')).get('upload') else 1)"; then
             echo "skip=1" >> "$GITHUB_OUTPUT"; echo "channel not ready: skipping"
           fi
           # 17 Dec: every Short goes PRIVATE with publishAt = earliest free slot (next_slot.py --ch space); YouTube publishes it itself
@@ -206,6 +209,8 @@ jobs:
         run: |
           N=$(python3 next_slot.py --ch space --ahead 110)
           echo "next free: $N"
+          [ "${{ inputs.one }}" = "1" ] && { echo "one-reel run: no next build"; exit 0; }
+          python3 -c "import json,sys;sys.exit(0 if json.load(open('spacefacts/channel.json')).get('upload') else 1)" || { echo "upload off: no next build"; exit 0; }
           [ "$N" = "FULL" ] || gh api -X POST "repos/${{ github.repository }}/actions/workflows/space.yml/dispatches" -f ref=main
 
       - name: Tell Telegram if something broke
