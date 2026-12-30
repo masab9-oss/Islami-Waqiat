@@ -1,0 +1,99 @@
+{
+ "title": "Abu ka aakhri khat (Qist 4)",
+ "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical, the same voice and pace from start to end. The young woman's lines are tender, the mother's letter is soft, the son's line breaks with regret, the father's lines are weak and loving. Quiet suspense in the last two lines. Short natural pauses.",
+ "look": "modern hand-drawn anime film still, clean dark ink outlines, cel shading, detailed painterly background, warm golden lamplight, strong rim light, soft shadows, rich colours, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 88,
+ "quiet": true,
+ "cast": {
+  "hamid": "a gentle 68-year-old Pakistani father with neat short white hair, a short white beard, thin round glasses, a cream shalwar kameez and a brown knitted sleeveless vest",
+  "ali": "a 36-year-old Pakistani man with short neat black hair, a short trimmed black beard, a light blue office shirt with rolled-up sleeves and dark grey trousers",
+  "sara": "a 32-year-old Pakistani woman with a kind oval face, a dusty rose dupatta covering her hair and a plain modest long-sleeved dusty rose shalwar kameez",
+  "zain": "a 10-year-old Pakistani boy with messy short black hair, big brown eyes, a navy blue sweater over a white collared shirt and grey trousers",
+  "maryam": "a 20-year-old Pakistani woman with a soft round face, a white dupatta covering her hair and a plain modest long-sleeved pale green shalwar kameez",
+  "ammi": "a 45-year-old Pakistani mother with a warm motherly face, a maroon shawl covering her hair and a plain modest long-sleeved cream shalwar kameez"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "جس باپ کو بچے بوجھ سمجھ رہے تھے، اسی باپ نے ان کے لیے، اپنی سب سے بڑی خوشی چھوڑ دی تھی!",
+   "sfx": [],
+   "prompts": [
+    "{hamid} sitting alone on a wooden bench at dusk, gently smiling to himself with wet eyes, long shadows; the expression, pose and background must be completely different from the reference image",
+    "still life, no people: an old metal savings box, open and empty, on a wooden table beside a folded white cotton cloth, warm lamp light"
+   ]
+  },
+  {
+   "text": "مریم نے بتایا، میں آپ کی ماں کی سگی بیٹی نہیں۔ لیکن انہوں نے مجھے، ہمیشہ اپنی بیٹی سمجھا۔",
+   "sfx": [],
+   "prompt": "{maryam} sitting on a sofa speaking softly, {sara} beside her listening closely, in the modest family living room, old brown sofa, turquoise wall, warm lamp light, evening; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "سارہ نے پوچھا، پھر ہمارے ابو نے تمہارا خیال کیوں رکھا؟ مریم بولی، آپ کی ماں نے آخری دنوں میں، ان سے وعدہ لیا تھا، کہ وہ مجھے کبھی تنہا نہیں چھوڑیں گے۔",
+   "sfx": [],
+   "prompts": [
+    "close-up of {sara} asking a question with confused wet eyes, in the modest family living room, old brown sofa, turquoise wall, warm lamp light, evening; the expression, pose and background must be completely different from the reference image",
+    "a memory scene: {ammi} resting against pillows in bed, weak gentle smile, talking to {hamid} who sits on a chair beside the bed, warm lamp light, old bedroom; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "پھر اس نے، ماں کا ایک پرانا خط نکالا۔ حامد! میرے بعد بچوں کو یہ احساس مت ہونے دینا، کہ محبت صرف خون کے رشتوں میں ہوتی ہے۔",
+   "sfx": [],
+   "f_words": [
+    "صرف"
+   ],
+   "prompts": [
+    "close-up of {maryam} opening an old yellowed letter with blurred unreadable lines, in the modest family living room, old brown sofa, turquoise wall, warm lamp light, evening; the expression, pose and background must be completely different from the reference image",
+    "a memory scene: {ammi} writing a letter by lamp light at a small table, tender face, night; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "اور اسی کے ساتھ تھا، ابو کے خط کا گمشدہ ورق۔ حج کے لیے جوڑے ہوئے سارے پیسے، میں نے مریم کی پڑھائی پر لگا دیے۔",
+   "sfx": [],
+   "prompts": [
+    "{ali} taking a folded cream paper from the hand of {maryam}, both serious, in the modest family living room, old brown sofa, turquoise wall, warm lamp light, evening; the expression, pose and background must be completely different from the reference image",
+    "{hamid} at a desk putting money from an old metal savings box into a blank envelope, soft smile, in his small old bedroom at night, one warm table lamp, dark wooden wardrobe, turquoise wall, moonlight through a lattice window; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "علی کو یاد آیا، اس نے کتنی بار، ابو کی کال نہیں اٹھائی۔",
+   "sfx": [],
+   "prompt": "a memory scene: {hamid} sitting alone in a dark room holding a simple old mobile phone to his ear, waiting hopefully, in his small old bedroom at night, one warm table lamp, dark wooden wardrobe, turquoise wall, moonlight through a lattice window; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "وہ روتے ہوئے بولا، ہم اپنے بچوں کے کل کے پیچھے بھاگتے رہے۔ اور اپنے باپ کا حال پوچھنا، بھول گئے۔",
+   "sfx": [],
+   "prompt": "tight close-up of {ali} crying, head lowered, one hand covering his eyes, in the modest family living room, old brown sofa, turquoise wall, warm lamp light, evening; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "سب اسپتال پہنچے۔ ابو! ہم سب آپ کے پاس ہیں۔ آپ اکیلے نہیں ہیں۔",
+   "sfx": [],
+   "prompt": "{ali} and {sara} sitting close beside a hospital bed, holding the hand of {hamid} who lies under a white blanket, in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "حامد صاحب نے، دھیرے سے آنکھیں کھولیں۔ مجھے خوشی ہے، کہ تم سب مل گئے۔ مگر ایک بات، ابھی باقی ہے۔",
+   "sfx": [],
+   "prompt": "close-up of {hamid} lying in a hospital bed under a white blanket, eyes just opened, weak loving smile, in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "انہوں نے زین کو دیکھا۔ بیٹا، میرے کمرے میں، تمہارے لیے ایک تحفہ رکھا ہے۔",
+   "sfx": [],
+   "f_words": [
+    "تحفہ"
+   ],
+   "prompt": "{zain} leaning close to the hospital bed of {hamid}, who speaks softly to him and touches his cheek, in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "کہانی ابھی ختم نہیں ہوئی۔ اگلی قسط میں، ایک نیا راز کھلے گا!",
+   "sfx": [],
+   "prompt": "still life, no people: a small closed carved wooden box on an old wooden desk in a dark room, cool blue moonlight, a thin warm glow around the edges of its lid, mysterious"
+  }
+ ],
+ "refs": {
+  "hamid": "khat0/p00",
+  "ali": "khat0/p01",
+  "sara": "khat0/p02",
+  "zain": "khat0/p03",
+  "maryam": "khat0/p04",
+  "ammi": "khat0/p05"
+ }
+}

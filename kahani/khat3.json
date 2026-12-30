@@ -1,0 +1,94 @@
+{
+ "title": "Abu ka aakhri khat (Qist 3)",
+ "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical, the same voice and pace from start to end. The sister is astonished, the young woman is shy and then tearful. Quiet suspense in the last two lines. Short natural pauses.",
+ "look": "modern hand-drawn anime film still, clean dark ink outlines, cel shading, detailed painterly background, warm golden lamplight, strong rim light, soft shadows, rich colours, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 88,
+ "quiet": true,
+ "cast": {
+  "hamid": "a gentle 68-year-old Pakistani father with neat short white hair, a short white beard, thin round glasses, a cream shalwar kameez and a brown knitted sleeveless vest",
+  "ali": "a 36-year-old Pakistani man with short neat black hair, a short trimmed black beard, a light blue office shirt with rolled-up sleeves and dark grey trousers",
+  "sara": "a 32-year-old Pakistani woman with a kind oval face, a dusty rose dupatta covering her hair and a plain modest long-sleeved dusty rose shalwar kameez",
+  "zain": "a 10-year-old Pakistani boy with messy short black hair, big brown eyes, a navy blue sweater over a white collared shirt and grey trousers",
+  "maryam": "a 20-year-old Pakistani woman with a soft round face, a white dupatta covering her hair and a plain modest long-sleeved pale green shalwar kameez",
+  "ammi": "a 45-year-old Pakistani mother with a warm motherly face, a maroon shawl covering her hair and a plain modest long-sleeved cream shalwar kameez"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "ماں کے مرنے کے بعد، باپ نے ایک وعدہ نبھایا۔ مگر اس وعدے کی قیمت، وہ اکیلے ادا کرتے رہے!",
+   "sfx": [],
+   "prompts": [
+    "{hamid} walking alone on an empty old street at dusk with a small cloth bag in his hand, seen from the front, tired gentle face, long shadows; the expression, pose and background must be completely different from the reference image",
+    "still life, no people: a small framed photograph of a woman in a maroon shawl on a wooden table beside an old brown leather diary, warm lamp light"
+   ]
+  },
+  {
+   "text": "علی اور سارہ پرانی تصویریں دیکھ رہے تھے۔ ایک تصویر میں، ان کی ماں کی گود میں، ایک ننھی سی بچی تھی۔",
+   "sfx": [],
+   "prompts": [
+    "{ali} and {sara} sitting on the floor beside an old open box, looking at old photographs together, in the modest family living room, old brown sofa, turquoise wall, warm lamp light, evening; the expression, pose and background must be completely different from the reference image",
+    "an old faded photograph with white border lying on a wooden table; in the photograph {ammi} smiles and holds a little toddler girl in a yellow frock in her arms; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "سارہ بولی، علی بھائی، یہ بچی کون ہے؟ علی نے کہا، مجھے تو نہیں معلوم۔",
+   "sfx": [],
+   "prompt": "close-up of {sara} holding up an old photograph seen from the back, puzzled, looking at {ali} who shakes his head, in the modest family living room, old brown sofa, turquoise wall, warm lamp light, evening; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "پھر ڈائری میں لکھا ملا، تمہاری ماں چاہتی تھی، کہ ہماری بیٹی، کبھی خود کو اکیلا محسوس نہ کرے۔",
+   "sfx": [],
+   "prompt": "{ali} reading an open brown leather diary with blurred unreadable pages by lamp light, frowning with surprise, in the modest family living room, old brown sofa, turquoise wall, warm lamp light, evening; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "سارہ حیران رہ گئی۔ لیکن ہم تو، دو ہی بہن بھائی ہیں!",
+   "sfx": [],
+   "prompt": "tight close-up of {sara}, shocked wide eyes, one hand near her mouth, in the modest family living room, old brown sofa, turquoise wall, warm lamp light, evening; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "پرانے کاغذوں میں، علی کو ایک نام ملا۔ مریم۔ اور پتہ تھا، ایک پرانے یتیم خانے کا۔",
+   "sfx": [],
+   "prompts": [
+    "{ali} searching through piles of old papers at a desk at night, holding up one old paper with blurred unreadable lines, lamp light; the expression, pose and background must be completely different from the reference image",
+    "wide shot, no people: an old brick orphanage building with arches, an iron gate and a big tree, golden late afternoon light, no signboard"
+   ]
+  },
+  {
+   "text": "علی اسی وقت وہاں پہنچا۔ ایک نوجوان لڑکی سامنے آئی۔ کیا تم مریم ہو؟ جی، لیکن آپ کون ہیں؟",
+   "sfx": [],
+   "prompts": [
+    "{ali} standing and talking to {maryam} at a respectful distance, in the courtyard of an old brick orphanage building with arches and a big tree, late afternoon light; the expression, pose and background must be completely different from the reference image",
+    "close-up of {maryam}, curious and a little shy, in the courtyard of an old brick orphanage building with arches and a big tree, late afternoon light; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "علی نے اپنی ماں کی تصویر دکھائی۔ مریم دیکھتے ہی رونے لگی۔ بولی، آپ کی والدہ، ہر سال مجھ سے ملنے آتی تھیں۔",
+   "sfx": [],
+   "prompts": [
+    "close-up of {maryam} holding a small old photograph seen from the back, tears running down her cheeks, in the courtyard of an old brick orphanage building with arches and a big tree, late afternoon light; the expression, pose and background must be completely different from the reference image",
+    "a warm memory scene: {ammi} kneeling and giving a small wrapped gift to a happy 6-year-old girl in a yellow frock with two short braids, in the courtyard of an old brick orphanage building with arches and a big tree, late afternoon light; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "پھر آنسو پونچھ کر کہا۔ لیکن آپ کے والد نے، مجھے ایک بات بتائی تھی۔ جو شاید، آپ کو کبھی معلوم نہیں ہونی چاہیے تھی!",
+   "sfx": [],
+   "prompts": [
+    "{maryam} wiping her tears with the edge of her white dupatta, serious face, in the courtyard of an old brick orphanage building with arches and a big tree, late afternoon light; the expression, pose and background must be completely different from the reference image",
+    "tight close-up of {ali}, worried and stunned, evening light on his face, in the courtyard of an old brick orphanage building with arches and a big tree, late afternoon light; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "کہانی ابھی ختم نہیں ہوئی۔ اگلی قسط میں، ایک نیا راز کھلے گا!",
+   "sfx": [],
+   "prompt": "still life, no people: one folded old cream paper letter lying on an old wooden bench under a big tree at dusk, cool blue light, one dry leaf beside it, deep shadows, mysterious"
+  }
+ ],
+ "refs": {
+  "hamid": "khat0/p00",
+  "ali": "khat0/p01",
+  "sara": "khat0/p02",
+  "zain": "khat0/p03",
+  "maryam": "khat0/p04",
+  "ammi": "khat0/p05"
+ }
+}

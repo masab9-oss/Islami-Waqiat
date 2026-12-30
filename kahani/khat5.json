@@ -1,0 +1,105 @@
+{
+ "title": "Abu ka aakhri khat (Aakhri Qist)",
+ "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical, the same voice and pace from start to end. The boy is bright and loving, the son's apology is broken and sincere, the father's answer is full of love, the ending is warm and hopeful. Short natural pauses.",
+ "look": "modern hand-drawn anime film still, clean dark ink outlines, cel shading, detailed painterly background, warm golden lamplight, strong rim light, soft shadows, rich colours, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 100,
+ "quiet": true,
+ "cast": {
+  "hamid": "a gentle 68-year-old Pakistani father with neat short white hair, a short white beard, thin round glasses, a cream shalwar kameez and a brown knitted sleeveless vest",
+  "ali": "a 36-year-old Pakistani man with short neat black hair, a short trimmed black beard, a light blue office shirt with rolled-up sleeves and dark grey trousers",
+  "sara": "a 32-year-old Pakistani woman with a kind oval face, a dusty rose dupatta covering her hair and a plain modest long-sleeved dusty rose shalwar kameez",
+  "zain": "a 10-year-old Pakistani boy with messy short black hair, big brown eyes, a navy blue sweater over a white collared shirt and grey trousers",
+  "maryam": "a 20-year-old Pakistani woman with a soft round face, a white dupatta covering her hair and a plain modest long-sleeved pale green shalwar kameez",
+  "ammi": "a 45-year-old Pakistani mother with a warm motherly face, a maroon shawl covering her hair and a plain modest long-sleeved cream shalwar kameez"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "دادا نے پوتے کے لیے جو تحفہ چھوڑا تھا، اس کی قیمت کروڑوں میں نہیں، زندگی بھر کی خوشیوں میں تھی!",
+   "sfx": [],
+   "f_words": [
+    "تحفہ"
+   ],
+   "prompt": "{zain} opening a small carved wooden box on an old desk, warm golden glow on his amazed face, in his small old bedroom at night, one warm table lamp, dark wooden wardrobe, turquoise wall, moonlight through a lattice window; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "لکڑی کے ڈبے میں پانچ لفافے تھے۔ علی، سارہ، مریم، زین، اور حامد۔",
+   "sfx": [],
+   "f_words": [
+    "لفافے"
+   ],
+   "prompt": "still life, no people: a small open carved wooden box holding five cream paper envelopes with blank fronts, seen from above, warm lamp light"
+  },
+  {
+   "text": "زین کے خط میں لکھا تھا۔ والدین کو اس وقت ہی وقت مت دینا، جب انہیں تمہاری ضرورت ہو۔ اس وقت بھی دینا، جب انہیں بس تمہارا ساتھ چاہیے ہو۔",
+   "sfx": [],
+   "prompts": [
+    "{zain} sitting on the edge of a bed reading a letter with blurred unreadable lines, touched, wet eyes, in his small old bedroom at night, one warm table lamp, dark wooden wardrobe, turquoise wall, moonlight through a lattice window; the expression, pose and background must be completely different from the reference image",
+    "a happy memory scene: {hamid} and {zain} sitting together on a garden bench laughing, golden evening light; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "مگر حامد والا، خالی تھا۔ زین نے کچھ لکھا، اور اس میں رکھ دیا۔",
+   "sfx": [],
+   "prompt": "{zain} sitting at a small wooden desk writing on a small piece of paper with a pencil, concentrated, a cream envelope beside him, in his small old bedroom at night, one warm table lamp, dark wooden wardrobe, turquoise wall, moonlight through a lattice window; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "علی نے ابو کا ہاتھ چوما۔ ابو! مجھے معاف کر دیں۔ میں کامیاب بیٹا تو بن گیا، مگر اچھا بیٹا بننا بھول گیا۔",
+   "sfx": [],
+   "f_words": [
+    "معاف"
+   ],
+   "prompts": [
+    "{ali} kissing the hand of {hamid}, who sits up in a hospital bed under a white blanket, in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light; the expression, pose and background must be completely different from the reference image",
+    "tight close-up of {ali}, tears on his cheeks, asking for forgiveness, in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "حامد صاحب مسکرائے۔ بیٹا، باپ کی خوشی اولاد کی کامیابی میں نہیں، اولاد کی محبت میں ہوتی ہے۔",
+   "sfx": [],
+   "prompt": "close-up of {hamid} sitting up in a hospital bed, smiling lovingly with wet eyes, in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "پھر زین نے وہ لفافہ دیا۔ لکھا تھا، دادا جان، روز کے دس منٹ، آپ کے!",
+   "sfx": [],
+   "f_words": [
+    "لفافہ"
+   ],
+   "prompts": [
+    "{zain} proudly handing a cream envelope with blank front to {hamid}, who sits up in a hospital bed, in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light; the expression, pose and background must be completely different from the reference image",
+    "close-up of {hamid} holding a small piece of paper to his chest, laughing and crying at the same time, in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "اور وہ خالی کرسی، اب خالی نہیں تھی۔ پورا گھر، ایک ساتھ کھانے کی میز پر تھا۔",
+   "sfx": [],
+   "prompts": [
+    "{hamid} sitting happily at the head of a dining table full of food, {ali} on one side and {zain} on the other, all laughing, in the dining room of a modest Pakistani family home, wooden dining table, turquoise wall, framed pattern tiles, hanging brass lamp; the expression, pose and background must be completely different from the reference image",
+    "{sara} and {maryam} sitting side by side at a dining table, laughing warmly and passing a plate of roti, in the dining room of a modest Pakistani family home, wooden dining table, turquoise wall, framed pattern tiles, hanging brass lamp; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "زین دادا کے گلے لگ گیا۔ دادا جان! اب ہم روز، آپ کے ساتھ کھانا کھائیں گے۔",
+   "sfx": [],
+   "prompt": "{zain} hugging {hamid} tightly, {hamid} with closed eyes and happy tears, in the dining room of a modest Pakistani family home, wooden dining table, turquoise wall, framed pattern tiles, hanging brass lamp; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "زندگی میں سب کچھ دوبارہ مل سکتا ہے۔ مگر اپنوں کے ساتھ گزارا ہوا وقت، کبھی واپس نہیں آتا۔",
+   "sfx": [],
+   "prompt": "still life, no people: a warm dining table after a family dinner, several empty plates and tea cups, an old photograph and a brown leather diary, golden lamp light, peaceful"
+  },
+  {
+   "text": "والدین ساتھ ہیں، تو آج ہی ان کے پاس بیٹھیں۔ اور بتائیں، آپ کو اپنے والدین کی کون سی بات، سب سے زیادہ یاد آتی ہے؟",
+   "sfx": [],
+   "prompt": "{hamid} and {ali} sitting side by side on a doorstep at sunset drinking tea, seen from behind, peaceful golden light; the expression, pose and background must be completely different from the reference image"
+  }
+ ],
+ "refs": {
+  "hamid": "khat0/p00",
+  "ali": "khat0/p01",
+  "sara": "khat0/p02",
+  "zain": "khat0/p03",
+  "maryam": "khat0/p04",
+  "ammi": "khat0/p05"
+ }
+}

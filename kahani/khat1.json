@@ -6,7 +6,11 @@
  "quiet": true,
  "cast": {
   "hamid": "a gentle 68-year-old Pakistani father with neat short white hair, a short white beard, thin round glasses, a cream shalwar kameez and a brown knitted sleeveless vest",
-  "ali": "a 36-year-old Pakistani man with short neat black hair, a short trimmed black beard, a light blue office shirt with rolled-up sleeves and dark grey trousers"
+  "ali": "a 36-year-old Pakistani man with short neat black hair, a short trimmed black beard, a light blue office shirt with rolled-up sleeves and dark grey trousers",
+  "sara": "a 32-year-old Pakistani woman with a kind oval face, a dusty rose dupatta covering her hair and a plain modest long-sleeved dusty rose shalwar kameez",
+  "zain": "a 10-year-old Pakistani boy with messy short black hair, big brown eyes, a navy blue sweater over a white collared shirt and grey trousers",
+  "maryam": "a 20-year-old Pakistani woman with a soft round face, a white dupatta covering her hair and a plain modest long-sleeved pale green shalwar kameez",
+  "ammi": "a 45-year-old Pakistani mother with a warm motherly face, a maroon shawl covering her hair and a plain modest long-sleeved cream shalwar kameez"
  },
  "ambient": [],
  "shots": [
@@ -118,6 +122,10 @@
  ],
  "refs": {
   "hamid": "khat0/p00",
-  "ali": "khat0/p01"
+  "ali": "khat0/p01",
+  "sara": "khat0/p02",
+  "zain": "khat0/p03",
+  "maryam": "khat0/p04",
+  "ammi": "khat0/p05"
  }
 }
