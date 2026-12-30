@@ -142,7 +142,7 @@ w("khat4", "Abu ka aakhri khat (Qist 4)", [
  s("وہ روتے ہوئے بولا، ہم اپنے بچوں کے کل کے پیچھے بھاگتے رہے۔ اور اپنے باپ کا حال پوچھنا، بھول گئے۔",
    "tight close-up of {ali} crying, head lowered, one hand covering his eyes, " + L),
  s("سب اسپتال پہنچے۔ ابو! ہم سب آپ کے پاس ہیں۔ آپ اکیلے نہیں ہیں۔",
-   "{ali} and {sara} sitting close beside a hospital bed, holding the hand of {hamid} who lies under a white blanket, " + H),
+   "wide shot with three adults in a hospital room: on the left {ali} kneeling beside the bed and holding the hand of {hamid}, who lies asleep under a white blanket; behind the bed stands {sara} with tearful eyes, " + H),
  s("حامد صاحب نے، دھیرے سے آنکھیں کھولیں۔ مجھے خوشی ہے، کہ تم سب مل گئے۔ مگر ایک بات، ابھی باقی ہے۔",
    "close-up of {hamid} lying in a hospital bed under a white blanket, eyes just opened, weak loving smile, " + H),
  s("انہوں نے زین کو دیکھا۔ بیٹا، میرے کمرے میں، تمہارے لیے ایک تحفہ رکھا ہے۔",
