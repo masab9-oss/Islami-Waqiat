@@ -24,7 +24,8 @@ for ch in [k[11:].lower() for k in sorted(os.environ) if k.startswith("YT_REFRES
     r = get("liveBroadcasts", part="id,snippet,status", mine="true", maxResults=5)
     err = (r["data"].get("error") or {}).get("errors") if isinstance(r["data"], dict) else r["data"]
     out["live"] = {"http": r["status"], "reason": [e.get("reason") for e in err] if err else None,
-                   "broadcasts": len(r["data"].get("items", []))}
+                   "broadcasts": len(r["data"].get("items", [])),
+                   "latest": [(b["id"], b["status"].get("lifeCycleStatus"), b["status"].get("privacyStatus")) for b in r["data"].get("items", [])[:2]]}
     ids, tok = [], ""
     while True:
         q = {"part": "contentDetails", "playlistId": c["contentDetails"]["relatedPlaylists"]["uploads"], "maxResults": 50}
