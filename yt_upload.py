@@ -61,12 +61,18 @@ def _rpc(method, params=None, notify=False):
     return res["result"]
 
 
+FB_ACCOUNT = os.environ.get("FB_ACCOUNT", "islamic-waqiat-fb-3")   # Composio alias; change here after a new Facebook login
+
+
 def tool(name, args):
     if not _sid.get("init"):
         _rpc("initialize", {"protocolVersion": "2025-03-26", "capabilities": {},
                             "clientInfo": {"name": "islami-waqiat-actions", "version": "1"}})
         _rpc("notifications/initialized", notify=True)
         _sid["init"] = True
+    for t in args.get("tools") or []:      # two Facebook logins are connected (the older one is dead): Composio wants one named
+        if name == "COMPOSIO_MULTI_EXECUTE_TOOL" and str(t.get("tool_slug", "")).startswith("FACEBOOK_"):
+            t.setdefault("account", FB_ACCOUNT)
     res = _rpc("tools/call", {"name": name, "arguments": args})
     text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
     try:
