@@ -38,6 +38,8 @@ def move(i, p, to):
 failed = 0
 for x in plan:
     n, p = x["name"], x["page"]
+    if x.get("id") and n in only and mode == "check" and p in tok:      # named + already posted: only read it back
+        v = get(x["id"], p); print("## status", n, x["at"], "|", v.get("published"), v.get("scheduled_publish_time"), v.get("length"), (v.get("error") or {}).get("message", ""), flush=True)
     if (only and n not in only) or x.get("id"):
         continue
     print("##", n, x["at"], flush=True)
