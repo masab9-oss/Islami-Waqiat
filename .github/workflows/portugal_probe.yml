@@ -10,7 +10,7 @@ jobs:
     permissions: {contents: write}
     strategy:
       fail-fast: false
-      matrix: {set: [soajo, escaroupim, idanha, podence, penha, luz, mina]}
+      matrix: {set: [fozdao, unhais, cabril, vendanova, faia, ourique]}
     steps:
       - uses: actions/checkout@v4
       - run: |
