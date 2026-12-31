@@ -1,0 +1,29 @@
+{
+ "title": "Kahani Ghar profile 2",
+ "look": "modern hand-drawn anime film still, clean dark ink outlines, cel shading, warm golden lamplight, strong golden rim light, deep dark teal background, soft vignette, rich colours, tender emotional mood, premium poster quality, no text, no letters, no watermark",
+ "cast": {
+  "hamid": "a gentle 68-year-old Pakistani father with neat short white hair, a short white beard, thin round glasses, a cream shalwar kameez and a brown knitted sleeveless vest",
+  "zain": "a 10-year-old Pakistani boy with messy short black hair, big brown eyes, a navy blue sweater over a white collared shirt and grey trousers"
+ },
+ "refs": {
+  "hamid": "khat0/p00",
+  "zain": "khat0/p03"
+ },
+ "shots": [
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "The subject fills only the middle of the frame and is centred, whole heads visible, plain empty dark teal wall above: close-up, head and shoulders, of {hamid}, holding an old sealed cream envelope against his heart with one hand, soft wistful loving smile, eyes looking gently at the viewer, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "The subject fills only the middle of the frame and is centred, whole heads visible, plain empty dark teal wall above: close-up, heads and shoulders, grandfather and grandson cheek to cheek, reading one glowing open leather diary together held below their chins, warm light from the pages on their faces, gentle smiles: {hamid} and {zain}, only two people"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "The subject fills only the middle of the frame and is centred, plain empty dark teal wall above: minimal emblem illustration: a large simple golden house outline with a pitched roof, inside it the warm glowing silhouettes of a grandfather sitting and a small child leaning on him listening to a story, amber light, flat elegant premium logo design, dark teal empty background"
+  }
+ ]
+}
