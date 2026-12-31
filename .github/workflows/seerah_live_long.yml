@@ -1,0 +1,113 @@
+name: Seerah long live (loop)
+
+# Seerah ki public qisten bar bar, ek hi live mein. Do hisse (part1, part2) baari baari ek hi broadcast par bhejte hain.
+# Kul lambai = 2 x loops x file (19 qist, loops 3 = taqreeban 9 ghante 45 minute). 12 ghante se kam rakhna, warna recording nahi bachti.
+# start se 40-60 minute pehle chalao. test_minutes 0 = asli public live, warna private test.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "Shuru ka waqt UTC, jaise 2026-12-31T10:00:00Z"
+        required: true
+      last:
+        default: "19"
+      loops:
+        description: "Har hisse mein kitni dafa"
+        default: "3"
+      test_minutes:
+        default: "3"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: seerah-live
+  cancel-in-progress: false
+
+env:
+  YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+  YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+  YT_REFRESH_ISLAMI: ${{ secrets.YT_REFRESH_ISLAMI }}
+  TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  START: ${{ inputs.start }}
+  LAST: ${{ inputs.last }}
+  LOOPS: ${{ inputs.loops }}
+  TEST: ${{ inputs.test_minutes }}
+  PRIV: ${{ inputs.test_minutes == '0' && 'public' || 'private' }}
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 >/dev/null
+          pip install --quiet requests pillow
+      - run: python3 live/seerah_live.py prep "$LAST" "$TEST"
+      - name: Length check (under 11.5 hours)
+        run: python3 -c "import json,os;t=json.load(open('live_out/chapters.json'))['total']*2*int(os.environ['LOOPS'])/3600;print(round(t,2),'ghante');assert t<11.5"
+      - uses: actions/upload-artifact@v4
+        with: {name: full, path: "live_out/full.mp4", compression-level: 0, retention-days: 1}
+      - uses: actions/upload-artifact@v4
+        with: {name: small, path: "live_out/chapters.json", retention-days: 1}
+      - name: Create the broadcast
+        run: python3 live/seerah_live.py create "$START" "$PRIV"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: state, path: "live_out/state.json", retention-days: 1, if-no-files-found: ignore}
+
+  part1:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet requests
+      - uses: actions/download-artifact@v4
+        with: {path: live_out, merge-multiple: true}
+      - name: Push
+        run: python3 live/seerah_live.py part 1 "$LOOPS" "$START" "$PRIV"
+
+  timer:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: small, path: live_out}
+      - run: python3 live/seerah_live.py timer "$START" "$LOOPS"
+
+  part2:
+    needs: [prep, timer]
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet requests
+      - uses: actions/download-artifact@v4
+        with: {path: live_out, merge-multiple: true}
+      - name: Push
+        run: python3 live/seerah_live.py part 2 "$LOOPS" "$START" "$PRIV"
+
+  close:
+    needs: [prep, part1, part2]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet requests
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {name: state, path: live_out}
+      - run: sleep 15; python3 live/seerah_live.py finish

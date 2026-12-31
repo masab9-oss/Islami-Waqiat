@@ -89,13 +89,17 @@ def ts(s):
 def meta(c, test):
     n = c["last"]
     title = f"سیرت النبی ﷺ: ولادت سے مدینہ تک | Seerat un Nabi in Urdu | Qist 1-{n} Ek Saath"
+    loop = int(os.environ.get("LOOPS") or 1) > 1
+    if loop:
+        title = f"LIVE سیرت النبی ﷺ: ولادت سے مدینہ تک | Seerat un Nabi in Urdu | Qist 1-{n}"
     if test:
         title = "Test (private) Seerah live"
     rows = [f"{ts(s if i else 0)} Qist {k}: {NAMES.get(k, '')}".rstrip(": ") for i, (k, s) in enumerate(c["chapters"])]
     desc = "\n".join([
         f"Seerat un Nabi ﷺ in Urdu: wiladat se Madinah tak, qist 1 se {n} tarteeb se ek saath.",
         "سیرت النبی ﷺ اردو میں: اصحابِ فیل، غارِ حرا، معراج اور ہجرتِ مدینہ، ترتیب کے ساتھ۔", "",
-        "Yeh hamari pehle se tayyar ki hui qisten hain jo live mein ek saath chalai ja rahi hain.",
+        "Yeh hamari pehle se tayyar ki hui qisten hain jo live mein ek saath chalai ja rahi hain"
+        + (", aakhri qist ke baad phir pehli se." if loop else "."),
         "Aap kahan se dekh rahe hain? Chat mein zaroor likhein.", "", *rows, "",
         "▶ Har qist alag alag: https://www.youtube.com/playlist?list=PLU5OqG9bXwYs", "",
         "حوالہ جات: قرآن مجید؛ صحیح بخاری؛ صحیح مسلم؛ سیرت ابنِ ہشام (ابنِ اسحاق)؛ طبقات ابنِ سعد۔", "",
@@ -195,13 +199,18 @@ def create(start, privacy):
     return bid, i.get("rtmpsIngestionAddress") or i["ingestionAddress"], i["streamName"]
 
 
-def push(url, key, total, on_tick=lambda: None):
-    """full.mp4 asli raftar se bhejo; rasta toote to wahin se dobara (zyada se zyada 10 dafa)."""
+def push(url, key, total, on_tick=lambda: None, loops=1):
+    """full.mp4 (loops dafa, beech mein rasta tore bagair) asli raftar se bhejo; rasta toote to wahin se dobara (zyada se zyada 10 dafa)."""
+    src = ["-i", FULL]
+    if loops > 1:
+        lst = os.path.join(OUT, "loop.txt")
+        with open(lst, "w") as f:
+            f.write(f"file '{FULL}'\n" * loops)
+        src, total = ["-f", "concat", "-safe", "0", "-i", lst], total * loops
     pos, tries = 0.0, 0
     while pos < total - 3:
         t0 = time.time()
-        p = subprocess.Popen(["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-re", "-ss", f"{pos:.2f}", "-i", FULL,
-                              "-c", "copy", "-f", "flv", "-flvflags", "no_duration_filesize", f"{url}/{key}"],
+        p = subprocess.Popen(["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-re", "-ss", f"{pos:.2f}", *src, "-c", "copy", "-f", "flv", "-flvflags", "no_duration_filesize", f"{url}/{key}"],
                              stderr=subprocess.PIPE, text=True)
         while True:
             try:
@@ -258,6 +267,72 @@ def run(start, privacy):
         telegram(f"✅ Seerah live khatam, recording channel par hai: {link}")
 
 
+# ---- lambi live: do job baari baari ek hi broadcast par bhejte hain (GitHub ki ek job 6 ghante se lambi nahi) ----
+def utc():
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def ingest(bid):
+    """Broadcast se juri stream ka rasta; key sirf memory mein rehti hai."""
+    sid = api("GET", "liveBroadcasts", part="contentDetails", id=bid)["items"][0]["contentDetails"]["boundStreamId"]
+    i = api("GET", "liveStreams", part="cdn", id=sid)["items"][0]["cdn"]["ingestionInfo"]
+    return i.get("rtmpsIngestionAddress") or i["ingestionAddress"], i["streamName"]
+
+
+def timer(start, loops):
+    """Doosre hisse ki job pehle ke khatam hone se 15 minute pehle jage."""
+    end = max(start, utc()) + dt.timedelta(seconds=json.load(open(CHAP))["total"] * loops - 900)
+    print("jaagna:", end, flush=True)
+    time.sleep(max(0, (end - utc()).total_seconds()))
+
+
+def job_done(name):
+    out = sh(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}/jobs",
+              "--jq", f'.jobs[]|select(.name=="{name}")|(.status=="completed" or ([.steps[]|select(.name=="Push")|.status=="completed"]|any))'],
+             capture_output=True, text=True).stdout.strip()
+    return out == "true"
+
+
+def part(k, loops, start, privacy):
+    bid = json.load(open(STATE))["id"]
+    url, key = ingest(bid)
+    total = json.load(open(CHAP))["total"]
+    link = f"https://youtu.be/{bid}"
+    if k == 1:
+        if privacy == "public":
+            telegram(f"🔴 Seerah live lag gai: {link}\nShuru: {max(start, utc()) + dt.timedelta(hours=5):%d %b %I:%M %p} Pakistan time")
+        while utc() < start:
+            time.sleep(min(30, max(0.5, (start - utc()).total_seconds())))
+    else:
+        while True:
+            try:
+                if job_done("part1"):
+                    break
+            except subprocess.CalledProcessError:
+                print("job ka haal nahi mila, dobara", flush=True)
+            time.sleep(5)
+        assert life(bid) != "complete", "live pehle hi band ho chuki"
+    print("bhejna shuru:", utc(), flush=True)
+    st = {"live": False, "t0": time.time(), "last": 0}
+
+    def tick():
+        if st["live"] or time.time() - st["last"] < 20:
+            return
+        st["last"] = time.time()
+        s = life(bid)
+        print("halat:", s, flush=True)
+        if s == "live":
+            st["live"] = True
+        elif s in ("ready", "testing") and time.time() - st["t0"] > 60:
+            api("POST", "liveBroadcasts/transition", part="status", id=bid, broadcastStatus="live")
+
+    ok = push(url, key, total, tick, loops)
+    print("bhejna khatam:", utc(), ok, flush=True)
+    if not (ok and st["live"]):
+        telegram(f"❌ Seerah live ka hissa {k} poora nahi chala: {link}")
+        raise SystemExit("hissa poora nahi chala")
+
+
 def finish():
     if not os.path.exists(STATE):
         return
@@ -276,6 +351,12 @@ if __name__ == "__main__":
         prep(int(a[1]), int(a[2]) if len(a) > 2 else 0)
     elif a[0] == "run":
         run(dt.datetime.fromisoformat(a[1].replace("Z", "+00:00")), a[2])
+    elif a[0] == "create":
+        create(max(dt.datetime.fromisoformat(a[1].replace("Z", "+00:00")), utc() + dt.timedelta(minutes=1)), a[2])
+    elif a[0] == "timer":
+        timer(dt.datetime.fromisoformat(a[1].replace("Z", "+00:00")), int(a[2]))
+    elif a[0] == "part":
+        part(int(a[1]), int(a[2]), dt.datetime.fromisoformat(a[3].replace("Z", "+00:00")), a[4])
     elif a[0] == "remeta":   # sirf bani hui broadcast ki language + keywords
         old = api("GET", "videos", part="snippet", id=a[1])["items"][0]["snippet"]
         set_meta(a[1], old["title"], old["description"], meta({"last": 1, "chapters": []}, False)[2])
