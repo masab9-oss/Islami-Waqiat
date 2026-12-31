@@ -143,7 +143,7 @@ words = []
 for i, x in PLAN.get("txt", {}).items():
     i = int(i); tx = SC[i][2]; busy = par[i] + 5.4 if SC[i][1] else 0
     for w_, big, small in x:
-        assert w_ in tx, (i, w_); at = max(busy, par[i] + .25 + (ends[i] - par[i] - 1) * tx.index(w_) / len(tx) - .15); words.append(fx.Words(at, at + 3.6, big, small)); busy = at + 3.7
+        assert w_ in tx, (i, w_); at = max(busy, par[i] + .25 + (ends[i] - par[i] - 1) * tx.index(w_) / len(tx) - .15); at = max(busy, min(at, ends[i] - 3.7)) if i + 1 < len(SC) and SC[i + 1][1] else at; words.append(fx.Words(at, at + 3.6, big, small)); busy = at + 3.7
 for s in shots:
     v = s["v"]; s["cr"] = None
     if v[0] == "c":
