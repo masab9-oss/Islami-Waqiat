@@ -9,8 +9,9 @@ jobs:
     timeout-minutes: 8
     permissions: {contents: write}
     strategy:
+      max-parallel: 1
       fail-fast: false
-      matrix: {set: [fozdao, unhais, cabril, vendanova, faia, ourique]}
+      matrix: {set: [unhais, ourique]}
     steps:
       - uses: actions/checkout@v4
       - run: |
