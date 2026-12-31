@@ -28,9 +28,9 @@
 "inaugura": "June 1972: a new long earth and concrete dam in the dry Alentejo hills, black official cars and a crowd of men in dark suits on top of it, bright sun.",
 "discurso": "1972: a man in a dark suit speaks at a microphone on a wooden stage outdoors in front of men in suits, seen from behind the crowd.",
 "vaziaal": "An empty white Alentejo village street with closed doors and no roofs, dry weeds, silence, late light, no people.",
-"seca": "A nearly empty reservoir in the Alentejo in a severe drought, wide cracked mud, a tiny strip of water, low stone foundations of houses visible on the ground.",
-"alicerces": "Low stone foundations of a vanished village laid open on the dry bed of a reservoir, seen from above at an angle, dry golden hills.",
-"escolaruina": "The ruined stone walls of a small village school without roof standing on dry cracked lake bed, empty window openings, hot sun.",
+"seca2": "!A nearly empty modern reservoir in the Alentejo in a severe drought, wide cracked mud, a thin strip of blue water far away, low stone foundations of houses in the mud, dry golden hills.",
+"alicerces2": "!Low stone foundations of a vanished village on the dry cracked bed of a reservoir, high drone view, dry golden hills, late light.",
+"escolaruina2": "!Roofless broken stone walls of a small school on a dry cracked lake bed, empty window openings, wide view, hot sun.",
 "vidual": "Around 1940: a tiny poor Portuguese mountain village of schist and granite houses at the bottom of a deep green valley beside a small river, smoke from chimneys, winter.",
 "chuva": "Heavy winter rain over dark Portuguese mountains, water pours down the slopes and along a muddy village lane, no people.",
 "rio": "1943: a swollen brown river rises over fields and stone walls towards small stone houses in a mountain valley in a storm.",
@@ -48,8 +48,8 @@
 "janela": "1954: seen from inside a dark upstairs room, an old farmer with a white moustache and flat cap sits on a wooden chair beside the window, flood water just below the window sill outside.",
 "barco2": "1954: an old farmer with a white moustache and flat cap sits in a wooden rowing boat with one small wooden chest while another man rows away from a flooded schist house.",
 "ultimo": "1954: only the tile roofs and chimneys of a schist village still show above a wide calm river reservoir, one small rowing boat far away, evening.",
-"vilarruina": "2022 drought: roofless schist stone walls of a drowned village stand on a dry muddy river bank, narrow lanes between them, low blue river beside it.",
-"escadas": "Close-up of old schist steps and a stone doorway covered in dried mud in a ruined village that came out of a reservoir, sunlight.",
+"vilarruina2": "!Roofless dark schist stone walls of a drowned village on a dry muddy river bank, narrow lanes between them, a low blue river beside it, high drone view.",
+"escadas2": "!Close-up of old schist steps and a stone doorway covered in dried cracked mud in a ruined roofless house, sunlight.",
 "velho": "2022: a man in his late seventies with white hair and a simple jacket stands and looks at roofless schist ruins on a dry river bank, side view, thoughtful.",
 "fozdao": "Around 1960: a lively Portuguese riverside village of white and granite houses where two rivers meet, church tower, green hills, small wooden boats on the bank.",
 "lampreia": "1960s: villagers sit at long outdoor tables with white cloths by a river in a village feast, clay pots of stew, paper garlands without letters.",
@@ -67,7 +67,7 @@
 "ruasagua": "Underwater view: a drowned cobbled village street between low broken stone walls, green murky water, small fish, light rays.",
 "pontefundo": "Underwater view: a huge drowned stone bridge with round arches standing on the bottom of a deep green lake, light rays from above, silt.",
 "ilha": "A small round island covered with green bushes in the middle of a calm wide reservoir between wooded hills, soft morning light, aerial view.",
-"coimbra": "A historic Portuguese city with white houses rising on a hill above a wide calm river with a bridge, golden light, seen from the opposite bank.",
+"coimbra2": "!The old Portuguese university city of Coimbra today: white houses rise on a hill to a tower, wide calm river in front, golden evening light.",
 "mapa": "Close-up of an old hand of a woman holding a small faded black and white photograph of a village street, lake blurred behind.",
 "lisa": "Mirror-smooth surface of a wide mountain reservoir at dusk, a single empty rowing boat, reflections of dark hills.",
 "ruafundo": "View from a boat straight down into clear green lake water: the outline of a stone street and house walls is faintly visible deep below.",
@@ -147,12 +147,12 @@
 "a:inaugura",
 "a:discurso@.5,.4",
 "a:vaziaal",
-"a:seca@.5,.6"
+"a:seca2@.5,.6"
 ],
 [
-"a:seca",
-"a:alicerces",
-"a:escolaruina@.5,.4"
+"a:seca2",
+"a:alicerces2",
+"a:escolaruina2@.5,.4"
 ],
 [
 "m:40.09,-7.86,Vidual de Baixo",
@@ -204,8 +204,8 @@
 "a:ultimo"
 ],
 [
-"a:vilarruina",
-"a:escadas",
+"a:vilarruina2",
+"a:escadas2",
 "a:velho",
 "a:velho@.5,.35",
 "c:cabril:0@.5,.5"
@@ -251,7 +251,7 @@
 ],
 [
 "c:fozdao:14@.5,.5",
-"a:coimbra",
+"a:coimbra2",
 "a:mapa"
 ],
 [
@@ -352,6 +352,7 @@
 ]
 ]
 },
+"ai_style2": "Photorealistic documentary landscape photo, present day, natural light, muted colours, completely empty deserted place, absolutely no people, no animals, wide 16:9 frame, no text, no letters, no watermark. ",
 "amb": {
 "0": "vento",
 "1": "rio",
