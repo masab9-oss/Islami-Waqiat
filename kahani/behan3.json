@@ -18,7 +18,7 @@
    "text": "بھائی اپنی بہن کو روکنے اسٹیشن پہنچا۔ مگر وہاں اس نے جو سنا، اس کے قدموں تلے سے زمین نکل گئی!",
    "sfx": [],
    "prompts": [
-    "{ahmad} running through mist on a railway platform, desperate face, coat of light from the lamps behind him, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image",
+    "a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long deep red maroon kurta (not purple) with a small band collar, running fast towards the viewer through mist, desperate frightened face, mouth open, out of breath, arms swinging, motion, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background",
     "close-up of a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long deep red maroon kurta (not purple) with a small band collar, stunned wide eyes, mouth slightly open, a blurred train moving behind him, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background"
    ]
   },
@@ -26,14 +26,14 @@
    "text": "احمد اور حسان، بھاگتے ہوئے اسٹیشن پہنچے۔ احمد ہر طرف، عائشہ کو ڈھونڈ رہا تھا۔",
    "sfx": [],
    "prompts": [
-    "{ahmad} and {hassan} running side by side along a railway platform, worried faces, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image",
-    "{ahmad} looking around desperately in a crowd of blurred different travellers, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image"
+    "full-body view of two people running side by side, both with desperate worried faces and open mouths: a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long deep red maroon kurta (not purple) with a small band collar, and a 11-year-old Pakistani boy with straight black hair falling on his forehead, a round face and a plain green sweater over a white collared shirt, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background",
+    "side view of a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long deep red maroon kurta (not purple) with a small band collar, searching in a crowd of blurred different travellers, head turned to the side, worried wide eyes, one hand raised to his forehead, calling out, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background"
    ]
   },
   {
    "text": "پھر ایک بینچ پر، وہ اکیلی بیٹھی نظر آئی۔ عائشہ!",
    "sfx": [],
-   "prompt": "wide shot: {ayesha} sitting all alone on a wooden bench with a small brown travel bag beside her, head lowered, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image"
+   "prompt": "wide shot from far away: a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez, sitting all alone on a long wooden bench, head lowered, eyes looking down, sad, a small brown travel bag beside her, nobody else on the platform, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background"
   },
   {
    "text": "عائشہ نے مڑ کر دیکھا۔",
@@ -60,14 +60,14 @@
    "text": "احمد نے ہاتھ جوڑ دیے۔ گھر واپس چلو۔ امی تمہارے بغیر، بالکل خاموش ہو گئی ہیں۔",
    "sfx": [],
    "prompts": [
-    "{ahmad} standing with both palms pressed together pleading, in front of {ayesha} who stands holding a small brown travel bag, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image",
-    "{ammi} sitting alone beside a window at night, silent, staring at the empty street, a cup of tea untouched beside her, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp; the expression, pose and background must be completely different from the reference image"
+    "side view of a brother and sister facing each other: a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long deep red maroon kurta (not purple) with a small band collar, crying, both palms pressed together, pleading, head bowed; in front of him a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez, crying, looking at him, holding a small brown travel bag, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background",
+    "side view of a 56-year-old Pakistani mother with a soft lined face, a white dupatta covering her grey hair and a plain modest long-sleeved light purple shalwar kameez, sitting alone beside a window at night, staring out at the empty street with red wet eyes, heartbroken, one tear on her cheek, a cup of tea untouched beside her, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp"
    ]
   },
   {
    "text": "حسان نے بھی، اس کا بیگ پکڑ لیا۔ آپی! پلیز، گھر چلیں نا۔",
    "sfx": [],
-   "prompt": "{hassan} hugging a small brown travel bag tightly to his chest with both arms and looking up with wet pleading eyes, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image"
+   "prompt": "close-up of a 11-year-old Pakistani boy with straight black hair falling on his forehead, a round face and a plain green sweater over a white collared shirt, hugging a small brown travel bag to his chest with both arms, crying and pleading, big tears on his cheeks, eyebrows raised, mouth open, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background"
   },
   {
    "text": "عائشہ رونے لگی۔ پھر آہستہ سے بولی، بھائی، میں واپس نہیں جا سکتی۔",
