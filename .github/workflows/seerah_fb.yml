@@ -34,12 +34,6 @@ jobs:
         if: env.EP != ''
         env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
-          NASHEED_1: ${{ secrets.NASHEED_1 }}
-          NASHEED_2: ${{ secrets.NASHEED_2 }}
-          NASHEED_3: ${{ secrets.NASHEED_3 }}
-          NASHEED_4: ${{ secrets.NASHEED_4 }}
-          NASHEED_5: ${{ secrets.NASHEED_5 }}
-          NASHEED_6: ${{ secrets.NASHEED_6 }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 >/dev/null
           pip install --quiet requests numpy pillow

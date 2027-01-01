@@ -18,6 +18,10 @@ for i in range(5):
         days.append(t)
 if not todo or not days:
     print("nothing to schedule: clips left", len(todo), "free days", len(days)); sys.exit()
+import nasheed_bed
+if not os.path.exists(nasheed_bed.MP3):      # 1 Jan: every clip needs the nasheed, and GitHub must not have that file
+    msg = f"{len(todo)} Seerah clips wait: build them in a Claude session (fb_clip.py) and post with fb_shorts.yml. Page is empty from {days[0]:%d %b}"
+    sys.exit(msg if days[0] < now + dt.timedelta(hours=40) else print(msg))
 e, k, c = todo[0]
 a, *b = c["caption"].split(" | ", 1)
 open("caption.txt", "w", encoding="utf-8").write("\n".join([a, *b]) + f"\n\n{c['kw']}\n\n{TAGS}")

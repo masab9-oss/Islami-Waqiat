@@ -50,7 +50,8 @@ def main():
             raise SystemExit(f"beat {b}: place in the video not certain, no clip")
     piece, vf, af = [], [], []
     for k, b in enumerate(c["beats"]):
-        a, e = al[b][:2]; a, e = a - .06 if a > .1 else .15, e + (.22 if k < len(c["beats"]) - 1 else .5)
+        a, e = al[b][:2]; nxt = min([x[0] for x in al.values() if x[0] > e - .01], default=e + 9)      # never into the next beat's words
+        a, e = a - .06 if a > .1 else .15, min(e + (.22 if k < len(c["beats"]) - 1 else .5), max(e + .05, nxt - .12))
         L = e - a; piece.append(L); hold = max(.35 if k == 0 else 0, 1.2 - a)          # the episode opens from black and scenes fade in: hold the first full picture, voice untouched
         vf.append(f"[0:v]trim={a + hold:.3f}:{e:.3f},setpts=PTS-STARTPTS" + (f",tpad=start_duration={hold:.3f}:start_mode=clone" if hold else "") + f"[v{k}]")
         af.append(f"[0:a]atrim={a:.3f}:{e:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={L - .06:.3f}:d=0.06[a{k}]")

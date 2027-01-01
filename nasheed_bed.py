@@ -1,11 +1,11 @@
 """Low nasheed behind the serious story videos (Masab 30 Dec): Us Din Kya Hua Tha, Zara Socho / Dimag Lagao. Not Sher Ki Adalat.
 1 Jan (Masab): also the Islamic Waqiat page (Seerah clips) and their Instagram copies. There it goes silent while a verse of the Quran is read (quiet=...).
     nasheed_bed.py IN.mp4 OUT.mp4 [A-B ...]     A-B = seconds without nasheed; the picture is copied untouched, the voice stays as it is
-The MP3 is licensed (aswati.co "Morning Serenity") and must NEVER be committed: this repo is public. It lives in the project files;
-GitHub runs get a small copy from the secrets NASHEED_1, NASHEED_2 ... (base64 pieces of one Opus file).
+The MP3 is licensed (aswati.co "Morning Serenity") and must NEVER be committed: this repo is public. It lives in the project files,
+so GitHub runs cannot add it: clips are built in a Claude session and go out through branch fb-shorts + fb_shorts.yml.
 Level Masab approved on "Abu ka Aakhri Khat": 12.5 dB under the voice, a little fuller in the pauses.
 OUT carries the tag comment=nasheed; fb_shorts.py refuses a story-page video without it."""
-import base64, os, subprocess, sys
+import os, subprocess, sys
 import numpy as np
 MP3 = os.environ.get("NASHEED", "/mnt/project-files/abu-ka-aakhri-khat/nasheed/aswati-Morning-Serenity.mp3")
 S, UNDER, TAG = 48000, 12.5, "nasheed"
@@ -22,18 +22,6 @@ def smooth(x, w):
     n = len(x) + len(w) - 1; L = 1 << n.bit_length()
     y = np.fft.irfft(np.fft.rfft(x, L) * np.fft.rfft(w / w.sum(), L), L)
     return y[(len(w) - 1) // 2:][:len(x)].astype(np.float32)
-
-
-def source():
-    if os.path.exists(MP3):
-        return MP3
-    parts = []
-    while os.environ.get(f"NASHEED_{len(parts) + 1}"):
-        parts.append(os.environ[f"NASHEED_{len(parts) + 1}"].strip())
-    if not parts:
-        raise SystemExit("nasheed MP3 not found: " + MP3 + " and no NASHEED_1 secret")
-    open("/tmp/nasheed.ogg", "wb").write(base64.b64decode("".join(parts)))
-    return "/tmp/nasheed.ogg"
 
 
 def mix(v, s, quiet=()):
@@ -59,7 +47,9 @@ def mix(v, s, quiet=()):
 
 
 def add(src, out, quiet=()):
-    m, _ = mix(pcm(src), pcm(source()), quiet)
+    if not os.path.exists(MP3):
+        raise SystemExit("nasheed MP3 not found: " + MP3)
+    m, _ = mix(pcm(src), pcm(MP3), quiet)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-f", "f32le", "-ar", str(S), "-ac", "1", "-i", "-", "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-metadata", "comment=" + TAG, "-movflags", "+faststart", out],
                    input=m.astype(np.float32).tobytes(), check=True)
