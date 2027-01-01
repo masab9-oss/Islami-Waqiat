@@ -1,30 +1,93 @@
 {
  "ep": "20",
  "test": false,
- "made": 1,
- "checks": 3,
+ "made": 5,
+ "checks": 14,
  "placed": [
-  49
+  8,
+  9,
+  65,
+  70
  ],
  "failed": [],
  "still_missing": [],
  "report": {
-  "49": {
+  "8": {
    "placed": true,
    "tries": [
     {
      "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "a group of people in robes standing in a courtyard",
+     "seen": "An ancient desert courtyard with palm trees and buildings",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked A, right A (matches the scene and details)",
+      "3 blind: picked B, right B (matches the courtyard and palm-frond roof description.)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
      "pass": true
     }
    ],
-   "file": "library/gen/ep20/b49.jpg"
+   "file": "library/gen/ep20/b08.jpg"
+  },
+  "9": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a group of people in robes shaking hands in a desert street",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (Group of men in cloaks in a Madinah lane.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep20/b09.jpg"
+  },
+  "65": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a group of men in robes standing in a desert village",
+     "steps": [
+      "1 file: ok",
+      "2 adab: forbidden: face,text"
+     ],
+     "pass": false
+    },
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a man in brown robes reading to a group of people in headscarves",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked B, right B (Group of people around a reader.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep20/b65.jpg"
+  },
+  "70": {
+   "placed": true,
+   "tries": [
+    {
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a man in dark robes and headscarf stands beside a camel",
+     "steps": [
+      "1 file: ok",
+      "2 adab: ok",
+      "3 blind: picked C, right C (The scene shows a man in a cloak looking at mud-brick houses)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
+     ],
+     "pass": true
+    }
+   ],
+   "file": "library/gen/ep20/b70.jpg"
   }
  }
 }
