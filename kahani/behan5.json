@@ -32,13 +32,13 @@
   {
    "text": "احمد نے اسے گلے لگا لیا۔ حسان بھی، دونوں سے لپٹ گیا۔",
    "sfx": [],
-   "prompt": "{ahmad} hugging his sister {ayesha} like a caring brother, his cheek on the top of her covered head, both crying with closed eyes, {hassan} hugging both of them from the side, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image"
+   "prompt": "close-up of a tearful family hug, all three crying with closed eyes and tears on their cheeks: a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long deep red maroon kurta (not purple) with a small band collar, his arms protectively around his sister's shoulders; a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez, her forehead resting on his shoulder; and a 11-year-old Pakistani boy with straight black hair falling on his forehead, a round face and a plain green sweater over a white collared shirt, hugging both of them from the side, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background"
   },
   {
    "text": "آخری قسط اب میں دوں گا۔ اور تم، اپنی پڑھائی پوری کرو گی۔",
    "sfx": [],
    "prompts": [
-    "{ahmad} smiling through tears and carrying a small brown travel bag, {ayesha} walking beside him, station exit, first light of dawn; the expression, pose and background must be completely different from the reference image",
+    "two people walking side by side out of an old railway station at the first light of dawn, looking at each other and smiling warmly with wet eyes: a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long deep red maroon kurta (not purple) with a small band collar, carrying a small brown travel bag, and a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez",
     "still life, no people: a stack of thick books with the string untied, a pen and a fresh notebook beside them on a wooden desk, bright morning sunlight, hopeful"
    ]
   },
@@ -46,15 +46,15 @@
    "text": "صبح ہوتے ہی، تینوں گھر پہنچے۔ ماں دروازے پر کھڑی تھی۔",
    "sfx": [],
    "prompts": [
-    "{ammi} standing at the open wooden front door of an old brick house at sunrise, hands on her heart, tears of joy; the expression, pose and background must be completely different from the reference image",
-    "{ahmad}, {ayesha} and {hassan} walking together towards the viewer on an old street at golden sunrise, holding hands; the expression, pose and background must be completely different from the reference image"
+    "a 56-year-old Pakistani mother with a soft lined face, a white dupatta covering her grey hair and a plain modest long-sleeved light purple shalwar kameez, standing at the open wooden front door of an old brick house at golden sunrise, crying with joy, mouth open in a surprised happy smile, tears on her cheeks, both hands on her heart",
+    "three siblings walking home on an old street at golden sunrise, holding hands, all smiling happily with open smiles: in the middle a 11-year-old Pakistani boy with straight black hair falling on his forehead, a round face and a plain green sweater over a white collared shirt, on his left a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez, on his right a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long deep red maroon kurta (not purple) with a small band collar"
    ]
   },
   {
    "text": "عائشہ ماں کو دیکھتے ہی رو پڑی۔ ماں نے گلے لگا کر کہا، بیٹی، گھر دیواروں سے نہیں، اپنوں سے بنتا ہے۔",
    "sfx": [],
    "prompts": [
-    "{ammi} hugging {ayesha} tightly at the front door of an old brick house, both crying happily, golden sunrise light; the expression, pose and background must be completely different from the reference image",
+    "close-up of a mother and daughter hugging each other tightly, cheek to cheek, both crying with closed eyes and happy tears: a 56-year-old Pakistani mother with a soft lined face, a white dupatta covering her grey hair and a plain modest long-sleeved light purple shalwar kameez, and a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez, at the front door of an old brick house, golden sunrise light",
     "tight close-up of the face of a 56-year-old Pakistani mother with a soft lined face, a white dupatta covering her grey hair and a plain modest long-sleeved light purple shalwar kameez, crying happily with a loving smile, golden sunrise light"
    ]
   },
@@ -62,8 +62,8 @@
    "text": "اس رات سب نے، ایک ساتھ کھانا کھایا۔ احمد نے، سب سے پہلے، عائشہ کی پلیٹ میں کھانا ڈالا۔",
    "sfx": [],
    "prompts": [
-    "{ahmad} smiling and putting food onto the plate of {ayesha}, who smiles at him, around a low dining cloth full of food in a warm home, blue painted wall, hanging brass lamp; the expression, pose and background must be completely different from the reference image",
-    "{ammi}, {hassan} and {hina} sitting side by side, laughing warmly over plates of rice and roti, around a low dining cloth full of food in a warm home, blue painted wall, hanging brass lamp; the expression, pose and background must be completely different from the reference image"
+    "two people sitting side by side: a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long deep red maroon kurta (not purple) with a small band collar, smiling lovingly and putting rice with a big spoon onto a plate; next to him a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez, smiling happily at him with shining eyes, around a low dining cloth full of food in a warm home, blue painted wall, hanging brass lamp",
+    "three people sitting side by side, all laughing out loud with open mouths and happy squeezed eyes: a 56-year-old Pakistani mother with a soft lined face, a white dupatta covering her grey hair and a plain modest long-sleeved light purple shalwar kameez; a 11-year-old Pakistani boy with straight black hair falling on his forehead, a round face and a plain green sweater over a white collared shirt; and a 28-year-old Pakistani woman with a slim face, a pink dupatta covering her hair and a plain modest long-sleeved cream shalwar kameez, plates of rice and roti in front of them, around a low dining cloth full of food in a warm home, blue painted wall, hanging brass lamp"
    ]
   },
   {
@@ -76,13 +76,13 @@
    "sfx": [],
    "prompts": [
     "a warm memory scene: a 12-year-old Pakistani boy with short wavy black hair in a maroon kurta carrying his laughing little 4-year-old sister in a yellow frock on his back in a sunny old courtyard",
-    "still life, no people: an old photograph with white border on a wooden shelf, in it three small Pakistani children laugh together, a small vase of jasmine beside it, golden light"
+    "still life, no people: an old photograph with white border on a wooden shelf, in it a 12-year-old boy with short wavy black hair and his little 4-year-old sister with two short braids and a yellow frock laugh together, a small vase of jasmine beside it, golden light"
    ]
   },
   {
    "text": "یہ ویڈیو ابھی، اپنے بھائی یا بہن کو بھیجیں۔ اور بتائیں، آپ اپنی بہن کے لیے، کیا کر سکتے ہیں؟",
    "sfx": [],
-   "prompt": "{ahmad} and {ayesha} sitting side by side on the doorstep of an old brick house at sunset drinking tea, seen from behind, peaceful golden light; the expression, pose and background must be completely different from the reference image"
+   "prompt": "seen completely from behind, no faces visible: a man with short wavy black hair in a deep red maroon kurta and his sister with a mustard yellow dupatta over her head and a dark teal dress sit side by side on a doorstep with tea glasses, looking at a big golden sunset over old rooftops, peaceful"
   }
  ],
  "refs": {
