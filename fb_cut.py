@@ -4,7 +4,7 @@ Needs checkouts of main, claude/ammi-kahani-sample (US) and sabaq-namuna (SB). L
 add it to fb_shorts.json ("old": [] when nothing is scheduled yet) and run fb_shorts.yml: check, then post."""
 import json, os, shutil, subprocess, sys, glob
 from PIL import Image, ImageDraw, ImageFont
-IW, US, SB = "/home/user/islami-waqiat", "/home/user/usdin", "/home/user/sabaq"
+IW, US, SB = os.environ.get("IW", "/home/user/islami-waqiat"), "/home/user/usdin", os.environ.get("SB", "/home/user/sabaq")
 NAST = IW + "/long/assets/fonts/NotoNastaliqUrdu-Bold.ttf"
 DEJ = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 CUTS = {
@@ -36,6 +36,14 @@ CUTS = {
   "muflis": ([0, 3, 4, 5, 6, 7, 8, 9, 10, 11], ["Sab se", "ghareeb", "kaun hai?"], None),
   "taqat": ([0, 1, 2, 12, 13, 14, 15, 23, 3, 4, 5, 11], ["Sab se", "taqatwar", "kaun hai?"], None),
   "mazdoor": ([0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 18], ["Itne jaanwar", "kahan se", "aaye?"], None),
+  # from 3 Jan: written short (stories_3.py), every line stays
+  "billi": (range(12), ["Ek billi par itni", "badi saza kyun?"], None, 1265),
+  "khajoor": (range(12), ["Teesri khajoor", "kis ne khayi?"], None, 1265),
+  "chor": (range(12), ["Sadqa chor ko mil", "gaya. Zaya hua?"], None, 1265),
+  "oont": (range(12), ["Oont kyun", "ro raha tha?"], None, 1265),
+  "tehni": (range(12), ["Us ne raaste mein", "aisa kya kiya?"], None, 1265),
+  "chidiya": (range(12), ["Chidiya kyun", "bechain thi?"], None, 1265),
+  "gale": (range(12), ["Das bachche. Ek ko", "bhi nahin chooma?"], None, 560),
  }}
 
 def dur(p): return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
@@ -103,7 +111,7 @@ def adalat(n):
     finish(f"{w}/v.mp4", q, f"/tmp/fb/out/{n}.mp4", True, 330, nasheed=False)
 
 def zara(n):
-    keep, q, title = CUTS["zara"][n]; S = SB + "/kahani/sabaq"; new = "fbs_" + n; d = f"{S}/{new}"
+    keep, q, title, *y = CUTS["zara"][n]; S = SB + "/kahani/sabaq"; new = "fbs_" + n; d = f"{S}/{new}"
     shutil.rmtree(d, ignore_errors=True); os.makedirs(d + "/voice"); os.makedirs(d + "/pics")
     st = json.load(open(f"{S}/{n}/story.json")); w = json.load(open(f"{S}/{n}/voice/words.json"))
     for i, k in enumerate(keep):
@@ -113,5 +121,5 @@ def zara(n):
     st["shots"] = [st["shots"][k] for k in keep]; st["title"] = title or st["title"]; json.dump(st, open(d + "/story.json", "w"), ensure_ascii=False)
     os.makedirs(f"/tmp/fb/raw/{n}", exist_ok=True)
     subprocess.run([sys.executable, S + "/render.py", f"/tmp/fb/raw/{n}/v.mp4"], check=True, env={**os.environ, "STORY": new})
-    finish(f"/tmp/fb/raw/{n}/v.mp4", q, f"/tmp/fb/out/{n}.mp4", False, 890)
+    finish(f"/tmp/fb/raw/{n}/v.mp4", q, f"/tmp/fb/out/{n}.mp4", False, *(y or [890]))      # fourth value: centre of the card, so it does not hide the picture
 globals()[sys.argv[1]](sys.argv[2])
