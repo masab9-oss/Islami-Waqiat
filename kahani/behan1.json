@@ -1,0 +1,118 @@
+{
+ "title": "Woh behan jo ghar chhor gayi (Qist 1)",
+ "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical, the same voice and pace from start to end. The mother's line is worried, the elder brother's line is angry but not shouted, the little brother's line is a tearful plea, the letter is read tenderly. Quiet suspense in the last two lines. Short natural pauses.",
+ "look": "modern hand-drawn anime film still, clean dark ink outlines, cel shading, detailed painterly background, warm golden lamplight, strong rim light, soft shadows, rich colours, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 92,
+ "quiet": true,
+ "cast": {
+  "ayesha": "a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez",
+  "ahmad": "a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long maroon kurta with a small band collar",
+  "hassan": "a 11-year-old Pakistani boy with straight black hair falling on his forehead, a round face and a plain green sweater over a white collared shirt",
+  "ammi": "a 56-year-old Pakistani mother with a soft lined face, a white dupatta covering her grey hair and a plain modest long-sleeved light purple shalwar kameez",
+  "abbu": "a 62-year-old Pakistani father with thin grey hair, a short grey beard, a tired kind face and a plain light grey shalwar kameez",
+  "hina": "a 28-year-old Pakistani woman with a slim face, a pink dupatta covering her hair and a plain modest long-sleeved cream shalwar kameez"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "وہ لڑکی گھر سے، ایک بیگ لے کر نکلی تھی۔ لیکن جاتے جاتے، پورے خاندان کی خوشیاں ساتھ لے گئی!",
+   "sfx": [
+    [
+     "boom",
+     0.3,
+     0.2
+    ]
+   ],
+   "prompts": [
+    "{ayesha} walking away alone down a dark empty old street at night with one small brown travel bag in her hand, seen from the front, tears on her cheeks, a lit doorway far behind her; the expression, pose and background must be completely different from the reference image",
+    "still life, no people: an open wooden front door of an old brick house at night, warm light falling out onto an empty dark street, lonely mood"
+   ]
+  },
+  {
+   "text": "رات کے بارہ بج رہے تھے۔ عائشہ خاموشی سے، اپنا سامان باندھ رہی تھی۔ آنکھوں میں آنسو تھے۔",
+   "sfx": [],
+   "prompt": "{ayesha} sitting on a bed folding clothes into a small brown travel bag, head bent, tears in her eyes, in a small simple bedroom at night, one warm table lamp, blue painted wall, wooden bed, lattice window with moonlight; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "ماں کمرے میں آئی۔ عائشہ! بیٹا، اتنی رات کو کہاں جا رہی ہو؟",
+   "sfx": [],
+   "prompt": "{ammi} standing in a bedroom doorway, worried and shocked, one hand on the door frame, in a small simple bedroom at night, one warm table lamp, blue painted wall, wooden bed, lattice window with moonlight; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "امی، اب اس گھر میں، میرے لیے کوئی جگہ نہیں رہی۔",
+   "sfx": [],
+   "prompt": "tight close-up of the face of a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez, crying silently, looking aside with red wet eyes, in a small simple bedroom at night, one warm table lamp, blue painted wall, wooden bed, lattice window with moonlight"
+  },
+  {
+   "text": "اتنے میں بڑا بھائی احمد آ گیا۔ جانا ہے تو چلی جاؤ! لیکن دوبارہ، اس گھر میں قدم مت رکھنا!",
+   "sfx": [],
+   "prompts": [
+    "close-up of a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long maroon kurta with a small band collar, furious, eyebrows drawn down, mouth open shouting, one arm pointing to the side towards the door, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp",
+    "{ahmad} standing with crossed arms and an angry face on one side, {ayesha} standing with lowered head holding a small brown travel bag on the other side, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "عائشہ کچھ نہ بولی۔ بس دروازے کی طرف بڑھ گئی۔",
+   "sfx": [],
+   "prompt": "{ayesha} seen from behind walking slowly towards an open front door with a small brown travel bag in her hand, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "چھوٹا بھائی حسان بھاگتا ہوا آیا، اور اس کا ہاتھ پکڑ لیا۔ آپی! مجھے چھوڑ کر مت جائیں!",
+   "sfx": [],
+   "prompts": [
+    "{hassan} crying and holding the hand of {ayesha} with both of his hands, looking up at her, pleading, at the open wooden front door of an old brick house at night, a lantern on the wall, dark street outside; the expression, pose and background must be completely different from the reference image",
+    "{ayesha} kneeling and hugging {hassan} tightly, both crying with closed eyes, at the open wooden front door of an old brick house at night, a lantern on the wall, dark street outside; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "پھر وہ دروازے سے نکل گئی۔ ماں وہیں زمین پر بیٹھ کر، رونے لگی۔",
+   "sfx": [],
+   "prompt": "{ammi} sitting on the floor beside an open front door, crying into the edge of her white dupatta, at the open wooden front door of an old brick house at night, a lantern on the wall, dark street outside; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "احمد بولا، اس نے اپنی مرضی سے گھر چھوڑا ہے۔",
+   "sfx": [],
+   "prompt": "{ahmad} standing with his back half turned, arms crossed, cold stern face looking away, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "تبھی حسان ایک خط لے کر آیا۔ بھائی! آپی نے کہا تھا، یہ آپ کو تب دوں، جب وہ چلی جائیں۔",
+   "sfx": [],
+   "prompt": "{hassan} with wet eyes holding out a folded cream paper letter towards the viewer, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "احمد نے خط کھولا۔ پہلی سطر پڑھتے ہی، اس کے ہاتھ کانپنے لگے۔",
+   "sfx": [],
+   "prompts": [
+    "extreme close-up of a young man's two hands in maroon sleeves holding an open cream letter with faint blurred unreadable lines, warm lamp light, tense mood",
+    "{ahmad} looking down at an open cream letter in his hands, shocked wide eyes, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "لکھا تھا۔ بھائی، آپ کو لگتا ہے، میں نے آپ کا گھر توڑا ہے۔ لیکن سچ یہ ہے، کہ میں آپ کا گھر بچانے کے لیے، آپ سے دور جا رہی ہوں!",
+   "sfx": [],
+   "prompts": [
+    "close-up of {ayesha} looking back over her shoulder on a dark street at night, tears in her eyes, a faint brave sad smile, moonlight; the expression, pose and background must be completely different from the reference image",
+    "still life, no people: one open cream paper letter with faint blurred unreadable lines lying on a wooden floor in a beam of warm lamp light, one tear drop on the paper, deep shadows"
+   ]
+  },
+  {
+   "text": "کہانی ابھی ختم نہیں ہوئی۔ اگلی قسط میں، ایک نیا راز کھلے گا!",
+   "sfx": [
+    [
+     "boom",
+     0.3,
+     0.3
+    ]
+   ],
+   "prompt": "still life, no people: an empty wooden chair beside a window at night with a mustard yellow dupatta left hanging on its back, cool blue moonlight, deep shadows, mysterious"
+  }
+ ],
+ "refs": {
+  "ayesha": "behan0/p00",
+  "ahmad": "behan0/p01",
+  "hassan": "behan0/p02",
+  "ammi": "behan0/p03",
+  "abbu": "behan0/p04",
+  "hina": "behan0/p05"
+ }
+}

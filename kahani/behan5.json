@@ -1,0 +1,96 @@
+{
+ "title": "Woh behan jo ghar chhor gayi (Aakhri Qist)",
+ "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical, the same voice and pace from start to end. The sister is soft and loving, the elder brother is tearful and then warm, the mother's line is full of love, the ending is warm and hopeful. Short natural pauses.",
+ "look": "modern hand-drawn anime film still, clean dark ink outlines, cel shading, detailed painterly background, warm golden lamplight, strong rim light, soft shadows, rich colours, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 100,
+ "quiet": true,
+ "cast": {
+  "ayesha": "a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez",
+  "ahmad": "a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long maroon kurta with a small band collar",
+  "hassan": "a 11-year-old Pakistani boy with straight black hair falling on his forehead, a round face and a plain green sweater over a white collared shirt",
+  "ammi": "a 56-year-old Pakistani mother with a soft lined face, a white dupatta covering her grey hair and a plain modest long-sleeved light purple shalwar kameez",
+  "abbu": "a 62-year-old Pakistani father with thin grey hair, a short grey beard, a tired kind face and a plain light grey shalwar kameez",
+  "hina": "a 28-year-old Pakistani woman with a slim face, a pink dupatta covering her hair and a plain modest long-sleeved cream shalwar kameez"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "جس بہن کو سب بوجھ سمجھتے تھے، وہی پورے گھر کی، سب سے بڑی طاقت نکلی!",
+   "sfx": [],
+   "prompt": "{ayesha} standing tall on a railway platform, wind moving her mustard yellow dupatta, calm strong face with wet eyes, golden light behind her, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "احمد نے کہا، تم نے اتنی بڑی قربانی دی، اور مجھے بتایا تک نہیں؟",
+   "sfx": [],
+   "prompt": "{ahmad} standing in front of {ayesha}, tearful, asking with open hands, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "عائشہ بولی، بھائی، گھر والوں کے لیے کچھ کرنا، قربانی نہیں ہوتا۔",
+   "sfx": [],
+   "prompt": "tight close-up of the face of a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez, a soft loving smile with tears in her eyes, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background"
+  },
+  {
+   "text": "احمد نے اسے گلے لگا لیا۔ حسان بھی، دونوں سے لپٹ گیا۔",
+   "sfx": [],
+   "prompt": "{ahmad} hugging his sister {ayesha} like a caring brother, his cheek on the top of her covered head, both crying with closed eyes, {hassan} hugging both of them from the side, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "آخری قسط اب میں دوں گا۔ اور تم، اپنی پڑھائی پوری کرو گی۔",
+   "sfx": [],
+   "prompts": [
+    "{ahmad} smiling through tears and carrying a small brown travel bag, {ayesha} walking beside him, station exit, first light of dawn; the expression, pose and background must be completely different from the reference image",
+    "still life, no people: a stack of thick books with the string untied, a pen and a fresh notebook beside them on a wooden desk, bright morning sunlight, hopeful"
+   ]
+  },
+  {
+   "text": "صبح ہوتے ہی، تینوں گھر پہنچے۔ ماں دروازے پر کھڑی تھی۔",
+   "sfx": [],
+   "prompts": [
+    "{ammi} standing at the open wooden front door of an old brick house at sunrise, hands on her heart, tears of joy; the expression, pose and background must be completely different from the reference image",
+    "{ahmad}, {ayesha} and {hassan} walking together towards the viewer on an old street at golden sunrise, holding hands; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "عائشہ ماں کو دیکھتے ہی رو پڑی۔ ماں نے گلے لگا کر کہا، بیٹی، گھر دیواروں سے نہیں، اپنوں سے بنتا ہے۔",
+   "sfx": [],
+   "prompts": [
+    "{ammi} hugging {ayesha} tightly at the front door of an old brick house, both crying happily, golden sunrise light; the expression, pose and background must be completely different from the reference image",
+    "tight close-up of the face of a 56-year-old Pakistani mother with a soft lined face, a white dupatta covering her grey hair and a plain modest long-sleeved light purple shalwar kameez, crying happily with a loving smile, golden sunrise light"
+   ]
+  },
+  {
+   "text": "اس رات سب نے، ایک ساتھ کھانا کھایا۔ احمد نے، سب سے پہلے، عائشہ کی پلیٹ میں کھانا ڈالا۔",
+   "sfx": [],
+   "prompts": [
+    "{ahmad} smiling and putting food onto the plate of {ayesha}, who smiles at him, around a low dining cloth full of food in a warm home, blue painted wall, hanging brass lamp; the expression, pose and background must be completely different from the reference image",
+    "{ammi}, {hassan} and {hina} sitting side by side, laughing warmly over plates of rice and roti, around a low dining cloth full of food in a warm home, blue painted wall, hanging brass lamp; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "اب کہیں نہیں جاؤ گی نا؟ عائشہ مسکرائی۔ اب کہیں نہیں، بھائی۔",
+   "sfx": [],
+   "prompt": "tight close-up of the face of a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez, a wide happy smile with shining eyes, around a low dining cloth full of food in a warm home, blue painted wall, hanging brass lamp"
+  },
+  {
+   "text": "کبھی کبھی ہم، اپنوں کو سمجھنے میں اتنی دیر کر دیتے ہیں، کہ وہ ہم سے دور جانے لگتے ہیں۔ بچپن کے یہ ساتھی، بار بار نہیں ملتے۔",
+   "sfx": [],
+   "prompts": [
+    "a warm memory scene: a 12-year-old Pakistani boy with short wavy black hair in a maroon kurta carrying his laughing little 4-year-old sister in a yellow frock on his back in a sunny old courtyard",
+    "still life, no people: an old photograph with white border on a wooden shelf, in it three small Pakistani children laugh together, a small vase of jasmine beside it, golden light"
+   ]
+  },
+  {
+   "text": "یہ ویڈیو ابھی، اپنے بھائی یا بہن کو بھیجیں۔ اور بتائیں، آپ اپنی بہن کے لیے، کیا کر سکتے ہیں؟",
+   "sfx": [],
+   "prompt": "{ahmad} and {ayesha} sitting side by side on the doorstep of an old brick house at sunset drinking tea, seen from behind, peaceful golden light; the expression, pose and background must be completely different from the reference image"
+  }
+ ],
+ "refs": {
+  "ayesha": "behan0/p00",
+  "ahmad": "behan0/p01",
+  "hassan": "behan0/p02",
+  "ammi": "behan0/p03",
+  "abbu": "behan0/p04",
+  "hina": "behan0/p05"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "title": "cards",
+ "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical, the same voice and pace from start to end.  Short natural pauses.",
+ "look": "modern hand-drawn anime film still, clean dark ink outlines, cel shading, detailed painterly background, warm golden lamplight, strong rim light, soft shadows, rich colours, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 92,
+ "quiet": true,
+ "cast": {
+  "ayesha": "a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez",
+  "ahmad": "a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long maroon kurta with a small band collar",
+  "hassan": "a 11-year-old Pakistani boy with straight black hair falling on his forehead, a round face and a plain green sweater over a white collared shirt",
+  "ammi": "a 56-year-old Pakistani mother with a soft lined face, a white dupatta covering her grey hair and a plain modest long-sleeved light purple shalwar kameez",
+  "abbu": "a 62-year-old Pakistani father with thin grey hair, a short grey beard, a tired kind face and a plain light grey shalwar kameez",
+  "hina": "a 28-year-old Pakistani woman with a slim face, a pink dupatta covering her hair and a plain modest long-sleeved cream shalwar kameez"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {ayesha}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {ahmad}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {hassan}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {ammi}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {abbu}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {hina}, only one person"
+  }
+ ]
+}

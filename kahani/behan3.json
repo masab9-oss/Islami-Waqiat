@@ -1,0 +1,99 @@
+{
+ "title": "Woh behan jo ghar chhor gayi (Qist 3)",
+ "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical, the same voice and pace from start to end. The elder brother's apology breaks with tears, the sister is calm, hurt and dignified, the little brother pleads. Quiet suspense in the last two lines. Short natural pauses.",
+ "look": "modern hand-drawn anime film still, clean dark ink outlines, cel shading, detailed painterly background, warm golden lamplight, strong rim light, soft shadows, rich colours, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 92,
+ "quiet": true,
+ "cast": {
+  "ayesha": "a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez",
+  "ahmad": "a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long maroon kurta with a small band collar",
+  "hassan": "a 11-year-old Pakistani boy with straight black hair falling on his forehead, a round face and a plain green sweater over a white collared shirt",
+  "ammi": "a 56-year-old Pakistani mother with a soft lined face, a white dupatta covering her grey hair and a plain modest long-sleeved light purple shalwar kameez",
+  "abbu": "a 62-year-old Pakistani father with thin grey hair, a short grey beard, a tired kind face and a plain light grey shalwar kameez",
+  "hina": "a 28-year-old Pakistani woman with a slim face, a pink dupatta covering her hair and a plain modest long-sleeved cream shalwar kameez"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "بھائی اپنی بہن کو روکنے اسٹیشن پہنچا۔ مگر وہاں اس نے جو سنا، اس کے قدموں تلے سے زمین نکل گئی!",
+   "sfx": [],
+   "prompts": [
+    "{ahmad} running through mist on a railway platform, desperate face, coat of light from the lamps behind him, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image",
+    "close-up of a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long maroon kurta with a small band collar, stunned wide eyes, mouth slightly open, a blurred train moving behind him, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background"
+   ]
+  },
+  {
+   "text": "احمد اور حسان، بھاگتے ہوئے اسٹیشن پہنچے۔ احمد ہر طرف، عائشہ کو ڈھونڈ رہا تھا۔",
+   "sfx": [],
+   "prompts": [
+    "{ahmad} and {hassan} running side by side along a railway platform, worried faces, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image",
+    "{ahmad} looking around desperately in a crowd of blurred different travellers, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "پھر ایک بینچ پر، وہ اکیلی بیٹھی نظر آئی۔ عائشہ!",
+   "sfx": [],
+   "prompt": "wide shot: {ayesha} sitting all alone on a wooden bench with a small brown travel bag beside her, head lowered, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "عائشہ نے مڑ کر دیکھا۔",
+   "sfx": [],
+   "prompt": "close-up of {ayesha} turning her head and looking back, surprised wet eyes, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "احمد رو رہا تھا۔ مجھے معاف کر دو بہن! میں تمہیں سمجھ نہیں سکا۔",
+   "sfx": [],
+   "f_words": [
+    "معاف"
+   ],
+   "prompt": "tight close-up of the face of a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long maroon kurta with a small band collar, sobbing with regret, tears on both cheeks, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background"
+  },
+  {
+   "text": "عائشہ بولی، بھائی، کچھ رشتوں میں، معافی سے زیادہ، وقت پر یقین کرنا ضروری ہوتا ہے۔",
+   "sfx": [],
+   "f_words": [
+    "معافی"
+   ],
+   "prompt": "tight close-up of the face of a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez, calm sad dignified look, tears in her eyes, speaking softly, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background"
+  },
+  {
+   "text": "احمد نے ہاتھ جوڑ دیے۔ گھر واپس چلو۔ امی تمہارے بغیر، بالکل خاموش ہو گئی ہیں۔",
+   "sfx": [],
+   "prompts": [
+    "{ahmad} standing with both palms pressed together pleading, in front of {ayesha} who stands holding a small brown travel bag, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image",
+    "{ammi} sitting alone beside a window at night, silent, staring at the empty street, a cup of tea untouched beside her, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "حسان نے بھی، اس کا بیگ پکڑ لیا۔ آپی! پلیز، گھر چلیں نا۔",
+   "sfx": [],
+   "prompt": "{hassan} hugging a small brown travel bag tightly to his chest with both arms and looking up with wet pleading eyes, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "عائشہ رونے لگی۔ پھر آہستہ سے بولی، بھائی، میں واپس نہیں جا سکتی۔",
+   "sfx": [],
+   "prompt": "tight close-up of the face of a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez, crying, one hand over her mouth, eyes closed, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background"
+  },
+  {
+   "text": "میں نے امی سے، ایک وعدہ کیا ہے۔ اور وہ وعدہ، آپ کی زندگی بدل دے گا!",
+   "sfx": [],
+   "prompts": [
+    "{ayesha} taking an old yellowed envelope with blank front out of a small brown travel bag, serious face, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image",
+    "close-up of a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long maroon kurta with a small band collar, confused and frightened, staring, train light sweeping across his face, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background"
+   ]
+  },
+  {
+   "text": "کہانی ابھی ختم نہیں ہوئی۔ اگلی قسط میں، ایک نیا راز کھلے گا!",
+   "sfx": [],
+   "prompt": "still life, no people: one old yellowed envelope with blank front lying on a wooden bench on an empty railway platform at night, yellow lamp light, mist, deep shadows, mysterious"
+  }
+ ],
+ "refs": {
+  "ayesha": "behan0/p00",
+  "ahmad": "behan0/p01",
+  "hassan": "behan0/p02",
+  "ammi": "behan0/p03",
+  "abbu": "behan0/p04",
+  "hina": "behan0/p05"
+ }
+}

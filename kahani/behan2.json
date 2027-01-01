@@ -1,0 +1,101 @@
+{
+ "title": "Woh behan jo ghar chhor gayi (Qist 2)",
+ "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical, the same voice and pace from start to end. The letter is read tenderly like the sister speaking, the sick father's line is weak and loving, the little brother's line is urgent. Quiet suspense in the last two lines. Short natural pauses.",
+ "look": "modern hand-drawn anime film still, clean dark ink outlines, cel shading, detailed painterly background, warm golden lamplight, strong rim light, soft shadows, rich colours, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 92,
+ "quiet": true,
+ "cast": {
+  "ayesha": "a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez",
+  "ahmad": "a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long maroon kurta with a small band collar",
+  "hassan": "a 11-year-old Pakistani boy with straight black hair falling on his forehead, a round face and a plain green sweater over a white collared shirt",
+  "ammi": "a 56-year-old Pakistani mother with a soft lined face, a white dupatta covering her grey hair and a plain modest long-sleeved light purple shalwar kameez",
+  "abbu": "a 62-year-old Pakistani father with thin grey hair, a short grey beard, a tired kind face and a plain light grey shalwar kameez",
+  "hina": "a 28-year-old Pakistani woman with a slim face, a pink dupatta covering her hair and a plain modest long-sleeved cream shalwar kameez"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "احمد اپنی بہن کو، گھر کا دشمن سمجھتا تھا۔ لیکن اس خط نے بتایا، کہ غلطی اصل میں کس کی تھی!",
+   "sfx": [],
+   "prompts": [
+    "close-up of a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long maroon kurta with a small band collar, eyes full of tears, stunned, lit by one lamp from the side, an open cream letter in front of him, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp",
+    "still life, no people: an open cream paper letter with faint blurred unreadable lines on a wooden table beside a small brass lamp, dark room, mysterious"
+   ]
+  },
+  {
+   "text": "خط میں لکھا تھا۔ بھائی، جب ابو بیمار تھے، تو میں نے آپ سے، ایک بات چھپائی تھی۔",
+   "sfx": [],
+   "prompt": "{ahmad} sitting on a wooden sofa reading an open cream letter, frowning, confused, {hassan} standing beside him, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "اس دن عائشہ، اسپتال میں ابو کے پاس بیٹھی تھی۔",
+   "sfx": [],
+   "prompt": "a memory scene: {ayesha} sitting on a chair beside a hospital bed, holding the hand of {abbu} who lies under a white blanket, in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "ابو بولے، بیٹا، احمد کو میری بیماری کا مت بتانا۔ اس کے سر پر، پہلے ہی بہت قرض ہے۔",
+   "sfx": [],
+   "prompts": [
+    "close-up of {abbu} lying on a white pillow in a hospital bed, weak gentle face, speaking softly, in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light; the expression, pose and background must be completely different from the reference image",
+    "tight close-up of the face of a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez, listening with trembling lips and eyes full of tears, in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light"
+   ]
+  },
+  {
+   "text": "عائشہ نے اپنی پڑھائی چھوڑ دی، اور کام شروع کر دیا۔",
+   "sfx": [],
+   "prompts": [
+    "still life, no people: a closed stack of thick books tied with a string on a shelf, a student bag hanging unused beside it, dusty warm light",
+    "{ayesha} sitting at a sewing machine in a small workshop late at night, tired but determined face, pieces of cloth around her, one bright lamp; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "اپنی ہر تنخواہ سے، وہ چپ چاپ گھر کا خرچہ چلاتی رہی۔",
+   "sfx": [],
+   "prompt": "{ayesha} quietly putting a few folded light-blue currency notes with blurred ornamental pattern into an old metal kitchen tin, soft smile, a simple kitchen at night; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "مگر احمد نے، ایک دن اس کے پاس پیسے دیکھ لیے۔ اسے لگا، عائشہ گھر سے پیسے چھپا رہی ہے۔",
+   "sfx": [],
+   "prompts": [
+    "{ahmad} standing in a kitchen doorway with a suspicious angry look, in the foreground {ayesha} startled, holding an old metal tin, a simple kitchen at night; the expression, pose and background must be completely different from the reference image",
+    "close-up of a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long maroon kurta with a small band collar, suspicious narrowed eyes, clenched jaw, half of his face in shadow, a simple kitchen at night"
+   ]
+  },
+  {
+   "text": "اس نے کچھ پوچھا ہی نہیں۔ بس الزام لگا دیا۔ اور عائشہ، چپ رہی۔",
+   "sfx": [],
+   "prompt": "tight close-up of the face of a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez, looking down in silence, hurt, one tear running down her cheek, a simple kitchen at night"
+  },
+  {
+   "text": "احمد کی آنکھوں سے آنسو بہنے لگے۔ آخر میں لکھا تھا، بھائی، میں نے اپنی پڑھائی چھوڑ دی، تاکہ آپ کا خواب نہ ٹوٹے۔",
+   "sfx": [],
+   "prompts": [
+    "tight close-up of the face of a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long maroon kurta with a small band collar, crying with regret, big tears on both cheeks, eyebrows raised in pain, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp",
+    "a warm memory scene: {ayesha} standing in front of an old wooden shelf, gently closing a thick book and smiling sadly, soft golden light; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "اس نے عائشہ کو کال ملائی۔ نمبر بند تھا!",
+   "sfx": [],
+   "prompt": "{ahmad} holding a mobile phone to his ear, panicked worried face, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "اچانک حسان بولا، بھائی! آپی کی ٹرین، بس نکلنے ہی والی ہے!",
+   "sfx": [],
+   "prompt": "tight close-up of the face of a 11-year-old Pakistani boy with straight black hair falling on his forehead, a round face and a plain green sweater over a white collared shirt, panicked wide wet eyes, mouth open calling out, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp"
+  },
+  {
+   "text": "کہانی ابھی ختم نہیں ہوئی۔ اگلی قسط میں، ایک نیا راز کھلے گا!",
+   "sfx": [],
+   "prompt": "still life, no people: an old station clock hanging above an empty railway platform at night, its face blank and softly blurred, light mist, yellow lamps, a red tail light of a train far away, mysterious"
+  }
+ ],
+ "refs": {
+  "ayesha": "behan0/p00",
+  "ahmad": "behan0/p01",
+  "hassan": "behan0/p02",
+  "ammi": "behan0/p03",
+  "abbu": "behan0/p04",
+  "hina": "behan0/p05"
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "title": "Woh behan jo ghar chhor gayi (Qist 4)",
+ "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical, the same voice and pace from start to end. The mother's letter is soft and loving, the sister's confession is quiet and strong, the brother's voice breaks. Quiet suspense in the last two lines. Short natural pauses.",
+ "look": "modern hand-drawn anime film still, clean dark ink outlines, cel shading, detailed painterly background, warm golden lamplight, strong rim light, soft shadows, rich colours, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 92,
+ "quiet": true,
+ "cast": {
+  "ayesha": "a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez",
+  "ahmad": "a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long maroon kurta with a small band collar",
+  "hassan": "a 11-year-old Pakistani boy with straight black hair falling on his forehead, a round face and a plain green sweater over a white collared shirt",
+  "ammi": "a 56-year-old Pakistani mother with a soft lined face, a white dupatta covering her grey hair and a plain modest long-sleeved light purple shalwar kameez",
+  "abbu": "a 62-year-old Pakistani father with thin grey hair, a short grey beard, a tired kind face and a plain light grey shalwar kameez",
+  "hina": "a 28-year-old Pakistani woman with a slim face, a pink dupatta covering her hair and a plain modest long-sleeved cream shalwar kameez"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "ماں نے بیٹی سے، ایک وعدہ لیا تھا۔ جس کی حقیقت جان کر، بیٹا ٹوٹ گیا!",
+   "sfx": [],
+   "prompts": [
+    "{ammi} holding both hands of {ayesha}, looking into her eyes, serious and tearful, in a small simple bedroom at night, one warm table lamp, blue painted wall, wooden bed, lattice window with moonlight; the expression, pose and background must be completely different from the reference image",
+    "{ahmad} sitting on the ground of a railway platform, broken, head in both hands, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "عائشہ نے احمد کو، ایک پرانا خط دیا۔ اس پر، ماں کی لکھائی تھی۔",
+   "sfx": [],
+   "prompt": "{ayesha} handing an old yellowed envelope with blank front to {ahmad}, both with tearful serious faces, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "میرے بیٹے احمد! اگر کبھی تمہیں لگے، کہ تمہاری بہن، تم سے دور ہو رہی ہے۔ تو اسے روکنے سے پہلے، اس کی قربانی کو سمجھنا۔",
+   "sfx": [],
+   "prompts": [
+    "{ahmad} reading an old yellowed letter with faint blurred unreadable lines, his hands trembling, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image",
+    "a memory scene: {ammi} writing a letter at a small table by lamp light, tears in her eyes, in a small simple bedroom at night, one warm table lamp, blue painted wall, wooden bed, lattice window with moonlight; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "احمد کی آنکھوں سے، آنسو گرنے لگے۔ کون سی قربانی، عائشہ؟",
+   "sfx": [],
+   "prompt": "tight close-up of the face of a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long maroon kurta with a small band collar, tears running down, looking up with a questioning desperate look, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background"
+  },
+  {
+   "text": "عائشہ بولی، امی چاہتی تھیں، کہ میں پڑھوں، اپنی زندگی بناؤں۔ لیکن میں نے آپ سب کے لیے، اپنے خواب چھوڑ دیے۔",
+   "sfx": [],
+   "prompts": [
+    "{ayesha} sitting on a wooden bench, speaking softly and looking into the distance, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image",
+    "a warm memory scene: {ayesha} walking happily with books in her arms in a sunny college garden, bright morning light; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "لیکن تم نے پڑھائی چھوڑی کیوں؟ ابو کا علاج تو، کب کا ختم ہو چکا تھا!",
+   "sfx": [],
+   "prompt": "{ahmad} leaning forward and asking a question with a confused tearful face, {ayesha} looking down, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "عائشہ کچھ دیر چپ رہی۔ پھر بولی، آپ کی شادی کے لیے، جو قرض لیا گیا تھا۔ وہ میں نے ادا کیا ہے!",
+   "sfx": [
+    [
+     "boom",
+     0.3,
+     0.3
+    ]
+   ],
+   "prompts": [
+    "tight close-up of the face of a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez, looking straight at the viewer, one tear running down, quiet strength, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background",
+    "a memory scene of a simple wedding: a 32-year-old Pakistani groom with short wavy black hair, a short trimmed black beard, a cream sherwani and a cream turban smiling beside a shy bride with a red dupatta covering her hair and a modest long-sleeved red bridal dress, warm yellow lights and marigold garlands"
+   ]
+  },
+  {
+   "text": "قرض والے، ہمارا گھر لینے آ رہے تھے۔ امی نے قسم دی تھی، کہ آپ کو کبھی پتہ نہ چلے۔",
+   "sfx": [],
+   "prompts": [
+    "a memory scene: two stern middle-aged men in grey waistcoats standing at the front door of an old brick house, one holding a paper file, {ammi} standing in the doorway with worried eyes, evening light; the expression, pose and background must be completely different from the reference image",
+    "a memory scene: {ammi} with a finger on her lips, tearful, asking someone to keep a secret, in a small simple bedroom at night, one warm table lamp, blue painted wall, wooden bed, lattice window with moonlight; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "بس آخری قسط باقی تھی۔ اسی لیے میں، دوسرے شہر کام کرنے جا رہی تھی۔",
+   "sfx": [],
+   "prompt": "still life, no people: a small bundle of old payment slips with faint blurred unreadable lines tied with a red thread, beside one train ticket with blurred lines, on a wooden bench under a yellow lamp"
+  },
+  {
+   "text": "احمد کو وہ رات یاد آئی۔ جس بہن نے اس کا گھر بچایا، اسی کو اس نے، گھر سے نکال دیا تھا!",
+   "sfx": [],
+   "prompt": "{ahmad} kneeling on a railway platform with lowered head, one hand over his eyes, crying, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image"
+  },
+  {
+   "text": "کیا عائشہ گھر واپس آئے گی؟ آخری قسط میں، سب سے بڑا جواب ملے گا!",
+   "sfx": [],
+   "prompt": "still life, no people: a train standing at an old station platform at night with one open door glowing warmly, a small brown travel bag standing alone on the platform in front of it, mist, mysterious"
+  }
+ ],
+ "refs": {
+  "ayesha": "behan0/p00",
+  "ahmad": "behan0/p01",
+  "hassan": "behan0/p02",
+  "ammi": "behan0/p03",
+  "abbu": "behan0/p04",
+  "hina": "behan0/p05"
+ }
+}
