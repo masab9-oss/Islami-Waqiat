@@ -1,4 +1,4 @@
-"""30-40 s Facebook cuts from saved voice + pictures (no AI calls, no voice limit). fb_cut.py usdin|adalat|zara NAME
+"""30-40 s Facebook cuts from saved voice + pictures (no AI calls, no voice limit). fb_cut.py usdin_new|adalat|zara NAME (usdin = old cuts out of long parts: Masab 1 Jan: story made no sense, don't use)
 CUTS: which lines of the story stay, and the big question for the first 2.4 s (answer must come at the end). Out: /tmp/fb/out/NAME.mp4
 Needs checkouts of main, claude/ammi-kahani-sample (US) and sabaq-namuna (SB). Look at stills, then push the file to branch fb-shorts,
 add it to fb_shorts.json ("old": [] when nothing is scheduled yet) and run fb_shorts.yml: check, then post."""
@@ -96,6 +96,19 @@ def usdin(n):
     r = subprocess.run([sys.executable, f"{K}/ai_story.py", f"{K}/{new}.json", f"{w}/v.mp4"], capture_output=True, text=True)
     print("\n".join(l for l in r.stdout.splitlines() if not l.startswith("SHEET")), r.stderr[-600:])
     finish(f"{w}/v.mp4", q, f"/tmp/fb/out/{n}.mp4", True, 420)
+
+def usdin_new(n):
+    """1 Jan 2027: Us Din shorts are their own small stories now (kahani/write_fbn.py on US), not cuts. kahani_ai.yml (story=kahani/fbn_NAME.json,
+    send=no) makes and saves the voice; pull US, then this renders the video here with all lines, question card and nasheed."""
+    K = US + "/kahani"; st = json.load(open(f"{K}/fbn_{n}.json")); new = "fbs_" + n
+    t = json.load(open(f"{K}/voice/fbn_{n}/one_times.json"))["cuts"]; v, = glob.glob(f"{K}/voice/fbn_{n}/one_*.mp3")
+    shutil.rmtree(f"{K}/pics/{new}", ignore_errors=True); shutil.copytree(f"{K}/pics/fbn_{n}", f"{K}/pics/{new}")
+    json.dump({**st, "voice_cut": {"file": f"fbn_{n}/{os.path.basename(v)}", "keep": list(zip(t, t[1:]))}}, open(f"{K}/{new}.json", "w"), ensure_ascii=False)
+    w = f"/tmp/fb/raw/{n}"; os.makedirs(w, exist_ok=True)
+    if not os.environ.get("CARD_ONLY"):                    # CARD_ONLY=1: keep the rendered video, only put card + nasheed on it again
+        r = subprocess.run([sys.executable, f"{K}/ai_story.py", f"{K}/{new}.json", f"{w}/v.mp4"], capture_output=True, text=True)
+        print("\n".join(l for l in r.stdout.splitlines() if not l.startswith("SHEET")), r.stderr[-600:]); r.check_returncode()
+    finish(f"{w}/v.mp4", st["card"], f"/tmp/fb/out/{n}.mp4", True, st.get("card_y", 420))
 
 def adalat(n):
     keep, q, *down = CUTS["adalat"][n]; A = IW + "/kahani/adalat"; w = f"/tmp/fb/raw/{n}"
