@@ -42,7 +42,7 @@ b("مسند احمد میں حضرت ابنِ عباس بتاتے ہیں کہ م
   "A simple square open courtyard enclosed by low flat mud-brick walls, palm-trunk pillars and a palm-frond roof on one side, at noon seen from above, no towers, no domes, long shadows pointing north, the far southern horizon glowing faintly, no people.",
   "a mosque courtyard with shadows pointing north")
 b("مدینہ کے یہودی اس بات پر طعنے بھی دیتے کہ دیکھو، یہ ہمارے دین کی مخالفت کرتے ہیں، مگر نماز ہمارے ہی قبلے کی طرف پڑھتے ہیں۔ یہ بات صحابہ کے دل کو بھی لگتی تھی۔", "p",
-  "A group of men in dark cloaks and headwraps talking in the shade of a stone wall in a Madinah lane, one gesturing down the lane, only low flat-roofed mud-brick houses and palm trees around, no towers, no domes, seen from behind, afternoon.",
+  "A group of men in dark cloaks and headwraps talking in the shade of a stone wall in a Madinah lane, all with their backs to the viewer, one gesturing down the lane, only low flat-roofed mud-brick houses and palm trees around, no towers, no domes, seen from behind, afternoon.",
   "men talking in a lane, gesturing toward the mosque")
 b("مگر آپ کا دل چاہتا تھا کہ قبلہ کعبہ ہو، جسے آپ کے جدِ امجد ابراہیم علیہ السلام نے بنایا تھا۔", "l",
   "Night: a soft pure white light in the open courtyard of the simple mosque under a vast sky full of stars, calm and longing.",
@@ -240,7 +240,7 @@ b("رجب کے مہینے میں آپ نے حضرت عبداللہ بن جحش �
   "A desert camp at dawn: a man in a cloak sitting on a rock opening a sealed folded letter, a small group of travellers and camels resting around him, seen from behind.",
   "a man opening a sealed letter at dawn")
 b("خط میں یہ بھی لکھا تھا: اپنے ساتھیوں میں سے کسی کو ساتھ چلنے پر مجبور نہ کرنا۔ عبداللہ بن جحش نے ساتھیوں کو خط سنایا اور کہا: جو شہادت چاہتا ہے وہ میرے ساتھ چلے، جو نہ چاہے وہ لوٹ جائے۔ ایک بھی نہیں لوٹا۔", "p",
-  "A small group of twelve men in brown, grey and faded teal cloaks standing in a circle around a man reading a letter aloud at a desert camp at dawn, all seen from behind, then turning together toward the road.",
+  "A small group of twelve men in brown, grey and faded teal cloaks standing in a circle around a man who reads a letter aloud with his back to the viewer at a desert camp at dawn, all seen from behind, then turning together toward the road.",
   "twelve men listening to a letter")
 b("وہاں قریش کا ایک چھوٹا قافلہ ملا۔ رجب کا آخری دن تھا، جو عزت والا مہینہ تھا۔ صحابہ نے سوچ کر حملہ کر دیا۔ ایک مشرک عمرو بن حضرمی مارا گیا، دو قید ہوئے، اور سامان مدینہ لایا گیا۔", "p",
   "A small caravan of a few camels loaded with raisins and leather goods in a narrow valley among palm trees at dusk, men in cloaks surrounding it, seen from far behind, no blood.",

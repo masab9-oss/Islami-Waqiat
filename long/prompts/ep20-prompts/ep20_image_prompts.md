@@ -64,7 +64,7 @@ Har prompt ka box copy karo, Google Flow (ya Gemini) mein paste karo. Image ka n
 مدینہ کے یہودی اس بات پر طعنے بھی دیتے کہ دیکھو، یہ ہمارے دین کی مخالفت کرتے ہیں، مگر نماز ہمارے ہی قبلے کی طرف پڑھتے ہیں۔ یہ بات صحابہ کے دل کو بھی لگتی تھی۔
 
 ```
-16:9 wide landscape image. A group of men in dark cloaks and headwraps talking in the shade of a stone wall in a Madinah lane, one gesturing down the lane, only low flat-roofed mud-brick houses and palm trees around, no towers, no domes, seen from behind, afternoon. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible.
+16:9 wide landscape image. A group of men in dark cloaks and headwraps talking in the shade of a stone wall in a Madinah lane, all with their backs to the viewer, one gesturing down the lane, only low flat-roofed mud-brick houses and palm trees around, no towers, no domes, seen from behind, afternoon. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible.
 ```
 
 ## 10. Beat 3.4
@@ -476,7 +476,7 @@ Har prompt ka box copy karo, Google Flow (ya Gemini) mein paste karo. Image ka n
 خط میں یہ بھی لکھا تھا: اپنے ساتھیوں میں سے کسی کو ساتھ چلنے پر مجبور نہ کرنا۔ عبداللہ بن جحش نے ساتھیوں کو خط سنایا اور کہا: جو شہادت چاہتا ہے وہ میرے ساتھ چلے، جو نہ چاہے وہ لوٹ جائے۔ ایک بھی نہیں لوٹا۔
 
 ```
-16:9 wide landscape image. A small group of twelve men in brown, grey and faded teal cloaks standing in a circle around a man reading a letter aloud at a desert camp at dawn, all seen from behind, then turning together toward the road. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible.
+16:9 wide landscape image. A small group of twelve men in brown, grey and faded teal cloaks standing in a circle around a man who reads a letter aloud with his back to the viewer at a desert camp at dawn, all seen from behind, then turning together toward the road. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible.
 ```
 
 ## 66. Beat 18.3

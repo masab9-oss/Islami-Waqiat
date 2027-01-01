@@ -120,7 +120,7 @@
      "text": "مدینہ کے یہودی اس بات پر طعنے بھی دیتے کہ دیکھو، یہ ہمارے دین کی مخالفت کرتے ہیں، مگر نماز ہمارے ہی قبلے کی طرف پڑھتے ہیں۔ یہ بات صحابہ کے دل کو بھی لگتی تھی۔",
      "visual": {
       "type": "ai",
-      "prompt": "A group of men in dark cloaks and headwraps talking in the shade of a stone wall in a Madinah lane, one gesturing down the lane, only low flat-roofed mud-brick houses and palm trees around, no towers, no domes, seen from behind, afternoon.",
+      "prompt": "A group of men in dark cloaks and headwraps talking in the shade of a stone wall in a Madinah lane, all with their backs to the viewer, one gesturing down the lane, only low flat-roofed mud-brick houses and palm trees around, no towers, no domes, seen from behind, afternoon.",
       "need": "men talking in a lane, gesturing toward the mosque"
      }
     },
@@ -663,7 +663,7 @@
      "text": "خط میں یہ بھی لکھا تھا: اپنے ساتھیوں میں سے کسی کو ساتھ چلنے پر مجبور نہ کرنا۔ عبداللہ بن جحش نے ساتھیوں کو خط سنایا اور کہا: جو شہادت چاہتا ہے وہ میرے ساتھ چلے، جو نہ چاہے وہ لوٹ جائے۔ ایک بھی نہیں لوٹا۔",
      "visual": {
       "type": "ai",
-      "prompt": "A small group of twelve men in brown, grey and faded teal cloaks standing in a circle around a man reading a letter aloud at a desert camp at dawn, all seen from behind, then turning together toward the road.",
+      "prompt": "A small group of twelve men in brown, grey and faded teal cloaks standing in a circle around a man who reads a letter aloud with his back to the viewer at a desert camp at dawn, all seen from behind, then turning together toward the road.",
       "need": "twelve men listening to a letter"
      }
     },
