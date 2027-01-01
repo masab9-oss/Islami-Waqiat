@@ -1,0 +1,115 @@
+{
+ "title": "Oont kyun ro raha tha?",
+ "look": "warm 2D storybook cartoon illustration, clean dark outlines, people have simple friendly round faces with small dot eyes, objects and buildings are ordinary lifeless things without any eyes or faces, soft painted light and shadow, rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark",
+ "cast": {
+  "larka": "a clean-shaven 22-year-old Pakistani young man with short black hair, plain teal t-shirt and grey trousers",
+  "gadhewala": "a 40-year-old Pakistani man with a black moustache, dusty brown shalwar kameez"
+ },
+ "shots": [
+  {
+   "text": "Ek oont ro raha tha. Kyun?",
+   "hi": "एक ऊँट रो रहा था. क्यों?",
+   "prompts": [
+    "close-up of the face of one thin tired brown camel with one big tear under its eye, green palm garden behind, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sunan Abu Dawud 2549"
+  },
+  {
+   "text": "Nabi ﷺ ek baagh mein tashreef laaye.",
+   "hi": "नबी सल्लल्लाहु अलैहि वसल्लम एक बाग़ में तशरीफ़ लाए.",
+   "prompts": [
+    "the open wooden gate of an old walled garden full of date palms, golden morning light, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sunan Abu Dawud 2549"
+  },
+  {
+   "text": "Oont ne Aap ko dekha, to us ke aansoo beh nikle.",
+   "hi": "ऊँट ने आप को देखा, तो उस के आँसू बह निकले.",
+   "prompts": [
+    "[ref=p00_0] the same thin brown camel standing under date palms in a walled garden, tears on its face, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sunan Abu Dawud 2549"
+  },
+  {
+   "text": "Aap ne us ke sar par haath phera. Woh chup ho gaya.",
+   "hi": "आप ने उस के सर पर हाथ फेरा. वो चुप हो गया.",
+   "prompts": [
+    "[ref=p00_0] close-up of the same brown camel, calm now with half closed peaceful eyes, soft golden sunlight on its head, nobody around, no hands"
+   ],
+   "sfx": [],
+   "ref": "Sunan Abu Dawud 2549"
+  },
+  {
+   "text": "Phir poocha, yeh oont kis ka hai?",
+   "hi": "फिर पूछा, ये ऊँट किस का है?",
+   "prompts": [
+    "[ref=p00_0] the same brown camel sitting on the ground in a garden, an old rope and a worn saddle lying beside it, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sunan Abu Dawud 2549"
+  },
+  {
+   "text": "Ek naujawan bola, mera hai.",
+   "hi": "एक नौजवान बोला, मेरा है.",
+   "prompts": [
+    "fresh footprints of sandals on sandy ground leading to an old garden gate between date palms, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sunan Abu Dawud 2549"
+  },
+  {
+   "text": "Ab yeh suno. Sadak par ek gadha hai. Bojh bhi, aur chhadi bhi.",
+   "hi": "अब ये सुनो. सड़क पर एक गधा है. बोझ भी, और छड़ी भी.",
+   "prompts": [
+    "one small grey donkey pulling a wooden cart piled very high with bricks on a modern Pakistani road, head low, {gadhewala} sitting on the cart with a thin stick in his hand"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Dard use bhi hota hai. Bas hum dekhte nahin.",
+   "hi": "दर्द उसे भी होता है. बस हम देखते नहीं.",
+   "prompts": [
+    "close-up of the sad tired face of one small grey donkey in harness, dusty modern road behind, nobody around"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Nabi ﷺ ne farmaya, kya tum Allah se nahin darte?",
+   "hi": "नबी सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया, क्या तुम अल्लाह से नहीं डरते?",
+   "prompts": [
+    "a wide golden sky with sun rays over an old garden of date palms, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sunan Abu Dawud 2549"
+  },
+  {
+   "text": "Is ne shikayat ki hai. Tum ise bhooka rakhte ho, aur thaka dete ho.",
+   "hi": "इस ने शिकायत की है. तुम इसे भूखा रखते हो, और थका देते हो.",
+   "prompts": [
+    "[ref=p00_0] the same thin brown camel with a very heavy load of sacks on its back, walking slowly in hot desert sun, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sunan Abu Dawud 2549"
+  },
+  {
+   "text": "Woh bol nahin sakta tha. Phir bhi us ki sun li gayi.",
+   "hi": "वो बोल नहीं सकता था. फिर भी उस की सुन ली गई.",
+   "prompts": [
+    "[ref=p00_0] the same brown camel without any load, eating fresh green leaves in a palm garden, happy, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sunan Abu Dawud 2549"
+  },
+  {
+   "text": "Aaj kisi jaanwar ko paani do, ya us ka bojh halka karo.",
+   "hi": "आज किसी जानवर को पानी दो, या उस का बोझ हल्का करो.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} holding a bucket of water for one small grey donkey that drinks from it, modern village road, warm evening light"
+   ],
+   "sfx": []
+  }
+ ]
+}

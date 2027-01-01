@@ -1,0 +1,118 @@
+{
+ "title": "Sadqa chor ko mil gaya",
+ "look": "warm 2D storybook cartoon illustration, clean dark outlines, people have simple friendly round faces with small dot eyes, objects and buildings are ordinary lifeless things without any eyes or faces, soft painted light and shadow, rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark",
+ "cast": {
+  "larka": "a clean-shaven 22-year-old Pakistani young man with short black hair, plain teal t-shirt and grey trousers",
+  "data": "a 45-year-old man with a short black beard, brown skin, plain old-Arabian desert clothes: dark blue robe, cream cloth turban",
+  "ameer": "a stout 55-year-old rich man with a grey beard, brown skin, plain old-Arabian desert clothes: fine dark green robe, brown cloth turban",
+  "faqeer": "a thin 60-year-old poor Pakistani man with a white beard, old grey shalwar kameez and a brown shawl"
+ },
+ "shots": [
+  {
+   "text": "Sadqa chor ko mil gaya. To kya zaya ho gaya?",
+   "hi": "सदक़ा चोर को मिल गया. तो क्या ज़ाया हो गया?",
+   "prompts": [
+    "a hand in a dark blue sleeve putting a small cloth coin pouch into another open hand in the dark, moonlight, only hands visible"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 1421"
+  },
+  {
+   "text": "Ek aadmi ne raat ko, chupke se sadqa diya.",
+   "hi": "एक आदमी ने रात को, चुपके से सदक़ा दिया.",
+   "prompts": [
+    "{data} walking alone through an old mud-brick lane at night, holding a small cloth pouch, moonlight"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 1421"
+  },
+  {
+   "text": "Subah log bole, woh to chor tha!",
+   "hi": "सुबह लोग बोले, वो तो चोर था!",
+   "prompts": [
+    "three surprised old-time townsmen with beards, turbans and long robes talking to each other in an old market lane in the morning"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 1421"
+  },
+  {
+   "text": "Doosri raat phir diya. Woh ek badnaam aurat nikli.",
+   "hi": "दूसरी रात फिर दिया. वो एक बदनाम औरत निकली.",
+   "prompts": [
+    "a small cloth coin pouch lying on the doorstep of an old mud-brick house with a closed wooden door at night, moonlight, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 1421"
+  },
+  {
+   "text": "Teesri raat phir. Is baar ek ameer aadmi tha.",
+   "hi": "तीसरी रात फिर. इस बार एक अमीर आदमी था.",
+   "prompts": [
+    "[ref=] {ameer} alone at the door of a big old house at night, looking puzzled at a small cloth pouch in his open hand"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 1421"
+  },
+  {
+   "text": "Us ne har baar kaha, ya Allah, tera shukr.",
+   "hi": "उस ने हर बार कहा, या अल्लाह, तेरा शुक्र.",
+   "prompts": [
+    "[ref=p01_0] {data} alone on a flat mud-brick roof under the stars, both open palms raised before his chest in prayer, calm face"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 1421"
+  },
+  {
+   "text": "Ab yeh suno. Tum dete dete ruk jaate ho. Pata nahin, sach mein ghareeb hai?",
+   "hi": "अब ये सुनो. तुम देते देते रुक जाते हो. पता नहीं, सच में ग़रीब है?",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone on a modern street, holding his brown wallet half open, doubtful face, no other people, no signs"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Phir us aadmi ko, jawab mila.",
+   "hi": "फिर उस आदमी को, जवाब मिला.",
+   "prompts": [
+    "[ref=p01_0] {data} alone, sitting up on a simple mat in a dark old room, soft morning light falling on his amazed face"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 1421"
+  },
+  {
+   "text": "Shayad chor, chori chhod de.",
+   "hi": "शायद चोर, चोरी छोड़ दे.",
+   "prompts": [
+    "an old bunch of iron keys and a dark cloth mask thrown away on a dusty lane, morning sun, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 1421"
+  },
+  {
+   "text": "Shayad woh aurat, buraai se ruk jaye.",
+   "hi": "शायद वो औरत, बुराई से रुक जाए.",
+   "prompts": [
+    "an old wooden door half open with bright morning light pouring through it into a dark room, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 1421"
+  },
+  {
+   "text": "Shayad ameer ko bhi, dena aa jaye.",
+   "hi": "शायद अमीर को भी, देना आ जाए.",
+   "prompts": [
+    "[ref=p04_0] {ameer} alone, smiling and holding out a full basket of bread and dates in front of his house in the morning"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 1421"
+  },
+  {
+   "text": "Kuch zaya nahin hua. Tumhara kaam dena hai. Aaj de do.",
+   "hi": "कुछ ज़ाया नहीं हुआ. तुम्हारा काम देना है. आज दे दो.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} giving a warm meal box with both hands to {faqeer} on a modern street, both smiling"
+   ],
+   "sfx": []
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "title": "Chidiya kya maang rahi thi?",
+ "look": "warm 2D storybook cartoon illustration, clean dark outlines, people have simple friendly round faces with small dot eyes, objects and buildings are ordinary lifeless things without any eyes or faces, soft painted light and shadow, rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark",
+ "cast": {
+  "larka": "a clean-shaven 22-year-old Pakistani young man with short black hair, plain teal t-shirt and grey trousers",
+  "bachcha": "an eight-year-old Pakistani boy with short black hair, yellow t-shirt and brown shorts"
+ },
+ "shots": [
+  {
+   "text": "Ek chidiya bechain ho kar, par kyun phaila rahi thi?",
+   "hi": "एक चिड़िया बेचैन हो कर, पर क्यों फैला रही थी?",
+   "prompts": [
+    "one small red-brown sparrow-like bird low above sandy ground with both wings spread wide, worried, desert bushes behind, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sunan Abu Dawud 2675"
+  },
+  {
+   "text": "Nabi ﷺ apne saathiyon ke saath safar mein the.",
+   "hi": "नबी सल्लल्लाहु अलैहि वसल्लम अपने साथियों के साथ सफ़र में थे.",
+   "prompts": [
+    "a resting place on a desert journey: saddles, water skins and a small camp fire under two trees, tied camels far behind, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sunan Abu Dawud 2675"
+  },
+  {
+   "text": "Wahan ek chidiya aayi.",
+   "hi": "वहाँ एक चिड़िया आई.",
+   "prompts": [
+    "[ref=p00_0] the same small red-brown bird flying towards us over a desert camp with trees, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sunan Abu Dawud 2675"
+  },
+  {
+   "text": "Kabhi idhar, kabhi udhar. Par phailati rahi.",
+   "hi": "कभी इधर, कभी उधर. पर फैलाती रही.",
+   "prompts": [
+    "[ref=p00_0] the same small red-brown bird flapping close to the ground beside a bush, wings wide open, dust, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sunan Abu Dawud 2675"
+  },
+  {
+   "text": "Jaise kuch maang rahi ho.",
+   "hi": "जैसे कुछ माँग रही हो.",
+   "prompts": [
+    "[ref=p00_0] close-up of the same small red-brown bird on a stone, looking straight at us with worried eyes, beak open, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sunan Abu Dawud 2675"
+  },
+  {
+   "text": "Ab yeh suno. Tum ne bhi kabhi ghonsle ko haath lagaya hai?",
+   "hi": "अब ये सुनो. तुम ने भी कभी घोंसले को हाथ लगाया है?",
+   "prompts": [
+    "{bachcha} alone, standing on a low wall and reaching with one hand towards a bird nest in a green tree, curious face"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Tumhare liye khel tha. Us ke liye poora ghar.",
+   "hi": "तुम्हारे लिए खेल था. उस के लिए पूरा घर.",
+   "prompts": [
+    "close-up of a small bird nest with two light blue eggs on a green tree branch, sunlight, nobody around"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Nabi ﷺ tashreef laaye, aur poocha.",
+   "hi": "नबी सल्लल्लाहु अलैहि वसल्लम तशरीफ़ लाए, और पूछा.",
+   "prompts": [
+    "soft golden sunlight falling through the leaves of a tree on an empty desert resting place, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sunan Abu Dawud 2675"
+  },
+  {
+   "text": "Is ke bachche le kar, ise kis ne dukh diya?",
+   "hi": "इस के बच्चे ले कर, इसे किस ने दुख दिया?",
+   "prompts": [
+    "an empty small bird nest in a desert bush, one little feather beside it, nobody around, no birds"
+   ],
+   "sfx": [],
+   "ref": "Sunan Abu Dawud 2675"
+  },
+  {
+   "text": "Us ke do chhote bachche, utha liye gaye the.",
+   "hi": "उस के दो छोटे बच्चे, उठा लिए गए थे.",
+   "prompts": [
+    "exactly two tiny baby birds with open beaks sitting on a folded piece of cloth on the ground, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sunan Abu Dawud 2675"
+  },
+  {
+   "text": "Farmaya, is ke bachche ise wapas de do.",
+   "hi": "फ़रमाया, इस के बच्चे इसे वापस दे दो.",
+   "prompts": [
+    "[ref=p00_0] the same small red-brown mother bird in her nest in a bush, covering two tiny baby birds with her wings, warm light, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sunan Abu Dawud 2675"
+  },
+  {
+   "text": "Maa to maa hai. Chidiya ho, ya insaan. Aaj kisi maa ka dil mat dukhana.",
+   "hi": "माँ तो माँ है. चिड़िया हो, या इंसान. आज किसी माँ का दिल मत दुखाना.",
+   "prompts": [
+    "[ref=khajoor/p06_0] a kind 50-year-old Pakistani mother in a loose green shalwar kameez, her hair fully covered by a large cream dupatta, alone on a house roof, smiling and putting grain on a wall for small birds"
+   ],
+   "sfx": []
+  }
+ ]
+}

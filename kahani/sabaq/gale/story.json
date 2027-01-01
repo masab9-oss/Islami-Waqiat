@@ -1,0 +1,112 @@
+{
+ "title": "Das bachche, ek bhi pyaar nahin",
+ "look": "warm 2D storybook cartoon illustration, clean dark outlines, people have simple friendly round faces with small dot eyes, objects and buildings are ordinary lifeless things without any eyes or faces, soft painted light and shadow, rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark",
+ "cast": {
+  "larka": "a clean-shaven 22-year-old Pakistani young man with short black hair, plain teal t-shirt and grey trousers",
+  "abbu": "a 55-year-old Pakistani father with a short grey beard, white shalwar kameez and a brown waistcoat"
+ },
+ "shots": [
+  {
+   "text": "Das bachche the. Kisi ek ko bhi kabhi nahin chooma. Jawab kya mila?",
+   "hi": "दस बच्चे थे. किसी एक को भी कभी नहीं चूमा. जवाब क्या मिला?",
+   "prompts": [
+    "ten pairs of small old leather child sandals in a neat row outside a wooden door of a mud-brick house, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 5997"
+  },
+  {
+   "text": "Nabi ﷺ ne apne nawase Hazrat Hasan ko chooma.",
+   "hi": "नबी सल्लल्लाहु अलैहि वसल्लम ने अपने नवासे हज़रत हसन को चूमा.",
+   "prompts": [
+    "a small wooden toy horse on a simple palm-leaf mat in an old mud-brick room, soft warm window light, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 5997"
+  },
+  {
+   "text": "Paas ek sardaar baithe the. Woh hairaan hue.",
+   "hi": "पास एक सरदार बैठे थे. वो हैरान हुए.",
+   "prompts": [
+    "a fine old leather cushion and a wooden walking staff on a palm-leaf mat in an old mud-brick room, warm light, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 5997"
+  },
+  {
+   "text": "Bole, mere das bachche hain. Maine kisi ko nahin chooma.",
+   "hi": "बोले, मेरे दस बच्चे हैं. मैंने किसी को नहीं चूमा.",
+   "prompts": [
+    "many small simple sleeping mats in a row on the floor of an old mud-brick room, moonlight, empty, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 5997"
+  },
+  {
+   "text": "Ab yeh suno. Tumhare Abbu ne tumhein, aakhri baar kab gale lagaya?",
+   "hi": "अब ये सुनो. तुम्हारे अब्बू ने तुम्हें, आख़िरी बार कब गले लगाया?",
+   "prompts": [
+    "{abbu} alone on a sofa in a modern living room in the evening, looking quietly at an old closed photo album"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Ya tum ne unhein?",
+   "hi": "या तुम ने उन्हें?",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone in the doorway of a room, holding his phone, looking back over his shoulder, thoughtful, no other people"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Hum sochte hain, pyaar to pata hi hai.",
+   "hi": "हम सोचते हैं, प्यार तो पता ही है.",
+   "prompts": [
+    "[ref=p04_0,sona/p20_0] {abbu} and {larka} sitting far apart on the two ends of one sofa, both silent, looking in different directions"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Phir kehte nahin. Aur saal guzar jaate hain.",
+   "hi": "फिर कहते नहीं. और साल गुज़र जाते हैं.",
+   "prompts": [
+    "an empty old armchair beside a window with falling autumn leaves outside, evening light, nobody around"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Nabi ﷺ ne un ki taraf dekha, aur farmaya.",
+   "hi": "नबी सल्लल्लाहु अलैहि वसल्लम ने उन की तरफ़ देखा, और फ़रमाया.",
+   "prompts": [
+    "a peaceful old desert town with date palms at sunrise, soft golden sky, wide view, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 5997"
+  },
+  {
+   "text": "Jo reham nahin karta, us par reham nahin kiya jaata.",
+   "hi": "जो रहम नहीं करता, उस पर रहम नहीं किया जाता.",
+   "prompts": [
+    "soft rain falling on dry cracked earth and one small green plant growing there, golden light, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 5997"
+  },
+  {
+   "text": "Pyaar dil mein rakhne ki cheez nahin. Dikhane ki hai.",
+   "hi": "प्यार दिल में रखने की चीज़ नहीं. दिखाने की है.",
+   "prompts": [
+    "close-up of a young hand resting on the older wrinkled hand of a father on a table, warm light, only hands visible"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Aaj ghar jao, aur kisi ek ko gale laga lo.",
+   "hi": "आज घर जाओ, और किसी एक को गले लगा लो.",
+   "prompts": [
+    "[ref=p04_0,sona/p20_0] {larka} hugging {abbu} warmly in a modern living room, both smiling with closed eyes"
+   ],
+   "sfx": []
+  }
+ ]
+}

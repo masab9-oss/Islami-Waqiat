@@ -1,0 +1,114 @@
+{
+ "title": "Us ne raaste mein kya kiya?",
+ "look": "warm 2D storybook cartoon illustration, clean dark outlines, people have simple friendly round faces with small dot eyes, objects and buildings are ordinary lifeless things without any eyes or faces, soft painted light and shadow, rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark",
+ "cast": {
+  "larka": "a clean-shaven 22-year-old Pakistani young man with short black hair, plain teal t-shirt and grey trousers",
+  "rahi": "a 40-year-old man with a short black beard, brown skin, plain old-Arabian desert clothes: rust-orange robe, cream cloth turban"
+ },
+ "shots": [
+  {
+   "text": "Us aadmi ne raaste mein kya kiya, ke use bakhsh diya gaya?",
+   "hi": "उस आदमी ने रास्ते में क्या किया, कि उसे बख़्श दिया गया?",
+   "prompts": [
+    "{rahi} walking alone on an old country road between low hills, morning light"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 652"
+  },
+  {
+   "text": "Woh bas ek raaste par ja raha tha.",
+   "hi": "वो बस एक रास्ते पर जा रहा था.",
+   "prompts": [
+    "[ref=p00_0] {rahi} seen from behind, walking alone on a long sandy road with date palms"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 652"
+  },
+  {
+   "text": "Saamne kuch pada tha.",
+   "hi": "सामने कुछ पड़ा था.",
+   "prompts": [
+    "a long empty sandy road seen from low on the ground, a dark shadow across the road far ahead, morning haze, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 652"
+  },
+  {
+   "text": "Woh bhi bach kar nikal sakta tha.",
+   "hi": "वो भी बच कर निकल सकता था.",
+   "prompts": [
+    "[ref=p00_0] {rahi} alone on a sandy road, looking at the side of the road, thinking"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 652"
+  },
+  {
+   "text": "Magar woh ruk gaya.",
+   "hi": "मगर वो रुक गया.",
+   "prompts": [
+    "close-up of the feet of a man in old leather sandals and the hem of a rust-orange robe, standing still on a sandy road, only the feet visible"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 652"
+  },
+  {
+   "text": "Ab yeh suno. Tumhari gali mein kaanch pada hai.",
+   "hi": "अब ये सुनो. तुम्हारी गली में काँच पड़ा है.",
+   "prompts": [
+    "broken pieces of a green glass bottle on a modern narrow Pakistani street, sun glint on the glass, nobody around, no labels"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Sab bach kar nikal jaate hain. Tum bhi.",
+   "hi": "सब बच कर निकल जाते हैं. तुम भी.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone, walking past in a modern narrow street while looking at his phone, no other people, no signs"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Phir ek bachcha, nange paaon aata hai.",
+   "hi": "फिर एक बच्चा, नंगे पाँव आता है.",
+   "prompts": [
+    "a happy six-year-old Pakistani boy in a blue shalwar kameez running barefoot in a narrow modern street with a red ball in his hands"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Us aadmi ke saamne, kaanton wali tehni thi.",
+   "hi": "उस आदमी के सामने, काँटों वाली टहनी थी.",
+   "prompts": [
+    "close-up of one dry tree branch with long sharp thorns lying across a sandy road, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 652"
+  },
+  {
+   "text": "Us ne uthayi, aur raaste se hata di. Bas.",
+   "hi": "उस ने उठाई, और रास्ते से हटा दी. बस.",
+   "prompts": [
+    "[ref=p00_0] {rahi} bending down and dragging one dry thorny tree branch off a sandy road to the side"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 652"
+  },
+  {
+   "text": "Nabi ﷺ ne farmaya, Allah ne is ki qadr ki, aur use bakhsh diya.",
+   "hi": "नबी सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया, अल्लाह ने इस की क़द्र की, और उसे बख़्श दिया.",
+   "prompts": [
+    "a clean open sandy road leading into soft golden sunrise light between date palms, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 652"
+  },
+  {
+   "text": "Aaj raaste se ek cheez hata do. Shayad wahi kaafi ho jaye.",
+   "hi": "आज रास्ते से एक चीज़ हटा दो. शायद वही काफ़ी हो जाए.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone, crouching in a modern narrow street and carefully picking up pieces of broken green glass into a small bin, gentle face, no other people"
+   ],
+   "sfx": []
+  }
+ ]
+}

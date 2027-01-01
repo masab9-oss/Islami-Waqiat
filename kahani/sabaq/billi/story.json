@@ -1,0 +1,113 @@
+{
+ "title": "Itni badi saza kyun?",
+ "look": "warm 2D storybook cartoon illustration, clean dark outlines, people have simple friendly round faces with small dot eyes, objects and buildings are ordinary lifeless things without any eyes or faces, soft painted light and shadow, rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark",
+ "cast": {
+  "larka": "a clean-shaven 22-year-old Pakistani young man with short black hair, plain teal t-shirt and grey trousers"
+ },
+ "shots": [
+  {
+   "text": "Ek billi ki wajah se, ek aurat ko itni badi saza kyun mili?",
+   "hi": "एक बिल्ली की वजह से, एक औरत को इतनी बड़ी सज़ा क्यों मिली?",
+   "prompts": [
+    "one thin small grey tabby cat sitting alone on the floor of an old mud-brick room, looking straight at us with big sad eyes, one ray of light, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 3318"
+  },
+  {
+   "text": "Yeh qissa Nabi ﷺ ne sunaya.",
+   "hi": "ये क़िस्सा नबी सल्लल्लाहु अलैहि वसल्लम ने सुनाया.",
+   "prompts": [
+    "a peaceful old desert town with date palms at sunrise, soft golden sky, wide view, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 3318"
+  },
+  {
+   "text": "Us aurat ke paas ek billi thi.",
+   "hi": "उस औरत के पास एक बिल्ली थी.",
+   "prompts": [
+    "[ref=p00_0] the same grey tabby cat lying beside an old closed wooden door in a mud-brick house, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 3318"
+  },
+  {
+   "text": "Ab zara apni gali dekho. Wahan bhi ek billi hai.",
+   "hi": "अब ज़रा अपनी गली देखो. वहाँ भी एक बिल्ली है.",
+   "prompts": [
+    "one thin orange cat sitting in a modern narrow Pakistani street with parked motorbikes at evening, nobody around, no signs"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Raat ko bhooki aati hai.",
+   "hi": "रात को भूखी आती है.",
+   "prompts": [
+    "[ref=p03_0] the same thin orange cat looking up hungrily at the front door of a modern house at night, warm light under the door, nobody around"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Aur tum darwaza band kar lete ho.",
+   "hi": "और तुम दरवाज़ा बंद कर लेते हो.",
+   "prompts": [
+    "[ref=sona/p20_0] {larka} alone, closing the front door of his house at night, tired careless face, no other people, no animals"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Woh to phir bhi kahin aur chali jaati hai.",
+   "hi": "वो तो फिर भी कहीं और चली जाती है.",
+   "prompts": [
+    "[ref=p03_0] the same thin orange cat walking away along a quiet street at night under a street lamp, seen from behind, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 3318"
+  },
+  {
+   "text": "Magar us aurat ki billi kahin ja nahin sakti thi. Use baandh diya gaya tha.",
+   "hi": "मगर उस औरत की बिल्ली कहीं जा नहीं सकती थी. उसे बाँध दिया गया था.",
+   "prompts": [
+    "[ref=p00_0] the same grey tabby cat tied by a loose thin rope to a wooden pole in a dim mud-brick room, looking sad, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 3318"
+  },
+  {
+   "text": "Na use khana diya.",
+   "hi": "ना उसे खाना दिया.",
+   "prompts": [
+    "one empty clay bowl on the floor of a dim old mud-brick room, a thin ray of light, nobody around, no animals"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 3318"
+  },
+  {
+   "text": "Na chhoda, ke khud kuch dhoond le.",
+   "hi": "ना छोड़ा, कि ख़ुद कुछ ढूँढ ले.",
+   "prompts": [
+    "[ref=p00_0] the same grey tabby cat with a loose thin rope around it, looking towards a small bright window high on the wall of a dim room, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 3318"
+  },
+  {
+   "text": "Bas isi par, woh aag mein gayi.",
+   "hi": "बस इसी पर, वो आग में गई.",
+   "prompts": [
+    "a loose thin rope lying on the dusty floor of an empty dark mud-brick room, a deep red glow through the small window, nobody around, no animals"
+   ],
+   "sfx": [],
+   "ref": "Sahih Bukhari 3318"
+  },
+  {
+   "text": "Aaj ek pyaali paani bahar rakh do. Koi bezubaan intezaar mein hai.",
+   "hi": "आज एक प्याली पानी बाहर रख दो. कोई बेज़ुबान इंतज़ार में है.",
+   "prompts": [
+    "[ref=p03_0] the same orange cat happily drinking water from a clay bowl on a house doorstep in warm morning sun, nobody around"
+   ],
+   "sfx": []
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "title": "Teesri khajoor kis ki?",
+ "look": "warm 2D storybook cartoon illustration, clean dark outlines, people have simple friendly round faces with small dot eyes, objects and buildings are ordinary lifeless things without any eyes or faces, soft painted light and shadow, rich warm colours, detailed cosy background, square composition, no text, no letters, no logo, no watermark",
+ "cast": {
+  "larka": "a clean-shaven 22-year-old Pakistani young man with short black hair, plain teal t-shirt and grey trousers",
+  "maan": "a kind 50-year-old Pakistani mother, a loose plain green shalwar kameez, her hair fully covered by a large cream dupatta"
+ },
+ "shots": [
+  {
+   "text": "Teen khajoorein thin. Teesri kis ne khayi?",
+   "hi": "तीन खजूरें थीं. तीसरी किस ने खाई?",
+   "prompts": [
+    "exactly three brown ripe dried date fruits in a small clay plate on an old wooden table, warm light, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2630"
+  },
+  {
+   "text": "Ek ghareeb maa, do betiyon ke saath, madad maangne aayi.",
+   "hi": "एक ग़रीब माँ, दो बेटियों के साथ, मदद माँगने आई.",
+   "prompts": [
+    "[ref=] a poor woman seen only from behind, fully covered from head to feet in a long brown cloak, walking through an old mud-brick lane between two little girls with long headscarves, all seen from behind, morning light"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2630"
+  },
+  {
+   "text": "Hazrat Aisha ne use teen khajoorein deen.",
+   "hi": "हज़रत आइशा ने उसे तीन खजूरें दीं.",
+   "prompts": [
+    "exactly three brown ripe dried date fruits on a folded white cloth at the wooden doorstep of an old mud-brick house, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2630"
+  },
+  {
+   "text": "Us ne ek ek dono betiyon ko de di.",
+   "hi": "उस ने एक एक दोनों बेटियों को दे दी.",
+   "prompts": [
+    "close-up of two small child hands side by side, each open palm holding one brown ripe dried date fruit, warm light, only hands visible"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2630"
+  },
+  {
+   "text": "Teesri apne munh tak le gayi.",
+   "hi": "तीसरी अपने मुँह तक ले गई.",
+   "prompts": [
+    "close-up of one adult hand with a long brown sleeve holding up one single brown ripe dried date fruit, blurred old room behind, only the hand visible"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2630"
+  },
+  {
+   "text": "Magar betiyon ne, woh bhi maang li.",
+   "hi": "मगर बेटियों ने, वो भी माँग ली.",
+   "prompts": [
+    "close-up of two small child hands reaching up towards one single brown ripe dried date fruit, warm light, only hands visible"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2630"
+  },
+  {
+   "text": "Ab yeh suno. Tumhari maa ne bhi kaha tha na, mujhe bhook nahin?",
+   "hi": "अब ये सुनो. तुम्हारी माँ ने भी कहा था ना, मुझे भूख नहीं?",
+   "prompts": [
+    "{maan} alone at a modern Pakistani dining table, pushing a plate of food away from herself towards us with a gentle smile"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Woh bhook nahin, apna pyaar chhupa rahi thi.",
+   "hi": "वो भूख नहीं, अपना प्यार छुपा रही थी.",
+   "prompts": [
+    "{maan} alone in her kitchen in the evening, washing an empty pot, tired but smiling to herself"
+   ],
+   "sfx": []
+  },
+  {
+   "text": "Us maa ne bhi, khajoor ke do tukde kiye.",
+   "hi": "उस माँ ने भी, खजूर के दो टुकड़े किए.",
+   "prompts": [
+    "close-up of two adult hands with long brown sleeves splitting one brown ripe dried date fruit into two halves, warm light, only hands visible"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2630"
+  },
+  {
+   "text": "Aadhi ek ko, aadhi doosri ko.",
+   "hi": "आधी एक को, आधी दूसरी को.",
+   "prompts": [
+    "close-up of two small child hands side by side, each open palm holding one half of a brown ripe dried date fruit, golden light, only hands visible"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2630"
+  },
+  {
+   "text": "Nabi ﷺ ne farmaya, Allah ne isi par us ke liye jannat likh di.",
+   "hi": "नबी सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया, अल्लाह ने इसी पर उस के लिए जन्नत लिख दी.",
+   "prompts": [
+    "a beautiful green garden with a clear river, flowers and tall date palms in soft golden light, nobody around"
+   ],
+   "sfx": [],
+   "ref": "Sahih Muslim 2630"
+  },
+  {
+   "text": "Aaj khane par, pehla niwala apni maa ko khilao.",
+   "hi": "आज खाने पर, पहला निवाला अपनी माँ को खिलाओ.",
+   "prompts": [
+    "[ref=p06_0,sona/p20_0] {larka} sitting beside {maan} at a dining table and offering her a piece of bread with his hand, both smiling"
+   ],
+   "sfx": []
+  }
+ ]
+}

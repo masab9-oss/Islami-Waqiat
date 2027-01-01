@@ -106,7 +106,7 @@ S["neki"] = dict(title="Neki nikli, sirf ek?", ref="Sahih Muslim 1561, Bukhari 2
  ])
 def write(S):
     for name, s in S.items():
-        assert len(s["L"]) == 24, (name, len(s["L"]))
+        assert len(s["L"]) in (12, 24), (name, len(s["L"]))
         shots = [{"text": r, "hi": h, "prompts": p, "sfx": x, **({"ref": s["refs"][i] if isinstance(s["refs"], dict) else s["ref"]} if i in s["refs"] else {})} for i, (r, h, p, x) in enumerate(s["L"])]
         os.makedirs(f"{D}/{name}", exist_ok=True)
         json.dump({"title": s["title"], "look": LOOK, "cast": s["cast"], "shots": shots}, open(f"{D}/{name}/story.json", "w"), ensure_ascii=False, indent=1)
