@@ -358,7 +358,7 @@ Har prompt ka box copy karo, Google Flow (ya Gemini) mein paste karo. Image ka n
 آپ رکے، سلام کیا، اور انہیں قرآن سنایا۔ ابن ابی نے کہا: اپنی بات اپنے گھر میں کہو، جو تمہارے پاس آئے اسے سناؤ۔ مسلمانوں اور اس کے ساتھیوں میں تلخ کلامی ہونے لگی، اور آپ سب کو ٹھنڈا کرتے رہے۔
 
 ```
-16:9 wide landscape image. The same lane: men in cloaks standing and arguing with raised hands on the right side, a soft pure white light on the far left side calmly between them and the lane, nobody inside it, seen from behind. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible. The white light has no shape, no figure, no child, no person inside it.
+16:9 wide landscape image. A Madinah lane in the afternoon: on the right side a few men in cloaks gesturing in a heated argument, seen from behind; on the far left edge a soft pure white glare pouring out of an open doorway, the glare completely empty. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible. The white light has no shape, no figure, no child, no person inside it.
 ```
 
 ## 50. Beat 13.5
