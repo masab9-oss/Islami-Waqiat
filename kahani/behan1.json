@@ -24,7 +24,7 @@
     ]
    ],
    "prompts": [
-    "{ayesha} walking away alone down a dark empty old street at night with one small brown travel bag in her hand, seen from the front, tears on her cheeks, a lit doorway far behind her; the expression, pose and background must be completely different from the reference image",
+    "a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez, crying, big tears running down both cheeks, eyebrows raised in pain, walking towards the viewer down a dark empty old street at night with one small brown travel bag in her hand, waist-up view, a lit doorway far behind her",
     "still life, no people: an open wooden front door of an old brick house at night, warm light falling out onto an empty dark street, lonely mood"
    ]
   },
@@ -36,7 +36,7 @@
   {
    "text": "ماں کمرے میں آئی۔ عائشہ! بیٹا، اتنی رات کو کہاں جا رہی ہو؟",
    "sfx": [],
-   "prompt": "{ammi} standing in a bedroom doorway, worried and shocked, one hand on the door frame, in a small simple bedroom at night, one warm table lamp, blue painted wall, wooden bed, lattice window with moonlight; the expression, pose and background must be completely different from the reference image"
+   "prompt": "a 56-year-old Pakistani mother with a soft lined face, a white dupatta covering her grey hair and a plain modest long-sleeved light purple shalwar kameez, standing in a bedroom doorway, shocked wide worried eyes, mouth open asking a question, one hand on the door frame, the other on her heart, in a small simple bedroom at night, one warm table lamp, blue painted wall, wooden bed, lattice window with moonlight"
   },
   {
    "text": "امی، اب اس گھر میں، میرے لیے کوئی جگہ نہیں رہی۔",
@@ -48,11 +48,11 @@
    "sfx": [],
    "prompts": [
     "close-up of a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long deep red maroon kurta (not purple) with a small band collar, furious, eyebrows drawn down, mouth open shouting, one arm pointing to the side towards the door, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp",
-    "{ahmad} standing with crossed arms and an angry face on one side, {ayesha} standing with lowered head holding a small brown travel bag on the other side, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp; the expression, pose and background must be completely different from the reference image"
+    "two people: on the left a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long deep red maroon kurta (not purple) with a small band collar, arms crossed, furious glare; on the right a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez, head lowered, eyes looking down, crying silently, holding a small brown travel bag, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp"
    ]
   },
   {
-   "text": "عائشہ کچھ نہ بولی۔ بس دروازے کی طرف بڑھ گئی۔",
+   "text": "عائشہ کچھ نہ بولی۔ بس چپ چاپ، دروازے تک پہنچ گئی۔",
    "sfx": [],
    "prompt": "{ayesha} seen from behind walking slowly towards an open front door with a small brown travel bag in her hand, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp; the expression, pose and background must be completely different from the reference image"
   },
@@ -61,7 +61,7 @@
    "sfx": [],
    "prompts": [
     "{hassan} crying and holding the hand of {ayesha} with both of his hands, looking up at her, pleading, at the open wooden front door of an old brick house at night, a lantern on the wall, dark street outside; the expression, pose and background must be completely different from the reference image",
-    "{ayesha} kneeling and hugging {hassan} tightly, both crying with closed eyes, at the open wooden front door of an old brick house at night, a lantern on the wall, dark street outside; the expression, pose and background must be completely different from the reference image"
+    "close-up of a sister and her little brother hugging tightly, both crying with closed eyes and tears on their cheeks: a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez, kneeling, and a 11-year-old Pakistani boy with straight black hair falling on his forehead, a round face and a plain green sweater over a white collared shirt, at the open wooden front door of an old brick house at night, a lantern on the wall, dark street outside"
    ]
   },
   {
@@ -77,7 +77,7 @@
   {
    "text": "تبھی حسان ایک خط لے کر آیا۔ بھائی! آپی نے کہا تھا، یہ آپ کو تب دوں، جب وہ چلی جائیں۔",
    "sfx": [],
-   "prompt": "{hassan} with wet eyes holding out a folded cream paper letter towards the viewer, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp; the expression, pose and background must be completely different from the reference image"
+   "prompt": "a 11-year-old Pakistani boy with straight black hair falling on his forehead, a round face and a plain green sweater over a white collared shirt, crying, red wet eyes, tears on his cheeks, trembling lips, holding out a folded cream paper letter towards the viewer, in the courtyard-side living room of a modest old Pakistani home at night, blue painted wall, wooden sofa, hanging brass lamp"
   },
   {
    "text": "احمد نے خط کھولا۔ پہلی سطر پڑھتے ہی، اس کے ہاتھ کانپنے لگے۔",
