@@ -126,7 +126,7 @@ w("jhoot3", "Baap ka aakhri jhoot (Qist 3)", [
  s("علی پھوٹ پھوٹ کر رو پڑا۔ ابو! میں تو سمجھتا رہا، آپ کو میری یاد ہی نہیں آتی!",
    AL + ", sobbing hard, forehead pressed on the edge of a white hospital bed, shoulders shaking, " + H),
  s("باپ نے، اس کے سر پر ہاتھ رکھا۔ بیٹا، ایک جھوٹ اور ہے۔ میرا، آخری جھوٹ۔",
-   "two people: " + AB + ", without shawl, " + BED + ", his arm stretched out; " + AL + ", bends his head down low beside the bed, crying with closed eyes, and his father's open palm rests on top of his head in blessing, " + H),
+   "close-up: " + AL + ", kneeling, his cheek resting on the edge of a white hospital bed, eyes closed, crying; the thin wrinkled hand of his old father, with a beige sleeve, rests lovingly on top of the son's curly black hair; behind, softly blurred, " + AB + ", lying on a white pillow, looking at him with love, " + H),
  s("پھر کانپتے ہاتھ سے، تکیے کے نیچے سے، ایک کاغذ نکالا۔ اس پر کیا لکھا تھا؟ آخری قسط میں، سب سے بڑا سچ!",
    "extreme close-up of an old man's thin wrinkled hand pulling a folded yellowed official paper with blank back from under a white pillow, deep shadows, one beam of lamp light, mysterious", sfx=[("boom", .3, .3)]),
 ], voice="The father speaks weakly, slowly and with deep love, the son's lines break with tears. Every word is clear and complete. Keep a steady flowing pace, every pause shorter than half a second. Quiet suspense in the last two lines.")
