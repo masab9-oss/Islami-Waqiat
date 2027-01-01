@@ -55,7 +55,7 @@ w("jhoot1", "Baap ka aakhri jhoot (Qist 1)", [
    "extreme close-up of an old man's wrinkled trembling hand with a rust-orange shawl sleeve placing a small cream envelope with blank front on a marble table, golden light",
    "{abu} looking up with pleading loving eyes, one hand resting on a small cream envelope with blank front on a marble table, " + C),
  s("علی نے لفافہ ایک کونے میں ڈالا، اور مہمانوں میں لوٹ گیا۔ باپ دروازے سے، اسے دیکھتا رہا۔",
-   "seen from behind over the shoulder of an old father with a small white knitted cap and a rust-orange shawl standing in a dark doorway, looking at the far bright wedding hall where his son in a navy blue waistcoat laughs with guests, golden light"),
+   "split depth view: in the dark foreground the back of " + AB + ", seen from behind, standing in a dark doorway; in the bright wedding hall in front of him, facing the viewer, " + AL + ", a marigold garland around his neck, laughing with blurred guests, " + W),
  s("پھر وہ اکیلا، ٹھنڈی رات میں چل پڑا۔ آج باپ نے، بیٹے سے ایک جھوٹ بولا تھا۔",
    AB + ", walking alone with a bent back down a dark cold foggy street at night, holding his shawl tight, crying silently, the glowing hotel far behind him"),
  s("اور اس جھوٹ کا ثبوت، اسی لفافے میں بند تھا! کل، یہ لفافہ کھلے گا۔",
