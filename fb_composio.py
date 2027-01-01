@@ -112,6 +112,10 @@ def main():
         ts = int(t.timestamp())
         if ts < time.time() + 15 * 60:   # Facebook: kam az kam 10 min aage
             ts = None
+    if os.path.exists(V) and dur <= 90 and h > w:      # 1 Jan (Masab): this page never without the low nasheed
+        import nasheed_bed
+        if not nasheed_bed.has(V):
+            os.replace(V, V + ".voice.mp4"); nasheed_bed.add(V + ".voice.mp4", V)
     # 15 Dec: chhota caption (<400) + PAKKI JAANCH; fail = post nahi
     global CAP
     CAP = short_caption(CAP)

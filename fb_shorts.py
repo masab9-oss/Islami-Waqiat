@@ -10,7 +10,7 @@ G, HOLD = dup_guard.G, "2027-01-22T15:00:00Z"
 # the exact commit, not the branch name: GitHub serves a replaced file from its cache for some minutes
 HEAD = subprocess.check_output(["git", "ls-remote", "origin", "refs/heads/fb-shorts"], text=True).split()[0]
 RAW = f"https://raw.githubusercontent.com/masab9-oss/Islami-Waqiat/{HEAD}/"
-NASHEED = {"1589723437550167", "1598469720011874"}      # Us Din, Dimag Lagao: never without the low nasheed (Masab 30 Dec)
+NASHEED = {"1589723437550167", "1598469720011874", "1560061957181011"}      # Us Din, Dimag Lagao (Masab 30 Dec), Islamic Waqiat (1 Jan): never without the low nasheed
 ts = lambda x: int(dt.datetime.fromisoformat(x.replace("Z", "+00:00")).timestamp())
 mode, only = sys.argv[1], sys.argv[2:]
 acc = dup_guard._proxy("facebook", G + "me/accounts?fields=id,name,access_token&limit=100")

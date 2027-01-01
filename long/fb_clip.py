@@ -66,6 +66,16 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-i", out + ".q.png", "-i", out + ".l.png", "-filter_complex", fc, "-map", "[o]", "-map", "[s]",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p", "-r", "30",
                     "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out], check=True)
+    # 1 Jan (Masab): low nasheed behind every clip; silent while the verse itself is read (card beat of a "quran" scene)
+    import nasheed_bed
+    quiet, t = [], 0
+    for b, L in zip(c["beats"], piece):
+        i, k = map(int, b.split(".")); sc = st["scenes"][i]
+        if sc.get("quran") and (sc["beats"][k].get("visual") or {}).get("type") == "card":
+            quiet.append((t, t + L - .1))
+        t += L
+    os.replace(out, out + ".voice.mp4"); nasheed_bed.add(out + ".voice.mp4", out, quiet); os.remove(out + ".voice.mp4")
+    print("nasheed silent at", quiet)
     os.remove(out + ".q.png"); os.remove(out + ".l.png"); print("done", out, round(total, 1), "s")
 
 
