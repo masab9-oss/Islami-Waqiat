@@ -1,6 +1,6 @@
 {
  "title": "Baap ka aakhri jhoot (Qist 3)",
- "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical, the same voice and pace from start to end. The father speaks weakly, slowly and with deep love, the son's lines break with tears. Quiet suspense in the last two lines. Short natural pauses.",
+ "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical, the same voice and pace from start to end. The father speaks weakly, slowly and with deep love, the son's lines break with tears. Every word is clear and complete. Keep a steady flowing pace, every pause shorter than half a second. Quiet suspense in the last two lines. Short natural pauses.",
  "look": "modern hand-drawn anime film still, clean dark ink outlines, cel shading, detailed painterly background, warm golden lamplight, strong rim light, soft shadows, rich colours, expressive faces, vertical composition, no text, no letters, no watermark",
  "max_seconds": 100,
  "quiet": true,
@@ -17,7 +17,7 @@
    "text": "ایک باپ، ہر رات بیٹے سے جھوٹ بول کر جاتا تھا۔ وہ کہاں جاتا تھا؟ سچ سن کر، بیٹا ٹوٹ گیا!",
    "sfx": [],
    "prompts": [
-    "seen from behind: a father with a small white knitted cap and a rust-orange wool shawl walking away alone, on a cold foggy night street outside an old school hostel building with lit windows, one yellow street lamp",
+    "a 40-year-old Pakistani father with a short black beard, bushy black eyebrows, a small white knitted cap, a beige shalwar kameez and a rust-orange wool shawl over his shoulders, in full view from behind, walking away alone, beige shalwar kameez visible under the shawl, on a cold foggy night street outside an old school hostel building with lit windows, one yellow street lamp",
     "tight close-up of the face of a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, sobbing, big tears on both cheeks, eyebrows raised in pain, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light"
    ]
   },
@@ -30,8 +30,8 @@
    "text": "علی نے ان کا ہاتھ پکڑ لیا۔ وہ ہاتھ، برف کی طرح ٹھنڈا تھا۔ ابو! آپ نے مجھ سے کیا چھپایا؟",
    "sfx": [],
    "prompts": [
-    "extreme close-up of a young man's two hands in white shirt sleeves holding the thin wrinkled hand of an old man on a white hospital blanket, soft lamp light",
-    "a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, kneeling beside a hospital bed, crying, mouth open, pleading, looking at the old father in the bed, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light"
+    "extreme close-up of a young man's two hands in white shirt sleeves gently wrapped around the thin wrinkled hand of an old man whose sleeve is beige, on a white hospital blanket, three hands only, soft lamp light",
+    "two people: a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, a clear oxygen mask on his face, eyes closed, lying in a white hospital bed under a white blanket, head on a white pillow; beside the bed a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, leaning over him, crying, mouth open, pleading, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light"
    ]
   },
   {
@@ -76,7 +76,7 @@
   {
    "text": "یہی بات، خط کے دوسرے صفحے پر لکھی تھی۔ مگر اسے دینے کی، ہمت نہیں ہوئی۔",
    "sfx": [],
-   "prompt": "still life, no people: one folded cream paper page with faint blurred unreadable lines lying on a white hospital blanket beside a small white knitted cap, soft lamp light"
+   "prompt": "still life, no people: one folded cream paper page with faint blurred unreadable lines lying alone on a white hospital blanket, nothing else, soft lamp light"
   },
   {
    "text": "علی پھوٹ پھوٹ کر رو پڑا۔ ابو! میں تو سمجھتا رہا، آپ کو میری یاد ہی نہیں آتی!",
@@ -86,7 +86,7 @@
   {
    "text": "باپ نے، اس کے سر پر ہاتھ رکھا۔ بیٹا، ایک جھوٹ اور ہے۔ میرا، آخری جھوٹ۔",
    "sfx": [],
-   "prompt": "two people: a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, without shawl, lying in a white hospital bed under a white blanket, head on a white pillow, placing his thin hand on the curly hair of a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, who kneels beside the bed crying, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light"
+   "prompt": "two people: a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, without shawl, lying in a white hospital bed under a white blanket, head on a white pillow, his arm stretched out; a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, bends his head down low beside the bed, crying with closed eyes, and his father's open palm rests on top of his head in blessing, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light"
   },
   {
    "text": "پھر کانپتے ہاتھ سے، تکیے کے نیچے سے، ایک کاغذ نکالا۔ اس پر کیا لکھا تھا؟ آخری قسط میں، سب سے بڑا سچ!",

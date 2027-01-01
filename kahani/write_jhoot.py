@@ -99,13 +99,13 @@ w("jhoot2", "Baap ka aakhri jhoot (Qist 2)", [
 
 w("jhoot3", "Baap ka aakhri jhoot (Qist 3)", [
  s("ایک باپ، ہر رات بیٹے سے جھوٹ بول کر جاتا تھا۔ وہ کہاں جاتا تھا؟ سچ سن کر، بیٹا ٹوٹ گیا!",
-   "seen from behind: a father with a small white knitted cap and a rust-orange wool shawl walking away alone, " + O,
+   YA + ", in full view from behind, walking away alone, beige shalwar kameez visible under the shawl, " + O,
    "tight close-up of the face of " + AL + ", sobbing, big tears on both cheeks, eyebrows raised in pain, " + H),
  s("علی بھاگتا ہوا، اسپتال پہنچا۔ باپ آکسیجن لگائے، خاموش لیٹا تھا۔",
    "close-up of " + AB + ", without shawl, a clear oxygen mask over his nose and mouth, eyes closed, " + BED + ", " + H),
  s("علی نے ان کا ہاتھ پکڑ لیا۔ وہ ہاتھ، برف کی طرح ٹھنڈا تھا۔ ابو! آپ نے مجھ سے کیا چھپایا؟",
-   "extreme close-up of a young man's two hands in white shirt sleeves holding the thin wrinkled hand of an old man on a white hospital blanket, soft lamp light",
-   AL + ", kneeling beside a hospital bed, crying, mouth open, pleading, looking at the old father in the bed, " + H),
+   "extreme close-up of a young man's two hands in white shirt sleeves gently wrapped around the thin wrinkled hand of an old man whose sleeve is beige, on a white hospital blanket, three hands only, soft lamp light",
+   "two people: " + AB + ", a clear oxygen mask on his face, eyes closed, " + BED + "; beside the bed " + AL + ", leaning over him, crying, mouth open, pleading, " + H),
  s("باپ نے مشکل سے، آنکھیں کھولیں۔ بیٹا، جب تمہاری ماں کا انتقال ہوا، تم بہت چھوٹے تھے۔",
    "tight close-up of the face of " + AB + ", without shawl, weak half-open wet eyes, a clear oxygen mask lowered to his chin, speaking softly, " + BED + ", " + H,
    "a memory scene: " + YA + ", sitting on the floor hugging " + BA + ", both crying, a poor small room with one lamp"),
@@ -122,14 +122,14 @@ w("jhoot3", "Baap ka aakhri jhoot (Qist 3)", [
  s("مجھے ڈر تھا، کہ تم ماں کے بغیر، خود کو اکیلا نہ سمجھو۔",
    "tight close-up of the face of " + AB + ", without shawl, a tear running down to his white beard, a loving weak smile, " + BED + ", " + H),
  s("یہی بات، خط کے دوسرے صفحے پر لکھی تھی۔ مگر اسے دینے کی، ہمت نہیں ہوئی۔",
-   N + "one folded cream paper page with faint blurred unreadable lines lying on a white hospital blanket beside a small white knitted cap, soft lamp light"),
+   N + "one folded cream paper page with faint blurred unreadable lines lying alone on a white hospital blanket, nothing else, soft lamp light"),
  s("علی پھوٹ پھوٹ کر رو پڑا۔ ابو! میں تو سمجھتا رہا، آپ کو میری یاد ہی نہیں آتی!",
    AL + ", sobbing hard, forehead pressed on the edge of a white hospital bed, shoulders shaking, " + H),
  s("باپ نے، اس کے سر پر ہاتھ رکھا۔ بیٹا، ایک جھوٹ اور ہے۔ میرا، آخری جھوٹ۔",
-   "two people: " + AB + ", without shawl, " + BED + ", placing his thin hand on the curly hair of " + AL + ", who kneels beside the bed crying, " + H),
+   "two people: " + AB + ", without shawl, " + BED + ", his arm stretched out; " + AL + ", bends his head down low beside the bed, crying with closed eyes, and his father's open palm rests on top of his head in blessing, " + H),
  s("پھر کانپتے ہاتھ سے، تکیے کے نیچے سے، ایک کاغذ نکالا۔ اس پر کیا لکھا تھا؟ آخری قسط میں، سب سے بڑا سچ!",
    "extreme close-up of an old man's thin wrinkled hand pulling a folded yellowed official paper with blank back from under a white pillow, deep shadows, one beam of lamp light, mysterious", sfx=[("boom", .3, .3)]),
-], voice="The father speaks weakly, slowly and with deep love, the son's lines break with tears. Quiet suspense in the last two lines.")
+], voice="The father speaks weakly, slowly and with deep love, the son's lines break with tears. Every word is clear and complete. Keep a steady flowing pace, every pause shorter than half a second. Quiet suspense in the last two lines.")
 
 w("jhoot4", "Baap ka aakhri jhoot (Aakhri Qist)", [
  s("باپ کا آخری جھوٹ، صرف تین لفظوں کا تھا۔ میں ٹھیک ہوں! اور اس جھوٹ کی قیمت، بہت بڑی تھی۔",
