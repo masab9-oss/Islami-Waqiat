@@ -28,7 +28,7 @@
    "text": "Hazrat Aisha ne use teen khajoorein deen.",
    "hi": "हज़रत आइशा ने उसे तीन खजूरें दीं.",
    "prompts": [
-    "exactly three brown ripe dried date fruits on a folded white cloth at the wooden doorstep of an old mud-brick house, nobody around"
+    "[ref=p00_0] the same small clay plate with exactly three brown ripe dried date fruits, two in front and one behind, standing on a folded white cloth at the wooden doorstep of an old mud-brick house, nobody around"
    ],
    "sfx": [],
    "ref": "Sahih Muslim 2630"
@@ -55,7 +55,7 @@
    "text": "Magar betiyon ne, woh bhi maang li.",
    "hi": "मगर बेटियों ने, वो भी माँग ली.",
    "prompts": [
-    "close-up of two small child hands reaching up towards one single brown ripe dried date fruit, warm light, only hands visible"
+    "[ref=p04_0] close-up of one adult hand with a long brown sleeve holding one single brown ripe dried date fruit between two fingers, and two small child hands reaching up to it from below, warm light, only hands visible"
    ],
    "sfx": [],
    "ref": "Sahih Muslim 2630"

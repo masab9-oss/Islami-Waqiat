@@ -10,7 +10,7 @@
    "text": "Us aadmi ne raaste mein kya kiya, ke use bakhsh diya gaya?",
    "hi": "उस आदमी ने रास्ते में क्या किया, कि उसे बख़्श दिया गया?",
    "prompts": [
-    "{rahi} walking alone on an old country road between low hills, morning light"
+    "[ref=p03_0] {rahi} walking alone on an old sandy dirt path between low green hills, morning light, no asphalt"
    ],
    "sfx": [],
    "ref": "Sahih Bukhari 652"
@@ -28,7 +28,7 @@
    "text": "Saamne kuch pada tha.",
    "hi": "सामने कुछ पड़ा था.",
    "prompts": [
-    "a long empty sandy road seen from low on the ground, a dark shadow across the road far ahead, morning haze, nobody around"
+    "[ref=p10_0] a long empty sandy road between date palms, far ahead something small and dark lies across the road, too far to see what it is, morning haze, nobody around"
    ],
    "sfx": [],
    "ref": "Sahih Bukhari 652"
@@ -71,7 +71,7 @@
    "text": "Phir ek bachcha, nange paaon aata hai.",
    "hi": "फिर एक बच्चा, नंगे पाँव आता है.",
    "prompts": [
-    "a happy six-year-old Pakistani boy in a blue shalwar kameez running barefoot in a narrow modern street with a red ball in his hands"
+    "[ref=chidiya/p05_0] a happy smiling six-year-old Pakistani boy with black dot eyes, a small nose and a smiling mouth, blue shalwar kameez, running barefoot towards us in a narrow modern street with a red ball in his hands"
    ],
    "sfx": []
   },
