@@ -1,0 +1,104 @@
+{
+ "title": "Baap ka aakhri jhoot (Aakhri Qist)",
+ "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical, the same voice and pace from start to end. The father speaks weakly, slowly and with deep love, the son's lines break with tears, the ending is warm and reflective. Short natural pauses.",
+ "look": "modern hand-drawn anime film still, clean dark ink outlines, cel shading, detailed painterly background, warm golden lamplight, strong rim light, soft shadows, rich colours, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 105,
+ "quiet": true,
+ "cast": {
+  "ali": "a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt",
+  "abu": "a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders",
+  "bacha": "a 8-year-old Pakistani boy with short curly black hair, a round face, big eyes and a navy blue school sweater over a white collared shirt",
+  "young": "a 40-year-old Pakistani father with a short black beard, bushy black eyebrows, a small white knitted cap, a beige shalwar kameez and a rust-orange wool shawl over his shoulders",
+  "parosi": "a 55-year-old Pakistani man with a thick grey moustache, a bald head and a plain olive green shalwar kameez"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "باپ کا آخری جھوٹ، صرف تین لفظوں کا تھا۔ میں ٹھیک ہوں! اور اس جھوٹ کی قیمت، بہت بڑی تھی۔",
+   "sfx": [],
+   "prompts": [
+    "tight close-up of the face of a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, a gentle smile hiding pain, tears in his eyes, soft golden light, dark background",
+    "tight close-up of the face of a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, shocked wet eyes, looking down at a yellowed paper in his hands, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light"
+   ]
+  },
+  {
+   "text": "علی نے کاغذ کھولا۔ وہ ایک مکان کے کاغذات تھے۔ اور مالک کی جگہ، علی کا نام لکھا تھا!",
+   "sfx": [],
+   "prompt": "extreme close-up of a young man's two hands in white shirt sleeves holding open yellowed official house papers with faint blurred unreadable lines and a round red seal, a small brass key on top, soft lamp light"
+  },
+  {
+   "text": "باپ نے کہا، بیٹا، یہ گھر میں نے، تمہارے لیے خریدا ہے۔ آخری قسط، تمہاری شادی والے دن ادا کی۔",
+   "sfx": [],
+   "prompts": [
+    "close-up of a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, without shawl, lying in a white hospital bed under a white blanket, head on a white pillow, weak but proud loving smile, speaking, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light",
+    "a small beautiful brick house with a green wooden door, a little garden with jasmine flowers, golden sunrise light, no people"
+   ]
+  },
+  {
+   "text": "لیکن ابو، اتنے پیسے، کہاں سے آئے؟",
+   "sfx": [],
+   "prompt": "close-up of a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, confused and afraid of the answer, wet eyes, leaning forward, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light"
+  },
+  {
+   "text": "باپ چپ رہا۔ پھر بولا، ڈاکٹر نے جو دوائیاں لکھی تھیں۔ وہ میں نے، کبھی خریدی ہی نہیں۔",
+   "sfx": [],
+   "prompts": [
+    "a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, without shawl, lying in a white hospital bed under a white blanket, head on a white pillow, looking away towards the window, one tear on his cheek, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light",
+    "a memory scene: a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, standing outside a brightly lit medicine shop at night, looking at a small paper slip, then turning away, sad, folded light-blue currency notes held tight in his other hand"
+   ]
+  },
+  {
+   "text": "علی کو کل کی رات یاد آئی۔ اس نے پوچھا تھا، دوائی نہیں لے رہے؟ اور باپ نے کہا تھا، میں بالکل ٹھیک ہوں۔",
+   "sfx": [],
+   "prompts": [
+    "a memory scene: close-up of a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, in a golden hotel corridor, forcing a smile, pale face, one hand on his chest",
+    "tight close-up of the face of a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, horrified realisation, one hand over his mouth, tears streaming, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light"
+   ]
+  },
+  {
+   "text": "ابو! آپ نے میرے لیے، اتنا سب کچھ کیا۔ اور میں نے، آپ ہی کو، اپنی خوشی سے نکال دیا!",
+   "sfx": [],
+   "prompt": "a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, sobbing with regret, holding an old man's hand to his own forehead, kneeling beside a white hospital bed, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light"
+  },
+  {
+   "text": "باپ مسکرایا۔ بیٹا، باپ ناراض ہو بھی جائے، تو اولاد کی خوشی سے، کبھی ناراض نہیں ہوتا۔",
+   "sfx": [],
+   "prompt": "tight close-up of the face of a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, without shawl, a warm forgiving smile with tears in his eyes, lying in a white hospital bed under a white blanket, head on a white pillow, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light"
+  },
+  {
+   "text": "بس ایک وعدہ کرو۔ اپنے بچوں سے، اپنی محبت کھل کر کہنا۔ انہیں کبھی، میری طرح، کوئی لفافہ نہ چھوڑنا۔",
+   "sfx": [],
+   "prompts": [
+    "two people: a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, without shawl, lying in a white hospital bed under a white blanket, head on a white pillow, speaking softly and holding hands with a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, who sits beside the bed crying and nodding, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light",
+    "still life, no people: a small open cream envelope with blank front, an old photograph and a small white knitted cap on a hospital bedside table, soft lamp light"
+   ]
+  },
+  {
+   "text": "علی نے باپ کے ہاتھ چومے، اور انہیں سینے سے لگا لیا۔ باپ نے، آخری بار، اس کے سر پر ہاتھ رکھا۔",
+   "sfx": [],
+   "prompt": "close-up of a tearful hug between father and son, both with closed eyes and tears on their cheeks: a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, and a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, without shawl, his thin hand on his son's curly hair, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light"
+  },
+  {
+   "text": "آج علی، اسی گھر میں رہتا ہے۔ اور ہر رات، اپنے بیٹے کو گلے لگا کر کہتا ہے، مجھے تم سے بہت محبت ہے۔",
+   "sfx": [],
+   "prompt": "a warm scene at night: a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, sitting on a child's bed and hugging his laughing little 4-year-old son with curly black hair and yellow pyjamas, a cosy room with one golden lamp, an old rust-orange wool shawl hanging on the wall behind them"
+  },
+  {
+   "text": "کچھ رشتوں کی قدر، ہمیں تب آتی ہے، جب وقت، ہاتھ سے نکل چکا ہوتا ہے۔",
+   "sfx": [],
+   "prompt": "still life, no people: an empty wooden chair on the veranda of a small brick house with an old faded rust-orange wool shawl and a small white knitted cap resting on it, golden sunset, peaceful and sad"
+  },
+  {
+   "text": "اپنے والدین کی قدر، ان کی زندگی میں کریں۔ ابھی، انہیں ایک کال کریں۔ اور بتائیں، آپ کو اپنے ابو کی، کون سی بات سب سے پیاری لگتی ہے؟",
+   "sfx": [],
+   "prompt": "seen completely from behind, no faces visible: an old father with a small white knitted cap and a rust-orange shawl and his little son in a navy blue school sweater walking hand in hand on a path towards a big golden sunset"
+  }
+ ],
+ "refs": {
+  "ali": "jhoot0/p00",
+  "abu": "jhoot0/p01",
+  "bacha": "jhoot0/p02",
+  "young": "jhoot0/p03",
+  "parosi": "jhoot0/p04"
+ }
+}

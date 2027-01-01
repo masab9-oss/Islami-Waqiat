@@ -1,0 +1,42 @@
+{
+ "title": "cards",
+ "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical, the same voice and pace from start to end.  Short natural pauses.",
+ "look": "modern hand-drawn anime film still, clean dark ink outlines, cel shading, detailed painterly background, warm golden lamplight, strong rim light, soft shadows, rich colours, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 100,
+ "quiet": true,
+ "cast": {
+  "ali": "a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt",
+  "abu": "a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders",
+  "bacha": "a 8-year-old Pakistani boy with short curly black hair, a round face, big eyes and a navy blue school sweater over a white collared shirt",
+  "young": "a 40-year-old Pakistani father with a short black beard, bushy black eyebrows, a small white knitted cap, a beige shalwar kameez and a rust-orange wool shawl over his shoulders",
+  "parosi": "a 55-year-old Pakistani man with a thick grey moustache, a bald head and a plain olive green shalwar kameez"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {ali}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {abu}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {bacha}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {young}, only one person"
+  },
+  {
+   "text": "-",
+   "sfx": [],
+   "prompt": "character portrait, waist up, neutral calm face, closed mouth, looking at the viewer, plain light beige empty background, soft even light: {parosi}, only one person"
+  }
+ ]
+}

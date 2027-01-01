@@ -1,0 +1,107 @@
+{
+ "title": "Baap ka aakhri jhoot (Qist 1)",
+ "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical, the same voice and pace from start to end. The son's lines are angry but not shouted, the father's lines are weak, warm and loving. Quiet suspense in the last two lines. Short natural pauses.",
+ "look": "modern hand-drawn anime film still, clean dark ink outlines, cel shading, detailed painterly background, warm golden lamplight, strong rim light, soft shadows, rich colours, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 100,
+ "quiet": true,
+ "cast": {
+  "ali": "a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt",
+  "abu": "a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders",
+  "bacha": "a 8-year-old Pakistani boy with short curly black hair, a round face, big eyes and a navy blue school sweater over a white collared shirt",
+  "young": "a 40-year-old Pakistani father with a short black beard, bushy black eyebrows, a small white knitted cap, a beige shalwar kameez and a rust-orange wool shawl over his shoulders",
+  "parosi": "a 55-year-old Pakistani man with a thick grey moustache, a bald head and a plain olive green shalwar kameez"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "جس باپ نے ساری زندگی، بیٹے کا سر جھکنے نہیں دیا۔ آج اسی بیٹے نے، باپ کو سب کے سامنے شرمندہ کر دیا!",
+   "sfx": [
+    [
+     "boom",
+     0.3,
+     0.2
+    ]
+   ],
+   "prompts": [
+    "close-up of a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, deeply hurt and ashamed, eyes lowered, tears in his eyes, lips pressed together, in a grand hotel wedding hall at night, crystal chandeliers, marigold and white flower garlands, warm golden lights, blurred well-dressed guests far behind",
+    "two people: on the right a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, furious, pointing away with one arm; on the left a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, head bowed in shame, in a grand hotel wedding hall at night, crystal chandeliers, marigold and white flower garlands, warm golden lights, blurred well-dressed guests far behind"
+   ]
+  },
+  {
+   "text": "شہر کے سب سے بڑے ہوٹل میں، علی کی شادی تھی۔ قیمتی کپڑے، روشنیاں، اور سینکڑوں مہمان۔",
+   "sfx": [],
+   "prompt": "a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, a flower garland around his neck, laughing proudly with an open smile, standing with two blurred friends in suits, in a grand hotel wedding hall at night, crystal chandeliers, marigold and white flower garlands, warm golden lights, blurred well-dressed guests far behind"
+  },
+  {
+   "text": "تبھی دروازے پر، ایک بوڑھا آدمی آ کر رکا۔ پرانی شال، گھسے ہوئے جوتے۔ وہ علی کا باپ تھا۔",
+   "sfx": [],
+   "prompt": "full-body view of a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, worn old brown sandals, standing small and alone in a huge golden doorway, shy hopeful smile, in a grand hotel wedding hall at night, crystal chandeliers, marigold and white flower garlands, warm golden lights, blurred well-dressed guests far behind"
+  },
+  {
+   "text": "علی کا رنگ اڑ گیا۔ وہ جلدی سے، انہیں ایک کونے میں لے گیا۔",
+   "sfx": [],
+   "prompt": "close-up of a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, a flower garland around his neck, shocked embarrassed face, wide eyes, glancing sideways, in a grand hotel wedding hall at night, crystal chandeliers, marigold and white flower garlands, warm golden lights, blurred well-dressed guests far behind"
+  },
+  {
+   "text": "ابو! کتنی بار کہا ہے، میرے دوستوں کے سامنے، ایسے کپڑوں میں مت آیا کریں!",
+   "sfx": [],
+   "prompt": "close-up of a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, a flower garland around his neck, angry, eyebrows drawn down, mouth open scolding in a low voice, in a quiet marble corridor of a grand hotel at night, golden wall lamps"
+  },
+  {
+   "text": "باپ نے نظریں جھکا لیں۔ پھر مسکرا کر بولا، بیٹا، بس تمہیں خوش دیکھنے آیا تھا۔",
+   "sfx": [],
+   "prompt": "tight close-up of the face of a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, a small brave loving smile while his eyes are wet, in a quiet marble corridor of a grand hotel at night, golden wall lamps"
+  },
+  {
+   "text": "اچانک انہیں، زور کی کھانسی آئی۔ علی نے پوچھا، آپ دوائی نہیں لے رہے؟",
+   "sfx": [],
+   "prompt": "a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, bent forward coughing hard into his closed hand, eyes squeezed shut, in pain, one hand on the wall, in a quiet marble corridor of a grand hotel at night, golden wall lamps"
+  },
+  {
+   "text": "لے رہا ہوں بیٹا۔ میں بالکل ٹھیک ہوں۔",
+   "sfx": [],
+   "prompt": "close-up of a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, forcing a smile, pale tired face, one hand raised to say it is nothing, in a quiet marble corridor of a grand hotel at night, golden wall lamps"
+  },
+  {
+   "text": "تو پھر واپس چلے جائیں۔ یہاں آپ کی ضرورت نہیں!",
+   "sfx": [],
+   "prompt": "two people: a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, a flower garland around his neck, cold angry face, turning his back with crossed arms; behind him a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, stunned, heartbroken, wet eyes, in a quiet marble corridor of a grand hotel at night, golden wall lamps"
+  },
+  {
+   "text": "باپ نے جیب سے، ایک چھوٹا سا لفافہ نکالا، اور میز پر رکھ دیا۔ یہ تمہارے لیے ہے۔ لیکن اسے آج نہیں، کل کھولنا۔",
+   "sfx": [],
+   "prompts": [
+    "extreme close-up of an old man's wrinkled trembling hand with a rust-orange shawl sleeve placing a small cream envelope with blank front on a marble table, golden light",
+    "{abu} looking up with pleading loving eyes, one hand resting on a small cream envelope with blank front on a marble table, in a quiet marble corridor of a grand hotel at night, golden wall lamps; the expression, pose and background must be completely different from the reference image"
+   ]
+  },
+  {
+   "text": "علی نے لفافہ ایک کونے میں ڈالا، اور مہمانوں میں لوٹ گیا۔ باپ دروازے سے، اسے دیکھتا رہا۔",
+   "sfx": [],
+   "prompt": "seen from behind over the shoulder of an old father with a small white knitted cap and a rust-orange shawl standing in a dark doorway, looking at the far bright wedding hall where his son in a navy blue waistcoat laughs with guests, golden light"
+  },
+  {
+   "text": "پھر وہ اکیلا، ٹھنڈی رات میں چل پڑا۔ آج باپ نے، بیٹے سے ایک جھوٹ بولا تھا۔",
+   "sfx": [],
+   "prompt": "a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, walking alone with a bent back down a dark cold foggy street at night, holding his shawl tight, crying silently, the glowing hotel far behind him"
+  },
+  {
+   "text": "اور اس جھوٹ کا ثبوت، اسی لفافے میں بند تھا! کل، یہ لفافہ کھلے گا۔",
+   "sfx": [
+    [
+     "boom",
+     0.3,
+     0.3
+    ]
+   ],
+   "prompt": "still life, no people: one small cream envelope with blank front lying forgotten on a marble table among fallen rose petals, one beam of light, deep shadows, mysterious"
+  }
+ ],
+ "refs": {
+  "ali": "jhoot0/p00",
+  "abu": "jhoot0/p01",
+  "bacha": "jhoot0/p02",
+  "young": "jhoot0/p03",
+  "parosi": "jhoot0/p04"
+ }
+}

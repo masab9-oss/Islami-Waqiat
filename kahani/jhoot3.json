@@ -1,0 +1,110 @@
+{
+ "title": "Baap ka aakhri jhoot (Qist 3)",
+ "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical, the same voice and pace from start to end. The father speaks weakly, slowly and with deep love, the son's lines break with tears. Quiet suspense in the last two lines. Short natural pauses.",
+ "look": "modern hand-drawn anime film still, clean dark ink outlines, cel shading, detailed painterly background, warm golden lamplight, strong rim light, soft shadows, rich colours, expressive faces, vertical composition, no text, no letters, no watermark",
+ "max_seconds": 100,
+ "quiet": true,
+ "cast": {
+  "ali": "a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt",
+  "abu": "a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders",
+  "bacha": "a 8-year-old Pakistani boy with short curly black hair, a round face, big eyes and a navy blue school sweater over a white collared shirt",
+  "young": "a 40-year-old Pakistani father with a short black beard, bushy black eyebrows, a small white knitted cap, a beige shalwar kameez and a rust-orange wool shawl over his shoulders",
+  "parosi": "a 55-year-old Pakistani man with a thick grey moustache, a bald head and a plain olive green shalwar kameez"
+ },
+ "ambient": [],
+ "shots": [
+  {
+   "text": "ایک باپ، ہر رات بیٹے سے جھوٹ بول کر جاتا تھا۔ وہ کہاں جاتا تھا؟ سچ سن کر، بیٹا ٹوٹ گیا!",
+   "sfx": [],
+   "prompts": [
+    "seen from behind: a father with a small white knitted cap and a rust-orange wool shawl walking away alone, on a cold foggy night street outside an old school hostel building with lit windows, one yellow street lamp",
+    "tight close-up of the face of a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, sobbing, big tears on both cheeks, eyebrows raised in pain, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light"
+   ]
+  },
+  {
+   "text": "علی بھاگتا ہوا، اسپتال پہنچا۔ باپ آکسیجن لگائے، خاموش لیٹا تھا۔",
+   "sfx": [],
+   "prompt": "close-up of a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, without shawl, a clear oxygen mask over his nose and mouth, eyes closed, lying in a white hospital bed under a white blanket, head on a white pillow, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light"
+  },
+  {
+   "text": "علی نے ان کا ہاتھ پکڑ لیا۔ وہ ہاتھ، برف کی طرح ٹھنڈا تھا۔ ابو! آپ نے مجھ سے کیا چھپایا؟",
+   "sfx": [],
+   "prompts": [
+    "extreme close-up of a young man's two hands in white shirt sleeves holding the thin wrinkled hand of an old man on a white hospital blanket, soft lamp light",
+    "a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, kneeling beside a hospital bed, crying, mouth open, pleading, looking at the old father in the bed, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light"
+   ]
+  },
+  {
+   "text": "باپ نے مشکل سے، آنکھیں کھولیں۔ بیٹا، جب تمہاری ماں کا انتقال ہوا، تم بہت چھوٹے تھے۔",
+   "sfx": [],
+   "prompts": [
+    "tight close-up of the face of a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, without shawl, weak half-open wet eyes, a clear oxygen mask lowered to his chin, speaking softly, lying in a white hospital bed under a white blanket, head on a white pillow, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light",
+    "a memory scene: a 40-year-old Pakistani father with a short black beard, bushy black eyebrows, a small white knitted cap, a beige shalwar kameez and a rust-orange wool shawl over his shoulders, sitting on the floor hugging a 8-year-old Pakistani boy with short curly black hair, a round face, big eyes and a navy blue school sweater over a white collared shirt, both crying, a poor small room with one lamp"
+   ]
+  },
+  {
+   "text": "میں نے تمہیں، اچھے اسکول کے ہاسٹل میں بھیج دیا۔ تم روز پوچھتے تھے، ابو، رات کو آپ کہاں ہوتے ہیں؟",
+   "sfx": [],
+   "prompts": [
+    "a memory scene: a 8-year-old Pakistani boy with short curly black hair, a round face, big eyes and a navy blue school sweater over a white collared shirt, with a school bag, standing at the big gate of an old school hostel, looking back with sad wet eyes, evening light",
+    "a memory scene: close-up of a 8-year-old Pakistani boy with short curly black hair, a round face, big eyes and a navy blue school sweater over a white collared shirt, holding an old telephone receiver to his ear, sad questioning face, a dim hostel corridor at night"
+   ]
+  },
+  {
+   "text": "میں کہتا تھا، کام سے، شہر سے باہر۔ لیکن بیٹا، میں کہیں نہیں جاتا تھا۔",
+   "sfx": [],
+   "prompt": "a memory scene: a 40-year-old Pakistani father with a short black beard, bushy black eyebrows, a small white knitted cap, a beige shalwar kameez and a rust-orange wool shawl over his shoulders, speaking into an old public telephone receiver, smiling with wet eyes, foggy night street, one yellow lamp"
+  },
+  {
+   "text": "میں ہر رات، تمہارے ہاسٹل کے باہر، بیٹھا رہتا تھا۔",
+   "sfx": [],
+   "prompt": "a memory scene: a 40-year-old Pakistani father with a short black beard, bushy black eyebrows, a small white knitted cap, a beige shalwar kameez and a rust-orange wool shawl over his shoulders, sitting alone on a wooden bench, looking up with loving eyes at one lit window of an old school hostel, on a cold foggy night street outside an old school hostel building with lit windows, one yellow street lamp"
+  },
+  {
+   "text": "سردی ہو، یا بارش۔ جب تک تمہارے کمرے کی بتی، بجھ نہ جاتی، میں گھر نہیں جاتا تھا۔",
+   "sfx": [],
+   "prompts": [
+    "a memory scene: a 40-year-old Pakistani father with a short black beard, bushy black eyebrows, a small white knitted cap, a beige shalwar kameez and a rust-orange wool shawl over his shoulders, soaked, sitting on a bench in heavy rain at night, shivering, shawl pulled tight, still looking up at a lit window, on a cold foggy night street outside an old school hostel building with lit windows, one yellow street lamp",
+    "a memory scene seen from outside at night: one warm lit hostel window with a 8-year-old Pakistani boy with short curly black hair, a round face, big eyes and a navy blue school sweater over a white collared shirt, sitting inside at a desk with books, dark wet brick wall around the window"
+   ]
+  },
+  {
+   "text": "مجھے ڈر تھا، کہ تم ماں کے بغیر، خود کو اکیلا نہ سمجھو۔",
+   "sfx": [],
+   "prompt": "tight close-up of the face of a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, without shawl, a tear running down to his white beard, a loving weak smile, lying in a white hospital bed under a white blanket, head on a white pillow, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light"
+  },
+  {
+   "text": "یہی بات، خط کے دوسرے صفحے پر لکھی تھی۔ مگر اسے دینے کی، ہمت نہیں ہوئی۔",
+   "sfx": [],
+   "prompt": "still life, no people: one folded cream paper page with faint blurred unreadable lines lying on a white hospital blanket beside a small white knitted cap, soft lamp light"
+  },
+  {
+   "text": "علی پھوٹ پھوٹ کر رو پڑا۔ ابو! میں تو سمجھتا رہا، آپ کو میری یاد ہی نہیں آتی!",
+   "sfx": [],
+   "prompt": "a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, sobbing hard, forehead pressed on the edge of a white hospital bed, shoulders shaking, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light"
+  },
+  {
+   "text": "باپ نے، اس کے سر پر ہاتھ رکھا۔ بیٹا، ایک جھوٹ اور ہے۔ میرا، آخری جھوٹ۔",
+   "sfx": [],
+   "prompt": "two people: a thin 66-year-old Pakistani father with sunken cheeks, bushy white eyebrows, a long white beard, a small white knitted cap, a beige shalwar kameez and an old faded rust-orange wool shawl over his shoulders, without shawl, lying in a white hospital bed under a white blanket, head on a white pillow, placing his thin hand on the curly hair of a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, who kneels beside the bed crying, in a quiet hospital room at evening, pale green wall, white bed, a drip stand, soft lamp light"
+  },
+  {
+   "text": "پھر کانپتے ہاتھ سے، تکیے کے نیچے سے، ایک کاغذ نکالا۔ اس پر کیا لکھا تھا؟ آخری قسط میں، سب سے بڑا سچ!",
+   "sfx": [
+    [
+     "boom",
+     0.3,
+     0.3
+    ]
+   ],
+   "prompt": "extreme close-up of an old man's thin wrinkled hand pulling a folded yellowed official paper with blank back from under a white pillow, deep shadows, one beam of lamp light, mysterious"
+  }
+ ],
+ "refs": {
+  "ali": "jhoot0/p00",
+  "abu": "jhoot0/p01",
+  "bacha": "jhoot0/p02",
+  "young": "jhoot0/p03",
+  "parosi": "jhoot0/p04"
+ }
+}
