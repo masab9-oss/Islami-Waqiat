@@ -1,0 +1,60 @@
+{
+ "title": "qaid2 (Facebook short)",
+ "card": [
+  "بیٹا اپنے بوڑھے ابو کو",
+  "گھر سے کیوں نکال رہا تھا؟"
+ ],
+ "voice_style": "Tell this short Urdu story like a gifted Pakistani storyteller, straight to a friend: lively, natural and a little quick, every sentence making the listener want the next. The narrator is a police inspector. Surprised, then angry, then slowly shaken; the old father's letter at the end is read very softly. Very short pauses.",
+ "look": "",
+ "short": true,
+ "one_take_only": true,
+ "max_seconds": 38.5,
+ "shots": [
+  {
+   "text": "دادا نے اپنی ہی پوتی سے پوچھا، بیٹی، آپ کس کی بچی ہیں؟",
+   "prompt": "qaid2/p00"
+  },
+  {
+   "text": "میں انسپکٹر ہوں۔ بچی کی شکایت پر آیا تھا، کہ ابو، دادا کو گھر سے نکال رہے ہیں۔",
+   "prompts": [
+    "qaid1/p10_0",
+    "qaid2/p01_0"
+   ]
+  },
+  {
+   "text": "میں نے اس کے ابو سے کہا، شرم نہیں آتی؟ اس نے چپ چاپ، دادا کے کمرے کا دروازہ کھول دیا۔",
+   "prompts": [
+    "qaid2/p03",
+    "qaid2/p04"
+   ]
+  },
+  {
+   "text": "اندر ہر چیز پر کاغذ چپکا تھا۔ یہ دوا ہے، صبح کھا چکے ہو۔",
+   "prompts": [
+    "qaid2/p05_0",
+    "qaid2/p05_1"
+   ]
+  },
+  {
+   "text": "وہ سب بھول جاتے ہیں۔ پچھلے مہینے، پوتی کو بھی بازار میں بھول آئے۔",
+   "prompts": [
+    "qaid2/p07_1",
+    "qaid2/p07_0"
+   ]
+  },
+  {
+   "text": "میں نے کہا، تو انہیں سزا دے رہے ہو؟ اس نے ایک خط نکالا۔ لکھائی، دادا کی اپنی تھی۔",
+   "prompts": [
+    "qaid2/p06_1",
+    "qaid2/p08"
+   ]
+  },
+  {
+   "text": "مجھے چھوڑ آؤ، بیٹا۔ اس سے پہلے، کہ میں بچی کو دوبارہ کھو دوں۔",
+   "prompts": [
+    "qaid2/p09",
+    "qaid2/p10_0"
+   ]
+  }
+ ]
+}

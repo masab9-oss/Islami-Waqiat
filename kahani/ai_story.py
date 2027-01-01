@@ -271,6 +271,8 @@ def make_voice(story, work, fake):
         done = one_take.make(story, os.path.join(HERE, "voice", os.path.splitext(os.path.basename(sys.argv[1]))[0]), pcm, log, F_STYLE)
         if done:
             return done
+        if story.get("one_take_only"):                     # never fall back to the older voice models (Seerah's limit)
+            raise SystemExit("one-take voice not possible now; not using the old models")
     parts, segs, t = [], [], 0.0
     for g, idx in enumerate(groups):
         texts = [shots[i].get("say") or shots[i]["text"] for i in idx]      # "say" = spelling for the voice only

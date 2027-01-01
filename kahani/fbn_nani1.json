@@ -1,0 +1,65 @@
+{
+ "title": "nani1 (Facebook short)",
+ "card": [
+  "نانی نے اپنی ہی گمشدگی",
+  "کا اشتہار کیوں دیا؟"
+ ],
+ "voice_style": "Tell this short Urdu story like a gifted Pakistani storyteller, straight to a friend: lively, natural and a little quick, every sentence making the listener want the next. The narrator is a young man talking about his grandmother. Amused and light at the grandmother's sharp answers, then curious, then hushed at the end. Very short pauses.",
+ "look": "",
+ "short": true,
+ "one_take_only": true,
+ "max_seconds": 38.5,
+ "shots": [
+  {
+   "text": "میری نانی نے، اخبار میں، اپنی ہی گمشدگی کا اشتہار دے دیا۔",
+   "prompts": [
+    "nani1/p00_0",
+    "nani1/p00_1"
+   ]
+  },
+  {
+   "text": "میں بھاگتا ہوا پہنچا، تو نانی صحن میں، مزے سے مالٹے کھا رہی تھیں۔",
+   "prompts": [
+    "nani1/p02_0",
+    "nani1/p02_1"
+   ]
+  },
+  {
+   "text": "نانی، آپ تو گھر پر ہیں! بولیں، مجھے تو پتا ہے بیٹا۔ تم لوگوں کو یاد نہیں تھا۔",
+   "prompts": [
+    "nani1/p03",
+    "nani1/p01_0"
+   ]
+  },
+  {
+   "text": "اتنے میں ان کے سب بچے، روتے ہوئے پہنچ گئے۔",
+   "prompts": [
+    "nani1/p04_0",
+    "nani1/p04_1"
+   ]
+  },
+  {
+   "text": "نانی نے سب کو گنا۔ آٹھ مہینے بعد پورے ہوئے ہو! سب کے سر جھک گئے۔",
+   "prompts": [
+    "nani1/p05",
+    "nani1/p06"
+   ]
+  },
+  {
+   "text": "تبھی دروازہ بجا۔ سب تو اندر تھے، پھر باہر کون تھا؟",
+   "prompt": "nani2/p02_1"
+  },
+  {
+   "text": "ایک بوڑھا، وہی اخبار لیے کھڑا تھا۔ اسے دیکھ کر، نانی کے ہاتھ سے پلیٹ گر گئی۔",
+   "prompts": [
+    "nani1/p07_0",
+    "nani1/p09_0",
+    "nani1/p09_1"
+   ]
+  },
+  {
+   "text": "وہ ان کا بھائی تھا۔ جو ساٹھ سال پہلے، کھو گیا تھا۔",
+   "prompt": "nani1/p08"
+  }
+ ]
+}

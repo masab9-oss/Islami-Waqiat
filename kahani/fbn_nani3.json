@@ -1,0 +1,58 @@
+{
+ "title": "nani3 (Facebook short)",
+ "card": [
+  "قلی ساٹھ سال ایک ہی",
+  "بینچ پر کیوں رکا رہا؟"
+ ],
+ "voice_style": "Tell this short Urdu story like a gifted Pakistani storyteller, straight to a friend: lively, natural and a little quick, every sentence making the listener want the next. The narrator is a young man talking about his grandmother. Curious and steady at first, tender at the small sandal, tearful but smiling at the jalebi, playful and warm in the last words. Very short pauses.",
+ "look": "",
+ "short": true,
+ "one_take_only": true,
+ "max_seconds": 38.5,
+ "shots": [
+  {
+   "text": "ایک قلی، ساٹھ سال تک، اسٹیشن کے ایک ہی بینچ پر بیٹھا رہا۔",
+   "prompt": "nani3/p04_1"
+  },
+  {
+   "text": "بچپن میں، وہ اپنی چھوٹی بہن کو، اسی بینچ پر بٹھا کر، جلیبی لینے گیا تھا۔",
+   "prompts": [
+    "nani2/p04",
+    "nani2/p03_1"
+   ]
+  },
+  {
+   "text": "واپس آیا، تو بینچ خالی تھا۔ ریل جا رہی تھی، اور بہن کی ایک چپل، وہیں پڑی تھی۔",
+   "prompts": [
+    "nani3/p02_0",
+    "nani3/p02_1",
+    "nani2/p08_1"
+   ]
+  },
+  {
+   "text": "لوگوں نے کہا، گھر جاؤ۔ بولا، بہن واپس آئی، اور میں نہ ملا، تو؟",
+   "prompt": "nani3/p03"
+  },
+  {
+   "text": "ساٹھ سال بعد، اخبار میں پڑھا۔ تلاش ہے ایک نانی کی، جو جلیبی دیکھ کر رو پڑتی ہے۔",
+   "prompts": [
+    "nani3/p05",
+    "nani1/p01_1"
+   ]
+  },
+  {
+   "text": "وہ جلیبی لے کر پہنچا۔ وہ میری نانی تھیں۔ پہلا ٹکڑا کھایا، اور رو پڑیں۔",
+   "prompts": [
+    "nani1/p07_1",
+    "nani3/p06"
+   ]
+  },
+  {
+   "text": "بولا، ایک منٹ میں اور لاتا ہوں۔ نانی نے ہاتھ پکڑ لیا۔ خبردار، جو اب کہیں گئے!",
+   "prompts": [
+    "nani3/p07_0",
+    "nani3/p07_1"
+   ]
+  }
+ ]
+}

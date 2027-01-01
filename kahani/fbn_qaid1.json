@@ -1,0 +1,57 @@
+{
+ "title": "qaid1 (Facebook short)",
+ "card": [
+  "بچی اپنے دادا کو",
+  "جیل کیوں بھیجنا چاہتی ہے؟"
+ ],
+ "voice_style": "Tell this short Urdu story like a gifted Pakistani storyteller, straight to a friend: lively, natural and a little quick, every sentence making the listener want the next. The narrator is a police inspector. Amused at first, then suddenly quiet; the girl's last question is soft and innocent. Very short pauses.",
+ "look": "",
+ "short": true,
+ "one_take_only": true,
+ "max_seconds": 38.5,
+ "shots": [
+  {
+   "text": "انسپکٹر صاحب، میرے دادا کو جیل میں ڈال دیں۔ مگر آج ہی۔",
+   "prompts": [
+    "qaid1/p00_0",
+    "qaid1/p00_1"
+   ]
+  },
+  {
+   "text": "آٹھ سال کی بچی، تھانے میں، میرے سامنے کھڑی تھی۔ میں نے پوچھا، ان کا جرم کیا ہے؟",
+   "prompts": [
+    "qaid1/p01_1",
+    "qaid1/p02"
+   ]
+  },
+  {
+   "text": "بولی، روز رات کو گلاب جامن چراتے ہیں۔ پورا تھانہ ہنس پڑا۔",
+   "prompts": [
+    "qaid1/p03_0",
+    "qaid1/p01_0"
+   ]
+  },
+  {
+   "text": "مگر وہ نہیں ہنسی۔ اس نے اپنا گلک میری میز پر رکھ دیا۔ جیل میں پنکھا ہے نا؟ بِل میں دوں گی۔",
+   "prompts": [
+    "qaid1/p05",
+    "qaid1/p06"
+   ]
+  },
+  {
+   "text": "میری ہنسی رک گئی۔ بیٹا، دادا سے اتنا پیار ہے، تو جیل کیوں؟",
+   "prompt": "qaid1/p07"
+  },
+  {
+   "text": "کیونکہ کل ابو، انہیں بوڑھے لوگوں والے گھر چھوڑ آئیں گے۔ وہاں سے کوئی واپس نہیں آتا۔",
+   "prompts": [
+    "qaid1/p08_0",
+    "qaid1/p08_1"
+   ]
+  },
+  {
+   "text": "جیل سے تو، لوگ واپس آ جاتے ہیں نا؟",
+   "prompt": "qaid1/p09"
+  }
+ ]
+}

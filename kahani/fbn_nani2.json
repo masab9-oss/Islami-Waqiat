@@ -1,0 +1,64 @@
+{
+ "title": "nani2 (Facebook short)",
+ "card": [
+  "نانی نے اپنے ہی بھائی پر",
+  "دروازہ کیوں بند کیا؟"
+ ],
+ "voice_style": "Tell this short Urdu story like a gifted Pakistani storyteller, straight to a friend: lively, natural and a little quick, every sentence making the listener want the next. The narrator is a young man talking about his grandmother. Surprised at the closed door, soft in the childhood memory, hurt when the grandmother shouts, hushed at the end. Very short pauses.",
+ "look": "",
+ "short": true,
+ "one_take_only": true,
+ "max_seconds": 38.5,
+ "shots": [
+  {
+   "text": "ساٹھ سال بعد بھائی ملنے آیا، اور نانی نے، اس کے منہ پر دروازہ بند کر دیا۔",
+   "prompts": [
+    "nani2/p00_1",
+    "nani2/p00_0"
+   ]
+  },
+  {
+   "text": "میں نے پوچھا، نانی، اس نے ایسا کیا کیا تھا؟ ان کے ہاتھ کانپنے لگے۔",
+   "prompts": [
+    "nani2/p02_1",
+    "nani2/p02_0"
+   ]
+  },
+  {
+   "text": "بولیں، میں چھ سال کی تھی۔ ریل کے اسٹیشن پر ضد کی، کہ جلیبی کھانی ہے۔",
+   "prompts": [
+    "nani2/p03_0",
+    "nani2/p03_1"
+   ]
+  },
+  {
+   "text": "بھائی نے بینچ پر بٹھایا۔ کہا، یہیں بیٹھنا، ایک منٹ میں آیا۔",
+   "prompt": "nani2/p04"
+  },
+  {
+   "text": "وہ نہیں آیا۔ ریل آ گئی۔ اور بھیڑ، مجھے ڈبے کے اندر لے گئی۔",
+   "prompts": [
+    "nani2/p05_0",
+    "nani2/p05_1"
+   ]
+  },
+  {
+   "text": "نانی چلائیں، تم جلیبی لینے نہیں، مجھے چھوڑنے گئے تھے!",
+   "prompt": "nani2/p07"
+  },
+  {
+   "text": "باہر خاموشی چھا گئی۔ پھر دروازے کے نیچے سے، ایک ننھی سی لال چپل اندر آئی۔",
+   "prompts": [
+    "nani2/p08_0",
+    "nani2/p08_1"
+   ]
+  },
+  {
+   "text": "یہ وہی چپل تھی، جو اس دن، نانی کے پاؤں سے گری تھی۔",
+   "prompts": [
+    "nani2/p09",
+    "nani3/p00_1"
+   ]
+  }
+ ]
+}
