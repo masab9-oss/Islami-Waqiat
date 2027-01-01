@@ -1,6 +1,6 @@
 {
  "title": "Baap ka aakhri jhoot (Qist 2)",
- "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical, the same voice and pace from start to end. The letter is read tenderly in the father's weak voice, the neighbour's lines are low and sad. Quiet suspense in the last two lines. Short natural pauses.",
+ "voice_style": "Read this Urdu family story like a gifted Pakistani drama narrator: intimate, slow, soft and emotional, natural pace, never theatrical, the same voice and pace from start to end. The letter is read tenderly in the father's weak voice, the neighbour's lines are low and sad. Keep a steady flowing pace, every pause shorter than half a second. Quiet suspense in the last two lines. Short natural pauses.",
  "look": "modern hand-drawn anime film still, clean dark ink outlines, cel shading, detailed painterly background, warm golden lamplight, strong rim light, soft shadows, rich colours, expressive faces, vertical composition, no text, no letters, no watermark",
  "max_seconds": 100,
  "quiet": true,
@@ -18,7 +18,7 @@
    "sfx": [],
    "prompts": [
     "close-up of a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, shocked, wide eyes, mouth slightly open, holding an open small cream envelope, in a bright modern bedroom in the morning, soft sunlight through white curtains",
-    "still life, no people: a small open cream envelope with blank front on a white bed sheet, the corner of an old photograph sticking out of it, morning light, mysterious"
+    "still life, no people: a small open cream envelope with blank front on a white bed sheet, the plain white blank back of an old photograph sticking out of it, bright morning sunlight, no lamp, mysterious"
    ]
   },
   {
@@ -31,13 +31,13 @@
    "sfx": [],
    "prompts": [
     "a memory scene: close-up of a 40-year-old Pakistani father with a short black beard, bushy black eyebrows, a small white knitted cap, a beige shalwar kameez and a rust-orange wool shawl over his shoulders, sick and pale in a white hospital bed, smiling gently to hide his pain, soft sepia light",
-    "{ali} sitting on the edge of a bed, looking down at an old photograph in his hand, thoughtful, worried, in a bright modern bedroom in the morning, soft sunlight through white curtains; the expression, pose and background must be completely different from the reference image"
+    "{ali} sitting on the edge of a bed, looking down at a small old photograph that he holds, only the plain white blank back of the photograph is visible to the viewer, thoughtful, worried, in a bright modern bedroom in the morning, soft sunlight through white curtains; the expression, pose and background must be completely different from the reference image"
    ]
   },
   {
    "text": "مگر ساتھ میں، اسپتال کی ایک رسید تھی۔ اس پر لکھا تھا، مریض نے علاج، ادھورا چھوڑ دیا۔",
    "sfx": [],
-   "prompt": "still life, no people: an old yellowed folded paper slip with faint blurred unreadable lines lying beside an old photograph on a white bed sheet, morning light"
+   "prompt": "still life, no people: an old yellowed folded paper slip with faint blurred unreadable lines lying alone on a white bed sheet, no photograph, bright morning sunlight, no lamp"
   },
   {
    "text": "ادھورا؟ لیکن کیوں؟ اسی تاریخ کی، ایک دوسری رسید بھی تھی۔ علی کے اسکول کی فیس!",
@@ -74,7 +74,7 @@
    "text": "علی بھاگتا ہوا، باپ کے گھر پہنچا۔ دروازے پر، تالا لگا تھا۔",
    "sfx": [],
    "prompts": [
-    "a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, running fast towards the viewer, desperate frightened face, out of breath, in a narrow old Pakistani street in the morning, old brick houses, a small worn green wooden door",
+    "a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, running fast towards the viewer, desperate frightened face, out of breath, bright early morning daylight, pale blue sky, no lamps, in a narrow old Pakistani street in the morning, old brick houses, a small worn green wooden door",
     "still life, no people: an old iron padlock hanging on a small worn green wooden door of a poor old brick house, morning light, lonely mood"
    ]
   },
@@ -83,7 +83,7 @@
    "sfx": [],
    "prompts": [
     "two people in front of a small worn green wooden door: a 55-year-old Pakistani man with a thick grey moustache, a bald head and a plain olive green shalwar kameez, sad, eyes lowered, speaking; facing him a 30-year-old Pakistani man with short curly black hair, a thin black moustache, no beard, and a navy blue waistcoat over a white collared shirt, terrified, one hand on his head, in a narrow old Pakistani street in the morning, old brick houses, a small worn green wooden door",
-    "a memory scene at night: an old man's small white knitted cap and a rust-orange shawl lying on a wet empty street under one yellow street lamp, fog, no people"
+    "a memory scene at night: an old man's flat round white crocheted Muslim prayer cap (kufi, no brim, no pompom) and a rust-orange wool shawl lying on a wet empty street under one yellow street lamp, fog, no people"
    ]
   },
   {
