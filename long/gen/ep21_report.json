@@ -1,156 +1,47 @@
 {
  "ep": "21",
  "test": false,
- "made": 11,
- "checks": 23,
+ "made": 4,
+ "checks": 10,
  "placed": [
-  10,
-  22,
-  25,
-  46,
-  62
- ],
- "failed": [
   57,
   76
  ],
- "still_missing": [
-  57,
-  76
- ],
+ "failed": [],
+ "still_missing": [],
  "report": {
-  "10": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "hf-flux-2-klein-4b",
-     "seen": "people in robes walking with a camel in desert",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: figure_in_light"
-     ],
-     "pass": false
-    },
-    {
-     "model": "hf-flux-2-klein-4b",
-     "seen": "people in desert with camel and light",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked A, right A (Matches all elements in the image.)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep21/b10.jpg"
-  },
-  "22": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "hf-flux-2-klein-4b",
-     "seen": "a man in dark robes speaking to a group of people in a desert village",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked B, right B (standing man, seated group, dark cloaks, evening setting)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep21/b22.jpg"
-  },
-  "25": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "hf-flux-2-klein-4b",
-     "seen": "a man in brown robe addressing a crowd in a village",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked C, right C (Man speaking to a crowd.)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep21/b25.jpg"
-  },
-  "46": {
-   "placed": true,
-   "tries": [
-    {
-     "model": "hf-flux-2-klein-4b",
-     "seen": "a group of people in robes standing in a room",
-     "steps": [
-      "1 file: ok",
-      "2 adab: ok",
-      "3 blind: picked B, right B (matches the scene with soldiers and light.)",
-      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
-     ],
-     "pass": true
-    }
-   ],
-   "file": "library/gen/ep21/b46.jpg"
-  },
   "57": {
-   "placed": false,
-   "tries": [
-    {
-     "model": "hf-flux-2-klein-4b",
-     "seen": "a crowd of people in robes facing a bright light",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: figure_in_light"
-     ],
-     "pass": false
-    },
-    {
-     "model": "hf-flux-2-klein-4b",
-     "seen": "people in robes looking at light in desert",
-     "steps": [
-      "1 file: ok",
-      "2 adab: forbidden: figure_in_light"
-     ],
-     "pass": false
-    }
-   ]
-  },
-  "62": {
    "placed": true,
    "tries": [
     {
-     "model": "hf-flux-2-klein-4b",
-     "seen": "a man and boy in robes in a desert village scene",
+     "model": "@cf/black-forest-labs/flux-2-klein-4b",
+     "seen": "a crowd of people in robes facing a light",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: hair"
+      "2 adab: forbidden: figure_in_light"
      ],
      "pass": false
     },
     {
      "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "two people in robes and headscarves in a desert town",
+     "seen": "a group of people in robes standing in a desert",
      "steps": [
       "1 file: ok",
       "2 adab: ok",
-      "3 blind: picked A, right A (shows two people interacting closely, with one bending down )",
+      "3 blind: picked A, right A (dust cloud, distant army, bright light.)",
       "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
      "pass": true
     }
    ],
-   "file": "library/gen/ep21/b62.jpg"
+   "file": "library/gen/ep21/b57.jpg"
   },
   "76": {
-   "placed": false,
+   "placed": true,
    "tries": [
     {
      "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "a person in brown robe standing in desert before a wall and light",
+     "seen": "a person in dark robes looking at a glowing light",
      "steps": [
       "1 file: ok",
       "2 adab: forbidden: figure_in_light"
@@ -159,14 +50,17 @@
     },
     {
      "model": "@cf/black-forest-labs/flux-2-klein-4b",
-     "seen": "a person in dark robes looks at a glowing well",
+     "seen": "a person in brown robe standing before a stone structure with smoke",
      "steps": [
       "1 file: ok",
-      "2 adab: forbidden: figure_in_light"
+      "2 adab: ok",
+      "3 blind: picked B, right B (Desert, well, cloak, light, seen from behind.)",
+      "4 second: {\"shows\": true, \"face\": false, \"wrong\": false}"
      ],
-     "pass": false
+     "pass": true
     }
-   ]
+   ],
+   "file": "library/gen/ep21/b76.jpg"
   }
  }
 }
