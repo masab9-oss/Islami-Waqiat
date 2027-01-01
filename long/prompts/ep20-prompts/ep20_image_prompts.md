@@ -57,14 +57,14 @@ Har prompt ka box copy karo, Google Flow (ya Gemini) mein paste karo. Image ka n
 مسند احمد میں حضرت ابنِ عباس بتاتے ہیں کہ مکہ میں آپ کعبہ کے جنوبی کونوں کے بیچ کھڑے ہوتے، تاکہ کعبہ بھی سامنے رہے اور بیت المقدس بھی۔ مگر مدینہ میں یہ ممکن نہ رہا۔ بیت المقدس شمال میں تھا، اور کعبہ جنوب میں، بالکل پیٹھ کے پیچھے۔
 
 ```
-16:9 wide landscape image. A simple mud-brick mosque courtyard at noon seen from above, long shadows pointing north, the far southern horizon glowing faintly, no people. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark.
+16:9 wide landscape image. A simple square open courtyard enclosed by low flat mud-brick walls, palm-trunk pillars and a palm-frond roof on one side, at noon seen from above, no towers, no domes, long shadows pointing north, the far southern horizon glowing faintly, no people. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark.
 ```
 
 ## 9. Beat 3.3
 مدینہ کے یہودی اس بات پر طعنے بھی دیتے کہ دیکھو، یہ ہمارے دین کی مخالفت کرتے ہیں، مگر نماز ہمارے ہی قبلے کی طرف پڑھتے ہیں۔ یہ بات صحابہ کے دل کو بھی لگتی تھی۔
 
 ```
-16:9 wide landscape image. A group of men in dark cloaks and headwraps talking in the shade of a stone wall in a Madinah lane, one gesturing toward the distant mosque, seen from behind, afternoon. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible.
+16:9 wide landscape image. A group of men in dark cloaks and headwraps talking in the shade of a stone wall in a Madinah lane, one gesturing down the lane, only low flat-roofed mud-brick houses and palm trees around, no towers, no domes, seen from behind, afternoon. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible.
 ```
 
 ## 10. Beat 3.4
@@ -476,7 +476,7 @@ Har prompt ka box copy karo, Google Flow (ya Gemini) mein paste karo. Image ka n
 خط میں یہ بھی لکھا تھا: اپنے ساتھیوں میں سے کسی کو ساتھ چلنے پر مجبور نہ کرنا۔ عبداللہ بن جحش نے ساتھیوں کو خط سنایا اور کہا: جو شہادت چاہتا ہے وہ میرے ساتھ چلے، جو نہ چاہے وہ لوٹ جائے۔ ایک بھی نہیں لوٹا۔
 
 ```
-16:9 wide landscape image. A small group of twelve men in cloaks standing in a circle around a man reading a letter aloud at a desert camp at dawn, all seen from behind, then turning together toward the road. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible.
+16:9 wide landscape image. A small group of twelve men in brown, grey and faded teal cloaks standing in a circle around a man reading a letter aloud at a desert camp at dawn, all seen from behind, then turning together toward the road. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible.
 ```
 
 ## 66. Beat 18.3
@@ -513,7 +513,7 @@ Har prompt ka box copy karo, Google Flow (ya Gemini) mein paste karo. Image ka n
 ابنِ اسحاق لکھتے ہیں کہ نخلہ کے دونوں قیدیوں میں سے ایک، حکم بن کیسان، مدینہ میں رہ کر آپ کے اخلاق دیکھتا رہا۔ جب فدیہ دے کر چھڑانے کی بات آئی تو اس نے کہا: میں واپس نہیں جاؤں گا۔ وہ مسلمان ہو گیا، اور آخرکار اللہ کی راہ میں شہید ہوا۔
 
 ```
-16:9 wide landscape image. A man in a plain cloak standing alone at the edge of the Madinah palm oasis, looking back toward the mosque instead of the road to Mecca, a camel waiting on the road, seen from behind, warm evening light. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible.
+16:9 wide landscape image. A man in a plain cloak standing alone at the edge of the Madinah palm oasis, looking back toward low flat-roofed mud-brick houses among the palms instead of the road to Mecca, no towers, no domes, a camel waiting on the road, seen from behind, warm evening light. Hand-drawn graphic novel illustration, fine ink line art with dense cross-hatching, muted palette of sand, warm brown and faded teal, matte textured paper grain, shallow depth of field, soft cinematic light, 6th-century Arabia, historically accurate, no text, no letters, no watermark. Every person's face is fully wrapped in cloth, only a thin glowing white line where the eyes are, no facial features visible.
 ```
 
 ## 71. Beat 20.1

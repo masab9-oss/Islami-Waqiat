@@ -112,7 +112,7 @@
      "text": "مسند احمد میں حضرت ابنِ عباس بتاتے ہیں کہ مکہ میں آپ کعبہ کے جنوبی کونوں کے بیچ کھڑے ہوتے، تاکہ کعبہ بھی سامنے رہے اور بیت المقدس بھی۔ مگر مدینہ میں یہ ممکن نہ رہا۔ بیت المقدس شمال میں تھا، اور کعبہ جنوب میں، بالکل پیٹھ کے پیچھے۔",
      "visual": {
       "type": "ai",
-      "prompt": "A simple mud-brick mosque courtyard at noon seen from above, long shadows pointing north, the far southern horizon glowing faintly, no people.",
+      "prompt": "A simple square open courtyard enclosed by low flat mud-brick walls, palm-trunk pillars and a palm-frond roof on one side, at noon seen from above, no towers, no domes, long shadows pointing north, the far southern horizon glowing faintly, no people.",
       "need": "a mosque courtyard with shadows pointing north"
      }
     },
@@ -120,7 +120,7 @@
      "text": "مدینہ کے یہودی اس بات پر طعنے بھی دیتے کہ دیکھو، یہ ہمارے دین کی مخالفت کرتے ہیں، مگر نماز ہمارے ہی قبلے کی طرف پڑھتے ہیں۔ یہ بات صحابہ کے دل کو بھی لگتی تھی۔",
      "visual": {
       "type": "ai",
-      "prompt": "A group of men in dark cloaks and headwraps talking in the shade of a stone wall in a Madinah lane, one gesturing toward the distant mosque, seen from behind, afternoon.",
+      "prompt": "A group of men in dark cloaks and headwraps talking in the shade of a stone wall in a Madinah lane, one gesturing down the lane, only low flat-roofed mud-brick houses and palm trees around, no towers, no domes, seen from behind, afternoon.",
       "need": "men talking in a lane, gesturing toward the mosque"
      }
     },
@@ -663,7 +663,7 @@
      "text": "خط میں یہ بھی لکھا تھا: اپنے ساتھیوں میں سے کسی کو ساتھ چلنے پر مجبور نہ کرنا۔ عبداللہ بن جحش نے ساتھیوں کو خط سنایا اور کہا: جو شہادت چاہتا ہے وہ میرے ساتھ چلے، جو نہ چاہے وہ لوٹ جائے۔ ایک بھی نہیں لوٹا۔",
      "visual": {
       "type": "ai",
-      "prompt": "A small group of twelve men in cloaks standing in a circle around a man reading a letter aloud at a desert camp at dawn, all seen from behind, then turning together toward the road.",
+      "prompt": "A small group of twelve men in brown, grey and faded teal cloaks standing in a circle around a man reading a letter aloud at a desert camp at dawn, all seen from behind, then turning together toward the road.",
       "need": "twelve men listening to a letter"
      }
     },
@@ -708,7 +708,7 @@
      "text": "ابنِ اسحاق لکھتے ہیں کہ نخلہ کے دونوں قیدیوں میں سے ایک، حکم بن کیسان، مدینہ میں رہ کر آپ کے اخلاق دیکھتا رہا۔ جب فدیہ دے کر چھڑانے کی بات آئی تو اس نے کہا: میں واپس نہیں جاؤں گا۔ وہ مسلمان ہو گیا، اور آخرکار اللہ کی راہ میں شہید ہوا۔",
      "visual": {
       "type": "ai",
-      "prompt": "A man in a plain cloak standing alone at the edge of the Madinah palm oasis, looking back toward the mosque instead of the road to Mecca, a camel waiting on the road, seen from behind, warm evening light.",
+      "prompt": "A man in a plain cloak standing alone at the edge of the Madinah palm oasis, looking back toward low flat-roofed mud-brick houses among the palms instead of the road to Mecca, no towers, no domes, a camel waiting on the road, seen from behind, warm evening light.",
       "need": "a man turning back toward the mosque"
      }
     }
