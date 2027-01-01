@@ -4,7 +4,7 @@ look = ("modern hand-drawn anime film still, clean dark ink outlines, cel shadin
         "soft shadows, rich colours, expressive faces, vertical composition, no text, no letters, no watermark")
 cast = {
  "ayesha": "a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez",
- "ahmad": "a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long maroon kurta with a small band collar",
+ "ahmad": "a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long deep red maroon kurta (not purple) with a small band collar",
  "hassan": "a 11-year-old Pakistani boy with straight black hair falling on his forehead, a round face and a plain green sweater over a white collared shirt",
  "ammi": "a 56-year-old Pakistani mother with a soft lined face, a white dupatta covering her grey hair and a plain modest long-sleeved light purple shalwar kameez",
  "abbu": "a 62-year-old Pakistani father with thin grey hair, a short grey beard, a tired kind face and a plain light grey shalwar kameez",
@@ -19,7 +19,7 @@ G = "at the open wooden front door of an old brick house at night, a lantern on 
 S = "on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background"
 H = "in a quiet clean hospital room, pale green wall, white bed, a drip stand, soft lamp light"
 T = "around a low dining cloth full of food in a warm home, blue painted wall, hanging brass lamp"
-AH = "a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long maroon kurta with a small band collar"
+AH = "a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long deep red maroon kurta (not purple) with a small band collar"
 AY = "a 24-year-old Pakistani woman with a gentle oval face, large brown eyes, a mustard yellow dupatta covering her hair and a plain modest long-sleeved dark teal shalwar kameez"
 HA = "a 11-year-old Pakistani boy with straight black hair falling on his forehead, a round face and a plain green sweater over a white collared shirt"
 AM = "a 56-year-old Pakistani mother with a soft lined face, a white dupatta covering her grey hair and a plain modest long-sleeved light purple shalwar kameez"
@@ -86,7 +86,7 @@ w("behan2", "Woh behan jo ghar chhor gayi (Qist 2)", [
  s("اپنی ہر تنخواہ سے، وہ چپ چاپ گھر کا خرچہ چلاتی رہی۔",
    "{ayesha} quietly putting a few folded light-blue currency notes with blurred ornamental pattern into an old metal kitchen tin, soft smile, a simple kitchen at night"),
  s("مگر احمد نے، ایک دن اس کے پاس پیسے دیکھ لیے۔ اسے لگا، عائشہ گھر سے پیسے چھپا رہی ہے۔",
-   "{ahmad} standing in a kitchen doorway with a suspicious angry look, in the foreground {ayesha} startled, holding an old metal tin, a simple kitchen at night",
+   "two people in a simple kitchen at night: in the foreground " + AY + ", startled, wide frightened eyes, turning around and holding an old metal tin with folded light-blue currency notes in it; behind her in the doorway stands " + AH + ", glaring at her with angry drawn-down eyebrows, arms crossed",
    "close-up of " + AH + ", suspicious narrowed eyes, clenched jaw, half of his face in shadow, a simple kitchen at night"),
  s("اس نے کچھ پوچھا ہی نہیں۔ بس الزام لگا دیا۔ اور عائشہ، چپ رہی۔",
    "tight close-up of the face of " + AY + ", looking down in silence, hurt, one tear running down her cheek, a simple kitchen at night"),
@@ -94,7 +94,7 @@ w("behan2", "Woh behan jo ghar chhor gayi (Qist 2)", [
    "tight close-up of the face of " + AH + ", crying with regret, big tears on both cheeks, eyebrows raised in pain, " + L,
    "a warm memory scene: {ayesha} standing in front of an old wooden shelf, gently closing a thick book and smiling sadly, soft golden light"),
  s("اس نے عائشہ کو کال ملائی۔ نمبر بند تھا!",
-   "{ahmad} holding a mobile phone to his ear, panicked worried face, " + L),
+   "close-up of " + AH + ", holding a mobile phone to his ear, panicked wide wet eyes, mouth open, eyebrows raised in fear, " + L),
  s("اچانک حسان بولا، بھائی! آپی کی ٹرین، بس نکلنے ہی والی ہے!",
    "tight close-up of the face of " + HA + ", panicked wide wet eyes, mouth open calling out, " + L),
  s(NEXT, N + "an old station clock hanging above an empty railway platform at night, its face blank and softly blurred, light mist, yellow lamps, a red tail light of a train far away, mysterious"),
