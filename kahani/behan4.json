@@ -19,7 +19,7 @@
    "sfx": [],
    "prompts": [
     "{ammi} holding both hands of {ayesha}, looking into her eyes, serious and tearful, in a small simple bedroom at night, one warm table lamp, blue painted wall, wooden bed, lattice window with moonlight; the expression, pose and background must be completely different from the reference image",
-    "{ahmad} sitting on the ground of a railway platform, broken, head in both hands, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image"
+    "a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long deep red maroon kurta (not purple) with a small band collar, sitting on the ground, broken, crying hard with eyes squeezed shut, both hands gripping his hair, head bowed, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background"
    ]
   },
   {
@@ -31,7 +31,7 @@
    "text": "میرے بیٹے احمد! اگر کبھی تمہیں لگے، کہ تمہاری بہن، تم سے دور ہو رہی ہے۔ تو اسے روکنے سے پہلے، اس کی قربانی کو سمجھنا۔",
    "sfx": [],
    "prompts": [
-    "{ahmad} reading an old yellowed letter with faint blurred unreadable lines, his hands trembling, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background; the expression, pose and background must be completely different from the reference image",
+    "close-up of a 32-year-old Pakistani man with short wavy black hair, a short trimmed black beard, thick eyebrows and a plain long deep red maroon kurta (not purple) with a small band collar, eyes lowered reading an old yellowed letter that he holds with both hands, tears running down his cheeks, trembling lips, eyebrows raised in pain, on an old brick railway station platform at night, hanging yellow lamps, light mist, a train in the background",
     "a memory scene: {ammi} writing a letter at a small table by lamp light, tears in her eyes, in a small simple bedroom at night, one warm table lamp, blue painted wall, wooden bed, lattice window with moonlight; the expression, pose and background must be completely different from the reference image"
    ]
   },
@@ -71,7 +71,7 @@
    "text": "قرض والے، ہمارا گھر لینے آ رہے تھے۔ امی نے قسم دی تھی، کہ آپ کو کبھی پتہ نہ چلے۔",
    "sfx": [],
    "prompts": [
-    "a memory scene: two stern middle-aged men in grey waistcoats standing at the front door of an old brick house, one holding a paper file, {ammi} standing in the doorway with worried eyes, evening light; the expression, pose and background must be completely different from the reference image",
+    "a memory scene seen from behind two stern middle-aged men in grey waistcoats, one holding a paper file, who stand in front of a house door; facing them in the doorway is a 56-year-old Pakistani mother with a soft lined face, a white dupatta covering her grey hair and a plain modest long-sleeved light purple shalwar kameez, frightened, pleading with both palms pressed together, tears in her eyes, old brick house, evening light",
     "a memory scene: {ammi} with a finger on her lips, tearful, asking someone to keep a secret, in a small simple bedroom at night, one warm table lamp, blue painted wall, wooden bed, lattice window with moonlight; the expression, pose and background must be completely different from the reference image"
    ]
   },
