@@ -8,6 +8,8 @@ INSP = ("Tell this short Urdu story like a gifted Pakistani storyteller, straigh
         "The narrator is a police inspector. ")
 GRAND = INSP.replace("a police inspector", "a young man talking about his grandmother")
 END = " Very short pauses."
+# centre of the question card (of 1920): under the face in the first picture, never on it
+CARD_Y = {"qaid2": 420}
 S = {
  "qaid1": (["بچی اپنے دادا کو", "جیل کیوں بھیجنا چاہتی ہے؟"], INSP + "Amused at first, then suddenly quiet; the girl's last question is soft and innocent." + END, [
   ("انسپکٹر صاحب، میرے دادا کو جیل میں ڈال دیں۔ مگر آج ہی۔", "qaid1/p00_0 qaid1/p00_1"),
@@ -69,6 +71,6 @@ for n, (card, style, lines) in S.items():
         for j, p in enumerate(ps):
             shutil.copy(f"{H}/pics/{p}.jpg", f"{d}/p{i:02d}{'' if len(ps) == 1 else f'_{j}'}.jpg")
         shots.append({"text": t, **({"prompt": ps[0]} if len(ps) == 1 else {"prompts": ps})})
-    json.dump({"title": n + " (Facebook short)", "card": card, "voice_style": style, "look": "", "short": True, "one_take_only": True, "max_seconds": 38.5, "shots": shots},
+    json.dump({"title": n + " (Facebook short)", "card": card, "card_y": CARD_Y.get(n, 1020), "voice_style": style, "look": "", "short": True, "one_take_only": True, "max_seconds": 38.5, "shots": shots},
               open(f"{H}/fbn_{n}.json", "w"), ensure_ascii=False, indent=1)
     print(n, sum(len(t) for t, _ in lines))
