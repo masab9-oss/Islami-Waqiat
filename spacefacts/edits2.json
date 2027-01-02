@@ -2770,8 +2770,8 @@
   "source": "https://science.nasa.gov/venus/venus-facts/",
   "hook": [
    "VENUS:",
-   "1 DAY =",
-   "{243 DAYS}"
+   "1 DAY = {243 DAYS}",
+   "LONGER THAN ITS YEAR"
   ],
   "chat": [
    [
@@ -2881,8 +2881,8 @@
   "source": "https://science.nasa.gov/moon/facts/",
   "hook": [
    "MOON:",
-   "{3.8 CM}",
-   "AWAY EVERY YEAR"
+   "LEAVING EARTH",
+   "{3.8 CM} EVERY YEAR"
   ],
   "chat": [
    [
@@ -2915,15 +2915,15 @@
    "AS FAST AS YOUR FINGERNAILS GROW"
   ],
   "q": [
-   "WILL YOU MISS",
-   "THE {MOON}?"
+   "WHAT IF THE MOON",
+   "{LEAVES} FOR GOOD?"
   ]
  },
  {
   "n": 327,
   "punch": true,
   "fx": "classic",
-  "title": "SUNLIGHT is 8 minutes old 🤯 #space #shorts",
+  "title": "SUNLIGHT: Sun gone, you would not know 🤯 #space #shorts",
   "tags": [
    "how long does sunlight take to reach earth",
    "speed of light",
@@ -2936,8 +2936,8 @@
   "source": "https://science.nasa.gov/sun/facts/",
   "hook": [
    "SUNLIGHT:",
-   "{8 MINUTES}",
-   "OLD"
+   "{8 MINUTES} OLD",
+   "SUN GONE? YOU'D NOT KNOW"
   ],
   "chat": [
    [
@@ -3026,8 +3026,8 @@
    "IN A GIANT BATHTUB IT WOULD FLOAT"
   ],
   "q": [
-   "DID YOU KNOW",
-   "THIS ONE?"
+   "WOULD IT {FLOAT}",
+   "OR SINK?"
   ]
  },
  {
@@ -3093,7 +3093,7 @@
   "punch": true,
   "remake": true,
   "fx": "classic",
-  "title": "THE SUN in 5 billion years ☀️ #space #shorts",
+  "title": "THE SUN grows 100x bigger ☀️ #space #shorts",
   "tags": [
    "sun",
    "red giant",
@@ -3209,7 +3209,7 @@
   "punch": true,
   "remake": true,
   "fx": "stages",
-  "title": "BLACK HOLE at our galaxy's center 🕳️ #space #shorts",
+  "title": "BLACK HOLE: 4 million Suns in our galaxy 🕳️ #space #shorts",
   "tags": [
    "black hole",
    "sagittarius a*",
@@ -3267,7 +3267,7 @@
   "punch": true,
   "remake": true,
   "fx": "classic",
-  "title": "NEPTUNE might rain diamonds 💎 #space #shorts",
+  "title": "NEPTUNE rains diamonds 7,000 km deep 💎 #space #shorts",
   "tags": [
    "neptune",
    "diamond rain",
@@ -3281,7 +3281,7 @@
   "hook": [
    "NEPTUNE:",
    "IT RAINS {DIAMONDS}?",
-   "4.5 BILLION KM AWAY?"
+   "{7,000 KM} BELOW THE CLOUDS?"
   ],
   "chat": [
    [
@@ -3338,7 +3338,8 @@
   "source": "https://science.nasa.gov/sun/",
   "hook": [
    "SUN STORM, {1859}:",
-   "WIRES ON FIRE"
+   "WIRES ON FIRE",
+   "TODAY: {NO POWER}?"
   ],
   "chat": [
    [
@@ -3449,8 +3450,8 @@
   "source": "https://science.nasa.gov/universe/black-holes/",
   "hook": [
    "BLACK HOLE:",
-   "{10X}",
-   "SLOWER TIME"
+   "{10X} SLOWER TIME",
+   "1 HOUR = {10 HOURS}?"
   ],
   "chat": [
    [
@@ -3548,7 +3549,7 @@
   "punch": true,
   "remake": true,
   "fx": "stages",
-  "title": "SPACE is completely silent 🤫 #space #shorts",
+  "title": "SPACE: scream, no one hears you 🤫 #space #shorts",
   "tags": [
    "space is silent",
    "no sound in space",
@@ -3562,7 +3563,7 @@
   "hook": [
    "SPACE:",
    "{0 SOUND}",
-   "EVEN EXPLOSIONS"
+   "SCREAM. NO ONE HEARS."
   ],
   "chat": [
    [
@@ -3604,7 +3605,7 @@
   "punch": true,
   "remake": true,
   "fx": "classic",
-  "title": "OUR GALAXY is one of billions 🌌 #space #shorts",
+  "title": "OUR GALAXY: 100 billion stars, still tiny 🌌 #space #shorts",
   "tags": [
    "milky way",
    "galaxies",
@@ -3617,8 +3618,8 @@
   "source": "https://science.nasa.gov/universe/galaxies/",
   "hook": [
    "OUR GALAXY:",
-   "{100 BILLION}",
-   "STARS"
+   "{100 BILLION} STARS",
+   "STILL {1} OF BILLIONS"
   ],
   "chat": [
    [
@@ -3660,7 +3661,7 @@
   "punch": true,
   "remake": true,
   "fx": "classic",
-  "title": "JUPITER storm is over 150 years old 🌪️ #space #shorts",
+  "title": "JUPITER storm wider than Earth 🌪️ #space #shorts",
   "tags": [
    "great red spot",
    "jupiter storm",
@@ -3674,7 +3675,7 @@
   "hook": [
    "JUPITER STORM:",
    "{150+ YEARS}",
-   "OLD"
+   "WIDER THAN EARTH"
   ],
   "chat": [
    [
