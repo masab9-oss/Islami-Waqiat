@@ -105,6 +105,12 @@ def main():
         fail.append(f"last frame is not the first frame (diff {diff:.1f})")
     # 26/27 Dec rule: keywords in title + first 2 description lines, 2-3 hashtags
     title, desc, tags = meta.get("title", ""), meta.get("description", ""), meta.get("tags", [])
+    # 2 Jan 2027: views fell to 69-410 when titles hid the planet ("The air here...", "Winter here...").
+    # Title must start with the same name frame 1 shows (hook "VENUS: ..." -> title "VENUS ...").
+    name_words = [w for w in re.findall(r"[a-z]+", hook.split(":")[0].lower()) if w != "the"]
+    title_words = [w for w in re.findall(r"[a-z]+", title.lower()) if w != "the"]
+    if name_words and title_words[:1] != name_words[:1]:
+        fail.append(f"title must start with '{name_words[0].upper()}' (the frame-1 name), has '{title}'")
     tagset = {t.lower() for t in re.findall(r"#(\w+)", title + " " + desc)}
     if not 2 <= len(tagset) <= 3:
         fail.append(f"{len(tagset)} different hashtags (must be 2-3)")
