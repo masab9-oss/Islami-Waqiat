@@ -44,7 +44,7 @@ for x in plan:
         continue
     print("##", n, x["at"], flush=True)
     f = f"/tmp/{n}.mp4"; open(f, "wb").write(requests.get(RAW + n + ".mp4", timeout=300).content)
-    bad = fb_gate.check(f, x["caption"])
+    bad = fb_gate.check(f, x["caption"], full=x.get("full", False))      # "full": a whole episode, only where Masab asked for it
     if p in NASHEED and not nasheed_bed.has(f):
         bad.append("no nasheed behind it (nasheed_bed.py)")
     if ts(x["at"]) < time.time() + 15 * 60:

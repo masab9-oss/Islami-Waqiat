@@ -14,6 +14,7 @@ python fb_gate.py <video.mp4> <caption_file>   -> exit 0 ok, 1 fail (wajah stdou
 import json, re, subprocess, sys
 
 MAX_S = 41.0      # 40 s + rounding
+FULL_S = 90.0     # 2 Jan (Masab): the Kahani Ghar series go on "Us Din Kya Hua Tha" as they are on Instagram; 90 s = limit of Facebook's Reels API
 
 
 def caption_check(c):
@@ -29,7 +30,7 @@ def caption_check(c):
     return bad
 
 
-def check(video, caption, strict=True):      # strict=False: only reels made before 29 Dec, still in the Instagram queue
+def check(video, caption, strict=True, full=False):      # strict=False: only reels made before 29 Dec, still in the Instagram queue
     bad = caption_check(caption) if strict else []
     try:
         j = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
@@ -37,8 +38,8 @@ def check(video, caption, strict=True):      # strict=False: only reels made bef
     except Exception as e:
         return [f"video parhi nahi ja saki: {e}"]
     sec = float((j.get("format") or {}).get("duration") or 0)
-    if strict and sec > MAX_S:
-        bad.append(f"video {sec:.0f} s lambi (30-40 s honi chahiye)")
+    if strict and sec > (FULL_S if full else MAX_S):
+        bad.append(f"video {sec:.0f} s lambi (" + ("90 s tak" if full else "30-40 s") + " honi chahiye)")
     v = [s for s in j.get("streams", []) if s.get("codec_type") == "video"]
     a = [s for s in j.get("streams", []) if s.get("codec_type") == "audio"]
     if not v:
