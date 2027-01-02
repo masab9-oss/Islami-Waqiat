@@ -557,9 +557,8 @@ def make_video(fact):
             if re.match(r"^(How|Why)\b", qq) and qq.endswith("?") and len(qq.split()) <= 10 and not re.search(r"\d", qq) \
                     and fact["animal"].split()[-1].lower().rstrip("s") in qq.lower():
                 script = qq + " " + script
-                fact = dict(fact, hook=qq.rstrip("?") + "?")
-                if PACK.get("title"):
-                    PACK["title"] = qq
+                # 2 Jan 2027: spoken question stays, but title + first frame keep animal name first
+                # + big number (fact title/hook). The How/Why line hid both ("This bird...", no number).
                 print("HOWWHY:", qq)
         except Exception as e:  # noqa: BLE001
             print("how/why skipped:", e)
@@ -577,7 +576,10 @@ def make_video(fact):
             print("trim skipped:", e)
         total = duration(audio) + 0.7
         ass = os.path.join(OUT, "subs.ass")
-        write_ass(fact["hook"], script, total, ass)
+        hook = fact["hook"]
+        if fact["animal"].split()[-1].lower() not in hook.lower():
+            hook = f"{fact['animal'].upper()}: {hook}"   # frame 1 always names the animal
+        write_ass(hook, script, total, ass)
     if total < float(CH.get("min_sec", 0)) or total > float(CH.get("max_sec", 999)):
         raise FewClips(f"{total:.1f}s is outside {CH.get('min_sec')}-{CH.get('max_sec')} s (Masab 20 Dec)")
     rest = max(3, int((total - 4.5) // 2.2))           # fast cuts: 3 x 1.5 s, then ~2.2 s each
@@ -712,7 +714,13 @@ def meta(fact, script):
                 "description": (qtxt + PACK["description"])[:4900],
                 "tags": list(dict.fromkeys(["quiz", "trivia", "guess the answer"] + PACK["tags"]))[:18]}
     if PACK.get("title"):
-        return {"n": fact["n"], "title": f"{PACK['title']} 🤯 #shorts"[:100],
+        # 2 Jan 2027: an LLM title that does not start with the animal name ("This bird...",
+        # "How does...") loses to the fact title, which starts with the name + number.
+        first = re.findall(r"[a-z]+", PACK["title"].lower())[:1]
+        names = {w.rstrip("s") for w in re.findall(r"[a-z]+", fact["animal"].lower())}
+        title = PACK["title"] if first and first[0].rstrip("s") in names else fact["title"]
+        suffix = " #shorts" if re.search(r"[^\x00-\x7f]", title) else " 🤯 #shorts"
+        return {"n": fact["n"], "title": f"{title}{suffix}"[:100],
                 "description": PACK["description"][:4900], "tags": PACK["tags"]}
     a = fact["animal"]
     title = f"{fact['title']} 🤯 #shorts"
