@@ -1581,5 +1581,257 @@
   ],
   "exact": true,
   "trend": "claude-2026-12-28 one animal + one number"
+ },
+ {
+  "n": 88,
+  "animal": "Greenland shark",
+  "title": "GREENLAND SHARK can live nearly 400 years 😱",
+  "hook": "GREENLAND SHARK: nearly 400 years old?",
+  "keywords": [
+   "greenland shark",
+   "greenland shark swimming",
+   "how long do greenland sharks live",
+   "greenland shark facts"
+  ],
+  "script": "A Greenland shark can live for nearly 400 years. Scientists studied proteins in its eye lenses and estimated the largest shark was about 392 years old. It may not become an adult until around 150. That means one shark alive today could have been swimming before cars, planes, and light bulbs existed. Older than countries.",
+  "tags": [
+   "greenland shark",
+   "oldest shark",
+   "shark facts",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "muse-2027-01-02 animal name + one number"
+ },
+ {
+  "n": 89,
+  "animal": "Reindeer",
+  "title": "REINDEER eyes turn from gold to blue 👀",
+  "hook": "REINDEER: gold eyes in summer, blue in winter!",
+  "keywords": [
+   "reindeer eyes",
+   "reindeer in snow",
+   "reindeer herd",
+   "reindeer facts"
+  ],
+  "script": "A reindeer's eyes change colour with the seasons. In summer, the reflective layer behind the eye looks gold. In the dark Arctic winter, it turns blue, helping the reindeer catch more of the weak twilight. Same eyes, two colours, changed by the season. Winter mode, switched on.",
+  "tags": [
+   "reindeer",
+   "reindeer eyes",
+   "arctic animals",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "muse-2027-01-02 animal name + one number"
+ },
+ {
+  "n": 90,
+  "animal": "Platypus",
+  "title": "PLATYPUS male has venom in his ankle ☠️",
+  "hook": "PLATYPUS: venom spur on the ankle!",
+  "keywords": [
+   "platypus swimming",
+   "platypus animal",
+   "platypus facts",
+   "platypus river"
+  ],
+  "script": "A male platypus hides a venom spur on each back ankle. He can kick it into a rival, and the venom causes severe pain. Females do not have working venom spurs. And this egg-laying mammal has no nipples either: milk seeps through the mother's belly skin for the babies. Nature broke its own rules.",
+  "tags": [
+   "platypus",
+   "venomous mammal",
+   "platypus facts",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "muse-2027-01-02 animal name + one number"
+ },
+ {
+  "n": 91,
+  "animal": "Bombardier beetle",
+  "title": "BOMBARDIER BEETLE fires boiling spray at 100°C 🔥",
+  "hook": "BOMBARDIER BEETLE: 100°C boiling spray!",
+  "keywords": [
+   "bombardier beetle",
+   "beetle close up",
+   "beetle spray",
+   "beetle facts"
+  ],
+  "script": "A bombardier beetle can fire a boiling spray at about 100 degrees Celsius. Inside its body, chemicals mix in a tiny chamber and explode out of its tail in rapid pulses. It can aim the spray at an attacker from different directions. Small beetle, built-in boiling cannon.",
+  "tags": [
+   "bombardier beetle",
+   "beetle facts",
+   "insect facts",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "muse-2027-01-02 animal name + one number"
+ },
+ {
+  "n": 92,
+  "animal": "Horned lizard",
+  "title": "HORNED LIZARD shoots blood from its eyes 🩸",
+  "hook": "HORNED LIZARD: blood jet up to 1.5 metres!",
+  "keywords": [
+   "horned lizard",
+   "texas horned lizard",
+   "lizard desert",
+   "lizard facts"
+  ],
+  "script": "A horned lizard can shoot blood from its eyes. When a predator grabs it, pressure builds until tiny vessels near the eyes burst, squirting blood up to 1.5 metres. The blood tastes bad to dogs and coyotes, giving the lizard a chance to escape. Defence level: horror movie.",
+  "tags": [
+   "horned lizard",
+   "lizard facts",
+   "reptile facts",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "muse-2027-01-02 animal name + one number"
+ },
+ {
+  "n": 93,
+  "animal": "Electric eel",
+  "title": "ELECTRIC EEL hits 860 volts ⚡",
+  "hook": "ELECTRIC EEL: 860 volts, strongest animal shock!",
+  "keywords": [
+   "electric eel",
+   "electric eel swimming",
+   "electric eel shock",
+   "eel facts"
+  ],
+  "script": "An electric eel can hit 860 volts. One species, Electrophorus voltai, produced the strongest electric discharge recorded from any animal. It uses smaller pulses to sense prey in dark water, then a powerful shock to stun it. Not really an eel either. It is a knifefish with a battery.",
+  "tags": [
+   "electric eel",
+   "electric fish",
+   "eel facts",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "muse-2027-01-02 animal name + one number"
+ },
+ {
+  "n": 94,
+  "animal": "Peregrine falcon",
+  "title": "PEREGRINE FALCON dives at about 320 km/h 💨",
+  "hook": "PEREGRINE FALCON: 320 km/h dive!",
+  "keywords": [
+   "peregrine falcon",
+   "peregrine falcon flying",
+   "falcon dive",
+   "falcon facts"
+  ],
+  "script": "A peregrine falcon can dive at about 320 kilometres per hour. It folds its wings, drops from the sky, and strikes prey in mid-air. Special bones in its nose help it breathe during the dive. That makes it the fastest animal on Earth when it hunts. Blink and it is gone.",
+  "tags": [
+   "peregrine falcon",
+   "fastest bird",
+   "falcon facts",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "muse-2027-01-02 animal name + one number"
+ },
+ {
+  "n": 95,
+  "animal": "Immortal jellyfish",
+  "title": "IMMORTAL JELLYFISH can become young again ♾️",
+  "hook": "IMMORTAL JELLYFISH: adult turns back into a baby stage!",
+  "keywords": [
+   "immortal jellyfish",
+   "jellyfish swimming",
+   "jellyfish ocean",
+   "jellyfish facts"
+  ],
+  "script": "An immortal jellyfish can become young again. When it is injured, stressed, or old, the adult can turn back into its earlier polyp stage and start the life cycle again. It can still be eaten or die from disease, so it is not truly unkillable. But ageing? It found a reset button.",
+  "tags": [
+   "immortal jellyfish",
+   "jellyfish facts",
+   "ocean animals",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "muse-2027-01-02 animal name + one number"
+ },
+ {
+  "n": 96,
+  "animal": "Sea cucumber",
+  "title": "SEA CUCUMBER breathes through its butt 😳",
+  "hook": "SEA CUCUMBER: breathes through its butt!",
+  "keywords": [
+   "sea cucumber",
+   "sea cucumber ocean floor",
+   "sea cucumber animal",
+   "sea cucumber facts"
+  ],
+  "script": "A sea cucumber breathes through its butt. Water is pumped in through its rear opening to reach branching lungs inside. Some species can even throw out internal organs to escape a predator, then grow replacements later. Breathing, escaping, rebuilding. This soft sea animal is stranger than it looks.",
+  "tags": [
+   "sea cucumber",
+   "ocean animals",
+   "sea cucumber facts",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "muse-2027-01-02 animal name + one number"
+ },
+ {
+  "n": 97,
+  "animal": "Narwhal",
+  "title": "NARWHAL horn is one giant tooth 🦄",
+  "hook": "NARWHAL: 3-metre tooth through the lip!",
+  "keywords": [
+   "narwhal",
+   "narwhal swimming",
+   "narwhal tusk",
+   "narwhal facts"
+  ],
+  "script": "A narwhal's horn is one giant tooth. The male's left canine grows through his upper lip and can stretch over 3 metres, spiralling like a unicorn horn. It is packed with nerve endings, so it may help sense the water around him. A whale wearing a tooth as a spear.",
+  "tags": [
+   "narwhal",
+   "narwhal tusk",
+   "whale facts",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "muse-2027-01-02 animal name + one number"
+ },
+ {
+  "n": 98,
+  "animal": "Kiwi",
+  "title": "KIWI egg is 20% of the mother's body 🥚",
+  "hook": "KIWI: egg = 20% of mother!",
+  "keywords": [
+   "kiwi bird",
+   "kiwi bird walking",
+   "kiwi egg",
+   "kiwi facts"
+  ],
+  "script": "A kiwi egg is about 20 percent of the mother's body. That is like a human mother carrying a baby weighing a fifth of her own weight. Near laying time, the egg takes so much room that the mother may stop eating. Small bird, enormous egg, very serious commitment.",
+  "tags": [
+   "kiwi bird",
+   "kiwi egg",
+   "bird facts",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "muse-2027-01-02 animal name + one number"
+ },
+ {
+  "n": 99,
+  "animal": "Archerfish",
+  "title": "ARCHERFISH shoots insects down from 3 metres 🎯",
+  "hook": "ARCHERFISH: water shot up to 3 metres!",
+  "keywords": [
+   "archerfish",
+   "archerfish shooting",
+   "archerfish tank",
+   "fish facts"
+  ],
+  "script": "An archerfish can shoot insects down from up to 3 metres away. It squeezes water through a groove in its mouth, firing a jet that knocks prey off leaves above the surface. It even adjusts for how light bends in water. A fish with perfect aim.",
+  "tags": [
+   "archerfish",
+   "fish facts",
+   "archer fish",
+   "animal facts"
+  ],
+  "exact": true,
+  "trend": "muse-2027-01-02 animal name + one number"
  }
 ]
